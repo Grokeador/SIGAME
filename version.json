@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.5",
-  "Notes": "2 more PRO tweaks with UNDO: Sticky Keys shortcut off in games (switches off the SHIFT x5, RIGHT SHIFT 8 s and NUM LOCK shortcuts with SystemParametersInfo, like the Settings app; the features themselves stay) and NTFS last access time off (fsutil behavior disablelastaccess 1, restart needed). Stay on the blue screen is no longer part of the gaming button.",
+  "Version": "2026.11.28.6",
+  "Notes": "New Pro tweak: PCIe link power saving off (PCI Express ASPM = Off in the active power plan, mains and battery). UNDO puts the old values back. Microsoft source shown in the app.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "ee4538b20cf230d7ca146cda0636904ff44879f3184f224df7d784d27b41ed73"
+      "Sha256": "1c22ba5f07c7cb4fb2462499ef98e95b07f93f269a177c3be5fdb82e3981c161"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "971105ef21aef0707b28fd9ff40e8a9dc77f20ded1227b450a33608da2033eea"
+      "Sha256": "ea1c36c018d7104a497279a682297bbf6671cd9779e5740c95798f19b03b8524"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "870da12668ce1e615a4bce8b0befb4bda6a306a0bb921b5f0bb0574acc27cd7a"
+      "Sha256": "7e5a058a747fbf1ebefef2e1fadfbd346f7f6b610dd4a3b22a5375bf124fc07c"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "86d60bcc3582ddb97dd05fad1ea0d124a02323021b5b54c974b2c0da3c15efdb"
+      "Sha256": "98e469a2b5c63712a75a7198f2d4039b4317f878c999131483b08c34aa419008"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Altri 2 tweak PRO con UNDO: Scorciatoia Tasti permanenti spenta nei giochi (spegne le scorciatoie SHIFT x5, SHIFT destro 8 s e BLOC NUM con SystemParametersInfo, come l'app Impostazioni; le funzioni restano) e Ultimo accesso NTFS spento (fsutil behavior disablelastaccess 1, serve un riavvio). Resta sulla schermata blu non fa piu parte del pulsante gaming.",
-    "pt-BR": "Mais 2 tweaks PRO com UNDO: Atalho das Teclas de Aderencia desligado nos jogos (desliga os atalhos SHIFT x5, SHIFT direito 8 s e NUM LOCK com SystemParametersInfo, como o app Configuracoes; os recursos ficam) e Ultimo acesso NTFS desligado (fsutil behavior disablelastaccess 1, precisa reiniciar). Ficar na tela azul nao faz mais parte do botao gaming.",
-    "es": "2 tweaks PRO mas con UNDO: Atajo de Teclas especiales desactivado en juegos (desactiva los atajos SHIFT x5, SHIFT derecho 8 s y BLOQ NUM con SystemParametersInfo, como la app Configuracion; las funciones quedan) y Ultimo acceso NTFS desactivado (fsutil behavior disablelastaccess 1, hace falta reiniciar). Quedarse en la pantalla azul ya no forma parte del boton gaming.",
-    "de": "2 weitere PRO-Tweaks mit UNDO: Einrastfunktion-Tastenkuerzel in Spielen aus (schaltet die Kuerzel UMSCHALT x5, rechte UMSCHALT 8 s und NUM mit SystemParametersInfo aus, wie die Einstellungen-App; die Funktionen bleiben) und NTFS-Letzter-Zugriff aus (fsutil behavior disablelastaccess 1, Neustart noetig). Auf dem Bluescreen bleiben gehoert nicht mehr zur Gaming-Taste.",
-    "fr": "2 reglages PRO de plus avec UNDO : Raccourci Touches remanentes coupe en jeu (coupe les raccourcis MAJ x5, MAJ droite 8 s et VERR NUM avec SystemParametersInfo, comme l'appli Parametres ; les fonctions restent) et Dernier acces NTFS coupe (fsutil behavior disablelastaccess 1, redemarrage necessaire). Rester sur l'ecran bleu ne fait plus partie du bouton gaming."
+    "it": "Nuovo tweak Pro: risparmio energetico dei link PCIe spento (PCI Express ASPM = Disattivato nel piano energetico attivo, a corrente e a batteria). UNDO rimette i valori precedenti. Fonte Microsoft nell app.",
+    "pt-BR": "Novo tweak Pro: economia de energia dos links PCIe desligada (PCI Express ASPM = Desligado no plano de energia ativo, na tomada e na bateria). UNDO devolve os valores anteriores. Fonte Microsoft no app.",
+    "es": "Nuevo tweak Pro: ahorro de energia de los enlaces PCIe desactivado (PCI Express ASPM = Desactivado en el plan de energia activo, con corriente y bateria). UNDO devuelve los valores anteriores. Fuente Microsoft en la app.",
+    "de": "Neuer Pro-Tweak: PCIe-Verbindungsenergiesparen aus (PCI Express ASPM = Aus im aktiven Energiesparplan, Netz- und Akkubetrieb). UNDO stellt die alten Werte wieder her. Microsoft-Quelle in der App.",
+    "fr": "Nouveau tweak Pro : economie d energie des liens PCIe coupee (PCI Express ASPM = Desactive dans le mode d alimentation actif, secteur et batterie). UNDO remet les anciennes valeurs. Source Microsoft dans l app."
   }
 }

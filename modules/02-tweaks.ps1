@@ -220,6 +220,47 @@ public static class SIAccessKeys {
     }
 }
 
+function Get-SIAspmIndex {
+    <#
+    .SYNOPSIS
+        The PCI Express Link State Power Management value (ASPM) of the
+        active power plan: Scheme GUID, AC and DC index (-1 when unknown).
+        powercfg prints its labels in the Windows language, so only the GUID
+        and the two hex values at the end are read. Cached: one call a session.
+    #>
+    return Get-SICachedValue -Key 'AspmIndex' -Producer {
+        $out = [ordered]@{ Scheme = ''; AC = -1; DC = -1 }
+        try {
+            $lines = @(powercfg /q SCHEME_CURRENT SUB_PCIEXPRESS ASPM 2>$null)
+            $m = [regex]::Match(($lines -join "`n"), '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}')
+            if ($m.Success) { $out.Scheme = $m.Value }
+            $hex = @($lines | ForEach-Object { $x = [regex]::Match([string]$_, ':\s*0x([0-9a-fA-F]{8})\s*$'); if ($x.Success) { [Convert]::ToInt32($x.Groups[1].Value, 16) } })
+            if ($hex.Count -ge 2) { $out.AC = $hex[$hex.Count - 2]; $out.DC = $hex[$hex.Count - 1] }
+        } catch { }
+        return $out
+    }
+}
+
+function Set-SIAspmIndex {
+    <#
+    .SYNOPSIS
+        Writes the ASPM value of a power plan (AC and DC) and, when that plan
+        is the active one, makes Windows use it at once.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$Scheme,
+        [Parameter(Mandatory = $true)][int]$AC,
+        [Parameter(Mandatory = $true)][int]$DC
+    )
+    (powercfg /setacvalueindex $Scheme SUB_PCIEXPRESS ASPM $AC) | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "powercfg could not set the PCIe AC value (exit code $LASTEXITCODE)." }
+    (powercfg /setdcvalueindex $Scheme SUB_PCIEXPRESS ASPM $DC) | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "powercfg could not set the PCIe DC value (exit code $LASTEXITCODE)." }
+    $active = [regex]::Match(((powercfg /getactivescheme 2>$null) -join ' '), '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}').Value
+    if ($active -and $active -ieq $Scheme) { (powercfg /setactive $Scheme) | Out-Null }
+    Clear-SICache -Keys @('AspmIndex')
+}
+
 function Get-SITweakTable {
     if ($script:SITweakTableCache) { return $script:SITweakTableCache }
 
@@ -698,7 +739,7 @@ function Get-SITweakTable {
         Group       = 'Gaming'
         Gaming      = $true
         Optimize    = $true
-        CacheKeys   = @('PowerSchemes')
+        CacheKeys   = @('PowerSchemes', 'AspmIndex')
         OnText      = 'Ultimate Performance is available'
         OffText     = 'Ultimate Performance is not installed'
         StateScript = {
@@ -1300,6 +1341,44 @@ function Get-SITweakTable {
                 Remove-ItemProperty -Path $path -Name 'NtfsDisableLastAccessUpdate' -ErrorAction SilentlyContinue
             }
             Write-SILog -Component 'Tweak' -Message 'NTFS last access value put back (restart needed).'
+        }
+    }
+
+    $tweaks += @{
+        Id          = 'PcieAspmOff'
+        Name        = 'PCIe link power saving off'
+        Description = 'Sets PCI Express Link State Power Management of the active power plan to Off on mains and battery, so idle PCIe links (graphics card, NVMe drive) do not drop into low power states. More power used, mostly on laptops. UNDO puts your old values back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, Link state power management (PCIExpress ASPM)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('AspmIndex')
+        OnText      = 'PCIe link power saving is off'
+        OffText     = 'PCIe link power saving is on'
+        StateScript = {
+            param($option)
+            $i = Get-SIAspmIndex
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The PCIe power setting could not be read' } }
+            if ($i.AC -eq 0 -and $i.DC -eq 0) { return @{ Status = 'Applied'; Text = 'PCIe link power saving is off' } }
+            return @{ Status = 'NotApplied'; Text = ('PCIe link power saving: AC ' + $i.AC + ', DC ' + $i.DC) }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('AspmIndex')
+            $i = Get-SIAspmIndex
+            return @{ AspmScheme = [string]$i.Scheme; AspmAC = [int]$i.AC; AspmDC = [int]$i.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIAspmIndex
+            if (-not $i.Scheme) { throw 'The active power plan could not be read.' }
+            Set-SIAspmIndex -Scheme $i.Scheme -AC 0 -DC 0
+            Write-SILog -Component 'Tweak' -Message 'PCIe link power saving switched off in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('AspmScheme') -and $Extra.AspmScheme -and [int]$Extra.AspmAC -ge 0) {
+                Set-SIAspmIndex -Scheme $Extra.AspmScheme -AC ([int]$Extra.AspmAC) -DC ([int]$Extra.AspmDC)
+            }
+            Write-SILog -Component 'Tweak' -Message 'PCIe link power saving values put back.'
         }
     }
 

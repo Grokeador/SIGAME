@@ -33,6 +33,7 @@ $script:SITweakText = @{
         CrashNoAutoReboot = @('Resta sulla schermata blu dopo un crash', 'Dopo un crash di sistema il PC resta sulla schermata blu invece di riavviarsi subito, cosi leggi il codice di arresto che indica il driver dietro il crash del gioco. UNDO rimette il tuo valore.')
         AccessHotkeysOff = @('Scorciatoia Tasti permanenti spenta nei giochi', 'Spegne le scorciatoie che aprono Tasti permanenti (SHIFT cinque volte), Filtro tasti (SHIFT destro per otto secondi) e Tasti di attivazione (BLOC NUM tenuto), cosi un gioco non viene mai portato al desktop. Le funzioni restano come sono. UNDO rimette le scorciatoie.')
         NtfsLastAccessOff = @('Ultimo accesso NTFS spento', 'Windows smette di aggiornare la data di ultimo accesso di ogni cartella quando le cartelle vengono elencate su un disco NTFS, cosi elencare grandi cartelle di giochi e mod scrive meno sul disco. UNDO rimette il tuo valore. Serve un riavvio.')
+        PcieAspmOff = @('Risparmio energetico dei link PCIe spento', 'Imposta Gestione risparmio energia stato collegamento PCI Express del piano energetico attivo su Disattivato, a corrente e a batteria, cosi i link PCIe inattivi (scheda video, disco NVMe) non scendono negli stati a basso consumo. Piu consumo, soprattutto sui portatili. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -63,6 +64,7 @@ $script:SITweakText = @{
         CrashNoAutoReboot = @('Ficar na tela azul depois de um crash', 'Depois de um crash do sistema o PC fica na tela azul em vez de reiniciar na hora, assim voce le o codigo de parada que indica o driver por tras do crash do jogo. UNDO devolve seu valor.')
         AccessHotkeysOff = @('Atalho das Teclas de Aderencia desligado nos jogos', 'Desliga os atalhos que abrem Teclas de Aderencia (SHIFT cinco vezes), Teclas de Filtragem (SHIFT direito por oito segundos) e Teclas de Alternancia (NUM LOCK pressionado), assim um jogo nunca e jogado para a area de trabalho. Os recursos ficam como estao. UNDO devolve os atalhos.')
         NtfsLastAccessOff = @('Ultimo acesso NTFS desligado', 'O Windows para de atualizar a data de ultimo acesso de cada pasta quando as pastas sao listadas em um disco NTFS, assim listar pastas grandes de jogos e mods grava menos no disco. UNDO devolve seu valor. Precisa reiniciar.')
+        PcieAspmOff = @('Economia de energia dos links PCIe desligada', 'Define o Gerenciamento de Energia do Estado da Conexao PCI Express do plano de energia ativo como Desligado, na tomada e na bateria, assim os links PCIe ociosos (placa de video, SSD NVMe) nao descem para os estados de baixo consumo. Mais consumo, principalmente em notebooks. UNDO devolve seus valores.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -93,6 +95,7 @@ $script:SITweakText = @{
         CrashNoAutoReboot = @('Quedarse en la pantalla azul tras un crash', 'Tras un crash del sistema el PC se queda en la pantalla azul en vez de reiniciarse al instante, asi lees el codigo de detencion que nombra el driver detras del crash del juego. UNDO devuelve tu valor.')
         AccessHotkeysOff = @('Atajo de Teclas especiales desactivado en juegos', 'Desactiva los atajos que abren Teclas especiales (SHIFT cinco veces), Teclas filtro (SHIFT derecho durante ocho segundos) y Teclas de alternancia (BLOQ NUM mantenido), asi un juego nunca te saca al escritorio. Las funciones quedan como estan. UNDO devuelve los atajos.')
         NtfsLastAccessOff = @('Ultimo acceso NTFS desactivado', 'Windows deja de actualizar la fecha de ultimo acceso de cada carpeta cuando se listan carpetas en un disco NTFS, asi listar carpetas grandes de juegos y mods escribe menos en el disco. UNDO devuelve tu valor. Hace falta reiniciar.')
+        PcieAspmOff = @('Ahorro de energia de los enlaces PCIe desactivado', 'Pone la Administracion de energia del estado de vinculos PCI Express del plan de energia activo en Desactivado, con corriente y con bateria, para que los enlaces PCIe inactivos (tarjeta grafica, disco NVMe) no bajen a los estados de bajo consumo. Mas consumo, sobre todo en portatiles. UNDO devuelve tus valores.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -123,6 +126,7 @@ $script:SITweakText = @{
         CrashNoAutoReboot = @('Nach einem Absturz auf dem Bluescreen bleiben', 'Nach einem Systemabsturz bleibt der PC auf dem Bluescreen statt sofort neu zu starten, damit du den Stoppcode liest, der den Treiber hinter dem Spielabsturz nennt. UNDO stellt deinen Wert wieder her.')
         AccessHotkeysOff = @('Einrastfunktion-Tastenkuerzel in Spielen aus', 'Schaltet die Kuerzel aus, die Einrastfunktion (fuenfmal UMSCHALT), Anschlagverzoegerung (rechte UMSCHALT acht Sekunden) und Statusanzeige (NUM gehalten) oeffnen, damit ein Spiel nie zum Desktop springt. Die Funktionen selbst bleiben, wie sie sind. UNDO stellt die Kuerzel wieder her.')
         NtfsLastAccessOff = @('NTFS-Letzter-Zugriff aus', 'Windows aktualisiert den Zeitstempel des letzten Zugriffs nicht mehr bei jedem Ordner, wenn Ordner auf einem NTFS-Laufwerk aufgelistet werden, damit das Auflisten grosser Spiel- und Mod-Ordner weniger auf die Platte schreibt. UNDO stellt deinen Wert wieder her. Ein Neustart ist noetig.')
+        PcieAspmOff = @('PCIe-Verbindungsenergiesparen aus', 'Stellt die Verbindungszustand-Energieverwaltung von PCI Express im aktiven Energiesparplan auf Aus, im Netz- und im Akkubetrieb, damit ungenutzte PCIe-Verbindungen (Grafikkarte, NVMe-SSD) nicht in Stromsparzustaende wechseln. Mehr Stromverbrauch, vor allem bei Laptops. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -153,6 +157,7 @@ $script:SITweakText = @{
         CrashNoAutoReboot = @('Rester sur l''ecran bleu apres un plantage', 'Apres un plantage du systeme le PC reste sur l''ecran bleu au lieu de redemarrer tout de suite, pour lire le code d''arret qui nomme le pilote derriere le plantage du jeu. UNDO remet ta valeur.')
         AccessHotkeysOff = @('Raccourci Touches remanentes coupe en jeu', 'Coupe les raccourcis qui ouvrent Touches remanentes (MAJ cinq fois), Touches filtres (MAJ droite huit secondes) et Touches bascules (VERR NUM maintenue), pour qu''un jeu ne soit jamais renvoye au bureau. Les fonctions restent comme elles sont. UNDO remet les raccourcis.')
         NtfsLastAccessOff = @('Dernier acces NTFS coupe', 'Windows arrete de mettre a jour la date de dernier acces de chaque dossier quand des dossiers sont listes sur un disque NTFS, pour que lister de gros dossiers de jeux et de mods ecrive moins sur le disque. UNDO remet ta valeur. Un redemarrage est necessaire.')
+        PcieAspmOff = @('Economie d energie des liens PCIe coupee', 'Regle la Gestion de l alimentation de l etat de liaison PCI Express du mode d alimentation actif sur Desactive, sur secteur et sur batterie, pour que les liens PCIe inactifs (carte graphique, SSD NVMe) ne passent pas dans les etats basse consommation. Plus de consommation, surtout sur les portables. UNDO remet tes valeurs.')
     }
 }
 
@@ -186,6 +191,7 @@ $script:SITweakStateText = @{
         CrashNoAutoReboot = @('Il PC resta sulla schermata blu', 'Il PC si riavvia subito dopo un crash')
         AccessHotkeysOff = @('Scorciatoie Tasti permanenti, Filtro e Attivazione spente', 'Una scorciatoia di Tasti permanenti, Filtro o Attivazione e attiva')
         NtfsLastAccessOff = @('Aggiornamenti di ultimo accesso spenti', 'Aggiornamenti di ultimo accesso attivi')
+        PcieAspmOff = @('Risparmio energetico dei link PCIe spento', 'Risparmio energetico dei link PCIe acceso')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -215,6 +221,7 @@ $script:SITweakStateText = @{
         CrashNoAutoReboot = @('O PC fica na tela azul', 'O PC reinicia na hora depois de um crash')
         AccessHotkeysOff = @('Atalhos de Aderencia, Filtragem e Alternancia desligados', 'Um atalho de Aderencia, Filtragem ou Alternancia esta ligado')
         NtfsLastAccessOff = @('Atualizacoes de ultimo acesso desligadas', 'Atualizacoes de ultimo acesso ligadas')
+        PcieAspmOff = @('Economia de energia dos links PCIe desligada', 'Economia de energia dos links PCIe ligada')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -244,6 +251,7 @@ $script:SITweakStateText = @{
         CrashNoAutoReboot = @('El PC se queda en la pantalla azul', 'El PC se reinicia al instante tras un crash')
         AccessHotkeysOff = @('Atajos de Teclas especiales, filtro y alternancia desactivados', 'Un atajo de Teclas especiales, filtro o alternancia esta activo')
         NtfsLastAccessOff = @('Actualizaciones de ultimo acceso desactivadas', 'Actualizaciones de ultimo acceso activadas')
+        PcieAspmOff = @('Ahorro de energia de los enlaces PCIe desactivado', 'Ahorro de energia de los enlaces PCIe activado')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -273,6 +281,7 @@ $script:SITweakStateText = @{
         CrashNoAutoReboot = @('Der PC bleibt auf dem Bluescreen', 'Der PC startet nach einem Absturz sofort neu')
         AccessHotkeysOff = @('Kuerzel fuer Einrastfunktion, Anschlagverzoegerung und Statusanzeige sind aus', 'Ein Kuerzel fuer Einrastfunktion, Anschlagverzoegerung oder Statusanzeige ist an')
         NtfsLastAccessOff = @('Letzter-Zugriff-Updates sind aus', 'Letzter-Zugriff-Updates sind an')
+        PcieAspmOff = @('PCIe-Verbindungsenergiesparen ist aus', 'PCIe-Verbindungsenergiesparen ist an')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -302,6 +311,7 @@ $script:SITweakStateText = @{
         CrashNoAutoReboot = @('Le PC reste sur l''ecran bleu', 'Le PC redemarre tout de suite apres un plantage')
         AccessHotkeysOff = @('Raccourcis Touches remanentes, filtres et bascules coupes', 'Un raccourci Touches remanentes, filtres ou bascules est actif')
         NtfsLastAccessOff = @('Mises a jour du dernier acces coupees', 'Mises a jour du dernier acces actives')
+        PcieAspmOff = @('Economie d energie des liens PCIe coupee', 'Economie d energie des liens PCIe active')
     }
 }
 
