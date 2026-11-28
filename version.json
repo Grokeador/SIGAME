@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.13",
-  "Notes": "Two new Pro tweaks with a Microsoft source: CPU duty cycling off on mains (DutyCycling Disabled, battery value stays as it is) and fast startup off (HiberbootEnabled 0). UNDO puts your old values back.",
+  "Version": "2026.11.28.14",
+  "Notes": "New Pro tweak with a Microsoft source: Edge does not run in the background (policies StartupBoostEnabled and BackgroundModeEnabled disabled: Edge does not start at Windows sign-in and does not keep running after the last window is closed). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "b9a4275a05378fb5a5998cf885f5d9a82c24c63fae46b64eeba99ef381f5a458"
+      "Sha256": "585280b54d3f9c4c70b95ca30cb7382f0b9c98f18abc15cc8baf0ddaece978ed"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "d4592d540c482cea7c0a8b36b6c44e2b239d4a3dbabe97b2a8d2116a9170c50e"
+      "Sha256": "1a072a8b43f9e5ab89704c626e64544d73cf739d02d97ee9a863d2f0123b0277"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "e35c8d0cbf1c357435b42110b7b4a19d887d5e2d79c37c6314f01714dac0f6f5"
+      "Sha256": "2466466e994e7824c40326f159fc3f8a6e7b4cfa00c80252f7f6ffaeabca7d7b"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "8bd58b7767e3cddcb2a74eabbaa6c14e2792015327a7802d2ca0a94f7245a0cc"
+      "Sha256": "457d239eaeac06da065c93660be24a29aacf6e9e0ee0839b75f60cd2b405872c"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con fonte Microsoft: duty cycling della CPU spento a corrente (DutyCycling Disattivato, la batteria resta com e) e avvio rapido spento (HiberbootEnabled 0). UNDO rimette i valori precedenti.",
-    "pt-BR": "Dois novos tweaks Pro com fonte Microsoft: duty cycling da CPU desligado na tomada (DutyCycling Desativado, a bateria fica como esta) e inicializacao rapida desligada (HiberbootEnabled 0). UNDO devolve os valores anteriores.",
-    "es": "Dos nuevos tweaks Pro con fuente Microsoft: duty cycling de la CPU desactivado con corriente (DutyCycling Deshabilitado, la bateria queda como esta) e inicio rapido desactivado (HiberbootEnabled 0). UNDO devuelve los valores anteriores.",
-    "de": "Zwei neue Pro-Tweaks mit Microsoft-Quelle: CPU-Duty-Cycling aus im Netzbetrieb (DutyCycling Deaktiviert, Akku bleibt, wie er ist) und Schnellstart aus (HiberbootEnabled 0). UNDO stellt die alten Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec source Microsoft : duty cycling du CPU coupe sur secteur (DutyCycling Desactive, la batterie reste telle quelle) et demarrage rapide coupe (HiberbootEnabled 0). UNDO remet les anciennes valeurs."
+    "it": "Nuovo tweak Pro con fonte Microsoft: Edge non resta in background (policy StartupBoostEnabled e BackgroundModeEnabled disattivate: Edge non parte all accesso a Windows e non resta attivo dopo la chiusura dell ultima finestra). UNDO rimette i valori precedenti.",
+    "pt-BR": "Novo tweak Pro com fonte Microsoft: Edge nao fica em segundo plano (politicas StartupBoostEnabled e BackgroundModeEnabled desativadas: o Edge nao inicia no login do Windows nem continua rodando depois da ultima janela). UNDO devolve os valores anteriores.",
+    "es": "Nuevo tweak Pro con fuente Microsoft: Edge no se queda en segundo plano (directivas StartupBoostEnabled y BackgroundModeEnabled deshabilitadas: Edge no arranca al iniciar sesion en Windows ni sigue activo tras la ultima ventana). UNDO devuelve los valores anteriores.",
+    "de": "Neuer Pro-Tweak mit Microsoft-Quelle: Edge laeuft nicht im Hintergrund (Richtlinien StartupBoostEnabled und BackgroundModeEnabled deaktiviert: Edge startet nicht bei der Windows-Anmeldung und laeuft nach dem letzten Fenster nicht weiter). UNDO stellt die alten Werte wieder her.",
+    "fr": "Nouveau tweak Pro avec source Microsoft : Edge ne tourne pas en arriere-plan (strategies StartupBoostEnabled et BackgroundModeEnabled desactivees : Edge ne demarre pas a l ouverture de session Windows et ne reste pas actif apres la derniere fenetre). UNDO remet les anciennes valeurs."
   }
 }

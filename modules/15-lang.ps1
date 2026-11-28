@@ -309,6 +309,7 @@ $script:SITweakText['ja'] = @{
     LatencyHintMax = @("電源接続時にクリックとタッチで CPU を全速に", "電源接続時に、アクティブな電源プランの PerfLatencyHint をすべてのプロセッサ クラスで 100% にします。Microsoft は、遅延感度ヒントはマウス ボタンを離す操作やタッチ ジェスチャなどのイベントで生成され、そのときシステム全体の性能が設定したレベルまで上がると説明しています。バッテリー時の値はそのままです。UNDO で元の値に戻ります。")
     DutyCyclingOff = @("電源接続時に CPU のデューティ サイクリングをオフ", "電源接続時に、アクティブな電源プランの DutyCycling を「無効」にします。Microsoft は、無効ではプロセッサのデューティ サイクリングが許可されないと説明しています (対応システムのみ)。バッテリー時の値はそのままです。UNDO で元の値に戻ります。")
     FastStartupOff = @("高速スタートアップをオフ", "HiberbootEnabled を 0 にします。これは Microsoft が高速スタートアップを無効にする値として説明しているもので、シャットダウン時に高速スタートアップが使われなくなります。UNDO で元の値に戻ります。")
+    EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
     GameMode = @("ゲームモード オン", "ゲームモード オフ")
@@ -350,6 +351,7 @@ $script:SITweakStateText['ja'] = @{
     LatencyHintMax = @("電源接続時 クリックとタッチで CPU 全速", "電源接続時 クリックとタッチで CPU は全速にならない")
     DutyCyclingOff = @("電源接続時の CPU デューティ サイクリング オフ", "電源接続時の CPU デューティ サイクリング 許可")
     FastStartupOff = @("高速スタートアップ オフ", "高速スタートアップ オン")
+    EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
 $script:SIText['ko'] = @{
@@ -657,6 +659,7 @@ $script:SITweakText['ko'] = @{
     LatencyHintMax = @("전원 연결 시 클릭과 터치에 CPU 최대 속도", "전원 연결 시 활성 전원 관리 옵션의 PerfLatencyHint를 모든 프로세서 클래스에서 100%로 설정합니다. Microsoft는 지연 민감도 힌트가 마우스 버튼을 놓는 동작이나 터치 제스처 같은 이벤트에서 생성되며, 그때 시스템 전체 성능이 설정한 수준까지 올라간다고 설명합니다. 배터리 값은 그대로입니다. UNDO로 이전 값을 되돌립니다.")
     DutyCyclingOff = @("전원 연결 시 CPU 듀티 사이클링 끄기", "전원 연결 시 활성 전원 관리 옵션의 DutyCycling을 '사용 안 함'으로 설정합니다. Microsoft는 사용 안 함일 때 프로세서 듀티 사이클링이 허용되지 않는다고 설명합니다(지원하는 시스템). 배터리 값은 그대로입니다. UNDO로 이전 값을 되돌립니다.")
     FastStartupOff = @("빠른 시작 끄기", "HiberbootEnabled를 0으로 설정합니다. Microsoft가 빠른 시작을 끄는 값으로 설명하는 값이며, 종료할 때 더 이상 빠른 시작을 사용하지 않습니다. UNDO로 이전 값을 되돌립니다.")
+    EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
     GameMode = @("게임 모드 켜짐", "게임 모드 꺼짐")
@@ -698,6 +701,7 @@ $script:SITweakStateText['ko'] = @{
     LatencyHintMax = @("전원 연결 시 클릭과 터치에 CPU 최대 속도", "전원 연결 시 클릭과 터치에 CPU 최대 속도 아님")
     DutyCyclingOff = @("전원 연결 시 CPU 듀티 사이클링 꺼짐", "전원 연결 시 CPU 듀티 사이클링 허용")
     FastStartupOff = @("빠른 시작 꺼짐", "빠른 시작 켜짐")
+    EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
 $script:SIText['zh-Hans'] = @{
@@ -1005,6 +1009,7 @@ $script:SITweakText['zh-Hans'] = @{
     LatencyHintMax = @("接通电源时点击和触摸让 CPU 全速", "接通电源时将当前电源计划所有处理器类别的 PerfLatencyHint 设为 100%：Microsoft 说明延迟敏感提示由松开鼠标按键和触摸手势等事件产生，此时整个系统的性能会提升到你设定的水平。电池时的值保持不变。UNDO 恢复你原来的值。")
     DutyCyclingOff = @("接通电源时关闭 CPU 占空比调节", "接通电源时将当前电源计划的 DutyCycling 设为「已禁用」：Microsoft 说明禁用后不允许处理器占空比调节（适用于支持它的系统）。电池时的值保持不变。UNDO 恢复你原来的值。")
     FastStartupOff = @("关闭快速启动", "将 HiberbootEnabled 设为 0，这是 Microsoft 说明的关闭快速启动的值，关机时不再使用快速启动。UNDO 恢复你原来的值。")
+    EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
     GameMode = @("游戏模式 已开启", "游戏模式 已关闭")
@@ -1046,6 +1051,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     LatencyHintMax = @("接通电源时点击和触摸 CPU 全速", "接通电源时点击和触摸 CPU 不全速")
     DutyCyclingOff = @("接通电源时 CPU 占空比调节已关闭", "接通电源时 CPU 占空比调节已允许")
     FastStartupOff = @("快速启动已关闭", "快速启动已开启")
+    EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
 $script:SIText['ru'] = @{
@@ -1353,6 +1359,7 @@ $script:SITweakText['ru'] = @{
     LatencyHintMax = @("Полная скорость CPU при клике и касании от сети", "Ставит PerfLatencyHint активной схемы электропитания на 100% при работе от сети, для каждого класса процессоров: Microsoft указывает, что подсказки чувствительности к задержке возникают при таких событиях, как отпускание кнопки мыши и сенсорные жесты, и тогда производительность всей системы поднимается до заданного уровня. Значение от батареи не меняется. UNDO возвращает ваши прежние значения.")
     DutyCyclingOff = @("Duty cycling CPU выключен от сети", "Ставит DutyCycling активной схемы электропитания на Отключено при работе от сети: Microsoft указывает, что в этом режиме duty cycling процессора не разрешен (на системах, которые его поддерживают). Значение от батареи не меняется. UNDO возвращает ваше прежнее значение.")
     FastStartupOff = @("Быстрый запуск выключен", "Ставит HiberbootEnabled на 0 — значение, которое Microsoft указывает для отключения быстрого запуска, поэтому Завершение работы больше не использует быстрый запуск. UNDO возвращает ваше прежнее значение.")
+    EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
     GameMode = @("Игровой режим ВКЛ", "Игровой режим ВЫКЛ")
@@ -1394,6 +1401,7 @@ $script:SITweakStateText['ru'] = @{
     LatencyHintMax = @("CPU на полной скорости при клике и касании от сети", "CPU не на полной скорости при клике и касании от сети")
     DutyCyclingOff = @("Duty cycling CPU выключен от сети", "Duty cycling CPU разрешен от сети")
     FastStartupOff = @("Быстрый запуск выключен", "Быстрый запуск включен")
+    EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
 $script:SIText['hi'] = @{
@@ -1701,6 +1709,7 @@ $script:SITweakText['hi'] = @{
     LatencyHintMax = @("बिजली पर क्लिक और टच पर CPU पूरी गति पर", "बिजली पर चलते समय सक्रिय पावर प्लान का PerfLatencyHint हर प्रोसेसर क्लास के लिए 100% पर सेट करता है: Microsoft बताता है कि लेटेंसी संवेदनशीलता संकेत माउस बटन छोड़ने और टच जेस्चर जैसी घटनाओं से बनते हैं, और तब पूरे सिस्टम का परफॉर्मेंस आपके तय स्तर तक बढ़ जाता है। बैटरी का मान वैसा ही रहता है। UNDO आपके पुराने मान वापस लाता है।")
     DutyCyclingOff = @("बिजली पर CPU ड्यूटी साइक्लिंग बंद", "बिजली पर चलते समय सक्रिय पावर प्लान का DutyCycling अक्षम पर सेट करता है: Microsoft बताता है कि अक्षम होने पर प्रोसेसर ड्यूटी साइक्लिंग की अनुमति नहीं होती (जो सिस्टम इसे सपोर्ट करते हैं)। बैटरी का मान वैसा ही रहता है। UNDO आपका पुराना मान वापस लाता है।")
     FastStartupOff = @("फ़ास्ट स्टार्टअप बंद", "HiberbootEnabled को 0 पर सेट करता है, जिसे Microsoft फ़ास्ट स्टार्टअप बंद करने का मान बताता है, इसलिए शट डाउन अब फ़ास्ट स्टार्टअप का उपयोग नहीं करता। UNDO आपका पुराना मान वापस लाता है।")
+    EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
     GameMode = @("गेम मोड चालू", "गेम मोड बंद")
@@ -1742,6 +1751,7 @@ $script:SITweakStateText['hi'] = @{
     LatencyHintMax = @("बिजली पर क्लिक और टच पर CPU पूरी गति", "बिजली पर क्लिक और टच पर CPU पूरी गति नहीं")
     DutyCyclingOff = @("बिजली पर CPU ड्यूटी साइक्लिंग बंद", "बिजली पर CPU ड्यूटी साइक्लिंग की अनुमति")
     FastStartupOff = @("फ़ास्ट स्टार्टअप बंद", "फ़ास्ट स्टार्टअप चालू")
+    EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
 if ($script:SITweakTableCache) { Set-SITweakLanguage -Tweaks $script:SITweakTableCache }

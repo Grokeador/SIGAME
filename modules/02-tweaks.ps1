@@ -1882,6 +1882,22 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'EdgeBackgroundOff'
+        Name        = 'Edge does not run in the background'
+        Description = 'Sets the Microsoft Edge policies StartupBoostEnabled and BackgroundModeEnabled to disabled. Microsoft documents that these policies let Edge processes start at Windows sign-in and keep running after the last browser window is closed; disabled turns startup boost and background mode off. While the policy is set, the two switches in Edge settings follow it. UNDO puts your old values back.'
+        Source      = 'Microsoft: learn.microsoft.com Microsoft Edge policies StartupBoostEnabled, BackgroundModeEnabled'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Edge does not start at sign-in or stay in the background'
+        OffText     = 'Edge may start at sign-in and stay in the background'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'StartupBoostEnabled'; Type = 'DWord'; Value = 0 }
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'; Name = 'BackgroundModeEnabled'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

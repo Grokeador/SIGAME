@@ -45,6 +45,7 @@ $script:SITweakText = @{
         LatencyHintMax = @('Piena velocita della CPU al clic e al tocco a corrente', 'Imposta PerfLatencyHint del piano energetico attivo al 100% quando il PC e a corrente, per ogni classe di processore: Microsoft documenta che i suggerimenti di sensibilita alla latenza nascono da eventi come il rilascio del tasto del mouse e i gesti touch, e che allora le prestazioni salgono in tutto il sistema al livello impostato. Il valore a batteria resta com e. UNDO rimette i tuoi valori.')
         DutyCyclingOff = @('Duty cycling della CPU spento a corrente', 'Imposta DutyCycling del piano energetico attivo su Disattivato quando il PC e a corrente: Microsoft documenta che con Disattivato il duty cycling del processore non e consentito, sui sistemi che lo supportano. Il valore a batteria resta com e. UNDO rimette il tuo valore.')
         FastStartupOff = @('Avvio rapido spento', 'Imposta HiberbootEnabled a 0, il valore che Microsoft documenta per disattivare l avvio rapido, cosi Arresta il sistema non usa piu l avvio rapido. UNDO rimette il tuo valore.')
+        EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -87,6 +88,7 @@ $script:SITweakText = @{
         LatencyHintMax = @('Velocidade maxima da CPU no clique e no toque na tomada', 'Define PerfLatencyHint do plano de energia ativo como 100% quando o PC esta na tomada, para cada classe de processador: a Microsoft documenta que as dicas de sensibilidade a latencia vem de eventos como soltar o botao do mouse e gestos de toque, e que entao o desempenho sobe em todo o sistema ate o nivel definido. O valor na bateria fica como esta. UNDO devolve seus valores.')
         DutyCyclingOff = @('Duty cycling da CPU desligado na tomada', 'Define DutyCycling do plano de energia ativo como Desativado quando o PC esta na tomada: a Microsoft documenta que com Desativado o duty cycling do processador nao e permitido, nos sistemas que o suportam. O valor na bateria fica como esta. UNDO devolve seu valor.')
         FastStartupOff = @('Inicializacao rapida desligada', 'Define HiberbootEnabled como 0, o valor que a Microsoft documenta para desativar a inicializacao rapida, assim Desligar nao usa mais a inicializacao rapida. UNDO devolve seu valor.')
+        EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -129,6 +131,7 @@ $script:SITweakText = @{
         LatencyHintMax = @('Velocidad maxima de la CPU al clic y al toque con corriente', 'Pone PerfLatencyHint del plan de energia activo en 100% cuando el PC esta con corriente, para cada clase de procesador: Microsoft documenta que las pistas de sensibilidad a la latencia nacen de eventos como soltar el boton del raton y los gestos tactiles, y que entonces el rendimiento sube en todo el sistema al nivel indicado. El valor con bateria queda como esta. UNDO devuelve tus valores.')
         DutyCyclingOff = @('Duty cycling de la CPU desactivado con corriente', 'Pone DutyCycling del plan de energia activo en Deshabilitado cuando el PC esta con corriente: Microsoft documenta que con Deshabilitado el duty cycling del procesador no esta permitido, en los sistemas que lo admiten. El valor con bateria queda como esta. UNDO devuelve tu valor.')
         FastStartupOff = @('Inicio rapido desactivado', 'Pone HiberbootEnabled en 0, el valor que Microsoft documenta para desactivar el inicio rapido, asi Apagar ya no usa el inicio rapido. UNDO devuelve tu valor.')
+        EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -171,6 +174,7 @@ $script:SITweakText = @{
         LatencyHintMax = @('Volle CPU-Leistung bei Klick und Beruehrung im Netzbetrieb', 'Setzt PerfLatencyHint im aktiven Energiesparplan auf 100%, wenn der PC am Netz ist, fuer jede Prozessorklasse: Microsoft dokumentiert, dass Latenzhinweise bei Ereignissen wie dem Loslassen der Maustaste und Touch-Gesten entstehen und die Leistung dann systemweit auf die eingestellte Stufe angehoben wird. Der Akkuwert bleibt, wie er ist. UNDO stellt deine alten Werte wieder her.')
         DutyCyclingOff = @('CPU-Duty-Cycling aus im Netzbetrieb', 'Setzt DutyCycling im aktiven Energiesparplan auf Deaktiviert, wenn der PC am Netz ist: Microsoft dokumentiert, dass bei Deaktiviert kein Prozessor-Duty-Cycling erlaubt ist, auf Systemen, die es unterstuetzen. Der Akkuwert bleibt, wie er ist. UNDO stellt deinen alten Wert wieder her.')
         FastStartupOff = @('Schnellstart aus', 'Setzt HiberbootEnabled auf 0, den Wert, den Microsoft zum Abschalten des Schnellstarts dokumentiert, damit Herunterfahren keinen Schnellstart mehr nutzt. UNDO stellt deinen alten Wert wieder her.')
+        EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -213,6 +217,7 @@ $script:SITweakText = @{
         LatencyHintMax = @('Pleine vitesse du CPU au clic et au toucher sur secteur', 'Met PerfLatencyHint du mode d alimentation actif a 100% quand le PC est sur secteur, pour chaque classe de processeur : Microsoft documente que les indications de sensibilite a la latence viennent d evenements comme le relachement du bouton de la souris et les gestes tactiles, et que les performances montent alors dans tout le systeme au niveau choisi. La valeur sur batterie reste telle quelle. UNDO remet vos anciennes valeurs.')
         DutyCyclingOff = @('Duty cycling du CPU coupe sur secteur', 'Met DutyCycling du mode d alimentation actif sur Desactive quand le PC est sur secteur : Microsoft documente qu avec Desactive le duty cycling du processeur n est pas autorise, sur les systemes qui le prennent en charge. La valeur sur batterie reste telle quelle. UNDO remet votre ancienne valeur.')
         FastStartupOff = @('Demarrage rapide coupe', 'Met HiberbootEnabled a 0, la valeur que Microsoft documente pour desactiver le demarrage rapide, donc Arreter n utilise plus le demarrage rapide. UNDO remet votre ancienne valeur.')
+        EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
 
@@ -258,6 +263,7 @@ $script:SITweakStateText = @{
         LatencyHintMax = @('CPU a piena velocita al clic e al tocco a corrente', 'CPU non a piena velocita al clic e al tocco a corrente')
         DutyCyclingOff = @('Duty cycling della CPU spento a corrente', 'Duty cycling della CPU consentito a corrente')
         FastStartupOff = @('Avvio rapido spento', 'Avvio rapido attivo')
+        EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -299,6 +305,7 @@ $script:SITweakStateText = @{
         LatencyHintMax = @('CPU em velocidade maxima no clique e no toque na tomada', 'CPU fora da velocidade maxima no clique e no toque na tomada')
         DutyCyclingOff = @('Duty cycling da CPU desligado na tomada', 'Duty cycling da CPU permitido na tomada')
         FastStartupOff = @('Inicializacao rapida desligada', 'Inicializacao rapida ligada')
+        EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -340,6 +347,7 @@ $script:SITweakStateText = @{
         LatencyHintMax = @('CPU a velocidad maxima al clic y al toque con corriente', 'CPU sin velocidad maxima al clic y al toque con corriente')
         DutyCyclingOff = @('Duty cycling de la CPU desactivado con corriente', 'Duty cycling de la CPU permitido con corriente')
         FastStartupOff = @('Inicio rapido desactivado', 'Inicio rapido activo')
+        EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -381,6 +389,7 @@ $script:SITweakStateText = @{
         LatencyHintMax = @('Volle CPU-Leistung bei Klick und Beruehrung im Netzbetrieb', 'Keine volle CPU-Leistung bei Klick und Beruehrung im Netzbetrieb')
         DutyCyclingOff = @('CPU-Duty-Cycling aus im Netzbetrieb', 'CPU-Duty-Cycling erlaubt im Netzbetrieb')
         FastStartupOff = @('Schnellstart aus', 'Schnellstart an')
+        EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -422,6 +431,7 @@ $script:SITweakStateText = @{
         LatencyHintMax = @('CPU a pleine vitesse au clic et au toucher sur secteur', 'CPU pas a pleine vitesse au clic et au toucher sur secteur')
         DutyCyclingOff = @('Duty cycling du CPU coupe sur secteur', 'Duty cycling du CPU autorise sur secteur')
         FastStartupOff = @('Demarrage rapide coupe', 'Demarrage rapide actif')
+        EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }
 
