@@ -38,6 +38,8 @@ $script:SITweakText = @{
         CoreParkingOff = @('Core parking della CPU spento', 'Imposta il minimo di core non parcheggiati (CPMinCores) del piano energetico attivo al 100%, a corrente e a batteria: Microsoft documenta che al 100% l algoritmo di core parking e disattivato, quindi tutti i processori logici restano attivi. Sulle CPU con due classi di core vale anche per la seconda. Piu consumo. UNDO rimette i tuoi valori.')
         MinProcessorState100 = @('Stato minimo del processore 100% a corrente', 'Imposta Stato minimo del processore del piano energetico attivo al 100% quando il PC e a corrente, cosi la CPU non scende sotto il suo stato di massime prestazioni mentre giochi. Sulle CPU con due classi di core vale anche per la seconda. I valori a batteria restano come sono. Piu consumo e calore. UNDO rimette i tuoi valori.')
         BoostAggressive = @('Modalita boost del processore Aggressiva a corrente', 'Imposta Modalita boost prestazioni processore del piano energetico attivo su Aggressiva quando il PC e a corrente. Microsoft documenta che con Aggressiva il sistema sceglie il boost massimo sui processori CPPC (con Abilitata sceglie un boost obiettivo). I valori a batteria restano come sono. Piu consumo e calore. UNDO rimette il tuo valore.')
+        AhciLinkActive = @('Risparmio energetico del link SATA spento a corrente', 'Imposta Gestione risparmio energia collegamento AHCI - HIPM/DIPM del piano energetico attivo su Attivo quando il PC e a corrente: Microsoft documenta che con Attivo non si usa il risparmio energetico del link per dischi e SSD collegati via AHCI (SATA). Il valore a batteria resta com e. UNDO rimette il tuo valore.')
+        DeviceIdlePerformance = @('Criterio inattivita dispositivi Prestazioni a corrente', 'Imposta Criterio di inattivita dispositivi del piano energetico attivo su Prestazioni quando il PC e a corrente: Microsoft documenta che Prestazioni usa i timeout di inattivita per le prestazioni invece di quelli per il risparmio, per i dispositivi controllati dal gestore energia del kernel di Windows. Il valore a batteria resta com e. UNDO rimette il tuo valore.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -73,6 +75,8 @@ $script:SITweakText = @{
         CoreParkingOff = @('Core parking da CPU desligado', 'Define o minimo de nucleos nao estacionados (CPMinCores) do plano de energia ativo em 100%, na tomada e na bateria: a Microsoft documenta que em 100% o algoritmo de core parking fica desativado, entao todos os processadores logicos ficam ativos. Em CPUs com duas classes de nucleos vale tambem para a segunda. Mais consumo. UNDO devolve seus valores.')
         MinProcessorState100 = @('Estado minimo do processador 100% na tomada', 'Define o Estado minimo do processador do plano de energia ativo em 100% quando o PC esta na tomada, assim a CPU nao desce abaixo do seu estado de desempenho maximo enquanto voce joga. Em CPUs com duas classes de nucleos vale tambem para a segunda. Os valores na bateria ficam como estao. Mais consumo e calor. UNDO devolve seus valores.')
         BoostAggressive = @('Modo de boost do processador Agressivo na tomada', 'Define o Modo de aumento de desempenho do processador do plano de energia ativo como Agressivo quando o PC esta na tomada. A Microsoft documenta que com Agressivo o sistema escolhe o boost maximo em processadores CPPC (com Habilitado escolhe um boost alvo). Os valores na bateria ficam como estao. Mais consumo e calor. UNDO devolve seu valor.')
+        AhciLinkActive = @('Economia de energia do link SATA desligada na tomada', 'Define o Gerenciamento de energia do link AHCI - HIPM/DIPM do plano de energia ativo como Ativo quando o PC esta na tomada: a Microsoft documenta que com Ativo nao se usa a economia de energia do link para discos e SSDs ligados via AHCI (SATA). O valor na bateria fica como esta. UNDO devolve seu valor.')
+        DeviceIdlePerformance = @('Politica de ociosidade de dispositivos Desempenho na tomada', 'Define a Politica de ociosidade de dispositivos do plano de energia ativo como Desempenho quando o PC esta na tomada: a Microsoft documenta que Desempenho usa os tempos de ociosidade de desempenho em vez dos de economia, para os dispositivos vigiados pelo gerenciador de energia do kernel do Windows. O valor na bateria fica como esta. UNDO devolve seu valor.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -108,6 +112,8 @@ $script:SITweakText = @{
         CoreParkingOff = @('Core parking de la CPU desactivado', 'Pone el minimo de nucleos no aparcados (CPMinCores) del plan de energia activo en 100%, con corriente y con bateria: Microsoft documenta que al 100% el algoritmo de core parking queda desactivado, asi todos los procesadores logicos quedan activos. En CPU con dos clases de nucleos vale tambien para la segunda. Mas consumo. UNDO devuelve tus valores.')
         MinProcessorState100 = @('Estado minimo del procesador 100% con corriente', 'Pone el Estado minimo del procesador del plan de energia activo en 100% cuando el PC esta con corriente, para que la CPU no baje de su estado de maximo rendimiento mientras juegas. En CPU con dos clases de nucleos vale tambien para la segunda. Los valores con bateria quedan como estan. Mas consumo y calor. UNDO devuelve tus valores.')
         BoostAggressive = @('Modo de boost del procesador Agresivo con corriente', 'Pone el Modo de aumento de rendimiento del procesador del plan de energia activo en Agresivo cuando el PC esta con corriente. Microsoft documenta que con Agresivo el sistema elige el boost maximo en procesadores CPPC (con Habilitado elige un boost objetivo). Los valores con bateria quedan como estan. Mas consumo y calor. UNDO devuelve tu valor.')
+        AhciLinkActive = @('Ahorro de energia del enlace SATA desactivado con corriente', 'Pone la Administracion de energia del vinculo AHCI - HIPM/DIPM del plan de energia activo en Activo cuando el PC esta con corriente: Microsoft documenta que con Activo no se usa el ahorro de energia del enlace para discos y SSD conectados por AHCI (SATA). El valor con bateria queda como esta. UNDO devuelve tu valor.')
+        DeviceIdlePerformance = @('Directiva de inactividad de dispositivos Rendimiento con corriente', 'Pone la Directiva de inactividad de dispositivos del plan de energia activo en Rendimiento cuando el PC esta con corriente: Microsoft documenta que Rendimiento usa los tiempos de inactividad de rendimiento en vez de los de ahorro, para los dispositivos vigilados por el administrador de energia del kernel de Windows. El valor con bateria queda como esta. UNDO devuelve tu valor.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -143,6 +149,8 @@ $script:SITweakText = @{
         CoreParkingOff = @('CPU-Core-Parking aus', 'Setzt die minimale Anzahl nicht geparkter Kerne (CPMinCores) im aktiven Energiesparplan auf 100%, im Netz- und Akkubetrieb: Microsoft dokumentiert, dass der Core-Parking-Algorithmus bei 100% deaktiviert ist, also bleiben alle logischen Prozessoren aktiv. Bei CPUs mit zwei Kernklassen gilt das auch fuer die zweite. Mehr Stromverbrauch. UNDO stellt deine alten Werte wieder her.')
         MinProcessorState100 = @('Minimaler Leistungszustand des Prozessors 100% im Netzbetrieb', 'Setzt Minimaler Leistungszustand des Prozessors im aktiven Energiesparplan auf 100%, wenn der PC am Netz ist, damit die CPU beim Spielen nicht unter ihren vollen Leistungszustand faellt. Bei CPUs mit zwei Kernklassen gilt das auch fuer die zweite. Die Akkuwerte bleiben, wie sie sind. Mehr Stromverbrauch und Waerme. UNDO stellt deine alten Werte wieder her.')
         BoostAggressive = @('Prozessor-Boostmodus Aggressiv im Netzbetrieb', 'Setzt Modus zur Leistungssteigerung des Prozessors im aktiven Energiesparplan auf Aggressiv, wenn der PC am Netz ist. Microsoft dokumentiert, dass das System bei Aggressiv auf CPPC-Prozessoren den maximalen Boost waehlt (bei Aktiviert einen Ziel-Boost). Die Akkuwerte bleiben, wie sie sind. Mehr Stromverbrauch und Waerme. UNDO stellt deinen alten Wert wieder her.')
+        AhciLinkActive = @('SATA-Verbindungsenergiesparen aus im Netzbetrieb', 'Setzt AHCI-Verbindungsenergieverwaltung - HIPM/DIPM im aktiven Energiesparplan auf Aktiv, wenn der PC am Netz ist: Microsoft dokumentiert, dass bei Aktiv keine Verbindungsenergieverwaltung fuer per AHCI (SATA) angeschlossene Festplatten und SSDs genutzt wird. Der Akkuwert bleibt, wie er ist. UNDO stellt deinen alten Wert wieder her.')
+        DeviceIdlePerformance = @('Geraete-Leerlaufrichtlinie Leistung im Netzbetrieb', 'Setzt Leerlaufrichtlinie fuer Geraete im aktiven Energiesparplan auf Leistung, wenn der PC am Netz ist: Microsoft dokumentiert, dass Leistung die Leistungs-Leerlaufzeiten statt der Energiespar-Leerlaufzeiten fuer Geraete nutzt, die der Energie-Manager des Windows-Kernels ueberwacht. Der Akkuwert bleibt, wie er ist. UNDO stellt deinen alten Wert wieder her.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -178,6 +186,8 @@ $script:SITweakText = @{
         CoreParkingOff = @('Core parking du CPU desactive', 'Met le minimum de coeurs non parques (CPMinCores) du mode d alimentation actif a 100%, sur secteur et sur batterie : Microsoft documente qu a 100% l algorithme de core parking est desactive, donc tous les processeurs logiques restent actifs. Sur les CPU a deux classes de coeurs, la seconde aussi. Plus de consommation. UNDO remet vos anciennes valeurs.')
         MinProcessorState100 = @('Etat minimal du processeur 100% sur secteur', 'Met l Etat minimal du processeur du mode d alimentation actif a 100% quand le PC est sur secteur, pour que le CPU ne descende pas sous son etat de performance maximale pendant que vous jouez. Sur les CPU a deux classes de coeurs, la seconde aussi. Les valeurs sur batterie restent telles quelles. Plus de consommation et de chaleur. UNDO remet vos anciennes valeurs.')
         BoostAggressive = @('Mode boost du processeur Agressif sur secteur', 'Met le Mode d amelioration des performances du processeur du mode d alimentation actif sur Agressif quand le PC est sur secteur. Microsoft documente qu avec Agressif le systeme choisit le boost maximal sur les processeurs CPPC (avec Active il choisit un boost cible). Les valeurs sur batterie restent telles quelles. Plus de consommation et de chaleur. UNDO remet votre ancienne valeur.')
+        AhciLinkActive = @('Economie d energie du lien SATA coupee sur secteur', 'Met la Gestion de l alimentation du lien AHCI - HIPM/DIPM du mode d alimentation actif sur Actif quand le PC est sur secteur : Microsoft documente qu avec Actif la gestion d alimentation du lien n est pas utilisee pour les disques et SSD branches en AHCI (SATA). La valeur sur batterie reste telle quelle. UNDO remet votre ancienne valeur.')
+        DeviceIdlePerformance = @('Strategie d inactivite des peripheriques Performances sur secteur', 'Met la Strategie d inactivite des peripheriques du mode d alimentation actif sur Performances quand le PC est sur secteur : Microsoft documente que Performances utilise les delais d inactivite de performance au lieu de ceux d economie, pour les peripheriques surveilles par le gestionnaire d alimentation du noyau Windows. La valeur sur batterie reste telle quelle. UNDO remet votre ancienne valeur.')
     }
 }
 
@@ -216,6 +226,8 @@ $script:SITweakStateText = @{
         CoreParkingOff = @('Core parking della CPU spento', 'Core parking della CPU attivo')
         MinProcessorState100 = @('Stato minimo del processore 100% a corrente', 'Stato minimo del processore sotto il 100% a corrente')
         BoostAggressive = @('Boost del processore Aggressivo a corrente', 'Boost del processore non Aggressivo a corrente')
+        AhciLinkActive = @('Risparmio del link SATA spento a corrente', 'Risparmio del link SATA attivo a corrente')
+        DeviceIdlePerformance = @('Inattivita dispositivi Prestazioni a corrente', 'Inattivita dispositivi Risparmio energia a corrente')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -250,6 +262,8 @@ $script:SITweakStateText = @{
         CoreParkingOff = @('Core parking da CPU desligado', 'Core parking da CPU ligado')
         MinProcessorState100 = @('Estado minimo do processador 100% na tomada', 'Estado minimo do processador abaixo de 100% na tomada')
         BoostAggressive = @('Boost do processador Agressivo na tomada', 'Boost do processador nao Agressivo na tomada')
+        AhciLinkActive = @('Economia do link SATA desligada na tomada', 'Economia do link SATA ligada na tomada')
+        DeviceIdlePerformance = @('Ociosidade de dispositivos Desempenho na tomada', 'Ociosidade de dispositivos Economia na tomada')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -284,6 +298,8 @@ $script:SITweakStateText = @{
         CoreParkingOff = @('Core parking de la CPU desactivado', 'Core parking de la CPU activo')
         MinProcessorState100 = @('Estado minimo del procesador 100% con corriente', 'Estado minimo del procesador por debajo de 100% con corriente')
         BoostAggressive = @('Boost del procesador Agresivo con corriente', 'Boost del procesador no Agresivo con corriente')
+        AhciLinkActive = @('Ahorro del enlace SATA desactivado con corriente', 'Ahorro del enlace SATA activo con corriente')
+        DeviceIdlePerformance = @('Inactividad de dispositivos Rendimiento con corriente', 'Inactividad de dispositivos Ahorro con corriente')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -318,6 +334,8 @@ $script:SITweakStateText = @{
         CoreParkingOff = @('CPU-Core-Parking aus', 'CPU-Core-Parking an')
         MinProcessorState100 = @('Minimaler Prozessorzustand 100% im Netzbetrieb', 'Minimaler Prozessorzustand unter 100% im Netzbetrieb')
         BoostAggressive = @('Prozessor-Boost Aggressiv im Netzbetrieb', 'Prozessor-Boost nicht Aggressiv im Netzbetrieb')
+        AhciLinkActive = @('SATA-Verbindungssparen aus im Netzbetrieb', 'SATA-Verbindungssparen an im Netzbetrieb')
+        DeviceIdlePerformance = @('Geraete-Leerlauf Leistung im Netzbetrieb', 'Geraete-Leerlauf Energiesparen im Netzbetrieb')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -352,6 +370,8 @@ $script:SITweakStateText = @{
         CoreParkingOff = @('Core parking du CPU desactive', 'Core parking du CPU actif')
         MinProcessorState100 = @('Etat minimal du processeur 100% sur secteur', 'Etat minimal du processeur sous 100% sur secteur')
         BoostAggressive = @('Boost du processeur Agressif sur secteur', 'Boost du processeur non Agressif sur secteur')
+        AhciLinkActive = @('Economie du lien SATA coupee sur secteur', 'Economie du lien SATA active sur secteur')
+        DeviceIdlePerformance = @('Inactivite des peripheriques Performances sur secteur', 'Inactivite des peripheriques Economie sur secteur')
     }
 }
 

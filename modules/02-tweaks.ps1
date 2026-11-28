@@ -1606,6 +1606,86 @@ function Get-SITweakTable {
         }
     }
 
+    $tweaks += @{
+        Id          = 'AhciLinkActive'
+        Name        = 'SATA link power saving off on mains'
+        Description = 'Sets AHCI Link Power Management - HIPM/DIPM of the active power plan to Active when the PC is on mains power: Microsoft documents that with Active link power management is not used for disks and SSDs attached through AHCI (SATA). Battery value stays as it is. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, Link power management mode - HIPM/DIPM'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('AhciLinkIndex')
+        OnText      = 'SATA link power saving is off on mains'
+        OffText     = 'SATA link power saving is on on mains'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_DISK' -PowerSetting '0b2d69d7-a2a1-449c-9680-f91c70521c60' -Key 'AhciLinkIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The SATA link power setting could not be read' } }
+            if ($i.AC -eq 0) { return @{ Status = 'Applied'; Text = 'SATA link power saving is off on mains' } }
+            $names = @{ 1 = 'HIPM'; 2 = 'HIPM and DIPM' }
+            $name = if ($names.ContainsKey([int]$i.AC)) { $names[[int]$i.AC] } else { [string]$i.AC }
+            return @{ Status = 'NotApplied'; Text = ('SATA link power mode on mains: ' + $name) }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('AhciLinkIndex')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_DISK' -PowerSetting '0b2d69d7-a2a1-449c-9680-f91c70521c60' -Key 'AhciLinkIndex'
+            return @{ AhciScheme = [string]$i.Scheme; AhciAC = [int]$i.AC; AhciDC = [int]$i.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_DISK' -PowerSetting '0b2d69d7-a2a1-449c-9680-f91c70521c60' -Key 'AhciLinkIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The SATA link power setting could not be read.' }
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_DISK' -PowerSetting '0b2d69d7-a2a1-449c-9680-f91c70521c60' -AC 0 -DC ([int]$i.DC) -Keys @('AhciLinkIndex')
+            Write-SILog -Component 'Tweak' -Message 'SATA link power management set to Active on mains in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('AhciScheme') -and $Extra.AhciScheme -and [int]$Extra.AhciAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.AhciScheme -PowerSub 'SUB_DISK' -PowerSetting '0b2d69d7-a2a1-449c-9680-f91c70521c60' -AC ([int]$Extra.AhciAC) -DC ([int]$Extra.AhciDC) -Keys @('AhciLinkIndex')
+            }
+            Write-SILog -Component 'Tweak' -Message 'SATA link power management put back.'
+        }
+    }
+
+    $tweaks += @{
+        Id          = 'DeviceIdlePerformance'
+        Name        = 'Device idle policy Performance on mains'
+        Description = 'Sets Device idle policy of the active power plan to Performance when the PC is on mains power: Microsoft documents that Performance uses the performance idle timeouts instead of the conservation ones for devices watched by the Windows kernel power manager. Battery value stays as it is. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, Device idle policy'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('DeviceIdleIndex')
+        OnText      = 'Device idle policy is Performance on mains'
+        OffText     = 'Device idle policy is Power Savings on mains'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_NONE' -PowerSetting '4faab71a-92e5-4726-b531-224559672d19' -Key 'DeviceIdleIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The device idle policy could not be read' } }
+            if ($i.AC -eq 0) { return @{ Status = 'Applied'; Text = 'Device idle policy is Performance on mains' } }
+            $names = @{ 1 = 'Power Savings' }
+            $name = if ($names.ContainsKey([int]$i.AC)) { $names[[int]$i.AC] } else { [string]$i.AC }
+            return @{ Status = 'NotApplied'; Text = ('Device idle policy on mains: ' + $name) }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('DeviceIdleIndex')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_NONE' -PowerSetting '4faab71a-92e5-4726-b531-224559672d19' -Key 'DeviceIdleIndex'
+            return @{ DidleScheme = [string]$i.Scheme; DidleAC = [int]$i.AC; DidleDC = [int]$i.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_NONE' -PowerSetting '4faab71a-92e5-4726-b531-224559672d19' -Key 'DeviceIdleIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The device idle policy could not be read.' }
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_NONE' -PowerSetting '4faab71a-92e5-4726-b531-224559672d19' -AC 0 -DC ([int]$i.DC) -Keys @('DeviceIdleIndex')
+            Write-SILog -Component 'Tweak' -Message 'Device idle policy set to Performance on mains in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('DidleScheme') -and $Extra.DidleScheme -and [int]$Extra.DidleAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.DidleScheme -PowerSub 'SUB_NONE' -PowerSetting '4faab71a-92e5-4726-b531-224559672d19' -AC ([int]$Extra.DidleAC) -DC ([int]$Extra.DidleDC) -Keys @('DeviceIdleIndex')
+            }
+            Write-SILog -Component 'Tweak' -Message 'Device idle policy put back.'
+        }
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
