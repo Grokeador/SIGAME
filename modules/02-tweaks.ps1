@@ -2269,6 +2269,51 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'GameDvrPolicyOff'
+        Name        = 'Game recording off for all users (policy)'
+        Description = 'Sets the Microsoft policy Enables or disables Windows Game Recording and Broadcasting to not allowed (0) for the whole PC. Microsoft documents that if you disable this setting, Windows Game Recording will not be allowed. The normal Game DVR tweak changes only your user; this one is the device policy. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com ApplicationManagement Policy CSP, AllowGameDVR'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Game recording is not allowed'
+        OffText     = 'Game recording is allowed'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Name = 'AllowGameDVR'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'FontProvidersOff'
+        Name        = 'No online font downloads'
+        Description = 'Sets the Microsoft policy Enable Font Providers to not allowed (0). Microsoft documents: no traffic to fs.microsoft.com and only locally installed fonts are available. Takes effect after a reboot (or a restart of the FontCache service). UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com System Policy CSP, AllowFontProviders (EnableFontProviders)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Only local fonts, no font traffic'
+        OffText     = 'Windows can download fonts'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableFontProviders'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'PhoneLinkOff'
+        Name        = 'Phone-PC linking off'
+        Description = 'Sets the Microsoft policy Phone-PC linking on this device to do not link (0). Microsoft documents that the device is not allowed to be linked to phones, removes itself from the device list of any linked phones and cannot take part in Continue on PC experiences. Takes effect after a reboot. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Connectivity Policy CSP, AllowPhonePCLinking (EnableMmx)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'This PC cannot be linked to a phone'
+        OffText     = 'Phone-PC linking is allowed'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableMmx'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -65,6 +65,9 @@ $script:SITweakText = @{
         WerAdditionalDataOff = @('Niente dati aggiuntivi nei report errori', 'Imposta su attivata (1) la policy Microsoft Do not send additional data. Microsoft documenta che ogni richiesta di dati aggiuntivi di Microsoft in risposta a un report di Segnalazione errori Windows viene rifiutata automaticamente, senza avvisare l utente. UNDO rimette il tuo valore.')
         TileNotificationsOff = @('Notifiche dei riquadri animati disattivate', 'Imposta su attivata (1) per il tuo utente la policy Microsoft Turn off tile notifications. Microsoft documenta che app e funzioni di sistema non possono aggiornare i loro riquadri e badge nella schermata Start; non serve riavviare. UNDO rimette il tuo valore.')
         LinguisticDataOff = @('Niente dati di penna e digitazione a Microsoft', 'Imposta su non consentito (0) la policy Microsoft Improve inking and typing recognition. Microsoft documenta che questa policy controlla l invio a Microsoft dei dati di penna e digitazione per migliorare il riconoscimento della lingua e i suggerimenti di app e servizi su Windows. UNDO rimette il tuo valore.')
+        GameDvrPolicyOff = @('Registrazione giochi disattivata per tutti (policy)', 'Imposta su non consentito (0) per tutto il PC la policy Microsoft Enables or disables Windows Game Recording and Broadcasting. Microsoft documenta che se la disattivi la registrazione dei giochi di Windows non e consentita. Il tweak normale Game DVR cambia solo il tuo utente; questo e la policy del dispositivo. UNDO rimette il tuo valore.')
+        FontProvidersOff = @('Niente download di font online', 'Imposta su non consentito (0) la policy Microsoft Enable Font Providers. Microsoft documenta: nessun traffico verso fs.microsoft.com e sono disponibili solo i font installati in locale. Vale dopo un riavvio (o un riavvio del servizio FontCache). UNDO rimette il tuo valore.')
+        PhoneLinkOff = @('Collegamento telefono-PC disattivato', 'Imposta su non collegare (0) la policy Microsoft Phone-PC linking on this device. Microsoft documenta che il dispositivo non puo essere collegato ai telefoni, si toglie dalla lista dei dispositivi dei telefoni collegati e non partecipa alle esperienze Continua sul PC. Vale dopo un riavvio. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -128,6 +131,9 @@ $script:SITweakText = @{
         WerAdditionalDataOff = @('Sem dados adicionais nos relatorios de erro', 'Define como habilitada (1) a politica da Microsoft Do not send additional data. A Microsoft documenta que qualquer pedido de dados adicionais da Microsoft em resposta a um relatorio do Relatorio de Erros do Windows e recusado automaticamente, sem avisar o usuario. UNDO devolve seu valor.')
         TileNotificationsOff = @('Notificacoes de blocos dinamicos desligadas', 'Define como habilitada (1) para o seu usuario a politica da Microsoft Turn off tile notifications. A Microsoft documenta que apps e recursos do sistema nao podem atualizar seus blocos e selos na tela Iniciar; nao precisa reiniciar. UNDO devolve seu valor.')
         LinguisticDataOff = @('Sem dados de escrita a tinta e digitacao para a Microsoft', 'Define como nao permitido (0) a politica da Microsoft Improve inking and typing recognition. A Microsoft documenta que esta politica controla o envio a Microsoft de dados de escrita a tinta e digitacao para melhorar o reconhecimento de idioma e as sugestoes de apps e servicos no Windows. UNDO devolve seu valor.')
+        GameDvrPolicyOff = @('Gravacao de jogos desligada para todos (politica)', 'Define como nao permitido (0) para todo o PC a politica da Microsoft Enables or disables Windows Game Recording and Broadcasting. A Microsoft documenta que se voce desabilitar esta configuracao a gravacao de jogos do Windows nao e permitida. O tweak normal de Game DVR muda so o seu usuario; este e a politica do dispositivo. UNDO devolve seu valor.')
+        FontProvidersOff = @('Sem download de fontes online', 'Define como nao permitido (0) a politica da Microsoft Enable Font Providers. A Microsoft documenta: nenhum trafego para fs.microsoft.com e so as fontes instaladas localmente ficam disponiveis. Vale apos reiniciar (ou reiniciar o servico FontCache). UNDO devolve seu valor.')
+        PhoneLinkOff = @('Vinculo telefone-PC desligado', 'Define como nao vincular (0) a politica da Microsoft Phone-PC linking on this device. A Microsoft documenta que o dispositivo nao pode ser vinculado a telefones, sai da lista de dispositivos dos telefones vinculados e nao participa das experiencias Continuar no PC. Vale apos reiniciar. UNDO devolve seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -191,6 +197,9 @@ $script:SITweakText = @{
         WerAdditionalDataOff = @('Sin datos adicionales en los informes de errores', 'Pone en habilitada (1) la directiva de Microsoft Do not send additional data. Microsoft documenta que cualquier solicitud de datos adicionales de Microsoft en respuesta a un informe de errores de Windows se rechaza automaticamente, sin avisar al usuario. UNDO devuelve tu valor.')
         TileNotificationsOff = @('Notificaciones de iconos dinamicos desactivadas', 'Pone en habilitada (1) para tu usuario la directiva de Microsoft Turn off tile notifications. Microsoft documenta que las apps y funciones del sistema no pueden actualizar sus iconos y distintivos en la pantalla Inicio; no hace falta reiniciar. UNDO devuelve tu valor.')
         LinguisticDataOff = @('Sin datos de entrada manuscrita y escritura a Microsoft', 'Pone en no permitido (0) la directiva de Microsoft Improve inking and typing recognition. Microsoft documenta que esta directiva controla el envio a Microsoft de datos de entrada manuscrita y escritura para mejorar el reconocimiento de idioma y las sugerencias de apps y servicios en Windows. UNDO devuelve tu valor.')
+        GameDvrPolicyOff = @('Grabacion de juegos desactivada para todos (directiva)', 'Pone en no permitido (0) para todo el PC la directiva de Microsoft Enables or disables Windows Game Recording and Broadcasting. Microsoft documenta que si deshabilitas esta configuracion la grabacion de juegos de Windows no se permite. El tweak normal de Game DVR cambia solo tu usuario; este es la directiva del dispositivo. UNDO devuelve tu valor.')
+        FontProvidersOff = @('Sin descarga de fuentes en linea', 'Pone en no permitido (0) la directiva de Microsoft Enable Font Providers. Microsoft documenta: sin trafico a fs.microsoft.com y solo estan disponibles las fuentes instaladas localmente. Aplica tras reiniciar (o reiniciar el servicio FontCache). UNDO devuelve tu valor.')
+        PhoneLinkOff = @('Vinculacion telefono-PC desactivada', 'Pone en no vincular (0) la directiva de Microsoft Phone-PC linking on this device. Microsoft documenta que el dispositivo no puede vincularse a telefonos, se quita de la lista de dispositivos de los telefonos vinculados y no participa en las experiencias Continuar en el PC. Aplica tras reiniciar. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -254,6 +263,9 @@ $script:SITweakText = @{
         WerAdditionalDataOff = @('Keine zusaetzlichen Fehlerberichtsdaten', 'Setzt die Microsoft-Richtlinie Do not send additional data auf aktiviert (1). Microsoft dokumentiert: Anfragen von Microsoft nach zusaetzlichen Daten zu einem Windows-Fehlerbericht werden automatisch abgelehnt, ohne den Benutzer zu benachrichtigen. UNDO stellt deinen alten Wert wieder her.')
         TileNotificationsOff = @('Live-Kachel-Benachrichtigungen aus', 'Setzt die Microsoft-Richtlinie Turn off tile notifications fuer deinen Benutzer auf aktiviert (1). Microsoft dokumentiert: Apps und Systemfunktionen koennen ihre Kacheln und Kachel-Badges auf dem Startbildschirm nicht aktualisieren; kein Neustart noetig. UNDO stellt deinen alten Wert wieder her.')
         LinguisticDataOff = @('Keine Freihand- und Eingabedaten an Microsoft', 'Setzt die Microsoft-Richtlinie Improve inking and typing recognition auf nicht erlaubt (0). Microsoft dokumentiert: Diese Richtlinie steuert das Senden von Freihand- und Eingabedaten an Microsoft, um die Spracherkennung und Vorschlaege von Apps und Diensten unter Windows zu verbessern. UNDO stellt deinen alten Wert wieder her.')
+        GameDvrPolicyOff = @('Spielaufzeichnung fuer alle aus (Richtlinie)', 'Setzt die Microsoft-Richtlinie Enables or disables Windows Game Recording and Broadcasting fuer den ganzen PC auf nicht erlaubt (0). Microsoft dokumentiert: Wenn du diese Einstellung deaktivierst, ist die Windows-Spielaufzeichnung nicht erlaubt. Der normale Game-DVR-Tweak aendert nur deinen Benutzer; dieser ist die Geraeterichtlinie. UNDO stellt deinen alten Wert wieder her.')
+        FontProvidersOff = @('Keine Online-Schriftarten-Downloads', 'Setzt die Microsoft-Richtlinie Enable Font Providers auf nicht erlaubt (0). Microsoft dokumentiert: kein Datenverkehr zu fs.microsoft.com, nur lokal installierte Schriftarten sind verfuegbar. Wirkt nach einem Neustart (oder Neustart des Dienstes FontCache). UNDO stellt deinen alten Wert wieder her.')
+        PhoneLinkOff = @('Smartphone-PC-Verknuepfung aus', 'Setzt die Microsoft-Richtlinie Phone-PC linking on this device auf nicht verknuepfen (0). Microsoft dokumentiert: Das Geraet kann nicht mit Smartphones verknuepft werden, entfernt sich aus der Geraeteliste verknuepfter Smartphones und nimmt nicht an Auf dem PC fortsetzen teil. Wirkt nach einem Neustart. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -317,6 +329,9 @@ $script:SITweakText = @{
         WerAdditionalDataOff = @('Pas de donnees supplementaires dans les rapports d erreurs', 'Met sur active (1) la strategie Microsoft Do not send additional data. Microsoft documente que toute demande de donnees supplementaires de Microsoft en reponse a un rapport d erreurs Windows est refusee automatiquement, sans notifier l utilisateur. UNDO remet votre ancienne valeur.')
         TileNotificationsOff = @('Notifications des vignettes dynamiques desactivees', 'Met sur active (1) pour votre utilisateur la strategie Microsoft Turn off tile notifications. Microsoft documente que les applications et fonctions systeme ne peuvent pas mettre a jour leurs vignettes et badges dans l ecran Demarrer ; aucun redemarrage necessaire. UNDO remet votre ancienne valeur.')
         LinguisticDataOff = @('Pas de donnees d encre et de saisie vers Microsoft', 'Met sur non autorise (0) la strategie Microsoft Improve inking and typing recognition. Microsoft documente que cette strategie controle l envoi a Microsoft des donnees d encre et de saisie pour ameliorer la reconnaissance de la langue et les suggestions des applications et services sous Windows. UNDO remet votre ancienne valeur.')
+        GameDvrPolicyOff = @('Enregistrement des jeux desactive pour tous (strategie)', 'Met sur non autorise (0) pour tout le PC la strategie Microsoft Enables or disables Windows Game Recording and Broadcasting. Microsoft documente que si vous desactivez ce parametre, l enregistrement des jeux Windows n est pas autorise. Le tweak normal Game DVR change seulement votre utilisateur ; celui-ci est la strategie de l appareil. UNDO remet votre ancienne valeur.')
+        FontProvidersOff = @('Pas de telechargement de polices en ligne', 'Met sur non autorise (0) la strategie Microsoft Enable Font Providers. Microsoft documente : aucun trafic vers fs.microsoft.com et seules les polices installees localement sont disponibles. Effet apres un redemarrage (ou un redemarrage du service FontCache). UNDO remet votre ancienne valeur.')
+        PhoneLinkOff = @('Liaison telephone-PC desactivee', 'Met sur ne pas lier (0) la strategie Microsoft Phone-PC linking on this device. Microsoft documente que l appareil ne peut pas etre lie a des telephones, se retire de la liste des appareils des telephones lies et ne participe pas aux experiences Continuer sur le PC. Effet apres un redemarrage. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -383,6 +398,9 @@ $script:SITweakStateText = @{
         WerAdditionalDataOff = @('I dati aggiuntivi sugli errori vengono rifiutati', 'Dati aggiuntivi secondo le impostazioni di consenso')
         TileNotificationsOff = @('I riquadri non si aggiornano', 'I riquadri possono aggiornarsi')
         LinguisticDataOff = @('I dati di penna e digitazione non vengono inviati', 'I dati di penna e digitazione possono essere inviati')
+        GameDvrPolicyOff = @('Registrazione giochi non consentita', 'Registrazione giochi consentita')
+        FontProvidersOff = @('Solo font locali, nessun traffico font', 'Windows puo scaricare font')
+        PhoneLinkOff = @('Questo PC non si collega a un telefono', 'Collegamento telefono-PC consentito')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -445,6 +463,9 @@ $script:SITweakStateText = @{
         WerAdditionalDataOff = @('Dados adicionais de erro sao recusados', 'Dados adicionais conforme o consentimento')
         TileNotificationsOff = @('Os blocos nao se atualizam', 'Os blocos podem se atualizar')
         LinguisticDataOff = @('Dados de escrita e digitacao nao sao enviados', 'Dados de escrita e digitacao podem ser enviados')
+        GameDvrPolicyOff = @('Gravacao de jogos nao permitida', 'Gravacao de jogos permitida')
+        FontProvidersOff = @('So fontes locais, sem trafego de fontes', 'O Windows pode baixar fontes')
+        PhoneLinkOff = @('Este PC nao se vincula a um telefone', 'Vinculo telefone-PC permitido')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -507,6 +528,9 @@ $script:SITweakStateText = @{
         WerAdditionalDataOff = @('Los datos adicionales de errores se rechazan', 'Datos adicionales segun el consentimiento')
         TileNotificationsOff = @('Los iconos no se actualizan', 'Los iconos pueden actualizarse')
         LinguisticDataOff = @('Los datos de escritura no se envian', 'Los datos de escritura se pueden enviar')
+        GameDvrPolicyOff = @('Grabacion de juegos no permitida', 'Grabacion de juegos permitida')
+        FontProvidersOff = @('Solo fuentes locales, sin trafico de fuentes', 'Windows puede descargar fuentes')
+        PhoneLinkOff = @('Este PC no se vincula a un telefono', 'Vinculacion telefono-PC permitida')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -569,6 +593,9 @@ $script:SITweakStateText = @{
         WerAdditionalDataOff = @('Zusaetzliche Fehlerdaten werden abgelehnt', 'Zusaetzliche Fehlerdaten nach Zustimmung')
         TileNotificationsOff = @('Kacheln werden nicht aktualisiert', 'Kacheln koennen aktualisiert werden')
         LinguisticDataOff = @('Freihand- und Eingabedaten werden nicht gesendet', 'Freihand- und Eingabedaten koennen gesendet werden')
+        GameDvrPolicyOff = @('Spielaufzeichnung nicht erlaubt', 'Spielaufzeichnung erlaubt')
+        FontProvidersOff = @('Nur lokale Schriftarten, kein Schriftarten-Verkehr', 'Windows kann Schriftarten laden')
+        PhoneLinkOff = @('Dieser PC wird nicht mit einem Smartphone verknuepft', 'Smartphone-PC-Verknuepfung erlaubt')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -631,6 +658,9 @@ $script:SITweakStateText = @{
         WerAdditionalDataOff = @('Les donnees d erreur supplementaires sont refusees', 'Donnees supplementaires selon le consentement')
         TileNotificationsOff = @('Les vignettes ne se mettent pas a jour', 'Les vignettes peuvent se mettre a jour')
         LinguisticDataOff = @('Les donnees d encre et de saisie ne sont pas envoyees', 'Les donnees d encre et de saisie peuvent etre envoyees')
+        GameDvrPolicyOff = @('Enregistrement des jeux non autorise', 'Enregistrement des jeux autorise')
+        FontProvidersOff = @('Polices locales seulement, aucun trafic de polices', 'Windows peut telecharger des polices')
+        PhoneLinkOff = @('Ce PC ne se lie pas a un telephone', 'Liaison telephone-PC autorisee')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

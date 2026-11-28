@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.27",
-  "Notes": "Two new Pro tweaks with documented Microsoft policies: Live tile notifications off (NoTileApplicationNotification = 1), No inking and typing data to Microsoft (AllowLinguisticDataCollection = 0). UNDO puts your old values back.",
+  "Version": "2026.11.28.28",
+  "Notes": "Three new Pro tweaks with documented Microsoft policies: Game recording off for all users (AllowGameDVR = 0), No online font downloads (EnableFontProviders = 0), Phone-PC linking off (EnableMmx = 0). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "34e1be8a061663fe6535810e5325b4a0f37bc80ece43caa6afe1b2e8baeeb2f1"
+      "Sha256": "7b5ffeda0b81d9f912ddddedb773aa4e2f479717f14e86ad37e798629ae5849a"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "89d1408c95fd39894b6042faed984d402560d58959ef2a6eebffb0a386ca71ad"
+      "Sha256": "603361c6f0f6b65fe6e74d8c55bd43b24a44725514c818944111a6b06c32eee8"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "6f1fa02671cdb54e6007494965d54736f24b6d179ee4f54d4327cdf09ee7154f"
+      "Sha256": "bd6af8a92edfcf585a8683062bb87e6c4bd49d5f7202a7cdcf929b7badea83a1"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "da797df97fa92339a67cdc1607a38679090e211b2dc745a396b3436db9788d09"
+      "Sha256": "40f0d2d3f4e89ae1be071cdb434c6f8b0c298177bc48192a19b9c0d23884c13c"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Notifiche dei riquadri animati disattivate (NoTileApplicationNotification = 1), Niente dati di penna e digitazione a Microsoft (AllowLinguisticDataCollection = 0). UNDO rimette i tuoi valori.",
-    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Notificacoes de blocos dinamicos desligadas (NoTileApplicationNotification = 1), Sem dados de escrita a tinta e digitacao para a Microsoft (AllowLinguisticDataCollection = 0). UNDO devolve seus valores.",
-    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Notificaciones de iconos dinamicos desactivadas (NoTileApplicationNotification = 1), Sin datos de entrada manuscrita y escritura a Microsoft (AllowLinguisticDataCollection = 0). UNDO devuelve tus valores.",
-    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Live-Kachel-Benachrichtigungen aus (NoTileApplicationNotification = 1), Keine Freihand- und Eingabedaten an Microsoft (AllowLinguisticDataCollection = 0). UNDO stellt deine Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Notifications des vignettes dynamiques desactivees (NoTileApplicationNotification = 1), Pas de donnees d encre et de saisie vers Microsoft (AllowLinguisticDataCollection = 0). UNDO remet vos valeurs."
+    "it": "Tre nuovi tweak Pro con policy Microsoft documentate: Registrazione giochi disattivata per tutti (AllowGameDVR = 0), Niente download di font online (EnableFontProviders = 0), Collegamento telefono-PC disattivato (EnableMmx = 0). UNDO rimette i tuoi valori.",
+    "pt-BR": "Tres novos tweaks Pro com politicas documentadas da Microsoft: Gravacao de jogos desligada para todos (AllowGameDVR = 0), Sem download de fontes online (EnableFontProviders = 0), Vinculo telefone-PC desligado (EnableMmx = 0). UNDO devolve seus valores.",
+    "es": "Tres nuevos tweaks Pro con directivas documentadas de Microsoft: Grabacion de juegos desactivada para todos (AllowGameDVR = 0), Sin descarga de fuentes en linea (EnableFontProviders = 0), Vinculacion telefono-PC desactivada (EnableMmx = 0). UNDO devuelve tus valores.",
+    "de": "Drei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Spielaufzeichnung fuer alle aus (AllowGameDVR = 0), Keine Online-Schriftarten-Downloads (EnableFontProviders = 0), Smartphone-PC-Verknuepfung aus (EnableMmx = 0). UNDO stellt deine Werte wieder her.",
+    "fr": "Trois nouveaux tweaks Pro avec des strategies Microsoft documentees : Enregistrement des jeux desactive pour tous (AllowGameDVR = 0), Pas de telechargement de polices en ligne (EnableFontProviders = 0), Liaison telephone-PC desactivee (EnableMmx = 0). UNDO remet vos valeurs."
   }
 }

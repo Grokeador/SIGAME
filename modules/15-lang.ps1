@@ -329,6 +329,9 @@ $script:SITweakText['ja'] = @{
     WerAdditionalDataOff = @("エラー報告の追加データなし", "Microsoft のポリシー Do not send additional data を有効 (1) にします。Microsoft の説明: Windows エラー報告のレポートに対する Microsoft からの追加データ要求は、ユーザーに通知せずに自動的に拒否されます。UNDO で元の値に戻ります。")
     TileNotificationsOff = @("ライブ タイル通知をオフ", "Microsoft のポリシー Turn off tile notifications をあなたのユーザーで有効 (1) にします。Microsoft の説明: アプリとシステム機能はスタート画面のタイルとタイル バッジを更新できなくなります。再起動は不要です。UNDO で元の値に戻ります。")
     LinguisticDataOff = @("手書きと入力のデータを Microsoft に送らない", "Microsoft のポリシー Improve inking and typing recognition を許可しない (0) に設定します。Microsoft の説明: このポリシーは、Windows で動作するアプリとサービスの言語認識と候補機能を改善するために、手書きと入力のデータを Microsoft に送信する機能を制御します。UNDO で元の値に戻ります。")
+    GameDvrPolicyOff = @("ゲームの録画を全員でオフ (ポリシー)", "Microsoft のポリシー Enables or disables Windows Game Recording and Broadcasting を PC 全体で許可しない (0) に設定します。Microsoft の説明: この設定を無効にすると Windows のゲーム録画は許可されません。通常の Game DVR の tweak はあなたのユーザーだけを変更し、これはデバイスのポリシーです。UNDO で元の値に戻ります。")
+    FontProvidersOff = @("オンラインのフォントをダウンロードしない", "Microsoft のポリシー Enable Font Providers を許可しない (0) に設定します。Microsoft の説明: fs.microsoft.com への通信はなく、ローカルにインストールされたフォントだけが使えます。再起動後 (または FontCache サービスの再起動後) に有効です。UNDO で元の値に戻ります。")
+    PhoneLinkOff = @("スマートフォンと PC のリンクをオフ", "Microsoft のポリシー Phone-PC linking on this device をリンクしない (0) に設定します。Microsoft の説明: このデバイスはスマートフォンにリンクできず、リンク済みスマートフォンのデバイス一覧から自身を削除し、PC で続行のエクスペリエンスに参加できません。再起動後に有効です。UNDO で元の値に戻ります。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -391,6 +394,9 @@ $script:SITweakStateText['ja'] = @{
     WerAdditionalDataOff = @("追加のエラー データは拒否される", "追加データは同意設定に従う")
     TileNotificationsOff = @("タイルは更新されない", "タイルは更新できる")
     LinguisticDataOff = @("手書きと入力のデータは送信されない", "手書きと入力のデータは送信される場合がある")
+    GameDvrPolicyOff = @("ゲームの録画は許可されない", "ゲームの録画は許可される")
+    FontProvidersOff = @("ローカルのフォントのみ、フォントの通信なし", "Windows はフォントをダウンロードできる")
+    PhoneLinkOff = @("この PC はスマートフォンにリンクしない", "スマートフォンと PC のリンクは許可")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -719,6 +725,9 @@ $script:SITweakText['ko'] = @{
     WerAdditionalDataOff = @("오류 보고 추가 데이터 안 보냄", "Microsoft 정책 Do not send additional data를 사용(1)으로 설정합니다. Microsoft 설명: Windows 오류 보고 보고서에 대한 Microsoft의 추가 데이터 요청은 사용자에게 알리지 않고 자동으로 거부됩니다. UNDO로 이전 값을 되돌립니다.")
     TileNotificationsOff = @("라이브 타일 알림 끔", "Microsoft 정책 Turn off tile notifications를 현재 사용자에 사용(1)으로 설정합니다. Microsoft 설명: 앱과 시스템 기능이 시작 화면의 타일과 타일 배지를 업데이트할 수 없으며, 다시 시작할 필요가 없습니다. UNDO로 이전 값을 되돌립니다.")
     LinguisticDataOff = @("잉크 및 입력 데이터 Microsoft로 보내지 않음", "Microsoft 정책 Improve inking and typing recognition을 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 정책은 Windows에서 실행되는 앱과 서비스의 언어 인식 및 제안 기능을 개선하기 위해 잉크 및 입력 데이터를 Microsoft로 보내는 기능을 제어합니다. UNDO로 이전 값을 되돌립니다.")
+    GameDvrPolicyOff = @("모든 사용자 게임 녹화 끔 (정책)", "Microsoft 정책 Enables or disables Windows Game Recording and Broadcasting를 PC 전체에 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 설정을 사용 안 함으로 하면 Windows 게임 녹화가 허용되지 않습니다. 일반 Game DVR tweak는 현재 사용자만 바꾸며, 이것은 장치 정책입니다. UNDO로 이전 값을 되돌립니다.")
+    FontProvidersOff = @("온라인 글꼴 다운로드 안 함", "Microsoft 정책 Enable Font Providers를 허용 안 함(0)으로 설정합니다. Microsoft 설명: fs.microsoft.com으로의 트래픽이 없고 로컬에 설치된 글꼴만 사용할 수 있습니다. 다시 시작한 후(또는 FontCache 서비스를 다시 시작한 후) 적용됩니다. UNDO로 이전 값을 되돌립니다.")
+    PhoneLinkOff = @("휴대폰-PC 연결 끔", "Microsoft 정책 Phone-PC linking on this device를 연결 안 함(0)으로 설정합니다. Microsoft 설명: 장치를 휴대폰에 연결할 수 없고, 연결된 휴대폰의 장치 목록에서 자신을 제거하며, PC에서 계속 환경에 참여할 수 없습니다. 다시 시작한 후 적용됩니다. UNDO로 이전 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -781,6 +790,9 @@ $script:SITweakStateText['ko'] = @{
     WerAdditionalDataOff = @("추가 오류 데이터 거부됨", "추가 데이터는 동의 설정을 따름")
     TileNotificationsOff = @("타일이 업데이트되지 않음", "타일이 업데이트될 수 있음")
     LinguisticDataOff = @("잉크 및 입력 데이터 전송 안 함", "잉크 및 입력 데이터가 전송될 수 있음")
+    GameDvrPolicyOff = @("게임 녹화 허용 안 됨", "게임 녹화 허용됨")
+    FontProvidersOff = @("로컬 글꼴만, 글꼴 트래픽 없음", "Windows가 글꼴을 다운로드할 수 있음")
+    PhoneLinkOff = @("이 PC는 휴대폰에 연결되지 않음", "휴대폰-PC 연결 허용")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1109,6 +1121,9 @@ $script:SITweakText['zh-Hans'] = @{
     WerAdditionalDataOff = @("错误报告不发送附加数据", "将 Microsoft 策略 Do not send additional data 设为已启用 (1)。Microsoft 说明：Microsoft 针对 Windows 错误报告提出的任何附加数据请求都会被自动拒绝，且不通知用户。UNDO 恢复你原来的值。")
     TileNotificationsOff = @("关闭动态磁贴通知", "为你的用户将 Microsoft 策略 Turn off tile notifications 设为已启用 (1)。Microsoft 说明：应用和系统功能无法更新开始屏幕中的磁贴和磁贴徽章；无需重启。UNDO 恢复你原来的值。")
     LinguisticDataOff = @("不向 Microsoft 发送墨迹和键入数据", "将 Microsoft 策略 Improve inking and typing recognition 设为不允许 (0)。Microsoft 说明：此策略控制是否向 Microsoft 发送墨迹和键入数据，以改进 Windows 上应用和服务的语言识别和建议功能。UNDO 恢复你原来的值。")
+    GameDvrPolicyOff = @("为所有用户关闭游戏录制（策略）", "为整台电脑将 Microsoft 策略 Enables or disables Windows Game Recording and Broadcasting 设为不允许 (0)。Microsoft 说明：禁用此设置后不允许 Windows 游戏录制。普通的 Game DVR tweak 只更改你的用户；这是设备策略。UNDO 恢复你原来的值。")
+    FontProvidersOff = @("不在线下载字体", "将 Microsoft 策略 Enable Font Providers 设为不允许 (0)。Microsoft 说明：不会连接 fs.microsoft.com，只能使用本地安装的字体。重启后（或重启 FontCache 服务后）生效。UNDO 恢复你原来的值。")
+    PhoneLinkOff = @("关闭手机与电脑链接", "将 Microsoft 策略 Phone-PC linking on this device 设为不链接 (0)。Microsoft 说明：设备不允许链接到手机，会从任何已链接手机的设备列表中移除自己，并且无法参与在电脑上继续体验。重启后生效。UNDO 恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1171,6 +1186,9 @@ $script:SITweakStateText['zh-Hans'] = @{
     WerAdditionalDataOff = @("附加错误数据被拒绝", "附加数据遵循同意设置")
     TileNotificationsOff = @("磁贴不更新", "磁贴可以更新")
     LinguisticDataOff = @("不发送墨迹和键入数据", "可以发送墨迹和键入数据")
+    GameDvrPolicyOff = @("不允许游戏录制", "允许游戏录制")
+    FontProvidersOff = @("仅本地字体，无字体流量", "Windows 可以下载字体")
+    PhoneLinkOff = @("此电脑不链接手机", "允许手机与电脑链接")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1499,6 +1517,9 @@ $script:SITweakText['ru'] = @{
     WerAdditionalDataOff = @("Без дополнительных данных в отчетах об ошибках", "Включает (1) политику Microsoft Do not send additional data. Microsoft указывает: любые запросы Microsoft на дополнительные данные в ответ на отчет об ошибках Windows автоматически отклоняются без уведомления пользователя. UNDO возвращает прежнее значение.")
     TileNotificationsOff = @("Уведомления живых плиток выключены", "Включает (1) для вашего пользователя политику Microsoft Turn off tile notifications. Microsoft указывает: приложения и функции системы не могут обновлять свои плитки и значки плиток на начальном экране; перезагрузка не нужна. UNDO возвращает прежнее значение.")
     LinguisticDataOff = @("Без отправки данных рукописного ввода и набора в Microsoft", "Ставит политику Microsoft Improve inking and typing recognition в значение не разрешено (0). Microsoft указывает: эта политика управляет отправкой данных рукописного ввода и набора текста в Microsoft для улучшения распознавания языка и подсказок приложений и служб Windows. UNDO возвращает прежнее значение.")
+    GameDvrPolicyOff = @("Запись игр выключена для всех (политика)", "Ставит для всего ПК политику Microsoft Enables or disables Windows Game Recording and Broadcasting в значение не разрешено (0). Microsoft указывает: если отключить этот параметр, запись игр Windows не разрешена. Обычный tweak Game DVR меняет только вашего пользователя; это политика устройства. UNDO возвращает прежнее значение.")
+    FontProvidersOff = @("Без загрузки шрифтов из интернета", "Ставит политику Microsoft Enable Font Providers в значение не разрешено (0). Microsoft указывает: нет трафика к fs.microsoft.com, доступны только локально установленные шрифты. Действует после перезагрузки (или перезапуска службы FontCache). UNDO возвращает прежнее значение.")
+    PhoneLinkOff = @("Связь телефона с ПК выключена", "Ставит политику Microsoft Phone-PC linking on this device в значение не связывать (0). Microsoft указывает: устройство нельзя связать с телефонами, оно удаляет себя из списка устройств связанных телефонов и не участвует в функции Продолжить на ПК. Действует после перезагрузки. UNDO возвращает прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1561,6 +1582,9 @@ $script:SITweakStateText['ru'] = @{
     WerAdditionalDataOff = @("Дополнительные данные об ошибках отклоняются", "Дополнительные данные по настройкам согласия")
     TileNotificationsOff = @("Плитки не обновляются", "Плитки могут обновляться")
     LinguisticDataOff = @("Данные рукописного ввода и набора не отправляются", "Данные рукописного ввода и набора могут отправляться")
+    GameDvrPolicyOff = @("Запись игр не разрешена", "Запись игр разрешена")
+    FontProvidersOff = @("Только локальные шрифты, без трафика шрифтов", "Windows может загружать шрифты")
+    PhoneLinkOff = @("Этот ПК не связывается с телефоном", "Связь телефона с ПК разрешена")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1889,6 +1913,9 @@ $script:SITweakText['hi'] = @{
     WerAdditionalDataOff = @("त्रुटि रिपोर्ट में अतिरिक्त डेटा नहीं", "Microsoft की नीति Do not send additional data को सक्षम (1) करता है। Microsoft बताता है: Windows त्रुटि रिपोर्ट के जवाब में Microsoft के अतिरिक्त डेटा अनुरोध उपयोगकर्ता को बताए बिना स्वतः अस्वीकार हो जाते हैं। UNDO आपका पुराना मान वापस लाता है।")
     TileNotificationsOff = @("लाइव टाइल सूचनाएं बंद", "आपके उपयोगकर्ता के लिए Microsoft की नीति Turn off tile notifications को सक्षम (1) करता है। Microsoft बताता है: ऐप और सिस्टम सुविधाएं स्टार्ट स्क्रीन में अपनी टाइल और टाइल बैज अपडेट नहीं कर सकतीं; रीबूट की जरूरत नहीं। UNDO आपका पुराना मान वापस लाता है।")
     LinguisticDataOff = @("स्याही और टाइपिंग डेटा Microsoft को नहीं", "Microsoft की नीति Improve inking and typing recognition को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: यह नीति Windows पर चलने वाले ऐप और सेवाओं की भाषा पहचान और सुझाव क्षमताओं को बेहतर बनाने के लिए स्याही और टाइपिंग डेटा Microsoft को भेजने को नियंत्रित करती है। UNDO आपका पुराना मान वापस लाता है।")
+    GameDvrPolicyOff = @("सभी के लिए गेम रिकॉर्डिंग बंद (नीति)", "पूरे PC के लिए Microsoft की नीति Enables or disables Windows Game Recording and Broadcasting को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: यह सेटिंग अक्षम करने पर Windows गेम रिकॉर्डिंग की अनुमति नहीं होती। सामान्य Game DVR tweak केवल आपके उपयोगकर्ता को बदलता है; यह डिवाइस नीति है। UNDO आपका पुराना मान वापस लाता है।")
+    FontProvidersOff = @("ऑनलाइन फ़ॉन्ट डाउनलोड नहीं", "Microsoft की नीति Enable Font Providers को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: fs.microsoft.com पर कोई ट्रैफ़िक नहीं और केवल स्थानीय रूप से इंस्टॉल फ़ॉन्ट उपलब्ध होते हैं। रीबूट के बाद (या FontCache सेवा फिर से शुरू करने के बाद) लागू होता है। UNDO आपका पुराना मान वापस लाता है।")
+    PhoneLinkOff = @("फ़ोन-PC लिंक बंद", "Microsoft की नीति Phone-PC linking on this device को लिंक न करें (0) पर सेट करता है। Microsoft बताता है: डिवाइस को फ़ोन से लिंक नहीं किया जा सकता, यह लिंक किए गए फ़ोन की डिवाइस सूची से खुद को हटा देता है और PC पर जारी रखें अनुभवों में भाग नहीं ले सकता। रीबूट के बाद लागू होता है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -1951,6 +1978,9 @@ $script:SITweakStateText['hi'] = @{
     WerAdditionalDataOff = @("अतिरिक्त त्रुटि डेटा अस्वीकार", "अतिरिक्त डेटा सहमति सेटिंग्स के अनुसार")
     TileNotificationsOff = @("टाइल अपडेट नहीं होतीं", "टाइल अपडेट हो सकती हैं")
     LinguisticDataOff = @("स्याही और टाइपिंग डेटा नहीं भेजा जाता", "स्याही और टाइपिंग डेटा भेजा जा सकता है")
+    GameDvrPolicyOff = @("गेम रिकॉर्डिंग की अनुमति नहीं", "गेम रिकॉर्डिंग की अनुमति है")
+    FontProvidersOff = @("केवल स्थानीय फ़ॉन्ट, फ़ॉन्ट ट्रैफ़िक नहीं", "Windows फ़ॉन्ट डाउनलोड कर सकता है")
+    PhoneLinkOff = @("यह PC फ़ोन से लिंक नहीं होता", "फ़ोन-PC लिंक की अनुमति है")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
