@@ -220,6 +220,39 @@ public static class SIAccessKeys {
     }
 }
 
+function Sync-SIMouseKeyboard {
+    <#
+    .SYNOPSIS
+        Tells Windows the mouse acceleration (SPI_SETMOUSE) and the keyboard
+        delay (SPI_SETKEYBOARDDELAY) that are now in the registry, so they
+        work at once instead of after the next sign-in. Only SPIF_SENDCHANGE
+        is used: the registry already holds the values with the Windows type.
+    #>
+    if (-not ('SIInputParams' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class SIInputParams {
+    [DllImport("user32.dll", SetLastError = true)] static extern bool SystemParametersInfo(uint action, uint param, int[] value, uint winIni);
+    [DllImport("user32.dll", SetLastError = true)] static extern bool SystemParametersInfo(uint action, uint param, IntPtr value, uint winIni);
+    // SPI_SETMOUSE 0x0004: threshold 1, threshold 2, acceleration. SPI_SETKEYBOARDDELAY 0x0017: 0..3. 2 = SPIF_SENDCHANGE
+    public static bool SetMouse(int t1, int t2, int speed) { return SystemParametersInfo(0x0004, 0, new int[] { t1, t2, speed }, 2); }
+    public static bool SetKeyboardDelay(uint delay) { return SystemParametersInfo(0x0017, delay, IntPtr.Zero, 2); }
+}
+'@
+    }
+    $m = 'HKCU:\Control Panel\Mouse'
+    $v = @('MouseThreshold1', 'MouseThreshold2', 'MouseSpeed' | ForEach-Object { (Get-SIRegistryValue -Path $m -Name $_).Value })
+    $n = @($v | Where-Object { "$_" -match '^\d+$' })
+    if ($n.Count -eq 3) {
+        if (-not [SIInputParams]::SetMouse([int]"$($v[0])", [int]"$($v[1])", [int]"$($v[2])")) { throw 'SystemParametersInfo refused the mouse values' }
+    }
+    $d = (Get-SIRegistryValue -Path 'HKCU:\Control Panel\Keyboard' -Name 'KeyboardDelay').Value
+    if ("$d" -match '^[0-3]$') {
+        if (-not [SIInputParams]::SetKeyboardDelay([uint32]"$d")) { throw 'SystemParametersInfo refused the keyboard delay' }
+    }
+}
+
 function Get-SIPowerIndex {
     <#
     .SYNOPSIS
@@ -348,6 +381,8 @@ function Get-SITweakTable {
             @{ Path = 'HKCU:\Control Panel\Mouse'; Name = 'MouseThreshold1'; Type = 'String'; Value = '0' }
             @{ Path = 'HKCU:\Control Panel\Mouse'; Name = 'MouseThreshold2'; Type = 'String'; Value = '0' }
         )
+        ApplyScript = { Sync-SIMouseKeyboard }
+        UndoScript  = { param($Extra) Sync-SIMouseKeyboard }
     }
 
     # ---------------------------------------------------------- Background apps
@@ -393,6 +428,8 @@ function Get-SITweakTable {
             @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'; Name = 'SearchboxTaskbarMode'; Type = 'DWord'; Value = 0 }
             @{ Path = 'HKCU:\Control Panel\Desktop'; Name = 'UserPreferencesMask'; Type = 'Binary'; Value = [byte[]](144, 18, 3, 128, 16, 0, 0, 0) }
         )
+        ApplyScript = { Sync-SIMouseKeyboard }
+        UndoScript  = { param($Extra) Sync-SIMouseKeyboard }
     }
 
     # ------------------------------------------------------ Delivery optimization

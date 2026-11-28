@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.15",
-  "Notes": "Fix: mouse acceleration and keyboard delay values are now written as text (REG_SZ), the same type Windows uses, instead of DWord. UNDO puts your old values back.",
+  "Version": "2026.11.28.16",
+  "Notes": "Mouse acceleration and the keyboard delay (Visual effects) now work at once, no sign-out needed: SIGAME tells Windows with SystemParametersInfo, like the Settings app does. UNDO works at once too.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "7a6f7e63ff9ed1f87f61f93678fd8add2edd303297bcb09c090d10a68e444fcd"
+      "Sha256": "1606472266dc54e7d8bf90650c0743ce2af7c0edd78768e3db3dd105badfa8d1"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "9addc6deaf6711b6bd0f6e62afe9bfbc777767417516c9284a6f667e1401f1e3"
+      "Sha256": "2124e619ecacb71a926e585cb44b84b99f48b3c5b14c088ef24ccda6f0763316"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Correzione: accelerazione del mouse e ritardo della tastiera ora vengono scritti come testo (REG_SZ), lo stesso tipo che usa Windows, invece di DWord. UNDO rimette i valori precedenti.",
-    "pt-BR": "Correcao: aceleracao do mouse e atraso do teclado agora sao gravados como texto (REG_SZ), o mesmo tipo que o Windows usa, em vez de DWord. UNDO devolve os valores anteriores.",
-    "es": "Correccion: la aceleracion del raton y el retraso del teclado ahora se escriben como texto (REG_SZ), el mismo tipo que usa Windows, en lugar de DWord. UNDO devuelve los valores anteriores.",
-    "de": "Korrektur: Mausbeschleunigung und Tastaturverzoegerung werden jetzt als Text (REG_SZ) geschrieben, derselbe Typ, den Windows verwendet, statt als DWord. UNDO stellt die alten Werte wieder her.",
-    "fr": "Correctif : l acceleration de la souris et le delai du clavier sont maintenant ecrits en texte (REG_SZ), le meme type que Windows utilise, au lieu de DWord. UNDO remet les anciennes valeurs."
+    "it": "Accelerazione del mouse e ritardo della tastiera (Effetti visivi) ora funzionano subito, senza uscire da Windows: SIGAME li comunica a Windows con SystemParametersInfo, come fa l app Impostazioni. Anche UNDO vale subito.",
+    "pt-BR": "Aceleracao do mouse e atraso do teclado (Efeitos visuais) agora funcionam na hora, sem sair do Windows: o SIGAME os informa ao Windows com SystemParametersInfo, como faz o app Configuracoes. O UNDO tambem vale na hora.",
+    "es": "La aceleracion del raton y el retraso del teclado (Efectos visuales) ahora funcionan al instante, sin cerrar sesion: SIGAME se los comunica a Windows con SystemParametersInfo, como hace la app Configuracion. UNDO tambien vale al instante.",
+    "de": "Mausbeschleunigung und Tastaturverzoegerung (Visuelle Effekte) wirken jetzt sofort, ohne Abmelden: SIGAME teilt sie Windows per SystemParametersInfo mit, wie die Einstellungen-App. Auch UNDO wirkt sofort.",
+    "fr": "L acceleration de la souris et le delai du clavier (Effets visuels) fonctionnent maintenant tout de suite, sans fermer la session : SIGAME les transmet a Windows avec SystemParametersInfo, comme l app Parametres. UNDO agit aussi tout de suite."
   }
 }
