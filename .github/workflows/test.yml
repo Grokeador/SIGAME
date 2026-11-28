@@ -36,6 +36,9 @@ jobs:
       - name: Unit tests
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-pro.ps1
+      - name: Tweak table (ids, fields, registry, 10 languages)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-tweaks.ps1
       - name: PSScriptAnalyzer (errors only)
         shell: powershell
         continue-on-error: true
