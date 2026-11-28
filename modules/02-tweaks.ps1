@@ -220,12 +220,14 @@ public static class SIAccessKeys {
     }
 }
 
-function Sync-SIMouseKeyboard {
+function Sync-SIUserParams {
     <#
     .SYNOPSIS
-        Tells Windows the mouse acceleration (SPI_SETMOUSE) and the keyboard
-        delay (SPI_SETKEYBOARDDELAY) that are now in the registry, so they
-        work at once instead of after the next sign-in. Only SPIF_SENDCHANGE
+        Tells Windows the mouse acceleration (SPI_SETMOUSE), the keyboard
+        delay (SPI_SETKEYBOARDDELAY), the window contents while dragging
+        (SPI_SETDRAGFULLWINDOWS), the menu delay (SPI_SETMENUSHOWDELAY) and
+        the minimize/maximize animation (SPI_SETANIMATION) that are now in
+        the registry, so they work at once instead of after the next sign-in. Only SPIF_SENDCHANGE
         is used: the registry already holds the values with the Windows type.
     #>
     if (-not ('SIInputParams' -as [type])) {
@@ -238,6 +240,10 @@ public static class SIInputParams {
     // SPI_SETMOUSE 0x0004: threshold 1, threshold 2, acceleration. SPI_SETKEYBOARDDELAY 0x0017: 0..3. 2 = SPIF_SENDCHANGE
     public static bool SetMouse(int t1, int t2, int speed) { return SystemParametersInfo(0x0004, 0, new int[] { t1, t2, speed }, 2); }
     public static bool SetKeyboardDelay(uint delay) { return SystemParametersInfo(0x0017, delay, IntPtr.Zero, 2); }
+    // SPI_SETDRAGFULLWINDOWS 0x0025, SPI_SETMENUSHOWDELAY 0x006B, SPI_SETANIMATION 0x0049 (ANIMATIONINFO: cbSize, iMinAnimate)
+    public static bool SetDragFull(bool on) { return SystemParametersInfo(0x0025, on ? 1u : 0u, IntPtr.Zero, 2); }
+    public static bool SetMenuDelay(uint ms) { return SystemParametersInfo(0x006B, ms, IntPtr.Zero, 2); }
+    public static bool SetMinAnimate(bool on) { return SystemParametersInfo(0x0049, 8, new int[] { 8, on ? 1 : 0 }, 2); }
 }
 '@
     }
@@ -251,6 +257,13 @@ public static class SIInputParams {
     if ("$d" -match '^[0-3]$') {
         if (-not [SIInputParams]::SetKeyboardDelay([uint32]"$d")) { throw 'SystemParametersInfo refused the keyboard delay' }
     }
+    $desk = 'HKCU:\Control Panel\Desktop'
+    $drag = (Get-SIRegistryValue -Path $desk -Name 'DragFullWindows').Value
+    if ("$drag" -match '^[01]$') { [void][SIInputParams]::SetDragFull("$drag" -eq '1') }
+    $menu = (Get-SIRegistryValue -Path $desk -Name 'MenuShowDelay').Value
+    if ("$menu" -match '^\d{1,5}$') { [void][SIInputParams]::SetMenuDelay([uint32]"$menu") }
+    $anim = (Get-SIRegistryValue -Path ($desk + '\WindowMetrics') -Name 'MinAnimate').Value
+    if ("$anim" -match '^[01]$') { [void][SIInputParams]::SetMinAnimate("$anim" -eq '1') }
 }
 
 function Get-SIPowerIndex {
@@ -381,8 +394,8 @@ function Get-SITweakTable {
             @{ Path = 'HKCU:\Control Panel\Mouse'; Name = 'MouseThreshold1'; Type = 'String'; Value = '0' }
             @{ Path = 'HKCU:\Control Panel\Mouse'; Name = 'MouseThreshold2'; Type = 'String'; Value = '0' }
         )
-        ApplyScript = { Sync-SIMouseKeyboard }
-        UndoScript  = { param($Extra) Sync-SIMouseKeyboard }
+        ApplyScript = { Sync-SIUserParams }
+        UndoScript  = { param($Extra) Sync-SIUserParams }
     }
 
     # ---------------------------------------------------------- Background apps
@@ -428,8 +441,8 @@ function Get-SITweakTable {
             @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'; Name = 'SearchboxTaskbarMode'; Type = 'DWord'; Value = 0 }
             @{ Path = 'HKCU:\Control Panel\Desktop'; Name = 'UserPreferencesMask'; Type = 'Binary'; Value = [byte[]](144, 18, 3, 128, 16, 0, 0, 0) }
         )
-        ApplyScript = { Sync-SIMouseKeyboard }
-        UndoScript  = { param($Extra) Sync-SIMouseKeyboard }
+        ApplyScript = { Sync-SIUserParams }
+        UndoScript  = { param($Extra) Sync-SIUserParams }
     }
 
     # ------------------------------------------------------ Delivery optimization

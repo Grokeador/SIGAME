@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.16",
-  "Notes": "Mouse acceleration and the keyboard delay (Visual effects) now work at once, no sign-out needed: SIGAME tells Windows with SystemParametersInfo, like the Settings app does. UNDO works at once too.",
+  "Version": "2026.11.28.17",
+  "Notes": "Visual effects: window contents while dragging, the menu delay and the minimize/maximize animation now work at once too, no sign-out needed (SystemParametersInfo). UNDO works at once too.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "1606472266dc54e7d8bf90650c0743ce2af7c0edd78768e3db3dd105badfa8d1"
+      "Sha256": "d03a5f00426db448efbe3b938b4b42cb513c55f62edc03fdbc3973536b8df891"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "2124e619ecacb71a926e585cb44b84b99f48b3c5b14c088ef24ccda6f0763316"
+      "Sha256": "8d16afcd4564ae4963c7cdfdc1ddc2957575dccc903ed891cad8805492a3f309"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Accelerazione del mouse e ritardo della tastiera (Effetti visivi) ora funzionano subito, senza uscire da Windows: SIGAME li comunica a Windows con SystemParametersInfo, come fa l app Impostazioni. Anche UNDO vale subito.",
-    "pt-BR": "Aceleracao do mouse e atraso do teclado (Efeitos visuais) agora funcionam na hora, sem sair do Windows: o SIGAME os informa ao Windows com SystemParametersInfo, como faz o app Configuracoes. O UNDO tambem vale na hora.",
-    "es": "La aceleracion del raton y el retraso del teclado (Efectos visuales) ahora funcionan al instante, sin cerrar sesion: SIGAME se los comunica a Windows con SystemParametersInfo, como hace la app Configuracion. UNDO tambien vale al instante.",
-    "de": "Mausbeschleunigung und Tastaturverzoegerung (Visuelle Effekte) wirken jetzt sofort, ohne Abmelden: SIGAME teilt sie Windows per SystemParametersInfo mit, wie die Einstellungen-App. Auch UNDO wirkt sofort.",
-    "fr": "L acceleration de la souris et le delai du clavier (Effets visuels) fonctionnent maintenant tout de suite, sans fermer la session : SIGAME les transmet a Windows avec SystemParametersInfo, comme l app Parametres. UNDO agit aussi tout de suite."
+    "it": "Effetti visivi: anche contenuto della finestra durante il trascinamento, ritardo dei menu e animazione riduci/ingrandisci ora valgono subito, senza uscire da Windows (SystemParametersInfo). Anche UNDO vale subito.",
+    "pt-BR": "Efeitos visuais: conteudo da janela ao arrastar, atraso dos menus e animacao de minimizar/maximizar agora valem na hora, sem sair do Windows (SystemParametersInfo). O UNDO tambem vale na hora.",
+    "es": "Efectos visuales: el contenido de la ventana al arrastrar, el retraso de los menus y la animacion de minimizar/maximizar ahora valen al instante, sin cerrar sesion (SystemParametersInfo). UNDO tambien vale al instante.",
+    "de": "Visuelle Effekte: Fensterinhalt beim Ziehen, Menueverzoegerung und Minimieren/Maximieren-Animation wirken jetzt sofort, ohne Abmelden (SystemParametersInfo). Auch UNDO wirkt sofort.",
+    "fr": "Effets visuels : le contenu de la fenetre pendant le deplacement, le delai des menus et l animation reduire/agrandir s appliquent maintenant tout de suite, sans fermer la session (SystemParametersInfo). UNDO agit aussi tout de suite."
   }
 }
