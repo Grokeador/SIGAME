@@ -31,6 +31,8 @@ $script:SITweakText = @{
         LongPaths = @('Percorsi file lunghi (oltre 260 caratteri)', 'Permette a Windows e alle app che lo supportano di usare percorsi oltre 260 caratteri, cosi le cartelle profonde di mod e giochi non falliscono piu per percorso troppo lungo. UNDO rimette il tuo valore.')
         VerboseStatus = @('Messaggi dettagliati di avvio e spegnimento', 'Windows mostra cosa sta facendo ad avvio, spegnimento, accesso e disconnessione, cosi vedi quale passo e lento o bloccato. UNDO rimette il tuo valore.')
         CrashNoAutoReboot = @('Resta sulla schermata blu dopo un crash', 'Dopo un crash di sistema il PC resta sulla schermata blu invece di riavviarsi subito, cosi leggi il codice di arresto che indica il driver dietro il crash del gioco. UNDO rimette il tuo valore.')
+        AccessHotkeysOff = @('Scorciatoia Tasti permanenti spenta nei giochi', 'Spegne le scorciatoie che aprono Tasti permanenti (SHIFT cinque volte), Filtro tasti (SHIFT destro per otto secondi) e Tasti di attivazione (BLOC NUM tenuto), cosi un gioco non viene mai portato al desktop. Le funzioni restano come sono. UNDO rimette le scorciatoie.')
+        NtfsLastAccessOff = @('Ultimo accesso NTFS spento', 'Windows smette di aggiornare la data di ultimo accesso di ogni cartella quando le cartelle vengono elencate su un disco NTFS, cosi elencare grandi cartelle di giochi e mod scrive meno sul disco. UNDO rimette il tuo valore. Serve un riavvio.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -59,6 +61,8 @@ $script:SITweakText = @{
         LongPaths = @('Caminhos de arquivo longos (mais de 260 caracteres)', 'Deixa o Windows e os apps que suportam usar caminhos com mais de 260 caracteres, assim pastas fundas de mods e jogos param de falhar por caminho longo demais. UNDO devolve seu valor.')
         VerboseStatus = @('Mensagens detalhadas de inicio e desligamento', 'O Windows mostra o que esta fazendo ao iniciar, desligar, entrar e sair, assim voce ve qual etapa esta lenta ou travada. UNDO devolve seu valor.')
         CrashNoAutoReboot = @('Ficar na tela azul depois de um crash', 'Depois de um crash do sistema o PC fica na tela azul em vez de reiniciar na hora, assim voce le o codigo de parada que indica o driver por tras do crash do jogo. UNDO devolve seu valor.')
+        AccessHotkeysOff = @('Atalho das Teclas de Aderencia desligado nos jogos', 'Desliga os atalhos que abrem Teclas de Aderencia (SHIFT cinco vezes), Teclas de Filtragem (SHIFT direito por oito segundos) e Teclas de Alternancia (NUM LOCK pressionado), assim um jogo nunca e jogado para a area de trabalho. Os recursos ficam como estao. UNDO devolve os atalhos.')
+        NtfsLastAccessOff = @('Ultimo acesso NTFS desligado', 'O Windows para de atualizar a data de ultimo acesso de cada pasta quando as pastas sao listadas em um disco NTFS, assim listar pastas grandes de jogos e mods grava menos no disco. UNDO devolve seu valor. Precisa reiniciar.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -87,6 +91,8 @@ $script:SITweakText = @{
         LongPaths = @('Rutas de archivo largas (mas de 260 caracteres)', 'Deja que Windows y las apps que lo soportan usen rutas de mas de 260 caracteres, asi las carpetas profundas de mods y juegos dejan de fallar por ruta demasiado larga. UNDO devuelve tu valor.')
         VerboseStatus = @('Mensajes detallados de inicio y apagado', 'Windows muestra lo que hace al iniciar, apagar, entrar y salir, asi ves que paso es lento o se queda colgado. UNDO devuelve tu valor.')
         CrashNoAutoReboot = @('Quedarse en la pantalla azul tras un crash', 'Tras un crash del sistema el PC se queda en la pantalla azul en vez de reiniciarse al instante, asi lees el codigo de detencion que nombra el driver detras del crash del juego. UNDO devuelve tu valor.')
+        AccessHotkeysOff = @('Atajo de Teclas especiales desactivado en juegos', 'Desactiva los atajos que abren Teclas especiales (SHIFT cinco veces), Teclas filtro (SHIFT derecho durante ocho segundos) y Teclas de alternancia (BLOQ NUM mantenido), asi un juego nunca te saca al escritorio. Las funciones quedan como estan. UNDO devuelve los atajos.')
+        NtfsLastAccessOff = @('Ultimo acceso NTFS desactivado', 'Windows deja de actualizar la fecha de ultimo acceso de cada carpeta cuando se listan carpetas en un disco NTFS, asi listar carpetas grandes de juegos y mods escribe menos en el disco. UNDO devuelve tu valor. Hace falta reiniciar.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -115,6 +121,8 @@ $script:SITweakText = @{
         LongPaths = @('Lange Dateipfade (ueber 260 Zeichen)', 'Erlaubt Windows und Apps, die es unterstuetzen, Pfade ueber 260 Zeichen, damit tiefe Mod- und Spielordner nicht mehr an zu langen Pfaden scheitern. UNDO stellt deinen Wert wieder her.')
         VerboseStatus = @('Ausfuehrliche Start- und Herunterfahrmeldungen', 'Windows zeigt beim Start, Herunterfahren, An- und Abmelden, was es gerade tut, damit du siehst, welcher Schritt langsam ist oder haengt. UNDO stellt deinen Wert wieder her.')
         CrashNoAutoReboot = @('Nach einem Absturz auf dem Bluescreen bleiben', 'Nach einem Systemabsturz bleibt der PC auf dem Bluescreen statt sofort neu zu starten, damit du den Stoppcode liest, der den Treiber hinter dem Spielabsturz nennt. UNDO stellt deinen Wert wieder her.')
+        AccessHotkeysOff = @('Einrastfunktion-Tastenkuerzel in Spielen aus', 'Schaltet die Kuerzel aus, die Einrastfunktion (fuenfmal UMSCHALT), Anschlagverzoegerung (rechte UMSCHALT acht Sekunden) und Statusanzeige (NUM gehalten) oeffnen, damit ein Spiel nie zum Desktop springt. Die Funktionen selbst bleiben, wie sie sind. UNDO stellt die Kuerzel wieder her.')
+        NtfsLastAccessOff = @('NTFS-Letzter-Zugriff aus', 'Windows aktualisiert den Zeitstempel des letzten Zugriffs nicht mehr bei jedem Ordner, wenn Ordner auf einem NTFS-Laufwerk aufgelistet werden, damit das Auflisten grosser Spiel- und Mod-Ordner weniger auf die Platte schreibt. UNDO stellt deinen Wert wieder her. Ein Neustart ist noetig.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -143,6 +151,8 @@ $script:SITweakText = @{
         LongPaths = @('Chemins de fichier longs (plus de 260 caracteres)', 'Permet a Windows et aux applis compatibles d''utiliser des chemins de plus de 260 caracteres, pour que les dossiers profonds de mods et de jeux n''echouent plus a cause d''un chemin trop long. UNDO remet ta valeur.')
         VerboseStatus = @('Messages detailles au demarrage et a l''arret', 'Windows affiche ce qu''il fait au demarrage, a l''arret, a l''ouverture et a la fermeture de session, pour voir quelle etape est lente ou bloquee. UNDO remet ta valeur.')
         CrashNoAutoReboot = @('Rester sur l''ecran bleu apres un plantage', 'Apres un plantage du systeme le PC reste sur l''ecran bleu au lieu de redemarrer tout de suite, pour lire le code d''arret qui nomme le pilote derriere le plantage du jeu. UNDO remet ta valeur.')
+        AccessHotkeysOff = @('Raccourci Touches remanentes coupe en jeu', 'Coupe les raccourcis qui ouvrent Touches remanentes (MAJ cinq fois), Touches filtres (MAJ droite huit secondes) et Touches bascules (VERR NUM maintenue), pour qu''un jeu ne soit jamais renvoye au bureau. Les fonctions restent comme elles sont. UNDO remet les raccourcis.')
+        NtfsLastAccessOff = @('Dernier acces NTFS coupe', 'Windows arrete de mettre a jour la date de dernier acces de chaque dossier quand des dossiers sont listes sur un disque NTFS, pour que lister de gros dossiers de jeux et de mods ecrive moins sur le disque. UNDO remet ta valeur. Un redemarrage est necessaire.')
     }
 }
 
@@ -174,6 +184,8 @@ $script:SITweakStateText = @{
         LongPaths = @('Percorsi lunghi permessi', 'Percorsi fermi a 260 caratteri')
         VerboseStatus = @('Messaggi dettagliati attivi', 'Messaggi dettagliati spenti')
         CrashNoAutoReboot = @('Il PC resta sulla schermata blu', 'Il PC si riavvia subito dopo un crash')
+        AccessHotkeysOff = @('Scorciatoie Tasti permanenti, Filtro e Attivazione spente', 'Una scorciatoia di Tasti permanenti, Filtro o Attivazione e attiva')
+        NtfsLastAccessOff = @('Aggiornamenti di ultimo accesso spenti', 'Aggiornamenti di ultimo accesso attivi')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -201,6 +213,8 @@ $script:SITweakStateText = @{
         LongPaths = @('Caminhos longos permitidos', 'Caminhos limitados a 260 caracteres')
         VerboseStatus = @('Mensagens detalhadas ligadas', 'Mensagens detalhadas desligadas')
         CrashNoAutoReboot = @('O PC fica na tela azul', 'O PC reinicia na hora depois de um crash')
+        AccessHotkeysOff = @('Atalhos de Aderencia, Filtragem e Alternancia desligados', 'Um atalho de Aderencia, Filtragem ou Alternancia esta ligado')
+        NtfsLastAccessOff = @('Atualizacoes de ultimo acesso desligadas', 'Atualizacoes de ultimo acesso ligadas')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -228,6 +242,8 @@ $script:SITweakStateText = @{
         LongPaths = @('Rutas largas permitidas', 'Rutas limitadas a 260 caracteres')
         VerboseStatus = @('Mensajes detallados activados', 'Mensajes detallados desactivados')
         CrashNoAutoReboot = @('El PC se queda en la pantalla azul', 'El PC se reinicia al instante tras un crash')
+        AccessHotkeysOff = @('Atajos de Teclas especiales, filtro y alternancia desactivados', 'Un atajo de Teclas especiales, filtro o alternancia esta activo')
+        NtfsLastAccessOff = @('Actualizaciones de ultimo acceso desactivadas', 'Actualizaciones de ultimo acceso activadas')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -255,6 +271,8 @@ $script:SITweakStateText = @{
         LongPaths = @('Lange Pfade erlaubt', 'Pfade enden bei 260 Zeichen')
         VerboseStatus = @('Ausfuehrliche Meldungen sind AN', 'Ausfuehrliche Meldungen sind AUS')
         CrashNoAutoReboot = @('Der PC bleibt auf dem Bluescreen', 'Der PC startet nach einem Absturz sofort neu')
+        AccessHotkeysOff = @('Kuerzel fuer Einrastfunktion, Anschlagverzoegerung und Statusanzeige sind aus', 'Ein Kuerzel fuer Einrastfunktion, Anschlagverzoegerung oder Statusanzeige ist an')
+        NtfsLastAccessOff = @('Letzter-Zugriff-Updates sind aus', 'Letzter-Zugriff-Updates sind an')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -282,6 +300,8 @@ $script:SITweakStateText = @{
         LongPaths = @('Chemins longs autorises', 'Chemins limites a 260 caracteres')
         VerboseStatus = @('Messages detailles actives', 'Messages detailles desactives')
         CrashNoAutoReboot = @('Le PC reste sur l''ecran bleu', 'Le PC redemarre tout de suite apres un plantage')
+        AccessHotkeysOff = @('Raccourcis Touches remanentes, filtres et bascules coupes', 'Un raccourci Touches remanentes, filtres ou bascules est actif')
+        NtfsLastAccessOff = @('Mises a jour du dernier acces coupees', 'Mises a jour du dernier acces actives')
     }
 }
 

@@ -156,6 +156,70 @@ function Get-SIDeviceGuardState {
     }
 }
 
+function Get-SIAccessHotkeyFlags {
+    <#
+    .SYNOPSIS
+        The flags of StickyKeys, FilterKeys and ToggleKeys as Windows saves
+        them for this user (-1 when a value is missing). Bit 4 is the
+        shortcut (HOTKEYACTIVE). Only the registry is read: fast at start.
+    #>
+    $out = [ordered]@{}
+    foreach ($pair in @(@('Sticky', 'StickyKeys'), @('Filter', 'Keyboard Response'), @('Toggle', 'ToggleKeys'))) {
+        $value = Get-SIRegistryValue -Path ('HKCU:\Control Panel\Accessibility\' + $pair[1]) -Name 'Flags'
+        $flags = -1
+        $number = 0
+        if ($value.Exists -and [int]::TryParse([string]$value.Value, [ref]$number)) { $flags = $number }
+        $out[$pair[0]] = $flags
+    }
+    return $out
+}
+
+function Set-SIAccessHotkey {
+    <#
+    .SYNOPSIS
+        Switches the shortcut of StickyKeys (SHIFT five times), FilterKeys
+        (RIGHT SHIFT eight seconds) or ToggleKeys (NUM LOCK held) on or off
+        with SystemParametersInfo, the way the Settings app does. Only the
+        HOTKEYACTIVE bit changes, the feature itself is left as it is.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][ValidateSet('Sticky', 'Filter', 'Toggle')][string]$Which,
+        [Parameter(Mandatory = $true)][bool]$On
+    )
+    if (-not ('SIAccessKeys' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class SIAccessKeys {
+    [StructLayout(LayoutKind.Sequential)] public struct SK { public uint cbSize; public uint dwFlags; }
+    [StructLayout(LayoutKind.Sequential)] public struct FK { public uint cbSize; public uint dwFlags; public uint iWaitMSec; public uint iDelayMSec; public uint iRepeatMSec; public uint iBounceMSec; }
+    [DllImport("user32.dll", SetLastError = true)] static extern bool SystemParametersInfo(uint action, uint param, ref SK value, uint winIni);
+    [DllImport("user32.dll", SetLastError = true)] static extern bool SystemParametersInfo(uint action, uint param, ref FK value, uint winIni);
+    // SPI_GET/SETSTICKYKEYS 0x3A/0x3B, SPI_GET/SETFILTERKEYS 0x32/0x33, SPI_GET/SETTOGGLEKEYS 0x34/0x35
+    // 3 = SPIF_UPDATEINIFILE | SPIF_SENDCHANGE: saved for the user and used at once
+    public static bool SetHotkey(int which, bool on) {
+        const uint hot = 4;
+        if (which == 1) {
+            FK f = new FK(); f.cbSize = (uint)Marshal.SizeOf(typeof(FK));
+            if (!SystemParametersInfo(0x32, f.cbSize, ref f, 0)) return false;
+            f.dwFlags = on ? (f.dwFlags | hot) : (f.dwFlags & ~hot);
+            return SystemParametersInfo(0x33, f.cbSize, ref f, 3);
+        }
+        SK s = new SK(); s.cbSize = (uint)Marshal.SizeOf(typeof(SK));
+        uint get = which == 0 ? 0x3Au : 0x34u;
+        if (!SystemParametersInfo(get, s.cbSize, ref s, 0)) return false;
+        s.dwFlags = on ? (s.dwFlags | hot) : (s.dwFlags & ~hot);
+        return SystemParametersInfo(get + 1, s.cbSize, ref s, 3);
+    }
+}
+'@
+    }
+    $index = @{ Sticky = 0; Filter = 1; Toggle = 2 }[$Which]
+    if (-not [SIAccessKeys]::SetHotkey($index, $On)) {
+        throw "SystemParametersInfo refused the $Which keys shortcut"
+    }
+}
+
 function Get-SITweakTable {
     if ($script:SITweakTableCache) { return $script:SITweakTableCache }
 
@@ -1154,13 +1218,89 @@ function Get-SITweakTable {
         Description = 'After a system crash the PC stays on the blue screen instead of restarting at once, so you can read the stop code that names the driver behind a game crash. UNDO puts your old value back.'
         Source      = 'Microsoft: learn.microsoft.com memory dump file options, CrashControl AutoReboot'
         Group       = 'Pro'
-        Gaming      = $true
+        Gaming      = $false
         Optimize    = $false
         OnText      = 'The PC stays on the blue screen'
         OffText     = 'The PC restarts at once after a crash'
         Registry    = @(
             @{ Path = 'HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl'; Name = 'AutoReboot'; Type = 'DWord'; Value = 0 }
         )
+    }
+
+    $tweaks += @{
+        Id          = 'AccessHotkeysOff'
+        Name        = 'Sticky Keys shortcut off in games'
+        Description = 'Switches off the shortcuts that pop up Sticky Keys (SHIFT five times), Filter Keys (RIGHT SHIFT for eight seconds) and Toggle Keys (NUM LOCK held), so a game is never pulled to the desktop. The features themselves stay as they are. UNDO puts the shortcuts back.'
+        Source      = 'Microsoft: learn.microsoft.com STICKYKEYS, FILTERKEYS and TOGGLEKEYS structures (HOTKEYACTIVE), SystemParametersInfo'
+        Group       = 'Pro'
+        Gaming      = $true
+        Optimize    = $false
+        OnText      = 'The Sticky, Filter and Toggle Keys shortcuts are off'
+        OffText     = 'A Sticky, Filter or Toggle Keys shortcut is on'
+        StateScript = {
+            param($option)
+            $flags = Get-SIAccessHotkeyFlags
+            $on = @($flags.Keys | Where-Object { $flags[$_] -lt 0 -or ($flags[$_] -band 4) })
+            if ($on.Count -eq 0) { return @{ Status = 'Applied'; Text = 'The Sticky, Filter and Toggle Keys shortcuts are off' } }
+            return @{ Status = 'NotApplied'; Text = ('Shortcut on: ' + (($on | ForEach-Object { "$_ Keys" }) -join ', ')) }
+        }
+        SnapshotScript = {
+            $flags = Get-SIAccessHotkeyFlags
+            $prev = @{}
+            foreach ($k in $flags.Keys) { $prev["${k}HotkeyWasOn"] = [bool]($flags[$k] -lt 0 -or ($flags[$k] -band 4)) }
+            return $prev
+        }
+        ApplyScript = {
+            foreach ($k in @('Sticky', 'Filter', 'Toggle')) { Set-SIAccessHotkey -Which $k -On $false }
+            Write-SILog -Component 'Tweak' -Message 'Sticky, Filter and Toggle Keys shortcuts switched off.'
+        }
+        UndoScript = {
+            param($Extra)
+            foreach ($k in @('Sticky', 'Filter', 'Toggle')) {
+                $key = "${k}HotkeyWasOn"
+                if ($Extra -and $Extra.Contains($key) -and $Extra[$key]) { Set-SIAccessHotkey -Which $k -On $true }
+            }
+            Write-SILog -Component 'Tweak' -Message 'Sticky, Filter and Toggle Keys shortcuts put back.'
+        }
+    }
+
+    $tweaks += @{
+        Id          = 'NtfsLastAccessOff'
+        Name        = 'NTFS last access time off'
+        Description = 'Windows stops updating the Last Access Time stamp on each folder when folders are listed on an NTFS drive, so listing big game and mod folders writes less to the disk. UNDO puts your old value back. A restart is needed.'
+        Source      = 'Microsoft: learn.microsoft.com fsutil behavior disablelastaccess'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Last access updates are off'
+        OffText     = 'Last access updates are on'
+        StateScript = {
+            param($option)
+            $v = Get-SIRegistryValue -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'NtfsDisableLastAccessUpdate'
+            if ($v.Exists -and ([int64]$v.Value -band 1)) { return @{ Status = 'Applied'; Text = 'Last access updates are off' } }
+            return @{ Status = 'NotApplied'; Text = 'Last access updates are on' }
+        }
+        SnapshotScript = {
+            $v = Get-SIRegistryValue -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'NtfsDisableLastAccessUpdate'
+            $old = 0
+            if ($v.Exists) { $old = [int]$v.Value }
+            return @{ LastAccessExisted = [bool]$v.Exists; LastAccessValue = $old }
+        }
+        ApplyScript = {
+            $output = & fsutil.exe behavior set disablelastaccess 1 2>&1
+            if ($LASTEXITCODE -ne 0) { throw "fsutil failed: $output" }
+            Write-SILog -Component 'Tweak' -Message 'NTFS last access updates switched off (restart needed).'
+        }
+        UndoScript = {
+            param($Extra)
+            $path = 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'
+            if ($Extra -and $Extra.Contains('LastAccessExisted') -and $Extra.LastAccessExisted) {
+                Set-ItemProperty -Path $path -Name 'NtfsDisableLastAccessUpdate' -Type DWord -Value ([int]$Extra.LastAccessValue) -ErrorAction Stop
+            } elseif ($Extra -and $Extra.Contains('LastAccessExisted')) {
+                Remove-ItemProperty -Path $path -Name 'NtfsDisableLastAccessUpdate' -ErrorAction SilentlyContinue
+            }
+            Write-SILog -Component 'Tweak' -Message 'NTFS last access value put back (restart needed).'
+        }
     }
 
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }

@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.4",
-  "Notes": "New PRO group with 3 Microsoft-documented tweaks, each with UNDO: Long file paths (LongPathsEnabled, paths over 260 characters for deep mod folders), Detailed startup and shutdown messages (VerboseStatus) and Stay on the blue screen after a crash (CrashControl AutoReboot = 0, so you can read the stop code). None of them is in the 1-click optimize.",
+  "Version": "2026.11.28.5",
+  "Notes": "2 more PRO tweaks with UNDO: Sticky Keys shortcut off in games (switches off the SHIFT x5, RIGHT SHIFT 8 s and NUM LOCK shortcuts with SystemParametersInfo, like the Settings app; the features themselves stay) and NTFS last access time off (fsutil behavior disablelastaccess 1, restart needed). Stay on the blue screen is no longer part of the gaming button.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "e68fee5b98330dc32a4e4f90ca19ffda399f31756c8a994dd96cb9973001a372"
+      "Sha256": "ee4538b20cf230d7ca146cda0636904ff44879f3184f224df7d784d27b41ed73"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "8dde94b53db45ea2df740fd23adb4f8844707a584c0e26023a939a82d3791abe"
+      "Sha256": "971105ef21aef0707b28fd9ff40e8a9dc77f20ded1227b450a33608da2033eea"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "5274667b37c05e4336e1c19a535e902cd3a3560bc609c4a59eec636310f05cd7"
+      "Sha256": "870da12668ce1e615a4bce8b0befb4bda6a306a0bb921b5f0bb0574acc27cd7a"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "81a3da56163685f40a83c78707d287abbcc1332629e2e203c5c909604ed616de"
+      "Sha256": "86d60bcc3582ddb97dd05fad1ea0d124a02323021b5b54c974b2c0da3c15efdb"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo gruppo PRO con 3 tweak documentati da Microsoft, ognuno con UNDO: Percorsi file lunghi (LongPathsEnabled, percorsi oltre 260 caratteri per le cartelle profonde delle mod), Messaggi dettagliati di avvio e spegnimento (VerboseStatus) e Resta sulla schermata blu dopo un crash (CrashControl AutoReboot = 0, per leggere il codice di arresto). Nessuno e nell'ottimizzazione a 1 clic.",
-    "pt-BR": "Novo grupo PRO com 3 tweaks documentados pela Microsoft, cada um com UNDO: Caminhos de arquivo longos (LongPathsEnabled, caminhos com mais de 260 caracteres para pastas fundas de mods), Mensagens detalhadas de inicio e desligamento (VerboseStatus) e Ficar na tela azul depois de um crash (CrashControl AutoReboot = 0, para ler o codigo de parada). Nenhum esta na otimizacao de 1 clique.",
-    "es": "Nuevo grupo PRO con 3 tweaks documentados por Microsoft, cada uno con UNDO: Rutas de archivo largas (LongPathsEnabled, rutas de mas de 260 caracteres para carpetas profundas de mods), Mensajes detallados de inicio y apagado (VerboseStatus) y Quedarse en la pantalla azul tras un crash (CrashControl AutoReboot = 0, para leer el codigo de detencion). Ninguno esta en la optimizacion de 1 clic.",
-    "de": "Neue PRO-Gruppe mit 3 von Microsoft dokumentierten Tweaks, jeder mit UNDO: Lange Dateipfade (LongPathsEnabled, Pfade ueber 260 Zeichen fuer tiefe Mod-Ordner), Ausfuehrliche Start- und Herunterfahrmeldungen (VerboseStatus) und Nach einem Absturz auf dem Bluescreen bleiben (CrashControl AutoReboot = 0, damit du den Stoppcode liest). Keiner ist in der 1-Klick-Optimierung.",
-    "fr": "Nouveau groupe PRO avec 3 reglages documentes par Microsoft, chacun avec UNDO : Chemins de fichier longs (LongPathsEnabled, chemins de plus de 260 caracteres pour les dossiers de mods profonds), Messages detailles au demarrage et a l'arret (VerboseStatus) et Rester sur l'ecran bleu apres un plantage (CrashControl AutoReboot = 0, pour lire le code d'arret). Aucun n'est dans l'optimisation en 1 clic."
+    "it": "Altri 2 tweak PRO con UNDO: Scorciatoia Tasti permanenti spenta nei giochi (spegne le scorciatoie SHIFT x5, SHIFT destro 8 s e BLOC NUM con SystemParametersInfo, come l'app Impostazioni; le funzioni restano) e Ultimo accesso NTFS spento (fsutil behavior disablelastaccess 1, serve un riavvio). Resta sulla schermata blu non fa piu parte del pulsante gaming.",
+    "pt-BR": "Mais 2 tweaks PRO com UNDO: Atalho das Teclas de Aderencia desligado nos jogos (desliga os atalhos SHIFT x5, SHIFT direito 8 s e NUM LOCK com SystemParametersInfo, como o app Configuracoes; os recursos ficam) e Ultimo acesso NTFS desligado (fsutil behavior disablelastaccess 1, precisa reiniciar). Ficar na tela azul nao faz mais parte do botao gaming.",
+    "es": "2 tweaks PRO mas con UNDO: Atajo de Teclas especiales desactivado en juegos (desactiva los atajos SHIFT x5, SHIFT derecho 8 s y BLOQ NUM con SystemParametersInfo, como la app Configuracion; las funciones quedan) y Ultimo acceso NTFS desactivado (fsutil behavior disablelastaccess 1, hace falta reiniciar). Quedarse en la pantalla azul ya no forma parte del boton gaming.",
+    "de": "2 weitere PRO-Tweaks mit UNDO: Einrastfunktion-Tastenkuerzel in Spielen aus (schaltet die Kuerzel UMSCHALT x5, rechte UMSCHALT 8 s und NUM mit SystemParametersInfo aus, wie die Einstellungen-App; die Funktionen bleiben) und NTFS-Letzter-Zugriff aus (fsutil behavior disablelastaccess 1, Neustart noetig). Auf dem Bluescreen bleiben gehoert nicht mehr zur Gaming-Taste.",
+    "fr": "2 reglages PRO de plus avec UNDO : Raccourci Touches remanentes coupe en jeu (coupe les raccourcis MAJ x5, MAJ droite 8 s et VERR NUM avec SystemParametersInfo, comme l'appli Parametres ; les fonctions restent) et Dernier acces NTFS coupe (fsutil behavior disablelastaccess 1, redemarrage necessaire). Rester sur l'ecran bleu ne fait plus partie du bouton gaming."
   }
 }
