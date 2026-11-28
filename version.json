@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.11",
-  "Notes": "Two new Pro tweaks with a Microsoft source, on mains only (battery value stays), for every processor class: CPU energy performance preference set to performance (PerfEnergyPreference 0) and CPU performance increase policy set to Rocket (PerfIncreasePolicy). UNDO puts the old values back.",
+  "Version": "2026.11.28.12",
+  "Notes": "New Pro tweak with a Microsoft source, on mains only (battery value stays), for every processor class: full CPU speed on click and touch (PerfLatencyHint 100%). UNDO puts the old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "4acccd6435ff63c00fed8840f164e5a409e49598128e82f18c37671fc742f338"
+      "Sha256": "33ceb0108221ac5bef93adaa9729ab62706f4f5de580dadf65b4484665c9082e"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "8e4a0b76d9d761cbbc636a3bf6e051e4e41f83dd71fc11d85a51945b30274cf6"
+      "Sha256": "ed2acee1dd000d275a50edbd3842dbf15bb575ce3dfc211faf2783d1e1dace31"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "ad0a919a40e0ae51f186494d07ecec98a68192cb568a9d5c40a737465763e545"
+      "Sha256": "1537f545dc2086431a86197327d3faab785f3881a308bab99baf21bd2d44ffaa"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "07d991ea0014f1f577cc8d9c9287d1a0b9b93a6be166afe57f83040c840d5bd3"
+      "Sha256": "6d51b3d5f0c55b592551f22565876e411bb09e6c4b2943dc439933a7a199dfb1"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con fonte Microsoft, solo a corrente (la batteria resta com e), per ogni classe di processore: preferenza energetica della CPU su prestazioni (PerfEnergyPreference 0) e aumento di velocita subito al massimo (PerfIncreasePolicy Rocket). UNDO rimette i valori precedenti.",
-    "pt-BR": "Dois novos tweaks Pro com fonte Microsoft, so na tomada (a bateria fica como esta), para cada classe de processador: preferencia de energia da CPU em desempenho (PerfEnergyPreference 0) e aumento de velocidade direto ao maximo (PerfIncreasePolicy Rocket). UNDO devolve os valores anteriores.",
-    "es": "Dos nuevos tweaks Pro con fuente Microsoft, solo con corriente (la bateria queda como esta), para cada clase de procesador: preferencia de energia de la CPU en rendimiento (PerfEnergyPreference 0) y aumento de velocidad directo al maximo (PerfIncreasePolicy Rocket). UNDO devuelve los valores anteriores.",
-    "de": "Zwei neue Pro-Tweaks mit Microsoft-Quelle, nur im Netzbetrieb (Akku bleibt, wie er ist), fuer jede Prozessorklasse: CPU-Energievorgabe auf Leistung (PerfEnergyPreference 0) und Taktanstieg direkt auf Maximum (PerfIncreasePolicy Rocket). UNDO stellt die alten Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec source Microsoft, sur secteur seulement (la batterie reste telle quelle), pour chaque classe de processeur : preference energetique du CPU sur performances (PerfEnergyPreference 0) et montee en frequence directement au maximum (PerfIncreasePolicy Rocket). UNDO remet les anciennes valeurs."
+    "it": "Nuovo tweak Pro con fonte Microsoft, solo a corrente (la batteria resta com e), per ogni classe di processore: CPU a piena velocita al clic e al tocco (PerfLatencyHint 100%). UNDO rimette i valori precedenti.",
+    "pt-BR": "Novo tweak Pro com fonte Microsoft, so na tomada (a bateria fica como esta), para cada classe de processador: CPU em velocidade maxima no clique e no toque (PerfLatencyHint 100%). UNDO devolve os valores anteriores.",
+    "es": "Nuevo tweak Pro con fuente Microsoft, solo con corriente (la bateria queda como esta), para cada clase de procesador: CPU a velocidad maxima al clic y al toque (PerfLatencyHint 100%). UNDO devuelve los valores anteriores.",
+    "de": "Neuer Pro-Tweak mit Microsoft-Quelle, nur im Netzbetrieb (Akku bleibt, wie er ist), fuer jede Prozessorklasse: volle CPU-Leistung bei Klick und Beruehrung (PerfLatencyHint 100%). UNDO stellt die alten Werte wieder her.",
+    "fr": "Nouveau tweak Pro avec source Microsoft, sur secteur seulement (la batterie reste telle quelle), pour chaque classe de processeur : CPU a pleine vitesse au clic et au toucher (PerfLatencyHint 100%). UNDO remet les anciennes valeurs."
   }
 }
