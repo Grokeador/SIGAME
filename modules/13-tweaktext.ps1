@@ -72,6 +72,8 @@ $script:SITweakText = @{
         NotificationMirroringOff = @('Mirroring delle notifiche disattivato', 'Imposta su attivata (1) per il tuo utente la policy Microsoft Turn off notification mirroring. Microsoft documenta che le notifiche di app e sistema non vengono replicate sugli altri tuoi dispositivi; non serve riavviare. UNDO rimette il tuo valore.')
         WiFiSenseOff = @('Niente connessione automatica agli hotspot aperti suggeriti', 'Imposta su non consentito (0) la policy Microsoft Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services. Microsoft documenta che Connetti agli hotspot aperti suggeriti, Connetti alle reti condivise dai contatti e Abilita servizi a pagamento vengono disattivati e gli utenti non possono riattivarli. UNDO rimette il tuo valore.')
         InkSuggestedAppsOff = @('Niente app suggerite in Windows Ink Workspace', 'Imposta su non consentito (0) la policy Microsoft Allow suggested apps in Windows Ink Workspace. Microsoft documenta i valori 0 Non consentito e 1 (default) Consentito. UNDO rimette il tuo valore.')
+        CortanaAboveLockOff = @('Niente voce di Cortana sulla schermata di blocco', 'Imposta su non consentito (0) la policy Microsoft Allow Cortana above lock screen. Microsoft documenta che disattivandola il sistema deve essere sbloccato perche l utente possa parlare con Cortana. UNDO rimette il tuo valore.')
+        PeopleBarOff = @('People Bar disattivata', 'Imposta su attivata (1) per il tuo utente la policy Microsoft Remove the People Bar from the taskbar. Microsoft documenta che l icona Persone viene tolta dalla barra delle applicazioni, il relativo interruttore nelle impostazioni sparisce e non si possono aggiungere persone alla barra. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -142,6 +144,8 @@ $script:SITweakText = @{
         NotificationMirroringOff = @('Espelhamento de notificacoes desligado', 'Define como habilitada (1) para o seu usuario a politica da Microsoft Turn off notification mirroring. A Microsoft documenta que as notificacoes de apps e do sistema nao sao espelhadas nos seus outros dispositivos; nao precisa reiniciar. UNDO devolve seu valor.')
         WiFiSenseOff = @('Sem conexao automatica a hotspots abertos sugeridos', 'Define como nao permitido (0) a politica da Microsoft Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services. A Microsoft documenta que Conectar a hotspots abertos sugeridos, Conectar a redes compartilhadas pelos contatos e Habilitar servicos pagos sao desligados e os usuarios nao podem liga-los. UNDO devolve seu valor.')
         InkSuggestedAppsOff = @('Sem apps sugeridos no Windows Ink Workspace', 'Define como nao permitido (0) a politica da Microsoft Allow suggested apps in Windows Ink Workspace. A Microsoft documenta os valores 0 Nao permitido e 1 (padrao) Permitido. UNDO devolve seu valor.')
+        CortanaAboveLockOff = @('Sem voz da Cortana na tela de bloqueio', 'Define como nao permitido (0) a politica da Microsoft Allow Cortana above lock screen. A Microsoft documenta que, desabilitada, o sistema precisa estar desbloqueado para o usuario falar com a Cortana. UNDO devolve seu valor.')
+        PeopleBarOff = @('Barra Pessoas desligada', 'Define como habilitada (1) para o seu usuario a politica da Microsoft Remove the People Bar from the taskbar. A Microsoft documenta que o icone Pessoas sai da barra de tarefas, o botao correspondente nas configuracoes some e nao da para fixar pessoas na barra. UNDO devolve seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -212,6 +216,8 @@ $script:SITweakText = @{
         NotificationMirroringOff = @('Reflejo de notificaciones desactivado', 'Pone en habilitada (1) para tu usuario la directiva de Microsoft Turn off notification mirroring. Microsoft documenta que las notificaciones de apps y del sistema no se reflejan en tus otros dispositivos; no hace falta reiniciar. UNDO devuelve tu valor.')
         WiFiSenseOff = @('Sin conexion automatica a zonas abiertas sugeridas', 'Pone en no permitido (0) la directiva de Microsoft Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services. Microsoft documenta que Conectarse a zonas abiertas sugeridas, Conectarse a redes compartidas por mis contactos y Habilitar servicios de pago se desactivan y los usuarios no pueden activarlos. UNDO devuelve tu valor.')
         InkSuggestedAppsOff = @('Sin apps sugeridas en Windows Ink Workspace', 'Pone en no permitido (0) la directiva de Microsoft Allow suggested apps in Windows Ink Workspace. Microsoft documenta los valores 0 No permitido y 1 (predeterminado) Permitido. UNDO devuelve tu valor.')
+        CortanaAboveLockOff = @('Sin voz de Cortana en la pantalla de bloqueo', 'Pone en no permitido (0) la directiva de Microsoft Allow Cortana above lock screen. Microsoft documenta que, deshabilitada, el sistema debe estar desbloqueado para que el usuario hable con Cortana. UNDO devuelve tu valor.')
+        PeopleBarOff = @('Barra Contactos desactivada', 'Pone en habilitada (1) para tu usuario la directiva de Microsoft Remove the People Bar from the taskbar. Microsoft documenta que el icono de contactos se quita de la barra de tareas, el interruptor correspondiente desaparece de la configuracion y no se pueden anclar contactos a la barra. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -282,6 +288,8 @@ $script:SITweakText = @{
         NotificationMirroringOff = @('Benachrichtigungsspiegelung aus', 'Setzt die Microsoft-Richtlinie Turn off notification mirroring fuer deinen Benutzer auf aktiviert (1). Microsoft dokumentiert: Benachrichtigungen von Apps und System werden nicht auf deine anderen Geraete gespiegelt; kein Neustart noetig. UNDO stellt deinen alten Wert wieder her.')
         WiFiSenseOff = @('Keine automatische Verbindung mit vorgeschlagenen offenen Hotspots', 'Setzt die Microsoft-Richtlinie Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services auf nicht erlaubt (0). Microsoft dokumentiert: Mit vorgeschlagenen offenen Hotspots verbinden, Mit von Kontakten geteilten Netzwerken verbinden und Kostenpflichtige Dienste aktivieren werden ausgeschaltet und Benutzer koennen sie nicht einschalten. UNDO stellt deinen alten Wert wieder her.')
         InkSuggestedAppsOff = @('Keine vorgeschlagenen Apps im Windows Ink-Arbeitsbereich', 'Setzt die Microsoft-Richtlinie Allow suggested apps in Windows Ink Workspace auf nicht erlaubt (0). Microsoft dokumentiert die Werte 0 Nicht erlaubt und 1 (Standard) Erlaubt. UNDO stellt deinen alten Wert wieder her.')
+        CortanaAboveLockOff = @('Keine Cortana-Sprachsteuerung auf dem Sperrbildschirm', 'Setzt die Microsoft-Richtlinie Allow Cortana above lock screen auf nicht erlaubt (0). Microsoft dokumentiert: Wenn deaktiviert, muss das System entsperrt sein, damit der Benutzer per Sprache mit Cortana interagieren kann. UNDO stellt deinen alten Wert wieder her.')
+        PeopleBarOff = @('Kontaktleiste aus', 'Setzt die Microsoft-Richtlinie Remove the People Bar from the taskbar fuer deinen Benutzer auf aktiviert (1). Microsoft dokumentiert: Das Kontakte-Symbol wird aus der Taskleiste entfernt, der passende Schalter in den Taskleisteneinstellungen verschwindet und Kontakte koennen nicht an die Taskleiste angeheftet werden. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -352,6 +360,8 @@ $script:SITweakText = @{
         NotificationMirroringOff = @('Mise en miroir des notifications desactivee', 'Met sur active (1) pour votre utilisateur la strategie Microsoft Turn off notification mirroring. Microsoft documente que les notifications des applications et du systeme ne sont pas mises en miroir sur vos autres appareils ; aucun redemarrage necessaire. UNDO remet votre ancienne valeur.')
         WiFiSenseOff = @('Pas de connexion automatique aux points d acces ouverts suggeres', 'Met sur non autorise (0) la strategie Microsoft Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services. Microsoft documente que Se connecter aux points d acces ouverts suggeres, Se connecter aux reseaux partages par mes contacts et Activer les services payants sont desactives et les utilisateurs ne peuvent pas les activer. UNDO remet votre ancienne valeur.')
         InkSuggestedAppsOff = @('Pas d applications suggerees dans Windows Ink Workspace', 'Met sur non autorise (0) la strategie Microsoft Allow suggested apps in Windows Ink Workspace. Microsoft documente les valeurs 0 Non autorise et 1 (par defaut) Autorise. UNDO remet votre ancienne valeur.')
+        CortanaAboveLockOff = @('Pas de voix Cortana sur l ecran de verrouillage', 'Met sur non autorise (0) la strategie Microsoft Allow Cortana above lock screen. Microsoft documente que si elle est desactivee, le systeme doit etre deverrouille pour que l utilisateur parle a Cortana. UNDO remet votre ancienne valeur.')
+        PeopleBarOff = @('Barre Contacts desactivee', 'Met sur active (1) pour votre utilisateur la strategie Microsoft Remove the People Bar from the taskbar. Microsoft documente que l icone Contacts est retiree de la barre des taches, le bouton correspondant disparait des parametres et on ne peut plus epingler de contacts a la barre. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -425,6 +435,8 @@ $script:SITweakStateText = @{
         NotificationMirroringOff = @('Le notifiche non vengono replicate', 'Le notifiche possono essere replicate')
         WiFiSenseOff = @('Nessuna connessione automatica agli hotspot suggeriti', 'Connessione automatica agli hotspot suggeriti consentita')
         InkSuggestedAppsOff = @('Nessuna app suggerita in Ink Workspace', 'App suggerite consentite in Ink Workspace')
+        CortanaAboveLockOff = @('Cortana richiede il PC sbloccato', 'Cortana funziona sulla schermata di blocco')
+        PeopleBarOff = @('People Bar nascosta', 'People Bar puo comparire')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -494,6 +506,8 @@ $script:SITweakStateText = @{
         NotificationMirroringOff = @('As notificacoes nao sao espelhadas', 'As notificacoes podem ser espelhadas')
         WiFiSenseOff = @('Sem conexao automatica a hotspots sugeridos', 'Conexao automatica a hotspots sugeridos permitida')
         InkSuggestedAppsOff = @('Sem apps sugeridos no Ink Workspace', 'Apps sugeridos permitidos no Ink Workspace')
+        CortanaAboveLockOff = @('A Cortana exige o PC desbloqueado', 'A Cortana funciona na tela de bloqueio')
+        PeopleBarOff = @('Barra Pessoas oculta', 'Barra Pessoas pode aparecer')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -563,6 +577,8 @@ $script:SITweakStateText = @{
         NotificationMirroringOff = @('Las notificaciones no se reflejan', 'Las notificaciones pueden reflejarse')
         WiFiSenseOff = @('Sin conexion automatica a zonas sugeridas', 'Conexion automatica a zonas sugeridas permitida')
         InkSuggestedAppsOff = @('Sin apps sugeridas en Ink Workspace', 'Apps sugeridas permitidas en Ink Workspace')
+        CortanaAboveLockOff = @('Cortana requiere el PC desbloqueado', 'Cortana funciona en la pantalla de bloqueo')
+        PeopleBarOff = @('Barra Contactos oculta', 'Barra Contactos puede aparecer')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -632,6 +648,8 @@ $script:SITweakStateText = @{
         NotificationMirroringOff = @('Benachrichtigungen werden nicht gespiegelt', 'Benachrichtigungen koennen gespiegelt werden')
         WiFiSenseOff = @('Keine automatische Verbindung mit vorgeschlagenen Hotspots', 'Automatische Verbindung mit vorgeschlagenen Hotspots erlaubt')
         InkSuggestedAppsOff = @('Keine vorgeschlagenen Apps im Ink-Arbeitsbereich', 'Vorgeschlagene Apps im Ink-Arbeitsbereich erlaubt')
+        CortanaAboveLockOff = @('Cortana braucht einen entsperrten PC', 'Cortana funktioniert auf dem Sperrbildschirm')
+        PeopleBarOff = @('Kontaktleiste ausgeblendet', 'Kontaktleiste kann erscheinen')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -701,6 +719,8 @@ $script:SITweakStateText = @{
         NotificationMirroringOff = @('Les notifications ne sont pas mises en miroir', 'Les notifications peuvent etre mises en miroir')
         WiFiSenseOff = @('Pas de connexion automatique aux points d acces suggeres', 'Connexion automatique aux points d acces suggeres autorisee')
         InkSuggestedAppsOff = @('Pas d applications suggerees dans Ink Workspace', 'Applications suggerees autorisees dans Ink Workspace')
+        CortanaAboveLockOff = @('Cortana demande un PC deverrouille', 'Cortana fonctionne sur l ecran de verrouillage')
+        PeopleBarOff = @('Barre Contacts masquee', 'Barre Contacts peut apparaitre')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

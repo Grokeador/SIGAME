@@ -2374,6 +2374,36 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'CortanaAboveLockOff'
+        Name        = 'No Cortana voice on the lock screen'
+        Description = 'Sets the Microsoft policy Allow Cortana above lock screen to not allowed (0). Microsoft documents that if you disable this setting, the system will need to be unlocked for the user to interact with Cortana using speech. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com AboveLock Policy CSP, AllowCortanaAboveLock'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Cortana needs an unlocked PC'
+        OffText     = 'Cortana works on the lock screen'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'AllowCortanaAboveLock'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'PeopleBarOff'
+        Name        = 'People Bar off'
+        Description = 'Sets the Microsoft policy Remove the People Bar from the taskbar to enabled (1) for your user. Microsoft documents that the people icon is removed from the taskbar, the matching taskbar settings toggle is removed and users cannot pin people to the taskbar. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Start Policy CSP, HidePeopleBar'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'People Bar is hidden'
+        OffText     = 'People Bar can show'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'HidePeopleBar'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
