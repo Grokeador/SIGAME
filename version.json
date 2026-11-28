@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.23",
-  "Notes": "Two new Pro tweaks with documented Microsoft policies: Find My Device off (AllowFindMyDevice = 0) and No browser settings sync (DisableWebBrowserSettingSync = 2). UNDO puts your old values back.",
+  "Version": "2026.11.28.24",
+  "Notes": "Two new Pro tweaks with documented Microsoft policies: Online speech recognition off (AllowInputPersonalization = 0), Advertising ID off for all users (DisabledByGroupPolicy = 1). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "86a11c9cad0e11f99aca10648f65545fd2a1eeebe30fcf7907d58254ef5d19b1"
+      "Sha256": "096b7355309f052a41ba2ffc212b71d79eae66e07c18bb8af71268f3cca69be0"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "0513ae58fcbbf935f390f700a77165e23ddae032d0631f1116511b9cb53db86f"
+      "Sha256": "c901bd7f6cccad4ed155ad29e3710627ea87b46f373a6dd770a9d46db1213482"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "4ac95804f9eeca410d773b764a90e8eb4687b4b35d273d6f57bf05f391969563"
+      "Sha256": "577d3a89adf750b5c2082c8bca16c6eeaeb961bec07d4053440a45ec9d52736c"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "c322b8b224ccb90c291d4e6f6b2be3e79b5aa9e1467231fb5d499e836420ef24"
+      "Sha256": "74b7dee44325899bf18239f26c8ac9668f0114092db4c86b7672c3bc215666f2"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Trova il mio dispositivo disattivato (AllowFindMyDevice = 0) e Niente sincronizzazione impostazioni del browser (DisableWebBrowserSettingSync = 2). UNDO rimette i tuoi valori.",
-    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Localizar meu dispositivo desligado (AllowFindMyDevice = 0) e Sem sincronizar configuracoes do navegador (DisableWebBrowserSettingSync = 2). UNDO devolve seus valores.",
-    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Encontrar mi dispositivo desactivado (AllowFindMyDevice = 0) y Sin sincronizar la configuracion del navegador (DisableWebBrowserSettingSync = 2). UNDO devuelve tus valores.",
-    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Mein Geraet suchen aus (AllowFindMyDevice = 0) und Keine Synchronisierung der Browsereinstellungen (DisableWebBrowserSettingSync = 2). UNDO stellt deine Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Localiser mon appareil desactive (AllowFindMyDevice = 0) et Pas de synchronisation des parametres du navigateur (DisableWebBrowserSettingSync = 2). UNDO remet vos valeurs."
+    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Riconoscimento vocale online disattivato (AllowInputPersonalization = 0), ID pubblicita disattivato per tutti (DisabledByGroupPolicy = 1). UNDO rimette i tuoi valori.",
+    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Reconhecimento de fala online desligado (AllowInputPersonalization = 0), ID de publicidade desligado para todos (DisabledByGroupPolicy = 1). UNDO devolve seus valores.",
+    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Reconocimiento de voz en linea desactivado (AllowInputPersonalization = 0), ID de publicidad desactivado para todos (DisabledByGroupPolicy = 1). UNDO devuelve tus valores.",
+    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Online-Spracherkennung aus (AllowInputPersonalization = 0), Werbe-ID fuer alle aus (DisabledByGroupPolicy = 1). UNDO stellt deine Werte wieder her.",
+    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Reconnaissance vocale en ligne desactivee (AllowInputPersonalization = 0), ID de publicite desactive pour tous (DisabledByGroupPolicy = 1). UNDO remet vos valeurs."
   }
 }

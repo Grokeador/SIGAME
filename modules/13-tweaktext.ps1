@@ -56,6 +56,8 @@ $script:SITweakText = @{
         CortanaOff = @('Cortana disattivata', 'Imposta su non consentito (0) la policy Microsoft Allow Cortana. Microsoft documenta che se disattivi questa impostazione Cortana viene disattivata, e la ricerca resta disponibile per trovare le cose sul dispositivo. UNDO rimette il tuo valore.')
         FindMyDeviceOff = @('Trova il mio dispositivo disattivato', 'Imposta su non consentito (0) la policy Microsoft Turn On/Off Find My Device. Microsoft documenta che con Trova il mio dispositivo attivo il dispositivo e la sua posizione vengono registrati nel cloud; con la funzione disattivata il dispositivo e la posizione non vengono registrati e Trova il mio dispositivo non funziona. UNDO rimette il tuo valore.')
         BrowserSyncOff = @('Niente sincronizzazione impostazioni del browser', 'Imposta su Disable Syncing (2) la policy Microsoft Do not sync browser settings. Microsoft documenta che impedisce al gruppo browser di sincronizzarsi da e verso questo PC: il gruppo browser, con informazioni come cronologia e preferiti, non viene sincronizzato ed e disattivato nella pagina Sincronizza le impostazioni. UNDO rimette il tuo valore.')
+        OnlineSpeechOff = @('Riconoscimento vocale online disattivato', 'Imposta su non consentito (0) la policy Microsoft Allow users to enable online speech recognition services. Microsoft documenta che se disattivi questa policy i servizi vocali sono disattivati e gli utenti non possono riattivarli dalle impostazioni; 0 e il valore piu restrittivo. UNDO rimette il tuo valore.')
+        AdvertisingIdPolicyOff = @('ID pubblicita disattivato per tutti (policy)', 'Imposta su attivata (1) per tutto il PC la policy Microsoft Turn off the advertising ID. Microsoft documenta che se attivi questa policy l ID pubblicita viene disattivato e le app non possono usarlo per esperienze tra app. Il tweak normale ID pubblicita cambia solo il tuo utente; questo e la policy del dispositivo. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -110,6 +112,8 @@ $script:SITweakText = @{
         CortanaOff = @('Cortana desligada', 'Define como nao permitido (0) a politica da Microsoft Allow Cortana. A Microsoft documenta que se voce desabilitar esta configuracao a Cortana e desligada, e a pesquisa continua disponivel para encontrar coisas no dispositivo. UNDO devolve seu valor.')
         FindMyDeviceOff = @('Localizar meu dispositivo desligado', 'Define como nao permitido (0) a politica da Microsoft Turn On/Off Find My Device. A Microsoft documenta que com Localizar meu dispositivo ligado o dispositivo e sua localizacao sao registrados na nuvem; desligado, o dispositivo e a localizacao nao sao registrados e o recurso nao funciona. UNDO devolve seu valor.')
         BrowserSyncOff = @('Sem sincronizar configuracoes do navegador', 'Define como Disable Syncing (2) a politica da Microsoft Do not sync browser settings. A Microsoft documenta que impede o grupo navegador de sincronizar de e para este PC: o grupo navegador, com informacoes como historico e favoritos, nao e sincronizado e fica desligado na pagina Sincronizar configuracoes. UNDO devolve seu valor.')
+        OnlineSpeechOff = @('Reconhecimento de fala online desligado', 'Define como nao permitido (0) a politica da Microsoft Allow users to enable online speech recognition services. A Microsoft documenta que se voce desabilitar esta politica os servicos de fala ficam desligados e os usuarios nao podem liga-los nas configuracoes; 0 e o valor mais restritivo. UNDO devolve seu valor.')
+        AdvertisingIdPolicyOff = @('ID de publicidade desligado para todos (politica)', 'Define como habilitada (1) para todo o PC a politica da Microsoft Turn off the advertising ID. A Microsoft documenta que se voce habilitar esta politica o ID de publicidade e desligado e os apps nao podem usa-lo para experiencias entre apps. O tweak normal de ID de publicidade muda so o seu usuario; este e a politica do dispositivo. UNDO devolve seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -164,6 +168,8 @@ $script:SITweakText = @{
         CortanaOff = @('Cortana desactivada', 'Pone en no permitido (0) la directiva de Microsoft Allow Cortana. Microsoft documenta que si deshabilitas esta configuracion Cortana se desactiva, y la busqueda sigue disponible para encontrar cosas en el dispositivo. UNDO devuelve tu valor.')
         FindMyDeviceOff = @('Encontrar mi dispositivo desactivado', 'Pone en no permitido (0) la directiva de Microsoft Turn On/Off Find My Device. Microsoft documenta que con Encontrar mi dispositivo activado el dispositivo y su ubicacion se registran en la nube; desactivado, el dispositivo y la ubicacion no se registran y la funcion no funciona. UNDO devuelve tu valor.')
         BrowserSyncOff = @('Sin sincronizar la configuracion del navegador', 'Pone en Disable Syncing (2) la directiva de Microsoft Do not sync browser settings. Microsoft documenta que impide que el grupo navegador se sincronice desde y hacia este PC: el grupo navegador, con informacion como historial y favoritos, no se sincroniza y queda desactivado en la pagina Sincronizar la configuracion. UNDO devuelve tu valor.')
+        OnlineSpeechOff = @('Reconocimiento de voz en linea desactivado', 'Pone en no permitido (0) la directiva de Microsoft Allow users to enable online speech recognition services. Microsoft documenta que si deshabilitas esta directiva los servicios de voz quedan desactivados y los usuarios no pueden activarlos desde la configuracion; 0 es el valor mas restrictivo. UNDO devuelve tu valor.')
+        AdvertisingIdPolicyOff = @('ID de publicidad desactivado para todos (directiva)', 'Pone en habilitada (1) para todo el PC la directiva de Microsoft Turn off the advertising ID. Microsoft documenta que si habilitas esta directiva el ID de publicidad se desactiva y las apps no pueden usarlo para experiencias entre apps. El tweak normal de ID de publicidad cambia solo tu usuario; este es la directiva del dispositivo. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -218,6 +224,8 @@ $script:SITweakText = @{
         CortanaOff = @('Cortana aus', 'Setzt die Microsoft-Richtlinie Allow Cortana auf nicht erlaubt (0). Microsoft dokumentiert: Wenn du diese Einstellung deaktivierst, wird Cortana ausgeschaltet, und die Suche bleibt verfuegbar, um Dinge auf dem Geraet zu finden. UNDO stellt deinen alten Wert wieder her.')
         FindMyDeviceOff = @('Mein Geraet suchen aus', 'Setzt die Microsoft-Richtlinie Turn On/Off Find My Device auf nicht erlaubt (0). Microsoft dokumentiert: Ist Mein Geraet suchen an, werden das Geraet und sein Standort in der Cloud registriert; ist es aus, werden Geraet und Standort nicht registriert und die Funktion funktioniert nicht. UNDO stellt deinen alten Wert wieder her.')
         BrowserSyncOff = @('Keine Synchronisierung der Browsereinstellungen', 'Setzt die Microsoft-Richtlinie Do not sync browser settings auf Disable Syncing (2). Microsoft dokumentiert, dass die Gruppe Browser nicht mehr mit diesem PC synchronisiert wird: die Gruppe Browser mit Infos wie Verlauf und Favoriten wird nicht synchronisiert und ist auf der Seite Einstellungen synchronisieren ausgeschaltet. UNDO stellt deinen alten Wert wieder her.')
+        OnlineSpeechOff = @('Online-Spracherkennung aus', 'Setzt die Microsoft-Richtlinie Allow users to enable online speech recognition services auf nicht erlaubt (0). Microsoft dokumentiert: Wenn du diese Richtlinie deaktivierst, sind die Sprachdienste deaktiviert und Benutzer koennen sie in den Einstellungen nicht einschalten; 0 ist der restriktivste Wert. UNDO stellt deinen alten Wert wieder her.')
+        AdvertisingIdPolicyOff = @('Werbe-ID fuer alle aus (Richtlinie)', 'Setzt die Microsoft-Richtlinie Turn off the advertising ID fuer den ganzen PC auf aktiviert (1). Microsoft dokumentiert: Wenn du diese Richtlinie aktivierst, wird die Werbe-ID ausgeschaltet und Apps koennen sie nicht fuer app-uebergreifende Erfahrungen verwenden. Der normale Werbe-ID-Tweak aendert nur deinen Benutzer; dieser ist die Geraeterichtlinie. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -272,6 +280,8 @@ $script:SITweakText = @{
         CortanaOff = @('Cortana desactivee', 'Met sur non autorise (0) la strategie Microsoft Allow Cortana. Microsoft documente que si vous desactivez ce parametre, Cortana est desactivee, et la recherche reste disponible pour trouver des elements sur l appareil. UNDO remet votre ancienne valeur.')
         FindMyDeviceOff = @('Localiser mon appareil desactive', 'Met sur non autorise (0) la strategie Microsoft Turn On/Off Find My Device. Microsoft documente que lorsque Localiser mon appareil est active, l appareil et sa position sont enregistres dans le cloud ; desactive, l appareil et sa position ne sont pas enregistres et la fonction ne marche pas. UNDO remet votre ancienne valeur.')
         BrowserSyncOff = @('Pas de synchronisation des parametres du navigateur', 'Met sur Disable Syncing (2) la strategie Microsoft Do not sync browser settings. Microsoft documente que le groupe navigateur ne se synchronise plus vers et depuis ce PC : le groupe navigateur, avec des infos comme l historique et les favoris, n est pas synchronise et il est desactive sur la page Synchroniser vos parametres. UNDO remet votre ancienne valeur.')
+        OnlineSpeechOff = @('Reconnaissance vocale en ligne desactivee', 'Met sur non autorise (0) la strategie Microsoft Allow users to enable online speech recognition services. Microsoft documente que si vous desactivez cette strategie, les services vocaux sont desactives et les utilisateurs ne peuvent pas les activer dans les parametres ; 0 est la valeur la plus restrictive. UNDO remet votre ancienne valeur.')
+        AdvertisingIdPolicyOff = @('ID de publicite desactive pour tous (strategie)', 'Met sur active (1) pour tout le PC la strategie Microsoft Turn off the advertising ID. Microsoft documente que si vous activez cette strategie, l ID de publicite est desactive et les applications ne peuvent pas l utiliser pour des experiences entre applications. Le tweak normal ID de publicite change seulement votre utilisateur ; celui-ci est la strategie de l appareil. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -329,6 +339,8 @@ $script:SITweakStateText = @{
         CortanaOff = @('Cortana e disattivata', 'Cortana e consentita')
         FindMyDeviceOff = @('Trova il mio dispositivo e disattivato', 'Trova il mio dispositivo e consentito')
         BrowserSyncOff = @('Le impostazioni del browser non si sincronizzano', 'Le impostazioni del browser possono sincronizzarsi')
+        OnlineSpeechOff = @('Riconoscimento vocale online disattivato', 'Riconoscimento vocale online a scelta dell utente')
+        AdvertisingIdPolicyOff = @('ID pubblicita disattivato dalla policy', 'ID pubblicita a scelta dell utente')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -382,6 +394,8 @@ $script:SITweakStateText = @{
         CortanaOff = @('A Cortana esta desligada', 'A Cortana e permitida')
         FindMyDeviceOff = @('Localizar meu dispositivo esta desligado', 'Localizar meu dispositivo e permitido')
         BrowserSyncOff = @('As configuracoes do navegador nao sincronizam', 'As configuracoes do navegador podem sincronizar')
+        OnlineSpeechOff = @('Reconhecimento de fala online desligado', 'Reconhecimento de fala online a escolha do usuario')
+        AdvertisingIdPolicyOff = @('ID de publicidade desligado pela politica', 'ID de publicidade a escolha do usuario')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -435,6 +449,8 @@ $script:SITweakStateText = @{
         CortanaOff = @('Cortana esta desactivada', 'Cortana esta permitida')
         FindMyDeviceOff = @('Encontrar mi dispositivo esta desactivado', 'Encontrar mi dispositivo esta permitido')
         BrowserSyncOff = @('La configuracion del navegador no se sincroniza', 'La configuracion del navegador se puede sincronizar')
+        OnlineSpeechOff = @('Reconocimiento de voz en linea desactivado', 'Reconocimiento de voz en linea a eleccion del usuario')
+        AdvertisingIdPolicyOff = @('ID de publicidad desactivado por directiva', 'ID de publicidad a eleccion del usuario')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -488,6 +504,8 @@ $script:SITweakStateText = @{
         CortanaOff = @('Cortana ist aus', 'Cortana ist erlaubt')
         FindMyDeviceOff = @('Mein Geraet suchen ist aus', 'Mein Geraet suchen ist erlaubt')
         BrowserSyncOff = @('Browsereinstellungen werden nicht synchronisiert', 'Browsereinstellungen koennen synchronisiert werden')
+        OnlineSpeechOff = @('Online-Spracherkennung ist aus', 'Online-Spracherkennung nach Wahl des Benutzers')
+        AdvertisingIdPolicyOff = @('Werbe-ID per Richtlinie aus', 'Werbe-ID nach Wahl des Benutzers')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -541,6 +559,8 @@ $script:SITweakStateText = @{
         CortanaOff = @('Cortana est desactivee', 'Cortana est autorisee')
         FindMyDeviceOff = @('Localiser mon appareil est desactive', 'Localiser mon appareil est autorise')
         BrowserSyncOff = @('Les parametres du navigateur ne sont pas synchronises', 'Les parametres du navigateur peuvent se synchroniser')
+        OnlineSpeechOff = @('Reconnaissance vocale en ligne desactivee', 'Reconnaissance vocale en ligne au choix de l utilisateur')
+        AdvertisingIdPolicyOff = @('ID de publicite desactive par strategie', 'ID de publicite au choix de l utilisateur')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

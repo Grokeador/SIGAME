@@ -2134,6 +2134,36 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'OnlineSpeechOff'
+        Name        = 'Online speech recognition off'
+        Description = 'Sets the Microsoft policy Allow users to enable online speech recognition services to not allowed (0). Microsoft documents that if you disable this policy, speech services are disabled and users cannot enable them through settings; 0 is the most restrictive value. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Privacy Policy CSP, AllowInputPersonalization'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Online speech recognition is off'
+        OffText     = 'Online speech recognition is the user choice'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\InputPersonalization'; Name = 'AllowInputPersonalization'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'AdvertisingIdPolicyOff'
+        Name        = 'Advertising ID off for all users (policy)'
+        Description = 'Sets the Microsoft policy Turn off the advertising ID to enabled (1) for the whole PC. Microsoft documents that if you enable this policy setting, the advertising ID is turned off and apps cannot use the ID for experiences across apps. The normal Advertising ID tweak changes only your user; this one is the device policy. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Privacy Policy CSP, DisableAdvertisingId (DisabledByGroupPolicy)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Advertising ID is off by policy'
+        OffText     = 'Advertising ID is the user choice'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo'; Name = 'DisabledByGroupPolicy'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
