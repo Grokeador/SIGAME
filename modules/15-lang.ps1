@@ -312,6 +312,9 @@ $script:SITweakText['ja'] = @{
     PowerThrottlingOff = @("Power Throttling をオフ", "Microsoft のポリシー Turn off Power Throttling を有効にします。Microsoft の説明: このポリシーを有効にすると Power Throttling はオフになります。無効または未構成の場合は、ユーザーがこの設定を制御します。Microsoft はこのポリシーを Pro、Enterprise、Education エディション向けとしています。UNDO で元の値に戻ります。")
     FeedbackNotificationsOff = @("フィードバック通知なし", "Microsoft のポリシー Do not show feedback notifications を有効にします。Microsoft の説明: このポリシーを有効にすると、ユーザーにはフィードバック Hub アプリによるフィードバック通知が表示されなくなります。UNDO で元の値に戻ります。")
     TailoredExperiencesOff = @("診断データによるカスタマイズなし", "Microsoft のポリシー Do not use diagnostic data for tailored experiences をあなたのユーザーで有効にします。Microsoft の説明: このポリシーを有効にすると、Windows はこのデバイスの診断データを使ってロック画面のコンテンツ、Windows のヒント、Microsoft のコンシューマー機能などをカスタマイズしません。ヒントやオファーは表示されますが、関連性が低くなる場合があります。UNDO で元の値に戻ります。")
+    ThirdPartySuggestionsOff = @("Windows スポットライトでサードパーティの提案なし", "Microsoft のポリシー Do not suggest third-party content in Windows spotlight をあなたのユーザーで有効にします。Microsoft の説明: このポリシーは、ロック画面のスポットライト、スタート メニューのおすすめアプリ、Windows のヒントなど Windows スポットライト機能でのサードパーティ発行元のアプリやコンテンツの提案を制御します。Microsoft の機能、アプリ、サービスの提案は表示される場合があります。UNDO で元の値に戻ります。")
+    SearchLocationOff = @("検索で位置情報を使わない", "Microsoft のポリシー Allow search and Cortana to use location を許可しない (0) に設定します。Microsoft の説明: このポリシーは検索と Cortana が位置情報に基づく結果を提供できるかを決め、0 が最も制限の強い値です。検索は位置情報を使いません。UNDO で元の値に戻ります。")
+    RemovableDriveIndexingOff = @("リムーバブル ドライブをインデックスしない", "Microsoft のポリシー Do not allow locations on removable drives to be added to libraries を有効にします。Microsoft の説明: このポリシーを有効にすると、リムーバブル ドライブ上の場所はライブラリに追加できず、インデックスも作成できません。UNDO で元の値に戻ります。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -357,6 +360,9 @@ $script:SITweakStateText['ja'] = @{
     PowerThrottlingOff = @("Power Throttling はポリシーでオフ", "Power Throttling はユーザーが制御")
     FeedbackNotificationsOff = @("Windows はフィードバックを求めない", "Windows がフィードバックを求める場合がある")
     TailoredExperiencesOff = @("診断データでエクスペリエンスをカスタマイズしない", "診断データでエクスペリエンスがカスタマイズされる場合がある")
+    ThirdPartySuggestionsOff = @("サードパーティの提案はオフ", "サードパーティの提案が表示される場合がある")
+    SearchLocationOff = @("検索は位置情報を使わない", "検索が位置情報を使う場合がある")
+    RemovableDriveIndexingOff = @("リムーバブル ドライブはインデックスされない", "リムーバブル ドライブがインデックスされる場合がある")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -668,6 +674,9 @@ $script:SITweakText['ko'] = @{
     PowerThrottlingOff = @("Power Throttling 끄기", "Microsoft 정책 Turn off Power Throttling을 사용으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 Power Throttling이 꺼지고, 사용 안 함 또는 구성되지 않음이면 사용자가 이 설정을 제어합니다. Microsoft는 이 정책을 Pro, Enterprise, Education 에디션용으로 안내합니다. UNDO로 이전 값을 되돌립니다.")
     FeedbackNotificationsOff = @("피드백 알림 없음", "Microsoft 정책 Do not show feedback notifications를 사용으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 사용자는 피드백 허브 앱을 통한 피드백 알림을 더 이상 보지 않습니다. UNDO로 이전 값을 되돌립니다.")
     TailoredExperiencesOff = @("진단 데이터로 맞춤형 환경 사용 안 함", "Microsoft 정책 Do not use diagnostic data for tailored experiences를 현재 사용자에 대해 사용으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 Windows는 이 장치의 진단 데이터를 사용해 잠금 화면 콘텐츠, Windows 팁, Microsoft 소비자 기능 등을 맞춤화하지 않습니다. 팁과 제안은 계속 표시되지만 관련성이 낮을 수 있습니다. UNDO로 이전 값을 되돌립니다.")
+    ThirdPartySuggestionsOff = @("Windows 추천에서 타사 제안 없음", "Microsoft 정책 Do not suggest third-party content in Windows spotlight를 현재 사용자에 대해 사용으로 설정합니다. Microsoft 설명: 이 정책은 잠금 화면 추천, 시작 메뉴의 추천 앱, Windows 팁 같은 Windows 추천 기능에서 타사 게시자의 앱과 콘텐츠 제안을 제어합니다. Microsoft 기능, 앱, 서비스 제안은 계속 표시될 수 있습니다. UNDO로 이전 값을 되돌립니다.")
+    SearchLocationOff = @("검색에서 위치 사용 안 함", "Microsoft 정책 Allow search and Cortana to use location을 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 정책은 검색과 Cortana가 위치 기반 결과를 제공할 수 있는지 정하며, 0이 가장 제한적인 값입니다. 검색이 위치를 사용하지 않습니다. UNDO로 이전 값을 되돌립니다.")
+    RemovableDriveIndexingOff = @("이동식 드라이브 색인 안 함", "Microsoft 정책 Do not allow locations on removable drives to be added to libraries를 사용으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 이동식 드라이브의 위치를 라이브러리에 추가할 수 없고 색인할 수도 없습니다. UNDO로 이전 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -713,6 +722,9 @@ $script:SITweakStateText['ko'] = @{
     PowerThrottlingOff = @("Power Throttling이 정책으로 꺼짐", "사용자가 Power Throttling을 제어")
     FeedbackNotificationsOff = @("Windows가 피드백을 요청하지 않음", "Windows가 피드백을 요청할 수 있음")
     TailoredExperiencesOff = @("진단 데이터로 환경을 맞춤화하지 않음", "진단 데이터로 환경이 맞춤화될 수 있음")
+    ThirdPartySuggestionsOff = @("타사 제안 꺼짐", "타사 제안이 표시될 수 있음")
+    SearchLocationOff = @("검색이 위치를 사용하지 않음", "검색이 위치를 사용할 수 있음")
+    RemovableDriveIndexingOff = @("이동식 드라이브가 색인되지 않음", "이동식 드라이브가 색인될 수 있음")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1024,6 +1036,9 @@ $script:SITweakText['zh-Hans'] = @{
     PowerThrottlingOff = @("关闭 Power Throttling", "将 Microsoft 策略 Turn off Power Throttling 设为已启用。Microsoft 说明：启用此策略后，Power Throttling 将被关闭；禁用或未配置时，由用户控制此设置。Microsoft 将此策略列为适用于 Pro、Enterprise 和 Education 版本。UNDO 恢复你原来的值。")
     FeedbackNotificationsOff = @("不显示反馈通知", "将 Microsoft 策略 Do not show feedback notifications 设为已启用。Microsoft 说明：启用此策略后，用户将不再通过反馈中心应用看到反馈通知。UNDO 恢复你原来的值。")
     TailoredExperiencesOff = @("不使用诊断数据提供量身定制的体验", "为你的用户将 Microsoft 策略 Do not use diagnostic data for tailored experiences 设为已启用。Microsoft 说明：启用此策略后，Windows 不会使用此设备的诊断数据来自定义锁屏内容、Windows 提示、Microsoft 消费者功能或其他相关功能；提示和优惠仍会显示，但可能不那么相关。UNDO 恢复你原来的值。")
+    ThirdPartySuggestionsOff = @("Windows 聚焦中不显示第三方建议", "为你的用户将 Microsoft 策略 Do not suggest third-party content in Windows spotlight 设为已启用。Microsoft 说明：此策略控制 Windows 聚焦功能（如锁屏聚焦、开始菜单中的建议应用和 Windows 提示）中来自第三方软件发布者的应用和内容建议；Microsoft 功能、应用和服务的建议仍可能出现。UNDO 恢复你原来的值。")
+    SearchLocationOff = @("搜索不使用位置", "将 Microsoft 策略 Allow search and Cortana to use location 设为不允许 (0)。Microsoft 说明：此策略决定搜索和 Cortana 能否提供基于位置的结果，0 是限制最严格的值：搜索不使用位置。UNDO 恢复你原来的值。")
+    RemovableDriveIndexingOff = @("不为可移动驱动器建立索引", "将 Microsoft 策略 Do not allow locations on removable drives to be added to libraries 设为已启用。Microsoft 说明：启用此策略后，可移动驱动器上的位置不能添加到库中，也不能被编入索引。UNDO 恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1069,6 +1084,9 @@ $script:SITweakStateText['zh-Hans'] = @{
     PowerThrottlingOff = @("Power Throttling 已由策略关闭", "由用户控制 Power Throttling")
     FeedbackNotificationsOff = @("Windows 不请求反馈", "Windows 可能请求反馈")
     TailoredExperiencesOff = @("诊断数据不用于定制体验", "诊断数据可能用于定制体验")
+    ThirdPartySuggestionsOff = @("第三方建议已关闭", "可能出现第三方建议")
+    SearchLocationOff = @("搜索不使用位置", "搜索可能使用位置")
+    RemovableDriveIndexingOff = @("可移动驱动器不建立索引", "可移动驱动器可以建立索引")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1380,6 +1398,9 @@ $script:SITweakText['ru'] = @{
     PowerThrottlingOff = @("Power Throttling выключен", "Включает политику Microsoft Turn off Power Throttling. Microsoft указывает: если включить эту политику, Power Throttling выключается; если отключить или не настраивать ее, этим параметром управляют пользователи. Microsoft указывает эту политику для выпусков Pro, Enterprise и Education. UNDO возвращает прежнее значение.")
     FeedbackNotificationsOff = @("Без уведомлений об отзывах", "Включает политику Microsoft Do not show feedback notifications. Microsoft указывает: если включить эту политику, пользователи больше не видят уведомления с запросом отзыва через приложение Центр отзывов. UNDO возвращает прежнее значение.")
     TailoredExperiencesOff = @("Без персонализации по диагностическим данным", "Включает для вашего пользователя политику Microsoft Do not use diagnostic data for tailored experiences. Microsoft указывает: если включить эту политику, Windows не использует диагностические данные этого устройства для настройки содержимого экрана блокировки, советов Windows, потребительских функций Microsoft и похожих функций; советы и предложения остаются, но могут быть менее релевантными. UNDO возвращает прежнее значение.")
+    ThirdPartySuggestionsOff = @("Без сторонних предложений в Windows: интересное", "Включает для вашего пользователя политику Microsoft Do not suggest third-party content in Windows spotlight. Microsoft указывает, что эта политика управляет предложениями приложений и контента от сторонних издателей в функциях Windows: интересное, таких как экран блокировки, предлагаемые приложения в меню Пуск и советы Windows; предложения функций, приложений и служб Microsoft могут оставаться. UNDO возвращает прежнее значение.")
+    SearchLocationOff = @("Поиск не использует местоположение", "Ставит политику Microsoft Allow search and Cortana to use location в значение не разрешено (0). Microsoft указывает, что эта политика определяет, может ли поиск и Cortana выдавать результаты с учетом местоположения, и что 0 самое строгое значение: поиск не использует местоположение. UNDO возвращает прежнее значение.")
+    RemovableDriveIndexingOff = @("Без индексации съемных дисков", "Включает политику Microsoft Do not allow locations on removable drives to be added to libraries. Microsoft указывает: если включить эту политику, расположения на съемных дисках нельзя добавить в библиотеки и нельзя индексировать. UNDO возвращает прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1425,6 +1446,9 @@ $script:SITweakStateText['ru'] = @{
     PowerThrottlingOff = @("Power Throttling выключен политикой", "Power Throttling управляют пользователи")
     FeedbackNotificationsOff = @("Windows не просит отзыв", "Windows может просить отзыв")
     TailoredExperiencesOff = @("Диагностические данные не используются для персонализации", "Диагностические данные могут использоваться для персонализации")
+    ThirdPartySuggestionsOff = @("Сторонние предложения выключены", "Могут появляться сторонние предложения")
+    SearchLocationOff = @("Поиск не использует местоположение", "Поиск может использовать местоположение")
+    RemovableDriveIndexingOff = @("Съемные диски не индексируются", "Съемные диски могут индексироваться")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1736,6 +1760,9 @@ $script:SITweakText['hi'] = @{
     PowerThrottlingOff = @("Power Throttling बंद", "Microsoft की नीति Turn off Power Throttling को सक्षम करता है। Microsoft बताता है: यह नीति सक्षम करने पर Power Throttling बंद हो जाता है; अक्षम या कॉन्फ़िगर न करने पर उपयोगकर्ता यह सेटिंग नियंत्रित करते हैं। Microsoft इस नीति को Pro, Enterprise और Education संस्करणों के लिए बताता है। UNDO आपका पुराना मान वापस लाता है।")
     FeedbackNotificationsOff = @("फ़ीडबैक सूचनाएं नहीं", "Microsoft की नीति Do not show feedback notifications को सक्षम करता है। Microsoft बताता है: यह नीति सक्षम करने पर उपयोगकर्ताओं को Feedback Hub ऐप के जरिए फ़ीडबैक सूचनाएं नहीं दिखतीं। UNDO आपका पुराना मान वापस लाता है।")
     TailoredExperiencesOff = @("डायग्नोस्टिक डेटा से अनुकूलित अनुभव नहीं", "आपके उपयोगकर्ता के लिए Microsoft की नीति Do not use diagnostic data for tailored experiences को सक्षम करता है। Microsoft बताता है: यह नीति सक्षम करने पर Windows इस डिवाइस के डायग्नोस्टिक डेटा से लॉक स्क्रीन सामग्री, Windows टिप्स, Microsoft उपभोक्ता सुविधाएं या संबंधित सुविधाएं अनुकूलित नहीं करता; टिप्स और ऑफ़र दिखते रहते हैं पर कम प्रासंगिक हो सकते हैं। UNDO आपका पुराना मान वापस लाता है।")
+    ThirdPartySuggestionsOff = @("Windows स्पॉटलाइट में तृतीय-पक्ष सुझाव नहीं", "आपके उपयोगकर्ता के लिए Microsoft की नीति Do not suggest third-party content in Windows spotlight को सक्षम करता है। Microsoft बताता है कि यह नीति लॉक स्क्रीन स्पॉटलाइट, Start मेनू में सुझाए गए ऐप और Windows टिप्स जैसी Windows स्पॉटलाइट सुविधाओं में तृतीय-पक्ष प्रकाशकों के ऐप और सामग्री सुझावों को नियंत्रित करती है; Microsoft सुविधाओं, ऐप और सेवाओं के सुझाव दिख सकते हैं। UNDO आपका पुराना मान वापस लाता है।")
+    SearchLocationOff = @("खोज स्थान का उपयोग नहीं करती", "Microsoft की नीति Allow search and Cortana to use location को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है कि यह नीति तय करती है कि खोज और Cortana स्थान-आधारित परिणाम दे सकते हैं या नहीं, और 0 सबसे प्रतिबंधात्मक मान है: खोज स्थान का उपयोग नहीं करती। UNDO आपका पुराना मान वापस लाता है।")
+    RemovableDriveIndexingOff = @("हटाने योग्य ड्राइव की इंडेक्सिंग नहीं", "Microsoft की नीति Do not allow locations on removable drives to be added to libraries को सक्षम करता है। Microsoft बताता है: यह नीति सक्षम करने पर हटाने योग्य ड्राइव के स्थान लाइब्रेरी में नहीं जोड़े जा सकते और इंडेक्स नहीं किए जा सकते। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -1781,6 +1808,9 @@ $script:SITweakStateText['hi'] = @{
     PowerThrottlingOff = @("Power Throttling नीति से बंद", "उपयोगकर्ता Power Throttling नियंत्रित करते हैं")
     FeedbackNotificationsOff = @("Windows फ़ीडबैक नहीं मांगता", "Windows फ़ीडबैक मांग सकता है")
     TailoredExperiencesOff = @("डायग्नोस्टिक डेटा से अनुभव अनुकूलित नहीं होते", "डायग्नोस्टिक डेटा से अनुभव अनुकूलित हो सकते हैं")
+    ThirdPartySuggestionsOff = @("तृतीय-पक्ष सुझाव बंद", "तृतीय-पक्ष सुझाव दिख सकते हैं")
+    SearchLocationOff = @("खोज स्थान का उपयोग नहीं करती", "खोज स्थान का उपयोग कर सकती है")
+    RemovableDriveIndexingOff = @("हटाने योग्य ड्राइव इंडेक्स नहीं होतीं", "हटाने योग्य ड्राइव इंडेक्स हो सकती हैं")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

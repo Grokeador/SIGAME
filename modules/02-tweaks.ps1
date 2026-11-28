@@ -2014,6 +2014,51 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ThirdPartySuggestionsOff'
+        Name        = 'No third-party suggestions in Windows spotlight'
+        Description = 'Sets the Microsoft policy Do not suggest third-party content in Windows spotlight to enabled for your user. Microsoft documents that this policy controls app and content suggestions from third-party software publishers in Windows spotlight features like lock screen spotlight, suggested apps in the Start menu and Windows tips; suggestions for Microsoft features, apps and services may still appear. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Experience Policy CSP, AllowThirdPartySuggestionsInWindowsSpotlight (DisableThirdPartySuggestions)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Third-party suggestions are off'
+        OffText     = 'Third-party suggestions may appear'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableThirdPartySuggestions'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'SearchLocationOff'
+        Name        = 'Search does not use location'
+        Description = 'Sets the Microsoft policy Allow search and Cortana to use location to not allowed (0). Microsoft documents that this policy controls whether search and Cortana can provide location aware results, and that 0 is the most restrictive value: search does not use location. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Search Policy CSP, AllowSearchToUseLocation'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Search does not use location'
+        OffText     = 'Search may use location'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'AllowSearchToUseLocation'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'RemovableDriveIndexingOff'
+        Name        = 'No indexing of removable drives'
+        Description = 'Sets the Microsoft policy Do not allow locations on removable drives to be added to libraries to enabled. Microsoft documents: if you enable this policy setting, locations on removable drives cannot be added to libraries and cannot be indexed. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Search Policy CSP, DisableRemovableDriveIndexing'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Removable drives are not indexed'
+        OffText     = 'Removable drives can be indexed'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'DisableRemovableDriveIndexing'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

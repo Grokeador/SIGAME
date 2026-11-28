@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.20",
-  "Notes": "Two new Pro tweaks with documented Microsoft policies: No feedback notifications (Do not show feedback notifications) and No tailored experiences from diagnostic data (Do not use diagnostic data for tailored experiences). UNDO puts your values back.",
+  "Version": "2026.11.28.21",
+  "Notes": "Three new Pro tweaks with documented Microsoft policies: No third-party suggestions in Windows spotlight (DisableThirdPartySuggestions), Search does not use location (AllowSearchToUseLocation = 0), No indexing of removable drives (DisableRemovableDriveIndexing). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "ab0e58a38c53bde8f63e84054fbc769ae0f899d35f8da633c73e8ec6cda715f5"
+      "Sha256": "64c86ecf93ac9b10930a10d4bcd5309dff93b5ac54fe4586e4a3592f66800dc7"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "b95f51323ba073fc2cd23f51555fe5a4c86e63860f38fb7201f8eeb1d958a2b2"
+      "Sha256": "271c32421e1a329da5503a62a9511246bffc531a7bd65f6d42958b8293105b83"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "78080b6dbfabdf0b4f1540f8757e044b99f02cdcab40a0bdaa77ceb1a1aac850"
+      "Sha256": "653c6a859f654ee7513638ccfa7a3075340d431c0da38558f1ac9c4da4158b8b"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "ec0757df62598667c3892092167a044355e3ff165465906110ab8aa137ac20a0"
+      "Sha256": "45097f500ab7d165da8d898d2f9c9b1b7ddd694a1d1eb53bac0631b11b3a799a"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Niente notifiche di feedback (Do not show feedback notifications) e Niente esperienze personalizzate dai dati diagnostici (Do not use diagnostic data for tailored experiences). UNDO rimette i tuoi valori.",
-    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Sem notificacoes de feedback (Do not show feedback notifications) e Sem experiencias personalizadas com dados de diagnostico (Do not use diagnostic data for tailored experiences). UNDO devolve seus valores.",
-    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Sin notificaciones de comentarios (Do not show feedback notifications) y Sin experiencias personalizadas con datos de diagnostico (Do not use diagnostic data for tailored experiences). UNDO devuelve tus valores.",
-    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Keine Feedback-Benachrichtigungen (Do not show feedback notifications) und Keine massgeschneiderten Erfahrungen aus Diagnosedaten (Do not use diagnostic data for tailored experiences). UNDO stellt deine Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Pas de notifications de commentaires (Do not show feedback notifications) et Pas d experiences personnalisees avec les donnees de diagnostic (Do not use diagnostic data for tailored experiences). UNDO remet vos valeurs."
+    "it": "Tre nuovi tweak Pro con policy Microsoft documentate: Niente suggerimenti di terze parti in Windows spotlight, La ricerca non usa la posizione (AllowSearchToUseLocation = 0), Niente indicizzazione delle unita rimovibili (DisableRemovableDriveIndexing). UNDO rimette i tuoi valori.",
+    "pt-BR": "Tres novos tweaks Pro com politicas documentadas da Microsoft: Sem sugestoes de terceiros no Windows spotlight, A pesquisa nao usa a localizacao (AllowSearchToUseLocation = 0), Sem indexacao de unidades removiveis (DisableRemovableDriveIndexing). UNDO devolve seus valores.",
+    "es": "Tres nuevos tweaks Pro con directivas documentadas de Microsoft: Sin sugerencias de terceros en Windows spotlight, La busqueda no usa la ubicacion (AllowSearchToUseLocation = 0), Sin indexacion de unidades extraibles (DisableRemovableDriveIndexing). UNDO devuelve tus valores.",
+    "de": "Drei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Keine Drittanbieter-Vorschlaege in Windows-Blickpunkt, Suche verwendet keinen Standort (AllowSearchToUseLocation = 0), Keine Indizierung von Wechseldatentraegern (DisableRemovableDriveIndexing). UNDO stellt deine Werte wieder her.",
+    "fr": "Trois nouveaux tweaks Pro avec des strategies Microsoft documentees : Pas de suggestions tierces dans Windows a la une, La recherche n utilise pas la position (AllowSearchToUseLocation = 0), Pas d indexation des lecteurs amovibles (DisableRemovableDriveIndexing). UNDO remet vos valeurs."
   }
 }
