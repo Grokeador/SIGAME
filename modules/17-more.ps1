@@ -51,6 +51,14 @@ $script:SIMoreText = @{
         WeakRam     = '{0} GB of RAM'
         WeakLite    = "This PC has {0}. {1} is made for strong graphics cards and can lower the FPS here.`n{2} is made for PCs like this one. Apply {2} instead?"
         WeakAsk     = "This PC has {0}. {1} is made for strong graphics cards and can lower the FPS here.`nApply it anyway?"
+        UndoTitle   = 'Why did you undo it?'
+        UndoQ       = 'Undid {0}. One click tells us what to fix (anonymous, optional):'
+        UndoR1      = 'No FPS gain'
+        UndoR2      = 'Lower FPS or stutter'
+        UndoR3      = 'Looks worse'
+        UndoR4      = 'Crash or error'
+        UndoR5      = 'Just testing'
+        UndoSkip    = 'Skip'
     }
     it      = @{
         Title       = 'ALTRI STRUMENTI'
@@ -94,6 +102,14 @@ $script:SIMoreText = @{
         WeakRam     = '{0} GB di RAM'
         WeakLite    = "Questo PC ha {0}. {1} e fatto per schede video potenti e qui puo abbassare gli FPS.`n{2} e fatto per PC come questo. Applicare {2} al suo posto?"
         WeakAsk     = "Questo PC ha {0}. {1} e fatto per schede video potenti e qui puo abbassare gli FPS.`nApplicarlo lo stesso?"
+        UndoTitle   = 'Perche l''hai annullato?'
+        UndoQ       = 'Hai annullato {0}. Un clic ci dice cosa sistemare (anonimo, facoltativo):'
+        UndoR1      = 'Nessun guadagno di FPS'
+        UndoR2      = 'Meno FPS o scatti'
+        UndoR3      = 'Grafica peggiore'
+        UndoR4      = 'Crash o errore'
+        UndoR5      = 'Stavo solo provando'
+        UndoSkip    = 'Salta'
     }
     'pt-BR' = @{
         Title       = 'MAIS FERRAMENTAS'
@@ -137,6 +153,14 @@ $script:SIMoreText = @{
         WeakRam     = '{0} GB de RAM'
         WeakLite    = "Este PC tem {0}. {1} e feito para placas de video fortes e aqui pode baixar o FPS.`n{2} e feito para PCs como este. Aplicar {2} no lugar?"
         WeakAsk     = "Este PC tem {0}. {1} e feito para placas de video fortes e aqui pode baixar o FPS.`nAplicar mesmo assim?"
+        UndoTitle   = 'Por que voce desfez?'
+        UndoQ       = 'Voce desfez {0}. Um clique nos diz o que corrigir (anonimo, opcional):'
+        UndoR1      = 'Nenhum ganho de FPS'
+        UndoR2      = 'Menos FPS ou travadas'
+        UndoR3      = 'Visual pior'
+        UndoR4      = 'Crash ou erro'
+        UndoR5      = 'So estava testando'
+        UndoSkip    = 'Pular'
     }
     es      = @{
         Title       = 'MAS HERRAMIENTAS'
@@ -180,18 +204,42 @@ $script:SIMoreText = @{
         WeakRam     = '{0} GB de RAM'
         WeakLite    = "Este PC tiene {0}. {1} esta hecho para tarjetas graficas potentes y aqui puede bajar los FPS.`n{2} esta hecho para PCs como este. Aplicar {2} en su lugar?"
         WeakAsk     = "Este PC tiene {0}. {1} esta hecho para tarjetas graficas potentes y aqui puede bajar los FPS.`nAplicarlo de todos modos?"
+        UndoTitle   = 'Por que lo deshiciste?'
+        UndoQ       = 'Deshiciste {0}. Un clic nos dice que arreglar (anonimo, opcional):'
+        UndoR1      = 'Sin ganancia de FPS'
+        UndoR2      = 'Menos FPS o tirones'
+        UndoR3      = 'Se ve peor'
+        UndoR4      = 'Crash o error'
+        UndoR5      = 'Solo estaba probando'
+        UndoSkip    = 'Omitir'
     }
     fr      = @{
         WeakIgpu    = 'seulement la puce graphique integree'
         WeakRam     = '{0} Go de RAM'
         WeakLite    = "Ce PC a {0}. {1} est fait pour les cartes graphiques puissantes et peut baisser les FPS ici.`n{2} est fait pour les PC comme celui-ci. Appliquer {2} a la place ?"
         WeakAsk     = "Ce PC a {0}. {1} est fait pour les cartes graphiques puissantes et peut baisser les FPS ici.`nL'appliquer quand meme ?"
+        UndoTitle   = 'Pourquoi l''avoir annule ?'
+        UndoQ       = 'Vous avez annule {0}. Un clic nous dit quoi corriger (anonyme, facultatif) :'
+        UndoR1      = 'Aucun gain de FPS'
+        UndoR2      = 'Moins de FPS ou saccades'
+        UndoR3      = 'Rendu moins beau'
+        UndoR4      = 'Crash ou erreur'
+        UndoR5      = 'Je testais seulement'
+        UndoSkip    = 'Passer'
     }
     de      = @{
         WeakIgpu    = 'nur integrierte Grafik'
         WeakRam     = '{0} GB RAM'
         WeakLite    = "Dieser PC hat {0}. {1} ist fuer starke Grafikkarten gemacht und kann hier die FPS senken.`n{2} ist fuer PCs wie diesen gemacht. Stattdessen {2} anwenden?"
         WeakAsk     = "Dieser PC hat {0}. {1} ist fuer starke Grafikkarten gemacht und kann hier die FPS senken.`nTrotzdem anwenden?"
+        UndoTitle   = 'Warum rueckgaengig gemacht?'
+        UndoQ       = 'Du hast {0} rueckgaengig gemacht. Ein Klick sagt uns, was wir verbessern sollen (anonym, freiwillig):'
+        UndoR1      = 'Kein FPS-Gewinn'
+        UndoR2      = 'Weniger FPS oder Ruckler'
+        UndoR3      = 'Sieht schlechter aus'
+        UndoR4      = 'Absturz oder Fehler'
+        UndoR5      = 'Nur getestet'
+        UndoSkip    = 'Ueberspringen'
     }
 }
 
@@ -713,6 +761,40 @@ function Unregister-SIBoostHotkey {
 }
 
 # ------------------------------- window ------------------------------------
+
+# after a successful UNDO: one optional click says why (sent only with telemetry on); returns a code or ''
+function Show-SIUndoReason {
+    param($Window, [string]$Title)
+    try { if ((Get-SICommunityState).Telemetry -ne $true) { return '' } } catch { return '' }
+    $c = $script:SIColors
+    $w = [System.Windows.Window]::new()
+    $w.Title = Get-SIMoreText 'UndoTitle'
+    $w.SizeToContent = 'Height'; $w.Width = 420; $w.ResizeMode = 'NoResize'
+    $w.WindowStartupLocation = 'CenterOwner'
+    if ($Window) { try { $w.Owner = $Window } catch { } }
+    $w.Background = Get-SIBrush $c.Background
+    $sp = [System.Windows.Controls.StackPanel]::new()
+    $sp.Margin = [System.Windows.Thickness]::new(14)
+    $t = [System.Windows.Controls.TextBlock]::new()
+    $t.Text = (Get-SIMoreText 'UndoQ') -f $Title; $t.TextWrapping = 'Wrap'; $t.Foreground = Get-SIBrush $c.Text
+    $t.Margin = [System.Windows.Thickness]::new(0, 0, 0, 10)
+    [void]$sp.Children.Add($t)
+    $res = @{ Why = '' }   # GetNewClosure has its own script scope: a shared hashtable carries the answer
+    $codes = @('no_gain', 'worse_fps', 'looks_worse', 'crash', 'testing', '')
+    for ($i = 0; $i -lt 6; $i++) {
+        $key = if ($i -lt 5) { "UndoR$($i + 1)" } else { 'UndoSkip' }
+        $style = if ($i -lt 5) { 'AccentButton' } else { 'GhostButton' }
+        $b = New-SIStyleButton -Text (Get-SIMoreText $key) -StyleKey $style -Window $w -Width 380
+        $b.Height = 30; $b.Margin = [System.Windows.Thickness]::new(0, 0, 0, 6)
+        $code = $codes[$i]
+        $null = $b.Add_Click({ $res.Why = $code; $w.Close() }.GetNewClosure())
+        [void]$sp.Children.Add($b)
+    }
+    $w.Content = $sp
+    [void]$w.ShowDialog()
+    Write-SILog -Component 'Preset' -Message "Undo reason for ${Title}: $($res.Why)"
+    return [string]$res.Why
+}
 
 function Show-SIPickWindow {
     param([string]$Title, [string]$Note, $Rows)

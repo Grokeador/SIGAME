@@ -18,7 +18,7 @@
 #   - Sending never blocks the window and never shows an error to the player.
 # ===========================================================================
 
-$script:SIGameVersion     = '2026.11.28.1'
+$script:SIGameVersion     = '2026.11.28.2'
 $script:SIPresetsPath     = [System.IO.Path]::Combine($script:SIRoot, 'presets')
 $script:SICatalogPath     = [System.IO.Path]::Combine($script:SIPresetsPath, 'catalog.json')
 $script:SIFeedbackCfgPath = [System.IO.Path]::Combine($script:SIRoot, 'SI-GAME-feedback.json')
@@ -613,7 +613,7 @@ function Invoke-SIGamePreset {
     if ($r.Ok) {
         $undoNote = ''
         if ($undo) {
-            # how long the preset stayed: tells a quick test from a real try (no reason is asked to the player)
+            # how long the preset stayed: tells a quick test from a real try (the player may also click why, see Show-SIUndoReason)
             try {
                 $secs = [int]([datetime]::Now - [datetime]$state.Applied.([string]$Entry.Id)).TotalSeconds
                 if ($secs -ge 0) { $undoNote = "undo after $secs s" }
@@ -625,6 +625,10 @@ function Invoke-SIGamePreset {
         Save-SICommunityState -State $state
         Set-SIStatusText -Text ((Get-SICommunityText 'PresetDone') -f $Entry.Title)
         [void][System.Windows.MessageBox]::Show($win, (@($r.Lines) -join "`n"), "SI PRESET $($Entry.Title)")
+        if ($undo -and (Get-Command Show-SIUndoReason -ErrorAction SilentlyContinue)) {
+            $why = Show-SIUndoReason -Window $win -Title ([string]$Entry.Title)
+            if ($why) { $undoNote = (@($undoNote, "reason $why") | Where-Object { $_ }) -join ', ' }
+        }
         if (-not $undo -and (Get-Command Show-SILaunchOptionsHint -ErrorAction SilentlyContinue)) { Show-SILaunchOptionsHint -Entry $Entry -Window $win }
         $kind = if ($undo) { 'preset_undo' } else { 'preset_applied' }
         Send-SITelemetry -Event (New-SITelemetryEvent -Kind $kind -Preset ([string]$Entry.Id) -Message ((@($undoNote, $picked) | Where-Object { $_ }) -join ', '))

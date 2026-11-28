@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.1",
-  "Notes": "New SI LITE preset for Zelda TOTK on weak PCs (integrated graphics, entry cards): AMD FSR 3.1 on any GPU, at most 1080p, steady 30 fps on integrated graphics, lighter shadows and grass, with the port's own keys. On a PC with integrated graphics only or 8 GB of RAM or less, SIGAME now offers the SI LITE variant when you pick an SI ULTRA or SI PHOTOREAL preset, or asks before applying it.",
+  "Version": "2026.11.28.2",
+  "Notes": "After an UNDO, SIGAME now asks with one optional click why you undid the preset (no FPS gain, lower FPS or stutter, looks worse, crash or error, just testing; Skip closes it). Only with anonymous telemetry on, so the next presets fix what players actually hit.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "39f205aed8efcd861dec7739bf0da3d435af07255cad924f381cb34e9379f599"
+      "Sha256": "68521dfb3cef9bb81bdf1536450e0bbbbf13e42775f5f8bcc55410532d866ace"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -76,14 +76,14 @@
     },
     {
       "Path": "modules/17-more.ps1",
-      "Sha256": "eacf4ce972ffd59b2a5c018d7fcd644402155950b898f43d78ba77cc417129b1"
+      "Sha256": "8867feaf468331212c44a5f1c8bf1dfb069872dbd7952a1818f634de2a05b308"
     }
   ],
   "NotesLang": {
-    "it": "Nuovo preset SI LITE per Zelda TOTK su PC deboli (grafica integrata, schede entry): AMD FSR 3.1 su qualsiasi GPU, massimo 1080p, 30 fps stabili sulla grafica integrata, ombre ed erba piu leggere, con le chiavi del port. Su un PC con sola grafica integrata o 8 GB di RAM o meno, SIGAME ora propone la variante SI LITE quando scegli un preset SI ULTRA o SI PHOTOREAL, oppure chiede prima di applicarlo.",
-    "pt-BR": "Novo preset SI LITE para Zelda TOTK em PCs fracos (grafico integrado, placas de entrada): AMD FSR 3.1 em qualquer GPU, no maximo 1080p, 30 fps estaveis no grafico integrado, sombras e grama mais leves, com as chaves do proprio port. Em um PC so com grafico integrado ou com 8 GB de RAM ou menos, o SIGAME agora oferece a variante SI LITE quando voce escolhe um preset SI ULTRA ou SI PHOTOREAL, ou pergunta antes de aplicar.",
-    "es": "Nuevo preset SI LITE para Zelda TOTK en PCs debiles (graficos integrados, tarjetas de entrada): AMD FSR 3.1 en cualquier GPU, maximo 1080p, 30 fps estables en graficos integrados, sombras y hierba mas ligeras, con las claves del propio port. En un PC solo con graficos integrados o con 8 GB de RAM o menos, SIGAME ahora ofrece la variante SI LITE cuando eliges un preset SI ULTRA o SI PHOTOREAL, o pregunta antes de aplicarlo.",
-    "de": "Neues SI LITE Preset fuer Zelda TOTK auf schwachen PCs (integrierte Grafik, Einsteigerkarten): AMD FSR 3.1 auf jeder GPU, hoechstens 1080p, stabile 30 fps auf integrierter Grafik, leichtere Schatten und Gras, mit den Schluesseln des Ports. Auf einem PC nur mit integrierter Grafik oder mit 8 GB RAM oder weniger bietet SIGAME jetzt die Variante SI LITE an, wenn du ein SI ULTRA oder SI PHOTOREAL Preset waehlst, oder fragt vor dem Anwenden.",
-    "fr": "Nouveau preset SI LITE pour Zelda TOTK sur PC faibles (graphique integre, cartes d'entree de gamme) : AMD FSR 3.1 sur tout GPU, 1080p maximum, 30 fps stables sur graphique integre, ombres et herbe plus legeres, avec les cles du port. Sur un PC avec seulement un graphique integre ou 8 Go de RAM ou moins, SIGAME propose maintenant la variante SI LITE quand vous choisissez un preset SI ULTRA ou SI PHOTOREAL, ou demande avant de l'appliquer."
+    "it": "Dopo un UNDO, SIGAME ora chiede con un clic facoltativo perche hai annullato il preset (nessun guadagno di FPS, meno FPS o scatti, grafica peggiore, crash o errore, stavo solo provando; Salta la chiude). Solo con la telemetria anonima attiva, cosi i prossimi preset sistemano quello che succede davvero ai giocatori.",
+    "pt-BR": "Depois de um UNDO, o SIGAME agora pergunta com um clique opcional por que voce desfez o preset (nenhum ganho de FPS, menos FPS ou travadas, visual pior, crash ou erro, so estava testando; Pular fecha). So com a telemetria anonima ligada, para os proximos presets corrigirem o que acontece de verdade com os jogadores.",
+    "es": "Despues de un UNDO, SIGAME ahora pregunta con un clic opcional por que deshiciste el preset (sin ganancia de FPS, menos FPS o tirones, se ve peor, crash o error, solo estaba probando; Omitir la cierra). Solo con la telemetria anonima activada, asi los proximos presets arreglan lo que de verdad les pasa a los jugadores.",
+    "de": "Nach einem UNDO fragt SIGAME jetzt mit einem freiwilligen Klick, warum du das Preset rueckgaengig gemacht hast (kein FPS-Gewinn, weniger FPS oder Ruckler, sieht schlechter aus, Absturz oder Fehler, nur getestet; Ueberspringen schliesst es). Nur mit eingeschalteter anonymer Telemetrie, damit die naechsten Presets beheben, was Spielern wirklich passiert.",
+    "fr": "Apres un UNDO, SIGAME demande maintenant en un clic facultatif pourquoi vous avez annule le preset (aucun gain de FPS, moins de FPS ou saccades, rendu moins beau, crash ou erreur, je testais seulement ; Passer la ferme). Seulement avec la telemetrie anonyme activee, pour que les prochains presets corrigent ce qui arrive vraiment aux joueurs."
   }
 }
