@@ -54,6 +54,8 @@ $script:SITweakText = @{
         ClipboardHistoryOff = @('Cronologia appunti disattivata', 'Imposta su non consentito (0) la policy Microsoft Allow Clipboard History. Microsoft documenta che questa policy decide se la cronologia degli appunti puo essere salvata in memoria, e che se la disattivi la cronologia non puo essere salvata; la modifica vale subito. Win+V non mostra piu la cronologia. UNDO rimette il tuo valore.')
         CrossDeviceClipboardOff = @('Niente sincronizzazione appunti tra dispositivi', 'Imposta su non consentito (0) la policy Microsoft Allow Clipboard synchronization across devices. Microsoft documenta che se disattivi questa policy i dispositivi non possono condividere tra loro il contenuto degli appunti; 0 e il valore piu restrittivo e la modifica vale subito. UNDO rimette il tuo valore.')
         CortanaOff = @('Cortana disattivata', 'Imposta su non consentito (0) la policy Microsoft Allow Cortana. Microsoft documenta che se disattivi questa impostazione Cortana viene disattivata, e la ricerca resta disponibile per trovare le cose sul dispositivo. UNDO rimette il tuo valore.')
+        FindMyDeviceOff = @('Trova il mio dispositivo disattivato', 'Imposta su non consentito (0) la policy Microsoft Turn On/Off Find My Device. Microsoft documenta che con Trova il mio dispositivo attivo il dispositivo e la sua posizione vengono registrati nel cloud; con la funzione disattivata il dispositivo e la posizione non vengono registrati e Trova il mio dispositivo non funziona. UNDO rimette il tuo valore.')
+        BrowserSyncOff = @('Niente sincronizzazione impostazioni del browser', 'Imposta su Disable Syncing (2) la policy Microsoft Do not sync browser settings. Microsoft documenta che impedisce al gruppo browser di sincronizzarsi da e verso questo PC: il gruppo browser, con informazioni come cronologia e preferiti, non viene sincronizzato ed e disattivato nella pagina Sincronizza le impostazioni. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -106,6 +108,8 @@ $script:SITweakText = @{
         ClipboardHistoryOff = @('Historico da area de transferencia desligado', 'Define como nao permitido (0) a politica da Microsoft Allow Clipboard History. A Microsoft documenta que esta politica decide se o historico da area de transferencia pode ser guardado na memoria, e que se voce a desabilitar o historico nao pode ser guardado; a mudanca vale na hora. Win+V nao mostra mais o historico. UNDO devolve seu valor.')
         CrossDeviceClipboardOff = @('Sem sincronizar a area de transferencia entre dispositivos', 'Define como nao permitido (0) a politica da Microsoft Allow Clipboard synchronization across devices. A Microsoft documenta que se voce desabilitar esta politica os dispositivos nao podem compartilhar entre si o conteudo da area de transferencia; 0 e o valor mais restritivo e a mudanca vale na hora. UNDO devolve seu valor.')
         CortanaOff = @('Cortana desligada', 'Define como nao permitido (0) a politica da Microsoft Allow Cortana. A Microsoft documenta que se voce desabilitar esta configuracao a Cortana e desligada, e a pesquisa continua disponivel para encontrar coisas no dispositivo. UNDO devolve seu valor.')
+        FindMyDeviceOff = @('Localizar meu dispositivo desligado', 'Define como nao permitido (0) a politica da Microsoft Turn On/Off Find My Device. A Microsoft documenta que com Localizar meu dispositivo ligado o dispositivo e sua localizacao sao registrados na nuvem; desligado, o dispositivo e a localizacao nao sao registrados e o recurso nao funciona. UNDO devolve seu valor.')
+        BrowserSyncOff = @('Sem sincronizar configuracoes do navegador', 'Define como Disable Syncing (2) a politica da Microsoft Do not sync browser settings. A Microsoft documenta que impede o grupo navegador de sincronizar de e para este PC: o grupo navegador, com informacoes como historico e favoritos, nao e sincronizado e fica desligado na pagina Sincronizar configuracoes. UNDO devolve seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -158,6 +162,8 @@ $script:SITweakText = @{
         ClipboardHistoryOff = @('Historial del portapapeles desactivado', 'Pone en no permitido (0) la directiva de Microsoft Allow Clipboard History. Microsoft documenta que esta directiva decide si el historial del portapapeles se puede guardar en memoria, y que si la deshabilitas el historial no se puede guardar; el cambio se aplica al instante. Win+V ya no muestra historial. UNDO devuelve tu valor.')
         CrossDeviceClipboardOff = @('Sin sincronizar el portapapeles entre dispositivos', 'Pone en no permitido (0) la directiva de Microsoft Allow Clipboard synchronization across devices. Microsoft documenta que si deshabilitas esta directiva los dispositivos no pueden compartir entre si el contenido del portapapeles; 0 es el valor mas restrictivo y el cambio se aplica al instante. UNDO devuelve tu valor.')
         CortanaOff = @('Cortana desactivada', 'Pone en no permitido (0) la directiva de Microsoft Allow Cortana. Microsoft documenta que si deshabilitas esta configuracion Cortana se desactiva, y la busqueda sigue disponible para encontrar cosas en el dispositivo. UNDO devuelve tu valor.')
+        FindMyDeviceOff = @('Encontrar mi dispositivo desactivado', 'Pone en no permitido (0) la directiva de Microsoft Turn On/Off Find My Device. Microsoft documenta que con Encontrar mi dispositivo activado el dispositivo y su ubicacion se registran en la nube; desactivado, el dispositivo y la ubicacion no se registran y la funcion no funciona. UNDO devuelve tu valor.')
+        BrowserSyncOff = @('Sin sincronizar la configuracion del navegador', 'Pone en Disable Syncing (2) la directiva de Microsoft Do not sync browser settings. Microsoft documenta que impide que el grupo navegador se sincronice desde y hacia este PC: el grupo navegador, con informacion como historial y favoritos, no se sincroniza y queda desactivado en la pagina Sincronizar la configuracion. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -210,6 +216,8 @@ $script:SITweakText = @{
         ClipboardHistoryOff = @('Zwischenablageverlauf aus', 'Setzt die Microsoft-Richtlinie Allow Clipboard History auf nicht erlaubt (0). Microsoft dokumentiert, dass diese Richtlinie bestimmt, ob der Verlauf der Zwischenablage im Speicher gespeichert werden darf, und dass bei Deaktivierung kein Verlauf gespeichert wird; die Aenderung gilt sofort. Win+V zeigt dann keinen Verlauf. UNDO stellt deinen alten Wert wieder her.')
         CrossDeviceClipboardOff = @('Keine Zwischenablage-Synchronisierung zwischen Geraeten', 'Setzt die Microsoft-Richtlinie Allow Clipboard synchronization across devices auf nicht erlaubt (0). Microsoft dokumentiert: Wenn du diese Richtlinie deaktivierst, koennen Geraete den Inhalt der Zwischenablage nicht miteinander teilen; 0 ist der restriktivste Wert und die Aenderung gilt sofort. UNDO stellt deinen alten Wert wieder her.')
         CortanaOff = @('Cortana aus', 'Setzt die Microsoft-Richtlinie Allow Cortana auf nicht erlaubt (0). Microsoft dokumentiert: Wenn du diese Einstellung deaktivierst, wird Cortana ausgeschaltet, und die Suche bleibt verfuegbar, um Dinge auf dem Geraet zu finden. UNDO stellt deinen alten Wert wieder her.')
+        FindMyDeviceOff = @('Mein Geraet suchen aus', 'Setzt die Microsoft-Richtlinie Turn On/Off Find My Device auf nicht erlaubt (0). Microsoft dokumentiert: Ist Mein Geraet suchen an, werden das Geraet und sein Standort in der Cloud registriert; ist es aus, werden Geraet und Standort nicht registriert und die Funktion funktioniert nicht. UNDO stellt deinen alten Wert wieder her.')
+        BrowserSyncOff = @('Keine Synchronisierung der Browsereinstellungen', 'Setzt die Microsoft-Richtlinie Do not sync browser settings auf Disable Syncing (2). Microsoft dokumentiert, dass die Gruppe Browser nicht mehr mit diesem PC synchronisiert wird: die Gruppe Browser mit Infos wie Verlauf und Favoriten wird nicht synchronisiert und ist auf der Seite Einstellungen synchronisieren ausgeschaltet. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -262,6 +270,8 @@ $script:SITweakText = @{
         ClipboardHistoryOff = @('Historique du presse-papiers desactive', 'Met sur non autorise (0) la strategie Microsoft Allow Clipboard History. Microsoft documente que cette strategie determine si l historique du presse-papiers peut etre stocke en memoire, et que si vous la desactivez l historique ne peut pas etre stocke ; le changement s applique immediatement. Win+V n affiche plus d historique. UNDO remet votre ancienne valeur.')
         CrossDeviceClipboardOff = @('Pas de synchronisation du presse-papiers entre appareils', 'Met sur non autorise (0) la strategie Microsoft Allow Clipboard synchronization across devices. Microsoft documente que si vous desactivez cette strategie, les appareils ne peuvent pas partager entre eux le contenu du presse-papiers ; 0 est la valeur la plus restrictive et le changement s applique immediatement. UNDO remet votre ancienne valeur.')
         CortanaOff = @('Cortana desactivee', 'Met sur non autorise (0) la strategie Microsoft Allow Cortana. Microsoft documente que si vous desactivez ce parametre, Cortana est desactivee, et la recherche reste disponible pour trouver des elements sur l appareil. UNDO remet votre ancienne valeur.')
+        FindMyDeviceOff = @('Localiser mon appareil desactive', 'Met sur non autorise (0) la strategie Microsoft Turn On/Off Find My Device. Microsoft documente que lorsque Localiser mon appareil est active, l appareil et sa position sont enregistres dans le cloud ; desactive, l appareil et sa position ne sont pas enregistres et la fonction ne marche pas. UNDO remet votre ancienne valeur.')
+        BrowserSyncOff = @('Pas de synchronisation des parametres du navigateur', 'Met sur Disable Syncing (2) la strategie Microsoft Do not sync browser settings. Microsoft documente que le groupe navigateur ne se synchronise plus vers et depuis ce PC : le groupe navigateur, avec des infos comme l historique et les favoris, n est pas synchronise et il est desactive sur la page Synchroniser vos parametres. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -317,6 +327,8 @@ $script:SITweakStateText = @{
         ClipboardHistoryOff = @('La cronologia appunti non viene salvata', 'La cronologia appunti puo essere salvata')
         CrossDeviceClipboardOff = @('Appunti non sincronizzati tra dispositivi', 'Gli appunti possono sincronizzarsi tra dispositivi')
         CortanaOff = @('Cortana e disattivata', 'Cortana e consentita')
+        FindMyDeviceOff = @('Trova il mio dispositivo e disattivato', 'Trova il mio dispositivo e consentito')
+        BrowserSyncOff = @('Le impostazioni del browser non si sincronizzano', 'Le impostazioni del browser possono sincronizzarsi')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -368,6 +380,8 @@ $script:SITweakStateText = @{
         ClipboardHistoryOff = @('O historico da area de transferencia nao e guardado', 'O historico da area de transferencia pode ser guardado')
         CrossDeviceClipboardOff = @('A area de transferencia nao sincroniza entre dispositivos', 'A area de transferencia pode sincronizar entre dispositivos')
         CortanaOff = @('A Cortana esta desligada', 'A Cortana e permitida')
+        FindMyDeviceOff = @('Localizar meu dispositivo esta desligado', 'Localizar meu dispositivo e permitido')
+        BrowserSyncOff = @('As configuracoes do navegador nao sincronizam', 'As configuracoes do navegador podem sincronizar')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -419,6 +433,8 @@ $script:SITweakStateText = @{
         ClipboardHistoryOff = @('El historial del portapapeles no se guarda', 'El historial del portapapeles se puede guardar')
         CrossDeviceClipboardOff = @('El portapapeles no se sincroniza entre dispositivos', 'El portapapeles se puede sincronizar entre dispositivos')
         CortanaOff = @('Cortana esta desactivada', 'Cortana esta permitida')
+        FindMyDeviceOff = @('Encontrar mi dispositivo esta desactivado', 'Encontrar mi dispositivo esta permitido')
+        BrowserSyncOff = @('La configuracion del navegador no se sincroniza', 'La configuracion del navegador se puede sincronizar')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -470,6 +486,8 @@ $script:SITweakStateText = @{
         ClipboardHistoryOff = @('Zwischenablageverlauf wird nicht gespeichert', 'Zwischenablageverlauf kann gespeichert werden')
         CrossDeviceClipboardOff = @('Zwischenablage wird nicht zwischen Geraeten synchronisiert', 'Zwischenablage kann zwischen Geraeten synchronisiert werden')
         CortanaOff = @('Cortana ist aus', 'Cortana ist erlaubt')
+        FindMyDeviceOff = @('Mein Geraet suchen ist aus', 'Mein Geraet suchen ist erlaubt')
+        BrowserSyncOff = @('Browsereinstellungen werden nicht synchronisiert', 'Browsereinstellungen koennen synchronisiert werden')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -521,6 +539,8 @@ $script:SITweakStateText = @{
         ClipboardHistoryOff = @('L historique du presse-papiers n est pas stocke', 'L historique du presse-papiers peut etre stocke')
         CrossDeviceClipboardOff = @('Le presse-papiers n est pas synchronise entre appareils', 'Le presse-papiers peut se synchroniser entre appareils')
         CortanaOff = @('Cortana est desactivee', 'Cortana est autorisee')
+        FindMyDeviceOff = @('Localiser mon appareil est desactive', 'Localiser mon appareil est autorise')
+        BrowserSyncOff = @('Les parametres du navigateur ne sont pas synchronises', 'Les parametres du navigateur peuvent se synchroniser')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

@@ -2104,6 +2104,36 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'FindMyDeviceOff'
+        Name        = 'Find My Device off'
+        Description = 'Sets the Microsoft policy Turn On/Off Find My Device to not allowed (0). Microsoft documents that when Find My Device is on, the device and its location are registered in the cloud; when it is off, the device and its location are not registered and the Find My Device feature will not work. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Experience Policy CSP, AllowFindMyDevice'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Find My Device is off'
+        OffText     = 'Find My Device is allowed'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\FindMyDevice'; Name = 'AllowFindMyDevice'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'BrowserSyncOff'
+        Name        = 'No browser settings sync'
+        Description = 'Sets the Microsoft policy Do not sync browser settings to Disable Syncing (2). Microsoft documents that this prevents the browser group from syncing to and from this PC: the browser group, including info like history and favorites, will not be synced, and it is turned off on the Sync your settings page. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Experience Policy CSP, DoNotSyncBrowserSettings (DisableWebBrowserSettingSync)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Browser settings are not synced'
+        OffText     = 'Browser settings can sync'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableWebBrowserSettingSync'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

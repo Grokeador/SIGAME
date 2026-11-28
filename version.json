@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.22",
-  "Notes": "Three new Pro tweaks with documented Microsoft policies: Clipboard history off (AllowClipboardHistory = 0), No clipboard sync across devices (AllowCrossDeviceClipboard = 0), Cortana off (AllowCortana = 0). UNDO puts your old values back.",
+  "Version": "2026.11.28.23",
+  "Notes": "Two new Pro tweaks with documented Microsoft policies: Find My Device off (AllowFindMyDevice = 0) and No browser settings sync (DisableWebBrowserSettingSync = 2). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "49b8fe391dc0434567207d42ea9b160b6717ae00e9dec933d0d741d2f68bf99b"
+      "Sha256": "86a11c9cad0e11f99aca10648f65545fd2a1eeebe30fcf7907d58254ef5d19b1"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "de8a3e053fdee87892ef33a82ce26234c56d2bab466d0aa5cbb83e0179b38df7"
+      "Sha256": "0513ae58fcbbf935f390f700a77165e23ddae032d0631f1116511b9cb53db86f"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "84464f19f8171ae811d210355d2fac469e0aa56829b9994d156ec4625191d217"
+      "Sha256": "4ac95804f9eeca410d773b764a90e8eb4687b4b35d273d6f57bf05f391969563"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "3fca7054ac90385671fc62b9ce4a66b0d4a77a542a1e3cbefa53949d8938fa18"
+      "Sha256": "c322b8b224ccb90c291d4e6f6b2be3e79b5aa9e1467231fb5d499e836420ef24"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Tre nuovi tweak Pro con policy Microsoft documentate: Cronologia appunti disattivata (AllowClipboardHistory = 0), Niente sincronizzazione appunti tra dispositivi (AllowCrossDeviceClipboard = 0), Cortana disattivata (AllowCortana = 0). UNDO rimette i tuoi valori.",
-    "pt-BR": "Tres novos tweaks Pro com politicas documentadas da Microsoft: Historico da area de transferencia desligado (AllowClipboardHistory = 0), Sem sincronizar a area de transferencia entre dispositivos (AllowCrossDeviceClipboard = 0), Cortana desligada (AllowCortana = 0). UNDO devolve seus valores.",
-    "es": "Tres nuevos tweaks Pro con directivas documentadas de Microsoft: Historial del portapapeles desactivado (AllowClipboardHistory = 0), Sin sincronizar el portapapeles entre dispositivos (AllowCrossDeviceClipboard = 0), Cortana desactivada (AllowCortana = 0). UNDO devuelve tus valores.",
-    "de": "Drei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Zwischenablageverlauf aus (AllowClipboardHistory = 0), Keine Zwischenablage-Synchronisierung zwischen Geraeten (AllowCrossDeviceClipboard = 0), Cortana aus (AllowCortana = 0). UNDO stellt deine Werte wieder her.",
-    "fr": "Trois nouveaux tweaks Pro avec des strategies Microsoft documentees : Historique du presse-papiers desactive (AllowClipboardHistory = 0), Pas de synchronisation du presse-papiers entre appareils (AllowCrossDeviceClipboard = 0), Cortana desactivee (AllowCortana = 0). UNDO remet vos valeurs."
+    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Trova il mio dispositivo disattivato (AllowFindMyDevice = 0) e Niente sincronizzazione impostazioni del browser (DisableWebBrowserSettingSync = 2). UNDO rimette i tuoi valori.",
+    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Localizar meu dispositivo desligado (AllowFindMyDevice = 0) e Sem sincronizar configuracoes do navegador (DisableWebBrowserSettingSync = 2). UNDO devolve seus valores.",
+    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Encontrar mi dispositivo desactivado (AllowFindMyDevice = 0) y Sin sincronizar la configuracion del navegador (DisableWebBrowserSettingSync = 2). UNDO devuelve tus valores.",
+    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Mein Geraet suchen aus (AllowFindMyDevice = 0) und Keine Synchronisierung der Browsereinstellungen (DisableWebBrowserSettingSync = 2). UNDO stellt deine Werte wieder her.",
+    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Localiser mon appareil desactive (AllowFindMyDevice = 0) et Pas de synchronisation des parametres du navigateur (DisableWebBrowserSettingSync = 2). UNDO remet vos valeurs."
   }
 }
