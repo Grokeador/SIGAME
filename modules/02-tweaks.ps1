@@ -1117,6 +1117,52 @@ function Get-SITweakTable {
         )
     }
 
+    # ------------------------------------ Round 7: PRO pack (Microsoft documented)
+    $tweaks += @{
+        Id          = 'LongPaths'
+        Name        = 'Long file paths (over 260 characters)'
+        Description = 'Lets Windows and the apps that support it use file paths longer than 260 characters, so deep mod and game folders stop failing with path too long. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Maximum Path Length Limitation (LongPathsEnabled)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Long file paths are allowed'
+        OffText     = 'Paths stop at 260 characters'
+        Registry    = @(
+            @{ Path = 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'; Name = 'LongPathsEnabled'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'VerboseStatus'
+        Name        = 'Detailed startup and shutdown messages'
+        Description = 'Windows shows what it is doing at startup, shutdown, sign in and sign out, so you can see which step is slow or stuck. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com enable verbose startup, shutdown, logon and logoff status messages (VerboseStatus)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Detailed status messages are ON'
+        OffText     = 'Detailed status messages are OFF'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'VerboseStatus'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'CrashNoAutoReboot'
+        Name        = 'Stay on the blue screen after a crash'
+        Description = 'After a system crash the PC stays on the blue screen instead of restarting at once, so you can read the stop code that names the driver behind a game crash. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com memory dump file options, CrashControl AutoReboot'
+        Group       = 'Pro'
+        Gaming      = $true
+        Optimize    = $false
+        OnText      = 'The PC stays on the blue screen'
+        OffText     = 'The PC restarts at once after a crash'
+        Registry    = @(
+            @{ Path = 'HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl'; Name = 'AutoReboot'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

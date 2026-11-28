@@ -28,6 +28,9 @@ $script:SITweakText = @{
         HibernationOff = @('Ibernazione', 'Spegne l''ibernazione e libera lo spazio del file hiberfil.sys. Sconsigliato sui portatili.')
         TaskbarEndTask = @('Termina attivita sulla barra', 'Aggiunge Termina attivita al menu del tasto destro della barra, cosi un gioco bloccato si chiude con un clic. Solo Windows 11.')
         MmcssGamesTask = @('Priorita del task Games (MMCSS)', 'Da al task Games di Windows la categoria High, priorita 6 e priorita I/O alta. UNDO rimette i tuoi valori. Serve un riavvio.')
+        LongPaths = @('Percorsi file lunghi (oltre 260 caratteri)', 'Permette a Windows e alle app che lo supportano di usare percorsi oltre 260 caratteri, cosi le cartelle profonde di mod e giochi non falliscono piu per percorso troppo lungo. UNDO rimette il tuo valore.')
+        VerboseStatus = @('Messaggi dettagliati di avvio e spegnimento', 'Windows mostra cosa sta facendo ad avvio, spegnimento, accesso e disconnessione, cosi vedi quale passo e lento o bloccato. UNDO rimette il tuo valore.')
+        CrashNoAutoReboot = @('Resta sulla schermata blu dopo un crash', 'Dopo un crash di sistema il PC resta sulla schermata blu invece di riavviarsi subito, cosi leggi il codice di arresto che indica il driver dietro il crash del gioco. UNDO rimette il tuo valore.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -53,6 +56,9 @@ $script:SITweakText = @{
         HibernationOff = @('Hibernacao', 'Desliga a hibernacao e libera o espaco do arquivo hiberfil.sys. Nao recomendado em notebooks.')
         TaskbarEndTask = @('Finalizar tarefa na barra', 'Adiciona Finalizar tarefa ao menu do botao direito da barra de tarefas, para fechar um jogo travado com um clique. So Windows 11.')
         MmcssGamesTask = @('Prioridade da tarefa Games (MMCSS)', 'Da a tarefa Games do Windows a categoria High, prioridade 6 e prioridade de E/S alta. UNDO devolve seus valores. Precisa reiniciar.')
+        LongPaths = @('Caminhos de arquivo longos (mais de 260 caracteres)', 'Deixa o Windows e os apps que suportam usar caminhos com mais de 260 caracteres, assim pastas fundas de mods e jogos param de falhar por caminho longo demais. UNDO devolve seu valor.')
+        VerboseStatus = @('Mensagens detalhadas de inicio e desligamento', 'O Windows mostra o que esta fazendo ao iniciar, desligar, entrar e sair, assim voce ve qual etapa esta lenta ou travada. UNDO devolve seu valor.')
+        CrashNoAutoReboot = @('Ficar na tela azul depois de um crash', 'Depois de um crash do sistema o PC fica na tela azul em vez de reiniciar na hora, assim voce le o codigo de parada que indica o driver por tras do crash do jogo. UNDO devolve seu valor.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -78,6 +84,9 @@ $script:SITweakText = @{
         HibernationOff = @('Hibernacion', 'Apaga la hibernacion y libera el espacio del archivo hiberfil.sys. No recomendado en portatiles.')
         TaskbarEndTask = @('Finalizar tarea en la barra', 'Agrega Finalizar tarea al menu del clic derecho de la barra de tareas, para cerrar un juego colgado con un clic. Solo Windows 11.')
         MmcssGamesTask = @('Prioridad de la tarea Games (MMCSS)', 'Da a la tarea Games de Windows la categoria High, prioridad 6 y prioridad de E/S alta. UNDO devuelve tus valores. Hace falta reiniciar.')
+        LongPaths = @('Rutas de archivo largas (mas de 260 caracteres)', 'Deja que Windows y las apps que lo soportan usen rutas de mas de 260 caracteres, asi las carpetas profundas de mods y juegos dejan de fallar por ruta demasiado larga. UNDO devuelve tu valor.')
+        VerboseStatus = @('Mensajes detallados de inicio y apagado', 'Windows muestra lo que hace al iniciar, apagar, entrar y salir, asi ves que paso es lento o se queda colgado. UNDO devuelve tu valor.')
+        CrashNoAutoReboot = @('Quedarse en la pantalla azul tras un crash', 'Tras un crash del sistema el PC se queda en la pantalla azul en vez de reiniciarse al instante, asi lees el codigo de detencion que nombra el driver detras del crash del juego. UNDO devuelve tu valor.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -103,6 +112,9 @@ $script:SITweakText = @{
         HibernationOff = @('Ruhezustand', 'Schaltet den Ruhezustand aus und gibt den Platz der Datei hiberfil.sys frei. Nicht empfohlen auf Laptops.')
         TaskbarEndTask = @('Task beenden in der Taskleiste', 'Fuegt Task beenden zum Rechtsklickmenue der Taskleiste hinzu, damit ein haengendes Spiel mit einem Klick schliesst. Nur Windows 11.')
         MmcssGamesTask = @('Prioritaet der Games-Aufgabe (MMCSS)', 'Gibt der Windows-Aufgabe Games die Kategorie High, Prioritaet 6 und hohe E/A-Prioritaet. UNDO stellt deine Werte wieder her. Ein Neustart ist noetig.')
+        LongPaths = @('Lange Dateipfade (ueber 260 Zeichen)', 'Erlaubt Windows und Apps, die es unterstuetzen, Pfade ueber 260 Zeichen, damit tiefe Mod- und Spielordner nicht mehr an zu langen Pfaden scheitern. UNDO stellt deinen Wert wieder her.')
+        VerboseStatus = @('Ausfuehrliche Start- und Herunterfahrmeldungen', 'Windows zeigt beim Start, Herunterfahren, An- und Abmelden, was es gerade tut, damit du siehst, welcher Schritt langsam ist oder haengt. UNDO stellt deinen Wert wieder her.')
+        CrashNoAutoReboot = @('Nach einem Absturz auf dem Bluescreen bleiben', 'Nach einem Systemabsturz bleibt der PC auf dem Bluescreen statt sofort neu zu starten, damit du den Stoppcode liest, der den Treiber hinter dem Spielabsturz nennt. UNDO stellt deinen Wert wieder her.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -128,6 +140,9 @@ $script:SITweakText = @{
         HibernationOff = @('Hibernation', 'Desactive l''hibernation et libere la place du fichier hiberfil.sys. Deconseille sur un portable.')
         TaskbarEndTask = @('Fin de tache dans la barre', 'Ajoute Fin de tache au menu clic droit de la barre des taches, pour fermer un jeu bloque en un clic. Windows 11 seulement.')
         MmcssGamesTask = @('Priorite de la tache Games (MMCSS)', 'Donne a la tache Games de Windows la categorie High, la priorite 6 et une priorite E/S haute. UNDO remet tes valeurs. Un redemarrage est necessaire.')
+        LongPaths = @('Chemins de fichier longs (plus de 260 caracteres)', 'Permet a Windows et aux applis compatibles d''utiliser des chemins de plus de 260 caracteres, pour que les dossiers profonds de mods et de jeux n''echouent plus a cause d''un chemin trop long. UNDO remet ta valeur.')
+        VerboseStatus = @('Messages detailles au demarrage et a l''arret', 'Windows affiche ce qu''il fait au demarrage, a l''arret, a l''ouverture et a la fermeture de session, pour voir quelle etape est lente ou bloquee. UNDO remet ta valeur.')
+        CrashNoAutoReboot = @('Rester sur l''ecran bleu apres un plantage', 'Apres un plantage du systeme le PC reste sur l''ecran bleu au lieu de redemarrer tout de suite, pour lire le code d''arret qui nomme le pilote derriere le plantage du jeu. UNDO remet ta valeur.')
     }
 }
 
@@ -156,6 +171,9 @@ $script:SITweakStateText = @{
         HibernationOff = @('Ibernazione spenta', 'Ibernazione attiva')
         TaskbarEndTask = @('Termina attivita e nel menu della barra', 'Termina attivita non e nel menu della barra')
         MmcssGamesTask = @('Task Games su High, priorita 6', 'Task Games non su High, priorita 6')
+        LongPaths = @('Percorsi lunghi permessi', 'Percorsi fermi a 260 caratteri')
+        VerboseStatus = @('Messaggi dettagliati attivi', 'Messaggi dettagliati spenti')
+        CrashNoAutoReboot = @('Il PC resta sulla schermata blu', 'Il PC si riavvia subito dopo un crash')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -180,6 +198,9 @@ $script:SITweakStateText = @{
         HibernationOff = @('Hibernacao desligada', 'Hibernacao ligada')
         TaskbarEndTask = @('Finalizar tarefa esta no menu da barra', 'Finalizar tarefa nao esta no menu da barra')
         MmcssGamesTask = @('Tarefa Games em High, prioridade 6', 'Tarefa Games fora de High, prioridade 6')
+        LongPaths = @('Caminhos longos permitidos', 'Caminhos limitados a 260 caracteres')
+        VerboseStatus = @('Mensagens detalhadas ligadas', 'Mensagens detalhadas desligadas')
+        CrashNoAutoReboot = @('O PC fica na tela azul', 'O PC reinicia na hora depois de um crash')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -204,6 +225,9 @@ $script:SITweakStateText = @{
         HibernationOff = @('Hibernacion apagada', 'Hibernacion activada')
         TaskbarEndTask = @('Finalizar tarea esta en el menu de la barra', 'Finalizar tarea no esta en el menu de la barra')
         MmcssGamesTask = @('Tarea Games en High, prioridad 6', 'Tarea Games no esta en High, prioridad 6')
+        LongPaths = @('Rutas largas permitidas', 'Rutas limitadas a 260 caracteres')
+        VerboseStatus = @('Mensajes detallados activados', 'Mensajes detallados desactivados')
+        CrashNoAutoReboot = @('El PC se queda en la pantalla azul', 'El PC se reinicia al instante tras un crash')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -228,6 +252,9 @@ $script:SITweakStateText = @{
         HibernationOff = @('Ruhezustand ist aus', 'Ruhezustand ist an')
         TaskbarEndTask = @('Task beenden ist im Taskleistenmenue', 'Task beenden ist nicht im Taskleistenmenue')
         MmcssGamesTask = @('Games-Aufgabe ist High, Prioritaet 6', 'Games-Aufgabe ist nicht High, Prioritaet 6')
+        LongPaths = @('Lange Pfade erlaubt', 'Pfade enden bei 260 Zeichen')
+        VerboseStatus = @('Ausfuehrliche Meldungen sind AN', 'Ausfuehrliche Meldungen sind AUS')
+        CrashNoAutoReboot = @('Der PC bleibt auf dem Bluescreen', 'Der PC startet nach einem Absturz sofort neu')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -252,6 +279,9 @@ $script:SITweakStateText = @{
         HibernationOff = @('Hibernation desactivee', 'Hibernation activee')
         TaskbarEndTask = @('Fin de tache est dans le menu de la barre', 'Fin de tache n''est pas dans le menu de la barre')
         MmcssGamesTask = @('Tache Games en High, priorite 6', 'Tache Games pas en High, priorite 6')
+        LongPaths = @('Chemins longs autorises', 'Chemins limites a 260 caracteres')
+        VerboseStatus = @('Messages detailles actives', 'Messages detailles desactives')
+        CrashNoAutoReboot = @('Le PC reste sur l''ecran bleu', 'Le PC redemarre tout de suite apres un plantage')
     }
 }
 

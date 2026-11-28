@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.3",
-  "Notes": "SI LITE for Zelda TOTK, version 2, with the keys of port 0.5.1: heap_lazy = 1 with 8 GB of RAM or less (the port: no 'Memory commit' crash, 600-800 MiB less) and replay_async = 1 on integrated graphics (the port: helps where the game waits for the GPU). On Intel HD/UHD it names the port's fix for a crash right after the Nintendo logo.",
+  "Version": "2026.11.28.4",
+  "Notes": "New PRO group with 3 Microsoft-documented tweaks, each with UNDO: Long file paths (LongPathsEnabled, paths over 260 characters for deep mod folders), Detailed startup and shutdown messages (VerboseStatus) and Stay on the blue screen after a crash (CrashControl AutoReboot = 0, so you can read the stop code). None of them is in the 1-click optimize.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "0e2e6fbacc079763be0e45f149ec2941aa52710ed8c43ece3be8a7e7aec33970"
+      "Sha256": "e68fee5b98330dc32a4e4f90ca19ffda399f31756c8a994dd96cb9973001a372"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "2119c4594b63dfccb19ca9d7fb305c7cb81f2dfc33683960279343d885116a5d"
+      "Sha256": "8dde94b53db45ea2df740fd23adb4f8844707a584c0e26023a939a82d3791abe"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "a17a3a17848e6019c80c08f0753386949cd432172fad3b1ad1830b28fae0cb03"
+      "Sha256": "5274667b37c05e4336e1c19a535e902cd3a3560bc609c4a59eec636310f05cd7"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "78dc4e5074d2ac7dcea8e84b5d9a20be8754c741f006045ab7ff23a23ca9f6a9"
+      "Sha256": "81a3da56163685f40a83c78707d287abbcc1332629e2e203c5c909604ed616de"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "SI LITE per Zelda TOTK, versione 2, con le chiavi del port 0.5.1: heap_lazy = 1 con 8 GB di RAM o meno (il port: niente crash 'Memory commit', 600-800 MiB in meno) e replay_async = 1 sulla grafica integrata (il port: aiuta quando il gioco aspetta la GPU). Su Intel HD/UHD indica la soluzione del port per il crash subito dopo il logo Nintendo.",
-    "pt-BR": "SI LITE para Zelda TOTK, versao 2, com as chaves do port 0.5.1: heap_lazy = 1 com 8 GB de RAM ou menos (o port: sem crash 'Memory commit', 600-800 MiB a menos) e replay_async = 1 no grafico integrado (o port: ajuda quando o jogo espera a GPU). Em Intel HD/UHD mostra a correcao do port para o crash logo apos o logo da Nintendo.",
-    "es": "SI LITE para Zelda TOTK, version 2, con las claves del port 0.5.1: heap_lazy = 1 con 8 GB de RAM o menos (el port: sin crash 'Memory commit', 600-800 MiB menos) y replay_async = 1 en graficos integrados (el port: ayuda cuando el juego espera a la GPU). En Intel HD/UHD indica el arreglo del port para el crash justo despues del logo de Nintendo.",
-    "de": "SI LITE fuer Zelda TOTK, Version 2, mit den Schluesseln von Port 0.5.1: heap_lazy = 1 bei 8 GB RAM oder weniger (der Port: kein 'Memory commit' Absturz, 600-800 MiB weniger) und replay_async = 1 auf integrierter Grafik (der Port: hilft, wo das Spiel auf die GPU wartet). Auf Intel HD/UHD nennt es die Loesung des Ports fuer den Absturz direkt nach dem Nintendo-Logo.",
-    "fr": "SI LITE pour Zelda TOTK, version 2, avec les cles du port 0.5.1 : heap_lazy = 1 avec 8 Go de RAM ou moins (le port : plus de crash 'Memory commit', 600-800 Mio de moins) et replay_async = 1 sur graphique integre (le port : aide quand le jeu attend le GPU). Sur Intel HD/UHD il indique le correctif du port pour le crash juste apres le logo Nintendo."
+    "it": "Nuovo gruppo PRO con 3 tweak documentati da Microsoft, ognuno con UNDO: Percorsi file lunghi (LongPathsEnabled, percorsi oltre 260 caratteri per le cartelle profonde delle mod), Messaggi dettagliati di avvio e spegnimento (VerboseStatus) e Resta sulla schermata blu dopo un crash (CrashControl AutoReboot = 0, per leggere il codice di arresto). Nessuno e nell'ottimizzazione a 1 clic.",
+    "pt-BR": "Novo grupo PRO com 3 tweaks documentados pela Microsoft, cada um com UNDO: Caminhos de arquivo longos (LongPathsEnabled, caminhos com mais de 260 caracteres para pastas fundas de mods), Mensagens detalhadas de inicio e desligamento (VerboseStatus) e Ficar na tela azul depois de um crash (CrashControl AutoReboot = 0, para ler o codigo de parada). Nenhum esta na otimizacao de 1 clique.",
+    "es": "Nuevo grupo PRO con 3 tweaks documentados por Microsoft, cada uno con UNDO: Rutas de archivo largas (LongPathsEnabled, rutas de mas de 260 caracteres para carpetas profundas de mods), Mensajes detallados de inicio y apagado (VerboseStatus) y Quedarse en la pantalla azul tras un crash (CrashControl AutoReboot = 0, para leer el codigo de detencion). Ninguno esta en la optimizacion de 1 clic.",
+    "de": "Neue PRO-Gruppe mit 3 von Microsoft dokumentierten Tweaks, jeder mit UNDO: Lange Dateipfade (LongPathsEnabled, Pfade ueber 260 Zeichen fuer tiefe Mod-Ordner), Ausfuehrliche Start- und Herunterfahrmeldungen (VerboseStatus) und Nach einem Absturz auf dem Bluescreen bleiben (CrashControl AutoReboot = 0, damit du den Stoppcode liest). Keiner ist in der 1-Klick-Optimierung.",
+    "fr": "Nouveau groupe PRO avec 3 reglages documentes par Microsoft, chacun avec UNDO : Chemins de fichier longs (LongPathsEnabled, chemins de plus de 260 caracteres pour les dossiers de mods profonds), Messages detailles au demarrage et a l'arret (VerboseStatus) et Rester sur l'ecran bleu apres un plantage (CrashControl AutoReboot = 0, pour lire le code d'arret). Aucun n'est dans l'optimisation en 1 clic."
   }
 }
