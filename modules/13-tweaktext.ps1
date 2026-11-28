@@ -51,6 +51,9 @@ $script:SITweakText = @{
         ThirdPartySuggestionsOff = @('Niente suggerimenti di terze parti in Windows spotlight', 'Imposta su attivata per il tuo utente la policy Microsoft Do not suggest third-party content in Windows spotlight. Microsoft documenta che questa policy controlla i suggerimenti di app e contenuti di editori di terze parti nelle funzioni Windows spotlight come la schermata di blocco, le app suggerite nel menu Start e i suggerimenti di Windows; i suggerimenti di funzioni, app e servizi Microsoft possono restare. UNDO rimette il tuo valore.')
         SearchLocationOff = @('La ricerca non usa la posizione', 'Imposta su non consentito (0) la policy Microsoft Allow search and Cortana to use location. Microsoft documenta che questa policy decide se ricerca e Cortana possono dare risultati basati sulla posizione, e che 0 e il valore piu restrittivo: la ricerca non usa la posizione. UNDO rimette il tuo valore.')
         RemovableDriveIndexingOff = @('Niente indicizzazione delle unita rimovibili', 'Imposta su attivata la policy Microsoft Do not allow locations on removable drives to be added to libraries. Microsoft documenta: se attivi questa policy, i percorsi sulle unita rimovibili non possono essere aggiunti alle raccolte e non possono essere indicizzati. UNDO rimette il tuo valore.')
+        ClipboardHistoryOff = @('Cronologia appunti disattivata', 'Imposta su non consentito (0) la policy Microsoft Allow Clipboard History. Microsoft documenta che questa policy decide se la cronologia degli appunti puo essere salvata in memoria, e che se la disattivi la cronologia non puo essere salvata; la modifica vale subito. Win+V non mostra piu la cronologia. UNDO rimette il tuo valore.')
+        CrossDeviceClipboardOff = @('Niente sincronizzazione appunti tra dispositivi', 'Imposta su non consentito (0) la policy Microsoft Allow Clipboard synchronization across devices. Microsoft documenta che se disattivi questa policy i dispositivi non possono condividere tra loro il contenuto degli appunti; 0 e il valore piu restrittivo e la modifica vale subito. UNDO rimette il tuo valore.')
+        CortanaOff = @('Cortana disattivata', 'Imposta su non consentito (0) la policy Microsoft Allow Cortana. Microsoft documenta che se disattivi questa impostazione Cortana viene disattivata, e la ricerca resta disponibile per trovare le cose sul dispositivo. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -100,6 +103,9 @@ $script:SITweakText = @{
         ThirdPartySuggestionsOff = @('Sem sugestoes de terceiros no Windows spotlight', 'Define como habilitada para o seu usuario a politica da Microsoft Do not suggest third-party content in Windows spotlight. A Microsoft documenta que esta politica controla sugestoes de apps e conteudo de editores terceiros nos recursos do Windows spotlight, como a tela de bloqueio, os apps sugeridos no menu Iniciar e as dicas do Windows; sugestoes de recursos, apps e servicos da Microsoft ainda podem aparecer. UNDO devolve seu valor.')
         SearchLocationOff = @('A pesquisa nao usa a localizacao', 'Define como nao permitido (0) a politica da Microsoft Allow search and Cortana to use location. A Microsoft documenta que esta politica decide se a pesquisa e a Cortana podem dar resultados com base na localizacao, e que 0 e o valor mais restritivo: a pesquisa nao usa a localizacao. UNDO devolve seu valor.')
         RemovableDriveIndexingOff = @('Sem indexacao de unidades removiveis', 'Define como habilitada a politica da Microsoft Do not allow locations on removable drives to be added to libraries. A Microsoft documenta: se voce habilitar esta politica, locais em unidades removiveis nao podem ser adicionados a bibliotecas e nao podem ser indexados. UNDO devolve seu valor.')
+        ClipboardHistoryOff = @('Historico da area de transferencia desligado', 'Define como nao permitido (0) a politica da Microsoft Allow Clipboard History. A Microsoft documenta que esta politica decide se o historico da area de transferencia pode ser guardado na memoria, e que se voce a desabilitar o historico nao pode ser guardado; a mudanca vale na hora. Win+V nao mostra mais o historico. UNDO devolve seu valor.')
+        CrossDeviceClipboardOff = @('Sem sincronizar a area de transferencia entre dispositivos', 'Define como nao permitido (0) a politica da Microsoft Allow Clipboard synchronization across devices. A Microsoft documenta que se voce desabilitar esta politica os dispositivos nao podem compartilhar entre si o conteudo da area de transferencia; 0 e o valor mais restritivo e a mudanca vale na hora. UNDO devolve seu valor.')
+        CortanaOff = @('Cortana desligada', 'Define como nao permitido (0) a politica da Microsoft Allow Cortana. A Microsoft documenta que se voce desabilitar esta configuracao a Cortana e desligada, e a pesquisa continua disponivel para encontrar coisas no dispositivo. UNDO devolve seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -149,6 +155,9 @@ $script:SITweakText = @{
         ThirdPartySuggestionsOff = @('Sin sugerencias de terceros en Windows spotlight', 'Pone en habilitada para tu usuario la directiva de Microsoft Do not suggest third-party content in Windows spotlight. Microsoft documenta que esta directiva controla las sugerencias de apps y contenido de editores de terceros en las funciones de Windows spotlight como la pantalla de bloqueo, las apps sugeridas en el menu Inicio y las sugerencias de Windows; las sugerencias de funciones, apps y servicios de Microsoft pueden seguir apareciendo. UNDO devuelve tu valor.')
         SearchLocationOff = @('La busqueda no usa la ubicacion', 'Pone en no permitido (0) la directiva de Microsoft Allow search and Cortana to use location. Microsoft documenta que esta directiva decide si la busqueda y Cortana pueden dar resultados segun la ubicacion, y que 0 es el valor mas restrictivo: la busqueda no usa la ubicacion. UNDO devuelve tu valor.')
         RemovableDriveIndexingOff = @('Sin indexacion de unidades extraibles', 'Pone en habilitada la directiva de Microsoft Do not allow locations on removable drives to be added to libraries. Microsoft documenta: si habilitas esta directiva, las ubicaciones de unidades extraibles no se pueden agregar a bibliotecas ni indexar. UNDO devuelve tu valor.')
+        ClipboardHistoryOff = @('Historial del portapapeles desactivado', 'Pone en no permitido (0) la directiva de Microsoft Allow Clipboard History. Microsoft documenta que esta directiva decide si el historial del portapapeles se puede guardar en memoria, y que si la deshabilitas el historial no se puede guardar; el cambio se aplica al instante. Win+V ya no muestra historial. UNDO devuelve tu valor.')
+        CrossDeviceClipboardOff = @('Sin sincronizar el portapapeles entre dispositivos', 'Pone en no permitido (0) la directiva de Microsoft Allow Clipboard synchronization across devices. Microsoft documenta que si deshabilitas esta directiva los dispositivos no pueden compartir entre si el contenido del portapapeles; 0 es el valor mas restrictivo y el cambio se aplica al instante. UNDO devuelve tu valor.')
+        CortanaOff = @('Cortana desactivada', 'Pone en no permitido (0) la directiva de Microsoft Allow Cortana. Microsoft documenta que si deshabilitas esta configuracion Cortana se desactiva, y la busqueda sigue disponible para encontrar cosas en el dispositivo. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -198,6 +207,9 @@ $script:SITweakText = @{
         ThirdPartySuggestionsOff = @('Keine Drittanbieter-Vorschlaege in Windows-Blickpunkt', 'Setzt fuer deinen Benutzer die Microsoft-Richtlinie Do not suggest third-party content in Windows spotlight auf aktiviert. Microsoft dokumentiert, dass diese Richtlinie App- und Inhaltsvorschlaege von Drittanbietern in Windows-Blickpunkt-Features wie dem Sperrbildschirm, vorgeschlagenen Apps im Startmenue und Windows-Tipps steuert; Vorschlaege fuer Microsoft-Features, -Apps und -Dienste koennen weiter erscheinen. UNDO stellt deinen alten Wert wieder her.')
         SearchLocationOff = @('Suche verwendet keinen Standort', 'Setzt die Microsoft-Richtlinie Allow search and Cortana to use location auf nicht erlaubt (0). Microsoft dokumentiert, dass diese Richtlinie steuert, ob Suche und Cortana standortbezogene Ergebnisse liefern koennen, und dass 0 der restriktivste Wert ist: die Suche verwendet keinen Standort. UNDO stellt deinen alten Wert wieder her.')
         RemovableDriveIndexingOff = @('Keine Indizierung von Wechseldatentraegern', 'Setzt die Microsoft-Richtlinie Do not allow locations on removable drives to be added to libraries auf aktiviert. Microsoft dokumentiert: Wenn du diese Richtlinie aktivierst, koennen Orte auf Wechseldatentraegern nicht zu Bibliotheken hinzugefuegt und nicht indiziert werden. UNDO stellt deinen alten Wert wieder her.')
+        ClipboardHistoryOff = @('Zwischenablageverlauf aus', 'Setzt die Microsoft-Richtlinie Allow Clipboard History auf nicht erlaubt (0). Microsoft dokumentiert, dass diese Richtlinie bestimmt, ob der Verlauf der Zwischenablage im Speicher gespeichert werden darf, und dass bei Deaktivierung kein Verlauf gespeichert wird; die Aenderung gilt sofort. Win+V zeigt dann keinen Verlauf. UNDO stellt deinen alten Wert wieder her.')
+        CrossDeviceClipboardOff = @('Keine Zwischenablage-Synchronisierung zwischen Geraeten', 'Setzt die Microsoft-Richtlinie Allow Clipboard synchronization across devices auf nicht erlaubt (0). Microsoft dokumentiert: Wenn du diese Richtlinie deaktivierst, koennen Geraete den Inhalt der Zwischenablage nicht miteinander teilen; 0 ist der restriktivste Wert und die Aenderung gilt sofort. UNDO stellt deinen alten Wert wieder her.')
+        CortanaOff = @('Cortana aus', 'Setzt die Microsoft-Richtlinie Allow Cortana auf nicht erlaubt (0). Microsoft dokumentiert: Wenn du diese Einstellung deaktivierst, wird Cortana ausgeschaltet, und die Suche bleibt verfuegbar, um Dinge auf dem Geraet zu finden. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -247,6 +259,9 @@ $script:SITweakText = @{
         ThirdPartySuggestionsOff = @('Pas de suggestions tierces dans Windows a la une', 'Met sur active pour votre utilisateur la strategie Microsoft Do not suggest third-party content in Windows spotlight. Microsoft documente que cette strategie controle les suggestions d applications et de contenu d editeurs tiers dans les fonctions Windows a la une comme l ecran de verrouillage, les applications suggerees dans le menu Demarrer et les conseils Windows ; les suggestions de fonctionnalites, applications et services Microsoft peuvent encore apparaitre. UNDO remet votre ancienne valeur.')
         SearchLocationOff = @('La recherche n utilise pas la position', 'Met sur non autorise (0) la strategie Microsoft Allow search and Cortana to use location. Microsoft documente que cette strategie determine si la recherche et Cortana peuvent donner des resultats selon la position, et que 0 est la valeur la plus restrictive : la recherche n utilise pas la position. UNDO remet votre ancienne valeur.')
         RemovableDriveIndexingOff = @('Pas d indexation des lecteurs amovibles', 'Met sur active la strategie Microsoft Do not allow locations on removable drives to be added to libraries. Microsoft documente : si vous activez cette strategie, les emplacements des lecteurs amovibles ne peuvent pas etre ajoutes aux bibliotheques ni indexes. UNDO remet votre ancienne valeur.')
+        ClipboardHistoryOff = @('Historique du presse-papiers desactive', 'Met sur non autorise (0) la strategie Microsoft Allow Clipboard History. Microsoft documente que cette strategie determine si l historique du presse-papiers peut etre stocke en memoire, et que si vous la desactivez l historique ne peut pas etre stocke ; le changement s applique immediatement. Win+V n affiche plus d historique. UNDO remet votre ancienne valeur.')
+        CrossDeviceClipboardOff = @('Pas de synchronisation du presse-papiers entre appareils', 'Met sur non autorise (0) la strategie Microsoft Allow Clipboard synchronization across devices. Microsoft documente que si vous desactivez cette strategie, les appareils ne peuvent pas partager entre eux le contenu du presse-papiers ; 0 est la valeur la plus restrictive et le changement s applique immediatement. UNDO remet votre ancienne valeur.')
+        CortanaOff = @('Cortana desactivee', 'Met sur non autorise (0) la strategie Microsoft Allow Cortana. Microsoft documente que si vous desactivez ce parametre, Cortana est desactivee, et la recherche reste disponible pour trouver des elements sur l appareil. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -299,6 +314,9 @@ $script:SITweakStateText = @{
         ThirdPartySuggestionsOff = @('Suggerimenti di terze parti disattivati', 'Possono comparire suggerimenti di terze parti')
         SearchLocationOff = @('La ricerca non usa la posizione', 'La ricerca puo usare la posizione')
         RemovableDriveIndexingOff = @('Le unita rimovibili non vengono indicizzate', 'Le unita rimovibili possono essere indicizzate')
+        ClipboardHistoryOff = @('La cronologia appunti non viene salvata', 'La cronologia appunti puo essere salvata')
+        CrossDeviceClipboardOff = @('Appunti non sincronizzati tra dispositivi', 'Gli appunti possono sincronizzarsi tra dispositivi')
+        CortanaOff = @('Cortana e disattivata', 'Cortana e consentita')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -347,6 +365,9 @@ $script:SITweakStateText = @{
         ThirdPartySuggestionsOff = @('Sugestoes de terceiros desligadas', 'Sugestoes de terceiros podem aparecer')
         SearchLocationOff = @('A pesquisa nao usa a localizacao', 'A pesquisa pode usar a localizacao')
         RemovableDriveIndexingOff = @('Unidades removiveis nao sao indexadas', 'Unidades removiveis podem ser indexadas')
+        ClipboardHistoryOff = @('O historico da area de transferencia nao e guardado', 'O historico da area de transferencia pode ser guardado')
+        CrossDeviceClipboardOff = @('A area de transferencia nao sincroniza entre dispositivos', 'A area de transferencia pode sincronizar entre dispositivos')
+        CortanaOff = @('A Cortana esta desligada', 'A Cortana e permitida')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -395,6 +416,9 @@ $script:SITweakStateText = @{
         ThirdPartySuggestionsOff = @('Sugerencias de terceros desactivadas', 'Pueden aparecer sugerencias de terceros')
         SearchLocationOff = @('La busqueda no usa la ubicacion', 'La busqueda puede usar la ubicacion')
         RemovableDriveIndexingOff = @('Las unidades extraibles no se indexan', 'Las unidades extraibles se pueden indexar')
+        ClipboardHistoryOff = @('El historial del portapapeles no se guarda', 'El historial del portapapeles se puede guardar')
+        CrossDeviceClipboardOff = @('El portapapeles no se sincroniza entre dispositivos', 'El portapapeles se puede sincronizar entre dispositivos')
+        CortanaOff = @('Cortana esta desactivada', 'Cortana esta permitida')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -443,6 +467,9 @@ $script:SITweakStateText = @{
         ThirdPartySuggestionsOff = @('Drittanbieter-Vorschlaege aus', 'Drittanbieter-Vorschlaege koennen erscheinen')
         SearchLocationOff = @('Suche verwendet keinen Standort', 'Suche kann den Standort verwenden')
         RemovableDriveIndexingOff = @('Wechseldatentraeger werden nicht indiziert', 'Wechseldatentraeger koennen indiziert werden')
+        ClipboardHistoryOff = @('Zwischenablageverlauf wird nicht gespeichert', 'Zwischenablageverlauf kann gespeichert werden')
+        CrossDeviceClipboardOff = @('Zwischenablage wird nicht zwischen Geraeten synchronisiert', 'Zwischenablage kann zwischen Geraeten synchronisiert werden')
+        CortanaOff = @('Cortana ist aus', 'Cortana ist erlaubt')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -491,6 +518,9 @@ $script:SITweakStateText = @{
         ThirdPartySuggestionsOff = @('Suggestions tierces desactivees', 'Des suggestions tierces peuvent apparaitre')
         SearchLocationOff = @('La recherche n utilise pas la position', 'La recherche peut utiliser la position')
         RemovableDriveIndexingOff = @('Les lecteurs amovibles ne sont pas indexes', 'Les lecteurs amovibles peuvent etre indexes')
+        ClipboardHistoryOff = @('L historique du presse-papiers n est pas stocke', 'L historique du presse-papiers peut etre stocke')
+        CrossDeviceClipboardOff = @('Le presse-papiers n est pas synchronise entre appareils', 'Le presse-papiers peut se synchroniser entre appareils')
+        CortanaOff = @('Cortana est desactivee', 'Cortana est autorisee')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

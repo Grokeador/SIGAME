@@ -2059,6 +2059,51 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ClipboardHistoryOff'
+        Name        = 'Clipboard history off'
+        Description = 'Sets the Microsoft policy Allow Clipboard History to not allowed (0). Microsoft documents that this policy determines whether history of Clipboard contents can be stored in memory, and that if you disable it, history of Clipboard contents is not allowed to be stored; the change takes effect immediately. Win+V then shows no history. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Experience Policy CSP, AllowClipboardHistory'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Clipboard history is not stored'
+        OffText     = 'Clipboard history can be stored'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'AllowClipboardHistory'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'CrossDeviceClipboardOff'
+        Name        = 'No clipboard sync across devices'
+        Description = 'Sets the Microsoft policy Allow Clipboard synchronization across devices to not allowed (0). Microsoft documents that if you disable this policy setting, devices cannot share Clipboard contents with each other; 0 is the most restrictive value and the change takes effect immediately. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Privacy Policy CSP, AllowCrossDeviceClipboard'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Clipboard is not synced across devices'
+        OffText     = 'Clipboard can sync across devices'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'AllowCrossDeviceClipboard'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'CortanaOff'
+        Name        = 'Cortana off'
+        Description = 'Sets the Microsoft policy Allow Cortana to not allowed (0). Microsoft documents that if you disable this setting, Cortana will be turned off, and users will still be able to use search to find things on the device. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Experience Policy CSP, AllowCortana'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Cortana is off'
+        OffText     = 'Cortana is allowed'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'AllowCortana'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

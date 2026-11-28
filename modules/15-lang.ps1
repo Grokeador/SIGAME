@@ -315,6 +315,9 @@ $script:SITweakText['ja'] = @{
     ThirdPartySuggestionsOff = @("Windows スポットライトでサードパーティの提案なし", "Microsoft のポリシー Do not suggest third-party content in Windows spotlight をあなたのユーザーで有効にします。Microsoft の説明: このポリシーは、ロック画面のスポットライト、スタート メニューのおすすめアプリ、Windows のヒントなど Windows スポットライト機能でのサードパーティ発行元のアプリやコンテンツの提案を制御します。Microsoft の機能、アプリ、サービスの提案は表示される場合があります。UNDO で元の値に戻ります。")
     SearchLocationOff = @("検索で位置情報を使わない", "Microsoft のポリシー Allow search and Cortana to use location を許可しない (0) に設定します。Microsoft の説明: このポリシーは検索と Cortana が位置情報に基づく結果を提供できるかを決め、0 が最も制限の強い値です。検索は位置情報を使いません。UNDO で元の値に戻ります。")
     RemovableDriveIndexingOff = @("リムーバブル ドライブをインデックスしない", "Microsoft のポリシー Do not allow locations on removable drives to be added to libraries を有効にします。Microsoft の説明: このポリシーを有効にすると、リムーバブル ドライブ上の場所はライブラリに追加できず、インデックスも作成できません。UNDO で元の値に戻ります。")
+    ClipboardHistoryOff = @("クリップボードの履歴オフ", "Microsoft のポリシー Allow Clipboard History を許可しない (0) に設定します。Microsoft の説明: このポリシーはクリップボードの内容の履歴をメモリに保存できるかを決め、無効にすると履歴は保存されません。変更はすぐに有効になります。Win+V に履歴は表示されません。UNDO で元の値に戻ります。")
+    CrossDeviceClipboardOff = @("デバイス間でクリップボードを同期しない", "Microsoft のポリシー Allow Clipboard synchronization across devices を許可しない (0) に設定します。Microsoft の説明: このポリシーを無効にすると、デバイス同士でクリップボードの内容を共有できません。0 が最も制限の強い値で、変更はすぐに有効になります。UNDO で元の値に戻ります。")
+    CortanaOff = @("Cortana オフ", "Microsoft のポリシー Allow Cortana を許可しない (0) に設定します。Microsoft の説明: この設定を無効にすると Cortana はオフになり、デバイス上の検索は引き続き使えます。UNDO で元の値に戻ります。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -363,6 +366,9 @@ $script:SITweakStateText['ja'] = @{
     ThirdPartySuggestionsOff = @("サードパーティの提案はオフ", "サードパーティの提案が表示される場合がある")
     SearchLocationOff = @("検索は位置情報を使わない", "検索が位置情報を使う場合がある")
     RemovableDriveIndexingOff = @("リムーバブル ドライブはインデックスされない", "リムーバブル ドライブがインデックスされる場合がある")
+    ClipboardHistoryOff = @("クリップボードの履歴は保存されない", "クリップボードの履歴が保存される場合がある")
+    CrossDeviceClipboardOff = @("クリップボードはデバイス間で同期されない", "クリップボードがデバイス間で同期される場合がある")
+    CortanaOff = @("Cortana はオフ", "Cortana は許可")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -677,6 +683,9 @@ $script:SITweakText['ko'] = @{
     ThirdPartySuggestionsOff = @("Windows 추천에서 타사 제안 없음", "Microsoft 정책 Do not suggest third-party content in Windows spotlight를 현재 사용자에 대해 사용으로 설정합니다. Microsoft 설명: 이 정책은 잠금 화면 추천, 시작 메뉴의 추천 앱, Windows 팁 같은 Windows 추천 기능에서 타사 게시자의 앱과 콘텐츠 제안을 제어합니다. Microsoft 기능, 앱, 서비스 제안은 계속 표시될 수 있습니다. UNDO로 이전 값을 되돌립니다.")
     SearchLocationOff = @("검색에서 위치 사용 안 함", "Microsoft 정책 Allow search and Cortana to use location을 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 정책은 검색과 Cortana가 위치 기반 결과를 제공할 수 있는지 정하며, 0이 가장 제한적인 값입니다. 검색이 위치를 사용하지 않습니다. UNDO로 이전 값을 되돌립니다.")
     RemovableDriveIndexingOff = @("이동식 드라이브 색인 안 함", "Microsoft 정책 Do not allow locations on removable drives to be added to libraries를 사용으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 이동식 드라이브의 위치를 라이브러리에 추가할 수 없고 색인할 수도 없습니다. UNDO로 이전 값을 되돌립니다.")
+    ClipboardHistoryOff = @("클립보드 검색 기록 끔", "Microsoft 정책 Allow Clipboard History를 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 정책은 클립보드 내용 기록을 메모리에 저장할 수 있는지 정하며, 사용 안 함으로 하면 기록이 저장되지 않습니다. 변경은 즉시 적용됩니다. Win+V에 기록이 표시되지 않습니다. UNDO로 이전 값을 되돌립니다.")
+    CrossDeviceClipboardOff = @("장치 간 클립보드 동기화 안 함", "Microsoft 정책 Allow Clipboard synchronization across devices를 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 정책을 사용 안 함으로 하면 장치끼리 클립보드 내용을 공유할 수 없습니다. 0이 가장 제한적인 값이며 변경은 즉시 적용됩니다. UNDO로 이전 값을 되돌립니다.")
+    CortanaOff = @("Cortana 끔", "Microsoft 정책 Allow Cortana를 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 설정을 사용 안 함으로 하면 Cortana가 꺼지며, 장치에서 항목을 찾는 검색은 계속 사용할 수 있습니다. UNDO로 이전 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -725,6 +734,9 @@ $script:SITweakStateText['ko'] = @{
     ThirdPartySuggestionsOff = @("타사 제안 꺼짐", "타사 제안이 표시될 수 있음")
     SearchLocationOff = @("검색이 위치를 사용하지 않음", "검색이 위치를 사용할 수 있음")
     RemovableDriveIndexingOff = @("이동식 드라이브가 색인되지 않음", "이동식 드라이브가 색인될 수 있음")
+    ClipboardHistoryOff = @("클립보드 기록이 저장되지 않음", "클립보드 기록이 저장될 수 있음")
+    CrossDeviceClipboardOff = @("클립보드가 장치 간에 동기화되지 않음", "클립보드가 장치 간에 동기화될 수 있음")
+    CortanaOff = @("Cortana 꺼짐", "Cortana 허용됨")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1039,6 +1051,9 @@ $script:SITweakText['zh-Hans'] = @{
     ThirdPartySuggestionsOff = @("Windows 聚焦中不显示第三方建议", "为你的用户将 Microsoft 策略 Do not suggest third-party content in Windows spotlight 设为已启用。Microsoft 说明：此策略控制 Windows 聚焦功能（如锁屏聚焦、开始菜单中的建议应用和 Windows 提示）中来自第三方软件发布者的应用和内容建议；Microsoft 功能、应用和服务的建议仍可能出现。UNDO 恢复你原来的值。")
     SearchLocationOff = @("搜索不使用位置", "将 Microsoft 策略 Allow search and Cortana to use location 设为不允许 (0)。Microsoft 说明：此策略决定搜索和 Cortana 能否提供基于位置的结果，0 是限制最严格的值：搜索不使用位置。UNDO 恢复你原来的值。")
     RemovableDriveIndexingOff = @("不为可移动驱动器建立索引", "将 Microsoft 策略 Do not allow locations on removable drives to be added to libraries 设为已启用。Microsoft 说明：启用此策略后，可移动驱动器上的位置不能添加到库中，也不能被编入索引。UNDO 恢复你原来的值。")
+    ClipboardHistoryOff = @("剪贴板历史记录关闭", "将 Microsoft 策略 Allow Clipboard History 设为不允许 (0)。Microsoft 说明：此策略决定剪贴板内容的历史记录能否存储在内存中，禁用后不允许存储历史记录；更改立即生效。Win+V 不再显示历史记录。UNDO 恢复你原来的值。")
+    CrossDeviceClipboardOff = @("不在设备间同步剪贴板", "将 Microsoft 策略 Allow Clipboard synchronization across devices 设为不允许 (0)。Microsoft 说明：禁用此策略后，设备之间不能共享剪贴板内容；0 是限制最严格的值，更改立即生效。UNDO 恢复你原来的值。")
+    CortanaOff = @("关闭 Cortana", "将 Microsoft 策略 Allow Cortana 设为不允许 (0)。Microsoft 说明：禁用此设置后 Cortana 将被关闭，用户仍可使用搜索在设备上查找内容。UNDO 恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1087,6 +1102,9 @@ $script:SITweakStateText['zh-Hans'] = @{
     ThirdPartySuggestionsOff = @("第三方建议已关闭", "可能出现第三方建议")
     SearchLocationOff = @("搜索不使用位置", "搜索可能使用位置")
     RemovableDriveIndexingOff = @("可移动驱动器不建立索引", "可移动驱动器可以建立索引")
+    ClipboardHistoryOff = @("不保存剪贴板历史记录", "可以保存剪贴板历史记录")
+    CrossDeviceClipboardOff = @("剪贴板不在设备间同步", "剪贴板可以在设备间同步")
+    CortanaOff = @("Cortana 已关闭", "允许 Cortana")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1401,6 +1419,9 @@ $script:SITweakText['ru'] = @{
     ThirdPartySuggestionsOff = @("Без сторонних предложений в Windows: интересное", "Включает для вашего пользователя политику Microsoft Do not suggest third-party content in Windows spotlight. Microsoft указывает, что эта политика управляет предложениями приложений и контента от сторонних издателей в функциях Windows: интересное, таких как экран блокировки, предлагаемые приложения в меню Пуск и советы Windows; предложения функций, приложений и служб Microsoft могут оставаться. UNDO возвращает прежнее значение.")
     SearchLocationOff = @("Поиск не использует местоположение", "Ставит политику Microsoft Allow search and Cortana to use location в значение не разрешено (0). Microsoft указывает, что эта политика определяет, может ли поиск и Cortana выдавать результаты с учетом местоположения, и что 0 самое строгое значение: поиск не использует местоположение. UNDO возвращает прежнее значение.")
     RemovableDriveIndexingOff = @("Без индексации съемных дисков", "Включает политику Microsoft Do not allow locations on removable drives to be added to libraries. Microsoft указывает: если включить эту политику, расположения на съемных дисках нельзя добавить в библиотеки и нельзя индексировать. UNDO возвращает прежнее значение.")
+    ClipboardHistoryOff = @("Журнал буфера обмена выключен", "Ставит политику Microsoft Allow Clipboard History в значение не разрешено (0). Microsoft указывает, что эта политика определяет, можно ли хранить журнал содержимого буфера обмена в памяти, и что при отключении журнал не хранится; изменение действует сразу. Win+V больше не показывает журнал. UNDO возвращает прежнее значение.")
+    CrossDeviceClipboardOff = @("Без синхронизации буфера обмена между устройствами", "Ставит политику Microsoft Allow Clipboard synchronization across devices в значение не разрешено (0). Microsoft указывает: если отключить эту политику, устройства не смогут обмениваться содержимым буфера обмена; 0 самое строгое значение, изменение действует сразу. UNDO возвращает прежнее значение.")
+    CortanaOff = @("Cortana выключена", "Ставит политику Microsoft Allow Cortana в значение не разрешено (0). Microsoft указывает: если отключить этот параметр, Cortana будет выключена, а поиск по устройству останется доступным. UNDO возвращает прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1449,6 +1470,9 @@ $script:SITweakStateText['ru'] = @{
     ThirdPartySuggestionsOff = @("Сторонние предложения выключены", "Могут появляться сторонние предложения")
     SearchLocationOff = @("Поиск не использует местоположение", "Поиск может использовать местоположение")
     RemovableDriveIndexingOff = @("Съемные диски не индексируются", "Съемные диски могут индексироваться")
+    ClipboardHistoryOff = @("Журнал буфера обмена не хранится", "Журнал буфера обмена может храниться")
+    CrossDeviceClipboardOff = @("Буфер обмена не синхронизируется между устройствами", "Буфер обмена может синхронизироваться между устройствами")
+    CortanaOff = @("Cortana выключена", "Cortana разрешена")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1763,6 +1787,9 @@ $script:SITweakText['hi'] = @{
     ThirdPartySuggestionsOff = @("Windows स्पॉटलाइट में तृतीय-पक्ष सुझाव नहीं", "आपके उपयोगकर्ता के लिए Microsoft की नीति Do not suggest third-party content in Windows spotlight को सक्षम करता है। Microsoft बताता है कि यह नीति लॉक स्क्रीन स्पॉटलाइट, Start मेनू में सुझाए गए ऐप और Windows टिप्स जैसी Windows स्पॉटलाइट सुविधाओं में तृतीय-पक्ष प्रकाशकों के ऐप और सामग्री सुझावों को नियंत्रित करती है; Microsoft सुविधाओं, ऐप और सेवाओं के सुझाव दिख सकते हैं। UNDO आपका पुराना मान वापस लाता है।")
     SearchLocationOff = @("खोज स्थान का उपयोग नहीं करती", "Microsoft की नीति Allow search and Cortana to use location को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है कि यह नीति तय करती है कि खोज और Cortana स्थान-आधारित परिणाम दे सकते हैं या नहीं, और 0 सबसे प्रतिबंधात्मक मान है: खोज स्थान का उपयोग नहीं करती। UNDO आपका पुराना मान वापस लाता है।")
     RemovableDriveIndexingOff = @("हटाने योग्य ड्राइव की इंडेक्सिंग नहीं", "Microsoft की नीति Do not allow locations on removable drives to be added to libraries को सक्षम करता है। Microsoft बताता है: यह नीति सक्षम करने पर हटाने योग्य ड्राइव के स्थान लाइब्रेरी में नहीं जोड़े जा सकते और इंडेक्स नहीं किए जा सकते। UNDO आपका पुराना मान वापस लाता है।")
+    ClipboardHistoryOff = @("क्लिपबोर्ड इतिहास बंद", "Microsoft की नीति Allow Clipboard History को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है कि यह नीति तय करती है कि क्लिपबोर्ड सामग्री का इतिहास मेमोरी में रखा जा सकता है या नहीं, और इसे अक्षम करने पर इतिहास नहीं रखा जाता; बदलाव तुरंत लागू होता है। Win+V में इतिहास नहीं दिखता। UNDO आपका पुराना मान वापस लाता है।")
+    CrossDeviceClipboardOff = @("डिवाइसों के बीच क्लिपबोर्ड सिंक नहीं", "Microsoft की नीति Allow Clipboard synchronization across devices को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: यह नीति अक्षम करने पर डिवाइस आपस में क्लिपबोर्ड सामग्री साझा नहीं कर सकते; 0 सबसे प्रतिबंधात्मक मान है और बदलाव तुरंत लागू होता है। UNDO आपका पुराना मान वापस लाता है।")
+    CortanaOff = @("Cortana बंद", "Microsoft की नीति Allow Cortana को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: यह सेटिंग अक्षम करने पर Cortana बंद हो जाती है, और डिवाइस पर चीज़ें खोजने के लिए खोज उपलब्ध रहती है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -1811,6 +1838,9 @@ $script:SITweakStateText['hi'] = @{
     ThirdPartySuggestionsOff = @("तृतीय-पक्ष सुझाव बंद", "तृतीय-पक्ष सुझाव दिख सकते हैं")
     SearchLocationOff = @("खोज स्थान का उपयोग नहीं करती", "खोज स्थान का उपयोग कर सकती है")
     RemovableDriveIndexingOff = @("हटाने योग्य ड्राइव इंडेक्स नहीं होतीं", "हटाने योग्य ड्राइव इंडेक्स हो सकती हैं")
+    ClipboardHistoryOff = @("क्लिपबोर्ड इतिहास नहीं रखा जाता", "क्लिपबोर्ड इतिहास रखा जा सकता है")
+    CrossDeviceClipboardOff = @("क्लिपबोर्ड डिवाइसों के बीच सिंक नहीं होता", "क्लिपबोर्ड डिवाइसों के बीच सिंक हो सकता है")
+    CortanaOff = @("Cortana बंद है", "Cortana की अनुमति है")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
