@@ -1520,6 +1520,92 @@ function Get-SITweakTable {
         }
     }
 
+    $tweaks += @{
+        Id          = 'MinProcessorState100'
+        Name        = 'Minimum processor state 100% on mains'
+        Description = 'Sets Minimum processor state (MinPerformance) of the active power plan to 100% when the PC is on mains power, so the CPU does not drop below its full performance state while you play. On CPUs with two core classes the same is done for the second class. Battery values stay as they are. More power and heat. UNDO puts your old values back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, MinPerformance (PROCTHROTTLEMIN)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('ProcMinIndex', 'ProcMinIndex1')
+        OnText      = 'Minimum processor state is 100% on mains'
+        OffText     = 'Minimum processor state is below 100% on mains'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN' -Key 'ProcMinIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The minimum processor state could not be read' } }
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN1' -Key 'ProcMinIndex1'
+            if ($i.AC -eq 100 -and ($j.AC -lt 0 -or $j.AC -eq 100)) { return @{ Status = 'Applied'; Text = 'Minimum processor state is 100% on mains' } }
+            if ($i.AC -eq 100) { return @{ Status = 'NotApplied'; Text = ('Minimum processor state of the second core class on mains: ' + $j.AC + '%') } }
+            return @{ Status = 'NotApplied'; Text = ('Minimum processor state on mains: ' + $i.AC + '%') }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('ProcMinIndex', 'ProcMinIndex1')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN' -Key 'ProcMinIndex'
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN1' -Key 'ProcMinIndex1'
+            return @{ PminScheme = [string]$i.Scheme; PminAC = [int]$i.AC; PminDC = [int]$i.DC; Pmin1AC = [int]$j.AC; Pmin1DC = [int]$j.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN' -Key 'ProcMinIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The minimum processor state of the active power plan could not be read.' }
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN1' -Key 'ProcMinIndex1'
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN' -AC 100 -DC ([int]$i.DC) -Keys @('ProcMinIndex')
+            if ($j.AC -ge 0) { Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN1' -AC 100 -DC ([int]$j.DC) -Keys @('ProcMinIndex1') }
+            Write-SILog -Component 'Tweak' -Message 'Minimum processor state set to 100% on mains in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('PminScheme') -and $Extra.PminScheme -and [int]$Extra.PminAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.PminScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN' -AC ([int]$Extra.PminAC) -DC ([int]$Extra.PminDC) -Keys @('ProcMinIndex')
+                if ($Extra.Contains('Pmin1AC') -and [int]$Extra.Pmin1AC -ge 0) {
+                    Set-SIPowerIndex -Scheme $Extra.PminScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PROCTHROTTLEMIN1' -AC ([int]$Extra.Pmin1AC) -DC ([int]$Extra.Pmin1DC) -Keys @('ProcMinIndex1')
+                }
+            }
+            Write-SILog -Component 'Tweak' -Message 'Minimum processor state values put back.'
+        }
+    }
+
+    $tweaks += @{
+        Id          = 'BoostAggressive'
+        Name        = 'Processor boost mode Aggressive on mains'
+        Description = 'Sets Processor performance boost mode (PERFBOOSTMODE) of the active power plan to Aggressive when the PC is on mains power. Microsoft documents that with Aggressive the OS selects the maximum boost performance on CPPC processors (with Enabled it selects a target boost). Battery values stay as they are. More power and heat. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, PERFBOOSTMODE'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('BoostIndex')
+        OnText      = 'Processor boost mode is Aggressive on mains'
+        OffText     = 'Processor boost mode is not Aggressive on mains'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFBOOSTMODE' -Key 'BoostIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The processor boost mode could not be read' } }
+            if ($i.AC -eq 2 -or $i.AC -eq 4) { return @{ Status = 'Applied'; Text = 'Processor boost mode is Aggressive on mains' } }
+            $names = @{ 0 = 'Disabled'; 1 = 'Enabled'; 3 = 'Enabled' }
+            $name = if ($names.ContainsKey([int]$i.AC)) { $names[[int]$i.AC] } else { [string]$i.AC }
+            return @{ Status = 'NotApplied'; Text = ('Processor boost mode on mains: ' + $name) }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('BoostIndex')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFBOOSTMODE' -Key 'BoostIndex'
+            return @{ BoostScheme = [string]$i.Scheme; BoostAC = [int]$i.AC; BoostDC = [int]$i.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFBOOSTMODE' -Key 'BoostIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The processor boost mode of the active power plan could not be read.' }
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFBOOSTMODE' -AC 2 -DC ([int]$i.DC) -Keys @('BoostIndex')
+            Write-SILog -Component 'Tweak' -Message 'Processor boost mode set to Aggressive on mains in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('BoostScheme') -and $Extra.BoostScheme -and [int]$Extra.BoostAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.BoostScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFBOOSTMODE' -AC ([int]$Extra.BoostAC) -DC ([int]$Extra.BoostDC) -Keys @('BoostIndex')
+            }
+            Write-SILog -Component 'Tweak' -Message 'Processor boost mode put back.'
+        }
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -36,6 +36,8 @@ $script:SITweakText = @{
         PcieAspmOff = @('Risparmio energetico dei link PCIe spento', 'Imposta Gestione risparmio energia stato collegamento PCI Express del piano energetico attivo su Disattivato, a corrente e a batteria, cosi i link PCIe inattivi (scheda video, disco NVMe) non scendono negli stati a basso consumo. Piu consumo, soprattutto sui portatili. UNDO rimette i tuoi valori.')
         DiskIdleOff = @('Il disco rigido non si spegne mai', 'Imposta Spegni disco rigido dopo del piano energetico attivo su 0 = mai, a corrente e a batteria, cosi un disco rigido non si ferma e non deve ripartire mentre un gioco carica da li. Piu consumo, soprattutto sui portatili. UNDO rimette i tuoi valori.')
         CoreParkingOff = @('Core parking della CPU spento', 'Imposta il minimo di core non parcheggiati (CPMinCores) del piano energetico attivo al 100%, a corrente e a batteria: Microsoft documenta che al 100% l algoritmo di core parking e disattivato, quindi tutti i processori logici restano attivi. Sulle CPU con due classi di core vale anche per la seconda. Piu consumo. UNDO rimette i tuoi valori.')
+        MinProcessorState100 = @('Stato minimo del processore 100% a corrente', 'Imposta Stato minimo del processore del piano energetico attivo al 100% quando il PC e a corrente, cosi la CPU non scende sotto il suo stato di massime prestazioni mentre giochi. Sulle CPU con due classi di core vale anche per la seconda. I valori a batteria restano come sono. Piu consumo e calore. UNDO rimette i tuoi valori.')
+        BoostAggressive = @('Modalita boost del processore Aggressiva a corrente', 'Imposta Modalita boost prestazioni processore del piano energetico attivo su Aggressiva quando il PC e a corrente. Microsoft documenta che con Aggressiva il sistema sceglie il boost massimo sui processori CPPC (con Abilitata sceglie un boost obiettivo). I valori a batteria restano come sono. Piu consumo e calore. UNDO rimette il tuo valore.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -69,6 +71,8 @@ $script:SITweakText = @{
         PcieAspmOff = @('Economia de energia dos links PCIe desligada', 'Define o Gerenciamento de Energia do Estado da Conexao PCI Express do plano de energia ativo como Desligado, na tomada e na bateria, assim os links PCIe ociosos (placa de video, SSD NVMe) nao descem para os estados de baixo consumo. Mais consumo, principalmente em notebooks. UNDO devolve seus valores.')
         DiskIdleOff = @('O disco rigido nunca desliga', 'Define Desligar disco rigido apos do plano de energia ativo como 0 = nunca, na tomada e na bateria, assim um disco rigido nao para e nao precisa girar de novo enquanto um jogo carrega dele. Mais consumo, principalmente em notebooks. UNDO devolve seus valores.')
         CoreParkingOff = @('Core parking da CPU desligado', 'Define o minimo de nucleos nao estacionados (CPMinCores) do plano de energia ativo em 100%, na tomada e na bateria: a Microsoft documenta que em 100% o algoritmo de core parking fica desativado, entao todos os processadores logicos ficam ativos. Em CPUs com duas classes de nucleos vale tambem para a segunda. Mais consumo. UNDO devolve seus valores.')
+        MinProcessorState100 = @('Estado minimo do processador 100% na tomada', 'Define o Estado minimo do processador do plano de energia ativo em 100% quando o PC esta na tomada, assim a CPU nao desce abaixo do seu estado de desempenho maximo enquanto voce joga. Em CPUs com duas classes de nucleos vale tambem para a segunda. Os valores na bateria ficam como estao. Mais consumo e calor. UNDO devolve seus valores.')
+        BoostAggressive = @('Modo de boost do processador Agressivo na tomada', 'Define o Modo de aumento de desempenho do processador do plano de energia ativo como Agressivo quando o PC esta na tomada. A Microsoft documenta que com Agressivo o sistema escolhe o boost maximo em processadores CPPC (com Habilitado escolhe um boost alvo). Os valores na bateria ficam como estao. Mais consumo e calor. UNDO devolve seu valor.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -102,6 +106,8 @@ $script:SITweakText = @{
         PcieAspmOff = @('Ahorro de energia de los enlaces PCIe desactivado', 'Pone la Administracion de energia del estado de vinculos PCI Express del plan de energia activo en Desactivado, con corriente y con bateria, para que los enlaces PCIe inactivos (tarjeta grafica, disco NVMe) no bajen a los estados de bajo consumo. Mas consumo, sobre todo en portatiles. UNDO devuelve tus valores.')
         DiskIdleOff = @('El disco duro nunca se apaga', 'Pone Apagar el disco duro tras del plan de energia activo en 0 = nunca, con corriente y con bateria, para que un disco duro no se detenga y tenga que volver a girar mientras un juego carga desde el. Mas consumo, sobre todo en portatiles. UNDO devuelve tus valores.')
         CoreParkingOff = @('Core parking de la CPU desactivado', 'Pone el minimo de nucleos no aparcados (CPMinCores) del plan de energia activo en 100%, con corriente y con bateria: Microsoft documenta que al 100% el algoritmo de core parking queda desactivado, asi todos los procesadores logicos quedan activos. En CPU con dos clases de nucleos vale tambien para la segunda. Mas consumo. UNDO devuelve tus valores.')
+        MinProcessorState100 = @('Estado minimo del procesador 100% con corriente', 'Pone el Estado minimo del procesador del plan de energia activo en 100% cuando el PC esta con corriente, para que la CPU no baje de su estado de maximo rendimiento mientras juegas. En CPU con dos clases de nucleos vale tambien para la segunda. Los valores con bateria quedan como estan. Mas consumo y calor. UNDO devuelve tus valores.')
+        BoostAggressive = @('Modo de boost del procesador Agresivo con corriente', 'Pone el Modo de aumento de rendimiento del procesador del plan de energia activo en Agresivo cuando el PC esta con corriente. Microsoft documenta que con Agresivo el sistema elige el boost maximo en procesadores CPPC (con Habilitado elige un boost objetivo). Los valores con bateria quedan como estan. Mas consumo y calor. UNDO devuelve tu valor.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -135,6 +141,8 @@ $script:SITweakText = @{
         PcieAspmOff = @('PCIe-Verbindungsenergiesparen aus', 'Stellt die Verbindungszustand-Energieverwaltung von PCI Express im aktiven Energiesparplan auf Aus, im Netz- und im Akkubetrieb, damit ungenutzte PCIe-Verbindungen (Grafikkarte, NVMe-SSD) nicht in Stromsparzustaende wechseln. Mehr Stromverbrauch, vor allem bei Laptops. UNDO stellt deine alten Werte wieder her.')
         DiskIdleOff = @('Festplatte schaltet nie ab', 'Setzt Festplatte ausschalten nach im aktiven Energiesparplan auf 0 = nie, im Netz- und Akkubetrieb, damit eine Festplatte nicht anhaelt und wieder anlaufen muss, waehrend ein Spiel von ihr laedt. Mehr Stromverbrauch, vor allem bei Laptops. UNDO stellt deine alten Werte wieder her.')
         CoreParkingOff = @('CPU-Core-Parking aus', 'Setzt die minimale Anzahl nicht geparkter Kerne (CPMinCores) im aktiven Energiesparplan auf 100%, im Netz- und Akkubetrieb: Microsoft dokumentiert, dass der Core-Parking-Algorithmus bei 100% deaktiviert ist, also bleiben alle logischen Prozessoren aktiv. Bei CPUs mit zwei Kernklassen gilt das auch fuer die zweite. Mehr Stromverbrauch. UNDO stellt deine alten Werte wieder her.')
+        MinProcessorState100 = @('Minimaler Leistungszustand des Prozessors 100% im Netzbetrieb', 'Setzt Minimaler Leistungszustand des Prozessors im aktiven Energiesparplan auf 100%, wenn der PC am Netz ist, damit die CPU beim Spielen nicht unter ihren vollen Leistungszustand faellt. Bei CPUs mit zwei Kernklassen gilt das auch fuer die zweite. Die Akkuwerte bleiben, wie sie sind. Mehr Stromverbrauch und Waerme. UNDO stellt deine alten Werte wieder her.')
+        BoostAggressive = @('Prozessor-Boostmodus Aggressiv im Netzbetrieb', 'Setzt Modus zur Leistungssteigerung des Prozessors im aktiven Energiesparplan auf Aggressiv, wenn der PC am Netz ist. Microsoft dokumentiert, dass das System bei Aggressiv auf CPPC-Prozessoren den maximalen Boost waehlt (bei Aktiviert einen Ziel-Boost). Die Akkuwerte bleiben, wie sie sind. Mehr Stromverbrauch und Waerme. UNDO stellt deinen alten Wert wieder her.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -168,6 +176,8 @@ $script:SITweakText = @{
         PcieAspmOff = @('Economie d energie des liens PCIe coupee', 'Regle la Gestion de l alimentation de l etat de liaison PCI Express du mode d alimentation actif sur Desactive, sur secteur et sur batterie, pour que les liens PCIe inactifs (carte graphique, SSD NVMe) ne passent pas dans les etats basse consommation. Plus de consommation, surtout sur les portables. UNDO remet tes valeurs.')
         DiskIdleOff = @('Le disque dur ne s arrete jamais', 'Met Arreter le disque dur apres du mode d alimentation actif sur 0 = jamais, sur secteur et sur batterie, pour qu un disque dur ne s arrete pas et n ait pas a redemarrer pendant qu un jeu charge depuis lui. Plus de consommation, surtout sur les portables. UNDO remet vos anciennes valeurs.')
         CoreParkingOff = @('Core parking du CPU desactive', 'Met le minimum de coeurs non parques (CPMinCores) du mode d alimentation actif a 100%, sur secteur et sur batterie : Microsoft documente qu a 100% l algorithme de core parking est desactive, donc tous les processeurs logiques restent actifs. Sur les CPU a deux classes de coeurs, la seconde aussi. Plus de consommation. UNDO remet vos anciennes valeurs.')
+        MinProcessorState100 = @('Etat minimal du processeur 100% sur secteur', 'Met l Etat minimal du processeur du mode d alimentation actif a 100% quand le PC est sur secteur, pour que le CPU ne descende pas sous son etat de performance maximale pendant que vous jouez. Sur les CPU a deux classes de coeurs, la seconde aussi. Les valeurs sur batterie restent telles quelles. Plus de consommation et de chaleur. UNDO remet vos anciennes valeurs.')
+        BoostAggressive = @('Mode boost du processeur Agressif sur secteur', 'Met le Mode d amelioration des performances du processeur du mode d alimentation actif sur Agressif quand le PC est sur secteur. Microsoft documente qu avec Agressif le systeme choisit le boost maximal sur les processeurs CPPC (avec Active il choisit un boost cible). Les valeurs sur batterie restent telles quelles. Plus de consommation et de chaleur. UNDO remet votre ancienne valeur.')
     }
 }
 
@@ -204,6 +214,8 @@ $script:SITweakStateText = @{
         PcieAspmOff = @('Risparmio energetico dei link PCIe spento', 'Risparmio energetico dei link PCIe acceso')
         DiskIdleOff = @('Il disco rigido non si spegne mai', 'Il disco rigido si spegne quando e inattivo')
         CoreParkingOff = @('Core parking della CPU spento', 'Core parking della CPU attivo')
+        MinProcessorState100 = @('Stato minimo del processore 100% a corrente', 'Stato minimo del processore sotto il 100% a corrente')
+        BoostAggressive = @('Boost del processore Aggressivo a corrente', 'Boost del processore non Aggressivo a corrente')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -236,6 +248,8 @@ $script:SITweakStateText = @{
         PcieAspmOff = @('Economia de energia dos links PCIe desligada', 'Economia de energia dos links PCIe ligada')
         DiskIdleOff = @('O disco rigido nunca desliga', 'O disco rigido desliga quando ocioso')
         CoreParkingOff = @('Core parking da CPU desligado', 'Core parking da CPU ligado')
+        MinProcessorState100 = @('Estado minimo do processador 100% na tomada', 'Estado minimo do processador abaixo de 100% na tomada')
+        BoostAggressive = @('Boost do processador Agressivo na tomada', 'Boost do processador nao Agressivo na tomada')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -268,6 +282,8 @@ $script:SITweakStateText = @{
         PcieAspmOff = @('Ahorro de energia de los enlaces PCIe desactivado', 'Ahorro de energia de los enlaces PCIe activado')
         DiskIdleOff = @('El disco duro nunca se apaga', 'El disco duro se apaga cuando esta inactivo')
         CoreParkingOff = @('Core parking de la CPU desactivado', 'Core parking de la CPU activo')
+        MinProcessorState100 = @('Estado minimo del procesador 100% con corriente', 'Estado minimo del procesador por debajo de 100% con corriente')
+        BoostAggressive = @('Boost del procesador Agresivo con corriente', 'Boost del procesador no Agresivo con corriente')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -300,6 +316,8 @@ $script:SITweakStateText = @{
         PcieAspmOff = @('PCIe-Verbindungsenergiesparen ist aus', 'PCIe-Verbindungsenergiesparen ist an')
         DiskIdleOff = @('Festplatte schaltet nie ab', 'Festplatte schaltet im Leerlauf ab')
         CoreParkingOff = @('CPU-Core-Parking aus', 'CPU-Core-Parking an')
+        MinProcessorState100 = @('Minimaler Prozessorzustand 100% im Netzbetrieb', 'Minimaler Prozessorzustand unter 100% im Netzbetrieb')
+        BoostAggressive = @('Prozessor-Boost Aggressiv im Netzbetrieb', 'Prozessor-Boost nicht Aggressiv im Netzbetrieb')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -332,6 +350,8 @@ $script:SITweakStateText = @{
         PcieAspmOff = @('Economie d energie des liens PCIe coupee', 'Economie d energie des liens PCIe active')
         DiskIdleOff = @('Le disque dur ne s arrete jamais', 'Le disque dur s arrete au repos')
         CoreParkingOff = @('Core parking du CPU desactive', 'Core parking du CPU actif')
+        MinProcessorState100 = @('Etat minimal du processeur 100% sur secteur', 'Etat minimal du processeur sous 100% sur secteur')
+        BoostAggressive = @('Boost du processeur Agressif sur secteur', 'Boost du processeur non Agressif sur secteur')
     }
 }
 

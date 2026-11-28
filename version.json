@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.8",
-  "Notes": "Two new Pro tweaks with a Microsoft source: hard disk never powers down (Disk idle timeout = 0 in the active power plan) and CPU core parking off (CPMinCores = 100%, also for the second core class). UNDO puts the old values back.",
+  "Version": "2026.11.28.9",
+  "Notes": "Two new Pro tweaks with a Microsoft source, on mains only (battery stays as it is): minimum processor state 100% (also for the second core class) and processor boost mode Aggressive. UNDO puts the old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "010ba16e6932bbc077805c8b180d008e8f2a22d9069d1c5afa668cb8be7a4419"
+      "Sha256": "1d77461556a4d5c4d983754be634b03ddc58aa099d33bcdf103fa689e96fb426"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "a6c067cd58edf2b6e7de69f88f7742924b2c6716148d51eb9da34cddc9b6f929"
+      "Sha256": "7628f24461accfa60b1a25d9fc62349098082538fea8377baa46c90d31b7f8a9"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "2c3a759c7ab1ef995a9122a1c0334d4b7358a60620d6d6cda2f8dcd462a61b60"
+      "Sha256": "2caa2812fc395fe3eb9714b24e22abd977419665c9680aa0aff4f83e17182812"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "e944bfed41dbdf8edc2cf82c52a1e5df41d4714afe0ddbe72247c9fe8661bf8e"
+      "Sha256": "435250679c9fe70761cdb6fbb34a307c0886b51c6c6b8502bb053ee57b07a7de"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con fonte Microsoft: disco rigido mai spento (Spegni disco rigido dopo = 0 nel piano energetico attivo) e core parking della CPU spento (CPMinCores = 100%, anche per la seconda classe di core). UNDO rimette i valori precedenti.",
-    "pt-BR": "Dois novos tweaks Pro com fonte Microsoft: disco rigido nunca desliga (Desligar disco rigido apos = 0 no plano de energia ativo) e core parking da CPU desligado (CPMinCores = 100%, tambem para a segunda classe de nucleos). UNDO devolve os valores anteriores.",
-    "es": "Dos nuevos tweaks Pro con fuente Microsoft: el disco duro nunca se apaga (Apagar el disco duro tras = 0 en el plan de energia activo) y core parking de la CPU desactivado (CPMinCores = 100%, tambien para la segunda clase de nucleos). UNDO devuelve los valores anteriores.",
-    "de": "Zwei neue Pro-Tweaks mit Microsoft-Quelle: Festplatte schaltet nie ab (Festplatte ausschalten nach = 0 im aktiven Energiesparplan) und CPU-Core-Parking aus (CPMinCores = 100%, auch fuer die zweite Kernklasse). UNDO stellt die alten Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec source Microsoft : le disque dur ne s arrete jamais (Arreter le disque dur apres = 0 dans le mode d alimentation actif) et core parking du CPU desactive (CPMinCores = 100%, aussi pour la seconde classe de coeurs). UNDO remet les anciennes valeurs."
+    "it": "Due nuovi tweak Pro con fonte Microsoft, solo a corrente (la batteria resta com e): stato minimo del processore 100% (anche per la seconda classe di core) e modalita boost del processore Aggressiva. UNDO rimette i valori precedenti.",
+    "pt-BR": "Dois novos tweaks Pro com fonte Microsoft, so na tomada (a bateria fica como esta): estado minimo do processador 100% (tambem para a segunda classe de nucleos) e modo de boost do processador Agressivo. UNDO devolve os valores anteriores.",
+    "es": "Dos nuevos tweaks Pro con fuente Microsoft, solo con corriente (la bateria queda como esta): estado minimo del procesador 100% (tambien para la segunda clase de nucleos) y modo de boost del procesador Agresivo. UNDO devuelve los valores anteriores.",
+    "de": "Zwei neue Pro-Tweaks mit Microsoft-Quelle, nur im Netzbetrieb (Akku bleibt, wie er ist): minimaler Prozessorzustand 100% (auch fuer die zweite Kernklasse) und Prozessor-Boostmodus Aggressiv. UNDO stellt die alten Werte wieder her.",
+    "fr": "Deux nouveaux tweaks Pro avec source Microsoft, sur secteur seulement (la batterie reste telle quelle) : etat minimal du processeur 100% (aussi pour la seconde classe de coeurs) et mode boost du processeur Agressif. UNDO remet les anciennes valeurs."
   }
 }
