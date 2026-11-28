@@ -332,6 +332,10 @@ $script:SITweakText['ja'] = @{
     GameDvrPolicyOff = @("ゲームの録画を全員でオフ (ポリシー)", "Microsoft のポリシー Enables or disables Windows Game Recording and Broadcasting を PC 全体で許可しない (0) に設定します。Microsoft の説明: この設定を無効にすると Windows のゲーム録画は許可されません。通常の Game DVR の tweak はあなたのユーザーだけを変更し、これはデバイスのポリシーです。UNDO で元の値に戻ります。")
     FontProvidersOff = @("オンラインのフォントをダウンロードしない", "Microsoft のポリシー Enable Font Providers を許可しない (0) に設定します。Microsoft の説明: fs.microsoft.com への通信はなく、ローカルにインストールされたフォントだけが使えます。再起動後 (または FontCache サービスの再起動後) に有効です。UNDO で元の値に戻ります。")
     PhoneLinkOff = @("スマートフォンと PC のリンクをオフ", "Microsoft のポリシー Phone-PC linking on this device をリンクしない (0) に設定します。Microsoft の説明: このデバイスはスマートフォンにリンクできず、リンク済みスマートフォンのデバイス一覧から自身を削除し、PC で続行のエクスペリエンスに参加できません。再起動後に有効です。UNDO で元の値に戻ります。")
+    SpeechModelUpdateOff = @("音声モデルをバックグラウンドでダウンロードしない", "Microsoft のポリシー Allow automatic update of Speech Data を許可しない (0) に設定します。Microsoft の説明: 有効 (既定) の場合、デバイスは更新された音声認識と音声合成のモデルを定期的に確認し、BITS で Microsoft のサービスからダウンロードします。0 でこの更新が止まります。UNDO で元の値に戻ります。")
+    NotificationMirroringOff = @("通知のミラーリングをオフ", "Microsoft のポリシー Turn off notification mirroring をあなたのユーザーで有効 (1) にします。Microsoft の説明: アプリとシステムの通知はあなたの他のデバイスにミラーリングされません。再起動は不要です。UNDO で元の値に戻ります。")
+    WiFiSenseOff = @("おすすめのオープン ホットスポットに自動接続しない", "Microsoft のポリシー Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services を許可しない (0) に設定します。Microsoft の説明: おすすめのオープン ホットスポットへの接続、連絡先が共有するネットワークへの接続、有料サービスの有効化がオフになり、ユーザーは有効にできません。UNDO で元の値に戻ります。")
+    InkSuggestedAppsOff = @("Windows Ink ワークスペースにおすすめアプリを表示しない", "Microsoft のポリシー Allow suggested apps in Windows Ink Workspace を許可しない (0) に設定します。Microsoft は値 0 許可しない、1 (既定) 許可 を記載しています。UNDO で元の値に戻ります。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -397,6 +401,10 @@ $script:SITweakStateText['ja'] = @{
     GameDvrPolicyOff = @("ゲームの録画は許可されない", "ゲームの録画は許可される")
     FontProvidersOff = @("ローカルのフォントのみ、フォントの通信なし", "Windows はフォントをダウンロードできる")
     PhoneLinkOff = @("この PC はスマートフォンにリンクしない", "スマートフォンと PC のリンクは許可")
+    SpeechModelUpdateOff = @("音声モデルは更新されない", "音声モデルは更新できる")
+    NotificationMirroringOff = @("通知はミラーリングされない", "通知はミラーリングできる")
+    WiFiSenseOff = @("おすすめのホットスポットに自動接続しない", "おすすめのホットスポットへの自動接続を許可")
+    InkSuggestedAppsOff = @("Ink ワークスペースにおすすめアプリなし", "Ink ワークスペースのおすすめアプリを許可")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -728,6 +736,10 @@ $script:SITweakText['ko'] = @{
     GameDvrPolicyOff = @("모든 사용자 게임 녹화 끔 (정책)", "Microsoft 정책 Enables or disables Windows Game Recording and Broadcasting를 PC 전체에 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 설정을 사용 안 함으로 하면 Windows 게임 녹화가 허용되지 않습니다. 일반 Game DVR tweak는 현재 사용자만 바꾸며, 이것은 장치 정책입니다. UNDO로 이전 값을 되돌립니다.")
     FontProvidersOff = @("온라인 글꼴 다운로드 안 함", "Microsoft 정책 Enable Font Providers를 허용 안 함(0)으로 설정합니다. Microsoft 설명: fs.microsoft.com으로의 트래픽이 없고 로컬에 설치된 글꼴만 사용할 수 있습니다. 다시 시작한 후(또는 FontCache 서비스를 다시 시작한 후) 적용됩니다. UNDO로 이전 값을 되돌립니다.")
     PhoneLinkOff = @("휴대폰-PC 연결 끔", "Microsoft 정책 Phone-PC linking on this device를 연결 안 함(0)으로 설정합니다. Microsoft 설명: 장치를 휴대폰에 연결할 수 없고, 연결된 휴대폰의 장치 목록에서 자신을 제거하며, PC에서 계속 환경에 참여할 수 없습니다. 다시 시작한 후 적용됩니다. UNDO로 이전 값을 되돌립니다.")
+    SpeechModelUpdateOff = @("백그라운드 음성 모델 다운로드 안 함", "Microsoft 정책 Allow automatic update of Speech Data를 허용 안 함(0)으로 설정합니다. Microsoft 설명: 사용(기본값)이면 장치가 업데이트된 음성 인식 및 음성 합성 모델을 주기적으로 확인하고 BITS로 Microsoft 서비스에서 다운로드합니다. 0이면 이 업데이트가 중지됩니다. UNDO로 이전 값을 되돌립니다.")
+    NotificationMirroringOff = @("알림 미러링 끔", "Microsoft 정책 Turn off notification mirroring을 현재 사용자에 사용(1)으로 설정합니다. Microsoft 설명: 앱과 시스템의 알림이 다른 장치로 미러링되지 않으며, 다시 시작할 필요가 없습니다. UNDO로 이전 값을 되돌립니다.")
+    WiFiSenseOff = @("추천 개방형 핫스폿에 자동 연결 안 함", "Microsoft 정책 Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services를 허용 안 함(0)으로 설정합니다. Microsoft 설명: 추천 개방형 핫스폿에 연결, 연락처가 공유한 네트워크에 연결, 유료 서비스 사용이 꺼지고 사용자가 켤 수 없습니다. UNDO로 이전 값을 되돌립니다.")
+    InkSuggestedAppsOff = @("Windows Ink 작업 영역에 추천 앱 없음", "Microsoft 정책 Allow suggested apps in Windows Ink Workspace를 허용 안 함(0)으로 설정합니다. Microsoft는 값 0 허용 안 함, 1(기본값) 허용을 문서화합니다. UNDO로 이전 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -793,6 +805,10 @@ $script:SITweakStateText['ko'] = @{
     GameDvrPolicyOff = @("게임 녹화 허용 안 됨", "게임 녹화 허용됨")
     FontProvidersOff = @("로컬 글꼴만, 글꼴 트래픽 없음", "Windows가 글꼴을 다운로드할 수 있음")
     PhoneLinkOff = @("이 PC는 휴대폰에 연결되지 않음", "휴대폰-PC 연결 허용")
+    SpeechModelUpdateOff = @("음성 모델이 업데이트되지 않음", "음성 모델이 업데이트될 수 있음")
+    NotificationMirroringOff = @("알림이 미러링되지 않음", "알림이 미러링될 수 있음")
+    WiFiSenseOff = @("추천 핫스폿에 자동 연결 안 함", "추천 핫스폿 자동 연결 허용")
+    InkSuggestedAppsOff = @("Ink 작업 영역에 추천 앱 없음", "Ink 작업 영역 추천 앱 허용")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1124,6 +1140,10 @@ $script:SITweakText['zh-Hans'] = @{
     GameDvrPolicyOff = @("为所有用户关闭游戏录制（策略）", "为整台电脑将 Microsoft 策略 Enables or disables Windows Game Recording and Broadcasting 设为不允许 (0)。Microsoft 说明：禁用此设置后不允许 Windows 游戏录制。普通的 Game DVR tweak 只更改你的用户；这是设备策略。UNDO 恢复你原来的值。")
     FontProvidersOff = @("不在线下载字体", "将 Microsoft 策略 Enable Font Providers 设为不允许 (0)。Microsoft 说明：不会连接 fs.microsoft.com，只能使用本地安装的字体。重启后（或重启 FontCache 服务后）生效。UNDO 恢复你原来的值。")
     PhoneLinkOff = @("关闭手机与电脑链接", "将 Microsoft 策略 Phone-PC linking on this device 设为不链接 (0)。Microsoft 说明：设备不允许链接到手机，会从任何已链接手机的设备列表中移除自己，并且无法参与在电脑上继续体验。重启后生效。UNDO 恢复你原来的值。")
+    SpeechModelUpdateOff = @("不在后台下载语音模型", "将 Microsoft 策略 Allow automatic update of Speech Data 设为不允许 (0)。Microsoft 说明：启用时（默认）设备会定期检查更新的语音识别和语音合成模型，并通过 BITS 从 Microsoft 服务下载；0 会停止这些更新。UNDO 恢复你原来的值。")
+    NotificationMirroringOff = @("关闭通知镜像", "为你的用户将 Microsoft 策略 Turn off notification mirroring 设为已启用 (1)。Microsoft 说明：应用和系统的通知不会镜像到你的其他设备；无需重启。UNDO 恢复你原来的值。")
+    WiFiSenseOff = @("不自动连接建议的开放热点", "将 Microsoft 策略 Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services 设为不允许 (0)。Microsoft 说明：连接到建议的开放热点、连接到联系人共享的网络和启用付费服务会被关闭，用户无法启用。UNDO 恢复你原来的值。")
+    InkSuggestedAppsOff = @("Windows Ink 工作区中不显示建议的应用", "将 Microsoft 策略 Allow suggested apps in Windows Ink Workspace 设为不允许 (0)。Microsoft 记录的值为 0 不允许，1（默认）允许。UNDO 恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1189,6 +1209,10 @@ $script:SITweakStateText['zh-Hans'] = @{
     GameDvrPolicyOff = @("不允许游戏录制", "允许游戏录制")
     FontProvidersOff = @("仅本地字体，无字体流量", "Windows 可以下载字体")
     PhoneLinkOff = @("此电脑不链接手机", "允许手机与电脑链接")
+    SpeechModelUpdateOff = @("语音模型不更新", "语音模型可以更新")
+    NotificationMirroringOff = @("通知不镜像", "通知可以镜像")
+    WiFiSenseOff = @("不自动连接建议的热点", "允许自动连接建议的热点")
+    InkSuggestedAppsOff = @("Ink 工作区无建议的应用", "允许 Ink 工作区建议的应用")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1520,6 +1544,10 @@ $script:SITweakText['ru'] = @{
     GameDvrPolicyOff = @("Запись игр выключена для всех (политика)", "Ставит для всего ПК политику Microsoft Enables or disables Windows Game Recording and Broadcasting в значение не разрешено (0). Microsoft указывает: если отключить этот параметр, запись игр Windows не разрешена. Обычный tweak Game DVR меняет только вашего пользователя; это политика устройства. UNDO возвращает прежнее значение.")
     FontProvidersOff = @("Без загрузки шрифтов из интернета", "Ставит политику Microsoft Enable Font Providers в значение не разрешено (0). Microsoft указывает: нет трафика к fs.microsoft.com, доступны только локально установленные шрифты. Действует после перезагрузки (или перезапуска службы FontCache). UNDO возвращает прежнее значение.")
     PhoneLinkOff = @("Связь телефона с ПК выключена", "Ставит политику Microsoft Phone-PC linking on this device в значение не связывать (0). Microsoft указывает: устройство нельзя связать с телефонами, оно удаляет себя из списка устройств связанных телефонов и не участвует в функции Продолжить на ПК. Действует после перезагрузки. UNDO возвращает прежнее значение.")
+    SpeechModelUpdateOff = @("Без фоновой загрузки речевых моделей", "Ставит политику Microsoft Allow automatic update of Speech Data в значение не разрешено (0). Microsoft указывает: если включено (по умолчанию), устройство периодически проверяет обновленные модели распознавания и синтеза речи и загружает их со службы Microsoft через BITS; 0 останавливает эти обновления. UNDO возвращает прежнее значение.")
+    NotificationMirroringOff = @("Зеркалирование уведомлений выключено", "Включает (1) для вашего пользователя политику Microsoft Turn off notification mirroring. Microsoft указывает: уведомления приложений и системы не зеркалируются на другие ваши устройства; перезагрузка не нужна. UNDO возвращает прежнее значение.")
+    WiFiSenseOff = @("Без автоподключения к предлагаемым открытым хот-спотам", "Ставит политику Microsoft Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services в значение не разрешено (0). Microsoft указывает: подключение к предлагаемым открытым хот-спотам, к сетям, которыми поделились контакты, и платные службы выключаются, и пользователи не могут их включить. UNDO возвращает прежнее значение.")
+    InkSuggestedAppsOff = @("Без предлагаемых приложений в Windows Ink Workspace", "Ставит политику Microsoft Allow suggested apps in Windows Ink Workspace в значение не разрешено (0). Microsoft документирует значения 0 Не разрешено и 1 (по умолчанию) Разрешено. UNDO возвращает прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1585,6 +1613,10 @@ $script:SITweakStateText['ru'] = @{
     GameDvrPolicyOff = @("Запись игр не разрешена", "Запись игр разрешена")
     FontProvidersOff = @("Только локальные шрифты, без трафика шрифтов", "Windows может загружать шрифты")
     PhoneLinkOff = @("Этот ПК не связывается с телефоном", "Связь телефона с ПК разрешена")
+    SpeechModelUpdateOff = @("Речевые модели не обновляются", "Речевые модели могут обновляться")
+    NotificationMirroringOff = @("Уведомления не зеркалируются", "Уведомления могут зеркалироваться")
+    WiFiSenseOff = @("Без автоподключения к предлагаемым хот-спотам", "Автоподключение к предлагаемым хот-спотам разрешено")
+    InkSuggestedAppsOff = @("Без предлагаемых приложений в Ink Workspace", "Предлагаемые приложения в Ink Workspace разрешены")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1916,6 +1948,10 @@ $script:SITweakText['hi'] = @{
     GameDvrPolicyOff = @("सभी के लिए गेम रिकॉर्डिंग बंद (नीति)", "पूरे PC के लिए Microsoft की नीति Enables or disables Windows Game Recording and Broadcasting को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: यह सेटिंग अक्षम करने पर Windows गेम रिकॉर्डिंग की अनुमति नहीं होती। सामान्य Game DVR tweak केवल आपके उपयोगकर्ता को बदलता है; यह डिवाइस नीति है। UNDO आपका पुराना मान वापस लाता है।")
     FontProvidersOff = @("ऑनलाइन फ़ॉन्ट डाउनलोड नहीं", "Microsoft की नीति Enable Font Providers को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: fs.microsoft.com पर कोई ट्रैफ़िक नहीं और केवल स्थानीय रूप से इंस्टॉल फ़ॉन्ट उपलब्ध होते हैं। रीबूट के बाद (या FontCache सेवा फिर से शुरू करने के बाद) लागू होता है। UNDO आपका पुराना मान वापस लाता है।")
     PhoneLinkOff = @("फ़ोन-PC लिंक बंद", "Microsoft की नीति Phone-PC linking on this device को लिंक न करें (0) पर सेट करता है। Microsoft बताता है: डिवाइस को फ़ोन से लिंक नहीं किया जा सकता, यह लिंक किए गए फ़ोन की डिवाइस सूची से खुद को हटा देता है और PC पर जारी रखें अनुभवों में भाग नहीं ले सकता। रीबूट के बाद लागू होता है। UNDO आपका पुराना मान वापस लाता है।")
+    SpeechModelUpdateOff = @("बैकग्राउंड में वाक् मॉडल डाउनलोड नहीं", "Microsoft की नीति Allow automatic update of Speech Data को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: सक्षम (डिफ़ॉल्ट) होने पर डिवाइस समय-समय पर अपडेटेड वाक् पहचान और वाक् संश्लेषण मॉडल जांचता है और BITS से Microsoft सेवा से डाउनलोड करता है; 0 ये अपडेट रोक देता है। UNDO आपका पुराना मान वापस लाता है।")
+    NotificationMirroringOff = @("सूचना मिररिंग बंद", "आपके उपयोगकर्ता के लिए Microsoft की नीति Turn off notification mirroring को सक्षम (1) करता है। Microsoft बताता है: ऐप और सिस्टम की सूचनाएं आपके अन्य डिवाइस पर मिरर नहीं होतीं; रीबूट की जरूरत नहीं। UNDO आपका पुराना मान वापस लाता है।")
+    WiFiSenseOff = @("सुझाए गए खुले हॉटस्पॉट से अपने आप कनेक्ट नहीं", "Microsoft की नीति Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: सुझाए गए खुले हॉटस्पॉट से कनेक्ट, संपर्कों द्वारा साझा नेटवर्क से कनेक्ट और सशुल्क सेवाएं सक्षम करना बंद हो जाते हैं और उपयोगकर्ता उन्हें चालू नहीं कर सकते। UNDO आपका पुराना मान वापस लाता है।")
+    InkSuggestedAppsOff = @("Windows Ink Workspace में सुझाए गए ऐप नहीं", "Microsoft की नीति Allow suggested apps in Windows Ink Workspace को अनुमति नहीं (0) पर सेट करता है। Microsoft मान 0 अनुमति नहीं और 1 (डिफ़ॉल्ट) अनुमति दर्ज करता है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -1981,6 +2017,10 @@ $script:SITweakStateText['hi'] = @{
     GameDvrPolicyOff = @("गेम रिकॉर्डिंग की अनुमति नहीं", "गेम रिकॉर्डिंग की अनुमति है")
     FontProvidersOff = @("केवल स्थानीय फ़ॉन्ट, फ़ॉन्ट ट्रैफ़िक नहीं", "Windows फ़ॉन्ट डाउनलोड कर सकता है")
     PhoneLinkOff = @("यह PC फ़ोन से लिंक नहीं होता", "फ़ोन-PC लिंक की अनुमति है")
+    SpeechModelUpdateOff = @("वाक् मॉडल अपडेट नहीं होते", "वाक् मॉडल अपडेट हो सकते हैं")
+    NotificationMirroringOff = @("सूचनाएं मिरर नहीं होतीं", "सूचनाएं मिरर हो सकती हैं")
+    WiFiSenseOff = @("सुझाए गए हॉटस्पॉट से अपने आप कनेक्ट नहीं", "सुझाए गए हॉटस्पॉट से अपने आप कनेक्ट की अनुमति")
+    InkSuggestedAppsOff = @("Ink Workspace में सुझाए गए ऐप नहीं", "Ink Workspace में सुझाए गए ऐप की अनुमति")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

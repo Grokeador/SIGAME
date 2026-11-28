@@ -2314,6 +2314,66 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'SpeechModelUpdateOff'
+        Name        = 'No background speech model downloads'
+        Description = 'Sets the Microsoft policy Allow automatic update of Speech Data to not allowed (0). Microsoft documents that when enabled (default) the device periodically checks for updated speech recognition and synthesis models and downloads them from a Microsoft service using BITS; 0 stops these updates. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Speech Policy CSP, AllowSpeechModelUpdate'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Speech models are not updated'
+        OffText     = 'Speech models can update'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Speech'; Name = 'AllowSpeechModelUpdate'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'NotificationMirroringOff'
+        Name        = 'Notification mirroring off'
+        Description = 'Sets the Microsoft policy Turn off notification mirroring to enabled (1) for your user. Microsoft documents that notifications from applications and system will not be mirrored to your other devices; no reboot or service restart is needed. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Notifications Policy CSP, DisallowNotificationMirroring'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Notifications are not mirrored'
+        OffText     = 'Notifications can be mirrored'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Name = 'DisallowNotificationMirroring'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'WiFiSenseOff'
+        Name        = 'No auto-connect to suggested open hotspots'
+        Description = 'Sets the Microsoft policy Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services to not allowed (0). Microsoft documents that Connect to suggested open hotspots, Connect to networks shared by my contacts and Enable paid services are turned off and users cannot enable them. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Wifi Policy CSP, AllowAutoConnectToWiFiSenseHotspots (AutoConnectAllowedOEM)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No auto-connect to suggested hotspots'
+        OffText     = 'Auto-connect to suggested hotspots allowed'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\wcmsvc\wifinetworkmanager\config'; Name = 'AutoConnectAllowedOEM'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'InkSuggestedAppsOff'
+        Name        = 'No suggested apps in Windows Ink Workspace'
+        Description = 'Sets the Microsoft policy Allow suggested apps in Windows Ink Workspace to not allowed (0). Microsoft documents the values 0 Not allowed and 1 (default) Allowed. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com WindowsInkWorkspace Policy CSP, AllowSuggestedAppsInWindowsInkWorkspace'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No suggested apps in Ink Workspace'
+        OffText     = 'Suggested apps allowed in Ink Workspace'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace'; Name = 'AllowSuggestedAppsInWindowsInkWorkspace'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
