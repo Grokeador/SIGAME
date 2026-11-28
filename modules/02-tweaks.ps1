@@ -1827,6 +1827,61 @@ function Get-SITweakTable {
         }
     }
 
+    $tweaks += @{
+        Id          = 'DutyCyclingOff'
+        Name        = 'CPU duty cycling off on mains'
+        Description = 'Sets DutyCycling of the active power plan to Disabled when the PC is on mains power: Microsoft documents that with Disabled processor duty cycling is not allowed, on systems that support processor duty cycling. Battery value stays as it is. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, DutyCycling'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('DutyCycleIndex')
+        OnText      = 'CPU duty cycling is off on mains'
+        OffText     = 'CPU duty cycling is allowed on mains'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFDUTYCYCLING' -Key 'DutyCycleIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The CPU duty cycling setting could not be read' } }
+            if ($i.AC -eq 0) { return @{ Status = 'Applied'; Text = 'CPU duty cycling is off on mains' } }
+            $names = @{ 1 = 'Enabled' }
+            $name = if ($names.ContainsKey([int]$i.AC)) { $names[[int]$i.AC] } else { [string]$i.AC }
+            return @{ Status = 'NotApplied'; Text = ('CPU duty cycling on mains: ' + $name) }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('DutyCycleIndex')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFDUTYCYCLING' -Key 'DutyCycleIndex'
+            return @{ DutyScheme = [string]$i.Scheme; DutyAC = [int]$i.AC; DutyDC = [int]$i.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFDUTYCYCLING' -Key 'DutyCycleIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The CPU duty cycling setting could not be read.' }
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFDUTYCYCLING' -AC 0 -DC ([int]$i.DC) -Keys @('DutyCycleIndex')
+            Write-SILog -Component 'Tweak' -Message 'CPU duty cycling set to Disabled on mains in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('DutyScheme') -and $Extra.DutyScheme -and [int]$Extra.DutyAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.DutyScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFDUTYCYCLING' -AC ([int]$Extra.DutyAC) -DC ([int]$Extra.DutyDC) -Keys @('DutyCycleIndex')
+            }
+            Write-SILog -Component 'Tweak' -Message 'CPU duty cycling put back.'
+        }
+    }
+
+    $tweaks += @{
+        Id          = 'FastStartupOff'
+        Name        = 'Fast startup off'
+        Description = 'Sets HiberbootEnabled to 0, the value Microsoft documents to disable fast startup, so Shut down no longer uses fast startup. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Hibernate Once/Resume Many (HORM), How to disable fast startup'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Fast startup is off'
+        OffText     = 'Fast startup is on'
+        Registry    = @(
+            @{ Path = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power'; Name = 'HiberbootEnabled'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

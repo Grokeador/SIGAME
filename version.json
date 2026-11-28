@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.12",
-  "Notes": "New Pro tweak with a Microsoft source, on mains only (battery value stays), for every processor class: full CPU speed on click and touch (PerfLatencyHint 100%). UNDO puts the old values back.",
+  "Version": "2026.11.28.13",
+  "Notes": "Two new Pro tweaks with a Microsoft source: CPU duty cycling off on mains (DutyCycling Disabled, battery value stays as it is) and fast startup off (HiberbootEnabled 0). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "33ceb0108221ac5bef93adaa9729ab62706f4f5de580dadf65b4484665c9082e"
+      "Sha256": "b9a4275a05378fb5a5998cf885f5d9a82c24c63fae46b64eeba99ef381f5a458"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "ed2acee1dd000d275a50edbd3842dbf15bb575ce3dfc211faf2783d1e1dace31"
+      "Sha256": "d4592d540c482cea7c0a8b36b6c44e2b239d4a3dbabe97b2a8d2116a9170c50e"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "1537f545dc2086431a86197327d3faab785f3881a308bab99baf21bd2d44ffaa"
+      "Sha256": "e35c8d0cbf1c357435b42110b7b4a19d887d5e2d79c37c6314f01714dac0f6f5"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "6d51b3d5f0c55b592551f22565876e411bb09e6c4b2943dc439933a7a199dfb1"
+      "Sha256": "8bd58b7767e3cddcb2a74eabbaa6c14e2792015327a7802d2ca0a94f7245a0cc"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak Pro con fonte Microsoft, solo a corrente (la batteria resta com e), per ogni classe di processore: CPU a piena velocita al clic e al tocco (PerfLatencyHint 100%). UNDO rimette i valori precedenti.",
-    "pt-BR": "Novo tweak Pro com fonte Microsoft, so na tomada (a bateria fica como esta), para cada classe de processador: CPU em velocidade maxima no clique e no toque (PerfLatencyHint 100%). UNDO devolve os valores anteriores.",
-    "es": "Nuevo tweak Pro con fuente Microsoft, solo con corriente (la bateria queda como esta), para cada clase de procesador: CPU a velocidad maxima al clic y al toque (PerfLatencyHint 100%). UNDO devuelve los valores anteriores.",
-    "de": "Neuer Pro-Tweak mit Microsoft-Quelle, nur im Netzbetrieb (Akku bleibt, wie er ist), fuer jede Prozessorklasse: volle CPU-Leistung bei Klick und Beruehrung (PerfLatencyHint 100%). UNDO stellt die alten Werte wieder her.",
-    "fr": "Nouveau tweak Pro avec source Microsoft, sur secteur seulement (la batterie reste telle quelle), pour chaque classe de processeur : CPU a pleine vitesse au clic et au toucher (PerfLatencyHint 100%). UNDO remet les anciennes valeurs."
+    "it": "Due nuovi tweak Pro con fonte Microsoft: duty cycling della CPU spento a corrente (DutyCycling Disattivato, la batteria resta com e) e avvio rapido spento (HiberbootEnabled 0). UNDO rimette i valori precedenti.",
+    "pt-BR": "Dois novos tweaks Pro com fonte Microsoft: duty cycling da CPU desligado na tomada (DutyCycling Desativado, a bateria fica como esta) e inicializacao rapida desligada (HiberbootEnabled 0). UNDO devolve os valores anteriores.",
+    "es": "Dos nuevos tweaks Pro con fuente Microsoft: duty cycling de la CPU desactivado con corriente (DutyCycling Deshabilitado, la bateria queda como esta) e inicio rapido desactivado (HiberbootEnabled 0). UNDO devuelve los valores anteriores.",
+    "de": "Zwei neue Pro-Tweaks mit Microsoft-Quelle: CPU-Duty-Cycling aus im Netzbetrieb (DutyCycling Deaktiviert, Akku bleibt, wie er ist) und Schnellstart aus (HiberbootEnabled 0). UNDO stellt die alten Werte wieder her.",
+    "fr": "Deux nouveaux tweaks Pro avec source Microsoft : duty cycling du CPU coupe sur secteur (DutyCycling Desactive, la batterie reste telle quelle) et demarrage rapide coupe (HiberbootEnabled 0). UNDO remet les anciennes valeurs."
   }
 }

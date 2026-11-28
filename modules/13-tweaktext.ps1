@@ -43,6 +43,8 @@ $script:SITweakText = @{
         EnergyPreferencePerformance = @('Preferenza energetica della CPU su prestazioni a corrente', 'Imposta PerfEnergyPreference (preferenza prestazioni/energia) del piano energetico attivo a 0 quando il PC e a corrente, per ogni classe di processore: Microsoft documenta che 0 programma il registro della preferenza energetica per favorire le prestazioni. Agisce sui sistemi con CPPC versione 2 e modalita autonoma attiva. Il valore a batteria resta com e. UNDO rimette i tuoi valori.')
         IncreasePolicyRocket = @('Aumento di velocita della CPU subito al massimo a corrente', 'Imposta PerfIncreasePolicy del piano energetico attivo su Rocket quando il PC e a corrente, per ogni classe di processore: Microsoft documenta che questo valore sceglie lo stato di prestazioni piu veloce quando la CPU ha bisogno di piu prestazioni, invece di salire a gradini. Microsoft indica che non si applica ai sistemi con stati di prestazioni autonomi attivi. Il valore a batteria resta com e. UNDO rimette i tuoi valori.')
         LatencyHintMax = @('Piena velocita della CPU al clic e al tocco a corrente', 'Imposta PerfLatencyHint del piano energetico attivo al 100% quando il PC e a corrente, per ogni classe di processore: Microsoft documenta che i suggerimenti di sensibilita alla latenza nascono da eventi come il rilascio del tasto del mouse e i gesti touch, e che allora le prestazioni salgono in tutto il sistema al livello impostato. Il valore a batteria resta com e. UNDO rimette i tuoi valori.')
+        DutyCyclingOff = @('Duty cycling della CPU spento a corrente', 'Imposta DutyCycling del piano energetico attivo su Disattivato quando il PC e a corrente: Microsoft documenta che con Disattivato il duty cycling del processore non e consentito, sui sistemi che lo supportano. Il valore a batteria resta com e. UNDO rimette il tuo valore.')
+        FastStartupOff = @('Avvio rapido spento', 'Imposta HiberbootEnabled a 0, il valore che Microsoft documenta per disattivare l avvio rapido, cosi Arresta il sistema non usa piu l avvio rapido. UNDO rimette il tuo valore.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -83,6 +85,8 @@ $script:SITweakText = @{
         EnergyPreferencePerformance = @('Preferencia de energia da CPU em desempenho na tomada', 'Define PerfEnergyPreference (preferencia de desempenho/energia) do plano de energia ativo como 0 quando o PC esta na tomada, para cada classe de processador: a Microsoft documenta que 0 programa o registro de preferencia de energia para favorecer o desempenho. Atua em sistemas com CPPC versao 2 e modo autonomo ativo. O valor na bateria fica como esta. UNDO devolve seus valores.')
         IncreasePolicyRocket = @('Aumento de velocidade da CPU direto ao maximo na tomada', 'Define PerfIncreasePolicy do plano de energia ativo como Rocket quando o PC esta na tomada, para cada classe de processador: a Microsoft documenta que esse valor escolhe o estado de desempenho mais rapido quando a CPU precisa de mais desempenho, em vez de subir aos poucos. A Microsoft indica que nao se aplica a sistemas com estados de desempenho autonomos ativos. O valor na bateria fica como esta. UNDO devolve seus valores.')
         LatencyHintMax = @('Velocidade maxima da CPU no clique e no toque na tomada', 'Define PerfLatencyHint do plano de energia ativo como 100% quando o PC esta na tomada, para cada classe de processador: a Microsoft documenta que as dicas de sensibilidade a latencia vem de eventos como soltar o botao do mouse e gestos de toque, e que entao o desempenho sobe em todo o sistema ate o nivel definido. O valor na bateria fica como esta. UNDO devolve seus valores.')
+        DutyCyclingOff = @('Duty cycling da CPU desligado na tomada', 'Define DutyCycling do plano de energia ativo como Desativado quando o PC esta na tomada: a Microsoft documenta que com Desativado o duty cycling do processador nao e permitido, nos sistemas que o suportam. O valor na bateria fica como esta. UNDO devolve seu valor.')
+        FastStartupOff = @('Inicializacao rapida desligada', 'Define HiberbootEnabled como 0, o valor que a Microsoft documenta para desativar a inicializacao rapida, assim Desligar nao usa mais a inicializacao rapida. UNDO devolve seu valor.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -123,6 +127,8 @@ $script:SITweakText = @{
         EnergyPreferencePerformance = @('Preferencia de energia de la CPU en rendimiento con corriente', 'Pone PerfEnergyPreference (preferencia de rendimiento/energia) del plan de energia activo en 0 cuando el PC esta con corriente, para cada clase de procesador: Microsoft documenta que 0 programa el registro de preferencia de energia para favorecer el rendimiento. Actua en sistemas con CPPC version 2 y modo autonomo activo. El valor con bateria queda como esta. UNDO devuelve tus valores.')
         IncreasePolicyRocket = @('Aumento de velocidad de la CPU directo al maximo con corriente', 'Pone PerfIncreasePolicy del plan de energia activo en Rocket cuando el PC esta con corriente, para cada clase de procesador: Microsoft documenta que este valor elige el estado de rendimiento mas rapido cuando la CPU necesita mas rendimiento, en vez de subir poco a poco. Microsoft indica que no se aplica a sistemas con estados de rendimiento autonomos activos. El valor con bateria queda como esta. UNDO devuelve tus valores.')
         LatencyHintMax = @('Velocidad maxima de la CPU al clic y al toque con corriente', 'Pone PerfLatencyHint del plan de energia activo en 100% cuando el PC esta con corriente, para cada clase de procesador: Microsoft documenta que las pistas de sensibilidad a la latencia nacen de eventos como soltar el boton del raton y los gestos tactiles, y que entonces el rendimiento sube en todo el sistema al nivel indicado. El valor con bateria queda como esta. UNDO devuelve tus valores.')
+        DutyCyclingOff = @('Duty cycling de la CPU desactivado con corriente', 'Pone DutyCycling del plan de energia activo en Deshabilitado cuando el PC esta con corriente: Microsoft documenta que con Deshabilitado el duty cycling del procesador no esta permitido, en los sistemas que lo admiten. El valor con bateria queda como esta. UNDO devuelve tu valor.')
+        FastStartupOff = @('Inicio rapido desactivado', 'Pone HiberbootEnabled en 0, el valor que Microsoft documenta para desactivar el inicio rapido, asi Apagar ya no usa el inicio rapido. UNDO devuelve tu valor.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -163,6 +169,8 @@ $script:SITweakText = @{
         EnergyPreferencePerformance = @('CPU-Energievorgabe auf Leistung im Netzbetrieb', 'Setzt PerfEnergyPreference (Energie-Leistungs-Vorgabe) im aktiven Energiesparplan auf 0, wenn der PC am Netz ist, fuer jede Prozessorklasse: Microsoft dokumentiert, dass 0 das Register der Energie-Leistungs-Vorgabe so programmiert, dass Leistung bevorzugt wird. Wirkt auf Systemen mit CPPC Version 2 und aktivem autonomen Modus. Der Akkuwert bleibt, wie er ist. UNDO stellt deine alten Werte wieder her.')
         IncreasePolicyRocket = @('CPU-Takt steigt direkt auf den hoechsten Zustand im Netzbetrieb', 'Setzt PerfIncreasePolicy im aktiven Energiesparplan auf Rocket, wenn der PC am Netz ist, fuer jede Prozessorklasse: Microsoft dokumentiert, dass dieser Wert den schnellsten Leistungszustand waehlt, wenn die CPU mehr Leistung braucht, statt stufenweise zu steigen. Microsoft weist darauf hin, dass es nicht fuer Systeme mit aktiven autonomen Leistungszustaenden gilt. Der Akkuwert bleibt, wie er ist. UNDO stellt deine alten Werte wieder her.')
         LatencyHintMax = @('Volle CPU-Leistung bei Klick und Beruehrung im Netzbetrieb', 'Setzt PerfLatencyHint im aktiven Energiesparplan auf 100%, wenn der PC am Netz ist, fuer jede Prozessorklasse: Microsoft dokumentiert, dass Latenzhinweise bei Ereignissen wie dem Loslassen der Maustaste und Touch-Gesten entstehen und die Leistung dann systemweit auf die eingestellte Stufe angehoben wird. Der Akkuwert bleibt, wie er ist. UNDO stellt deine alten Werte wieder her.')
+        DutyCyclingOff = @('CPU-Duty-Cycling aus im Netzbetrieb', 'Setzt DutyCycling im aktiven Energiesparplan auf Deaktiviert, wenn der PC am Netz ist: Microsoft dokumentiert, dass bei Deaktiviert kein Prozessor-Duty-Cycling erlaubt ist, auf Systemen, die es unterstuetzen. Der Akkuwert bleibt, wie er ist. UNDO stellt deinen alten Wert wieder her.')
+        FastStartupOff = @('Schnellstart aus', 'Setzt HiberbootEnabled auf 0, den Wert, den Microsoft zum Abschalten des Schnellstarts dokumentiert, damit Herunterfahren keinen Schnellstart mehr nutzt. UNDO stellt deinen alten Wert wieder her.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -203,6 +211,8 @@ $script:SITweakText = @{
         EnergyPreferencePerformance = @('Preference energetique du CPU sur performances sur secteur', 'Met PerfEnergyPreference (preference performances/energie) du mode d alimentation actif a 0 quand le PC est sur secteur, pour chaque classe de processeur : Microsoft documente que 0 programme le registre de preference energetique pour favoriser les performances. Agit sur les systemes avec CPPC version 2 et mode autonome actif. La valeur sur batterie reste telle quelle. UNDO remet vos anciennes valeurs.')
         IncreasePolicyRocket = @('Montee en frequence du CPU directement au maximum sur secteur', 'Met PerfIncreasePolicy du mode d alimentation actif sur Rocket quand le PC est sur secteur, pour chaque classe de processeur : Microsoft documente que cette valeur choisit l etat de performances le plus rapide quand le CPU a besoin de plus de performances, au lieu de monter par paliers. Microsoft indique que cela ne s applique pas aux systemes avec etats de performances autonomes actifs. La valeur sur batterie reste telle quelle. UNDO remet vos anciennes valeurs.')
         LatencyHintMax = @('Pleine vitesse du CPU au clic et au toucher sur secteur', 'Met PerfLatencyHint du mode d alimentation actif a 100% quand le PC est sur secteur, pour chaque classe de processeur : Microsoft documente que les indications de sensibilite a la latence viennent d evenements comme le relachement du bouton de la souris et les gestes tactiles, et que les performances montent alors dans tout le systeme au niveau choisi. La valeur sur batterie reste telle quelle. UNDO remet vos anciennes valeurs.')
+        DutyCyclingOff = @('Duty cycling du CPU coupe sur secteur', 'Met DutyCycling du mode d alimentation actif sur Desactive quand le PC est sur secteur : Microsoft documente qu avec Desactive le duty cycling du processeur n est pas autorise, sur les systemes qui le prennent en charge. La valeur sur batterie reste telle quelle. UNDO remet votre ancienne valeur.')
+        FastStartupOff = @('Demarrage rapide coupe', 'Met HiberbootEnabled a 0, la valeur que Microsoft documente pour desactiver le demarrage rapide, donc Arreter n utilise plus le demarrage rapide. UNDO remet votre ancienne valeur.')
     }
 }
 
@@ -246,6 +256,8 @@ $script:SITweakStateText = @{
         EnergyPreferencePerformance = @('Preferenza energetica CPU su prestazioni a corrente', 'Preferenza energetica CPU non su prestazioni a corrente')
         IncreasePolicyRocket = @('CPU sale subito al massimo a corrente', 'CPU sale a gradini a corrente')
         LatencyHintMax = @('CPU a piena velocita al clic e al tocco a corrente', 'CPU non a piena velocita al clic e al tocco a corrente')
+        DutyCyclingOff = @('Duty cycling della CPU spento a corrente', 'Duty cycling della CPU consentito a corrente')
+        FastStartupOff = @('Avvio rapido spento', 'Avvio rapido attivo')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -285,6 +297,8 @@ $script:SITweakStateText = @{
         EnergyPreferencePerformance = @('Preferencia de energia da CPU em desempenho na tomada', 'Preferencia de energia da CPU fora de desempenho na tomada')
         IncreasePolicyRocket = @('CPU sobe direto ao maximo na tomada', 'CPU sobe aos poucos na tomada')
         LatencyHintMax = @('CPU em velocidade maxima no clique e no toque na tomada', 'CPU fora da velocidade maxima no clique e no toque na tomada')
+        DutyCyclingOff = @('Duty cycling da CPU desligado na tomada', 'Duty cycling da CPU permitido na tomada')
+        FastStartupOff = @('Inicializacao rapida desligada', 'Inicializacao rapida ligada')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -324,6 +338,8 @@ $script:SITweakStateText = @{
         EnergyPreferencePerformance = @('Preferencia de energia de la CPU en rendimiento con corriente', 'Preferencia de energia de la CPU fuera de rendimiento con corriente')
         IncreasePolicyRocket = @('CPU sube directo al maximo con corriente', 'CPU sube poco a poco con corriente')
         LatencyHintMax = @('CPU a velocidad maxima al clic y al toque con corriente', 'CPU sin velocidad maxima al clic y al toque con corriente')
+        DutyCyclingOff = @('Duty cycling de la CPU desactivado con corriente', 'Duty cycling de la CPU permitido con corriente')
+        FastStartupOff = @('Inicio rapido desactivado', 'Inicio rapido activo')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -363,6 +379,8 @@ $script:SITweakStateText = @{
         EnergyPreferencePerformance = @('CPU-Energievorgabe auf Leistung im Netzbetrieb', 'CPU-Energievorgabe nicht auf Leistung im Netzbetrieb')
         IncreasePolicyRocket = @('CPU steigt direkt auf Maximum im Netzbetrieb', 'CPU steigt stufenweise im Netzbetrieb')
         LatencyHintMax = @('Volle CPU-Leistung bei Klick und Beruehrung im Netzbetrieb', 'Keine volle CPU-Leistung bei Klick und Beruehrung im Netzbetrieb')
+        DutyCyclingOff = @('CPU-Duty-Cycling aus im Netzbetrieb', 'CPU-Duty-Cycling erlaubt im Netzbetrieb')
+        FastStartupOff = @('Schnellstart aus', 'Schnellstart an')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -402,6 +420,8 @@ $script:SITweakStateText = @{
         EnergyPreferencePerformance = @('Preference energetique CPU sur performances sur secteur', 'Preference energetique CPU hors performances sur secteur')
         IncreasePolicyRocket = @('CPU monte directement au maximum sur secteur', 'CPU monte par paliers sur secteur')
         LatencyHintMax = @('CPU a pleine vitesse au clic et au toucher sur secteur', 'CPU pas a pleine vitesse au clic et au toucher sur secteur')
+        DutyCyclingOff = @('Duty cycling du CPU coupe sur secteur', 'Duty cycling du CPU autorise sur secteur')
+        FastStartupOff = @('Demarrage rapide coupe', 'Demarrage rapide actif')
     }
 }
 
