@@ -454,7 +454,7 @@
       "Match": "(?i)tears.?of.?the.?kingdom|totk",
       "DetectPath": "",
       "Script": "totk-si-lite.ps1",
-      "Version": 1,
+      "Version": 2,
       "Undo": true,
       "Source": "https://github.com/valentderah/totk-pc-recomp",
       "Video": "https://youtu.be/Txgw49K6AcE",

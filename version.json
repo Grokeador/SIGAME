@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.2",
-  "Notes": "After an UNDO, SIGAME now asks with one optional click why you undid the preset (no FPS gain, lower FPS or stutter, looks worse, crash or error, just testing; Skip closes it). Only with anonymous telemetry on, so the next presets fix what players actually hit.",
+  "Version": "2026.11.28.3",
+  "Notes": "SI LITE for Zelda TOTK, version 2, with the keys of port 0.5.1: heap_lazy = 1 with 8 GB of RAM or less (the port: no 'Memory commit' crash, 600-800 MiB less) and replay_async = 1 on integrated graphics (the port: helps where the game waits for the GPU). On Intel HD/UHD it names the port's fix for a crash right after the Nintendo logo.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "68521dfb3cef9bb81bdf1536450e0bbbbf13e42775f5f8bcc55410532d866ace"
+      "Sha256": "2119c4594b63dfccb19ca9d7fb305c7cb81f2dfc33683960279343d885116a5d"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Dopo un UNDO, SIGAME ora chiede con un clic facoltativo perche hai annullato il preset (nessun guadagno di FPS, meno FPS o scatti, grafica peggiore, crash o errore, stavo solo provando; Salta la chiude). Solo con la telemetria anonima attiva, cosi i prossimi preset sistemano quello che succede davvero ai giocatori.",
-    "pt-BR": "Depois de um UNDO, o SIGAME agora pergunta com um clique opcional por que voce desfez o preset (nenhum ganho de FPS, menos FPS ou travadas, visual pior, crash ou erro, so estava testando; Pular fecha). So com a telemetria anonima ligada, para os proximos presets corrigirem o que acontece de verdade com os jogadores.",
-    "es": "Despues de un UNDO, SIGAME ahora pregunta con un clic opcional por que deshiciste el preset (sin ganancia de FPS, menos FPS o tirones, se ve peor, crash o error, solo estaba probando; Omitir la cierra). Solo con la telemetria anonima activada, asi los proximos presets arreglan lo que de verdad les pasa a los jugadores.",
-    "de": "Nach einem UNDO fragt SIGAME jetzt mit einem freiwilligen Klick, warum du das Preset rueckgaengig gemacht hast (kein FPS-Gewinn, weniger FPS oder Ruckler, sieht schlechter aus, Absturz oder Fehler, nur getestet; Ueberspringen schliesst es). Nur mit eingeschalteter anonymer Telemetrie, damit die naechsten Presets beheben, was Spielern wirklich passiert.",
-    "fr": "Apres un UNDO, SIGAME demande maintenant en un clic facultatif pourquoi vous avez annule le preset (aucun gain de FPS, moins de FPS ou saccades, rendu moins beau, crash ou erreur, je testais seulement ; Passer la ferme). Seulement avec la telemetrie anonyme activee, pour que les prochains presets corrigent ce qui arrive vraiment aux joueurs."
+    "it": "SI LITE per Zelda TOTK, versione 2, con le chiavi del port 0.5.1: heap_lazy = 1 con 8 GB di RAM o meno (il port: niente crash 'Memory commit', 600-800 MiB in meno) e replay_async = 1 sulla grafica integrata (il port: aiuta quando il gioco aspetta la GPU). Su Intel HD/UHD indica la soluzione del port per il crash subito dopo il logo Nintendo.",
+    "pt-BR": "SI LITE para Zelda TOTK, versao 2, com as chaves do port 0.5.1: heap_lazy = 1 com 8 GB de RAM ou menos (o port: sem crash 'Memory commit', 600-800 MiB a menos) e replay_async = 1 no grafico integrado (o port: ajuda quando o jogo espera a GPU). Em Intel HD/UHD mostra a correcao do port para o crash logo apos o logo da Nintendo.",
+    "es": "SI LITE para Zelda TOTK, version 2, con las claves del port 0.5.1: heap_lazy = 1 con 8 GB de RAM o menos (el port: sin crash 'Memory commit', 600-800 MiB menos) y replay_async = 1 en graficos integrados (el port: ayuda cuando el juego espera a la GPU). En Intel HD/UHD indica el arreglo del port para el crash justo despues del logo de Nintendo.",
+    "de": "SI LITE fuer Zelda TOTK, Version 2, mit den Schluesseln von Port 0.5.1: heap_lazy = 1 bei 8 GB RAM oder weniger (der Port: kein 'Memory commit' Absturz, 600-800 MiB weniger) und replay_async = 1 auf integrierter Grafik (der Port: hilft, wo das Spiel auf die GPU wartet). Auf Intel HD/UHD nennt es die Loesung des Ports fuer den Absturz direkt nach dem Nintendo-Logo.",
+    "fr": "SI LITE pour Zelda TOTK, version 2, avec les cles du port 0.5.1 : heap_lazy = 1 avec 8 Go de RAM ou moins (le port : plus de crash 'Memory commit', 600-800 Mio de moins) et replay_async = 1 sur graphique integre (le port : aide quand le jeu attend le GPU). Sur Intel HD/UHD il indique le correctif du port pour le crash juste apres le logo Nintendo."
   }
 }

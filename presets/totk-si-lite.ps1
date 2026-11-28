@@ -13,6 +13,11 @@
 #   grass_range     50 on integrated graphics and entry cards ("Lower draws less grass", range 50..400), 75 on others
 #   lod_steady = 0  "Leave it off on weak PCs, where that drop keeps the frame rate up"
 #   fullscreen = 1, perf_overlay = fps
+# From port 0.5.1 (release notes, github.com/valentderah/totk-pc-recomp/releases/tag/v0.5.1), off by default there:
+#   heap_lazy = 1     with 8 GB of RAM or less: '"Memory commit" crashes with 8 GB of RAM and a small page file ...
+#                     The game's heap is taken as the game uses it: 600-800 MiB less in our runs'
+#   replay_async = 1  on integrated graphics: 'Helps where the game waits for the GPU; adds up to a frame of latency'
+#   null_attach       only named (TIP) on Intel HD/UHD: the port's workaround for a crash right after the Nintendo logo
 # Backup first (totk.ini.sigame.bak, shared with SI ULTRA and SI ULTRAWIDE: SIGAME undoes one before applying another);
 # -Undo puts your own totk.ini back.
 param(
@@ -55,7 +60,7 @@ if (-not $Root -or -not (Test-Path -LiteralPath (Join-Path $Root $ExeName))) {
 $Ini = Join-Path $Root 'totk.ini'
 $Bak = "$Ini.sigame.bak"
 $Block = "$Ini.sigame-lite"
-$Keys = 'output_res|fullscreen|render_scale|fps_limit|fps60|frame_queue|scene_upscaler|dlaa|dlss|shadow_res|shadow_scale|contact_shadows|pcss|grass_range|lod_steady|perf_overlay'
+$Keys = 'output_res|fullscreen|render_scale|fps_limit|fps60|frame_queue|scene_upscaler|dlaa|dlss|shadow_res|shadow_scale|contact_shadows|pcss|grass_range|lod_steady|perf_overlay|heap_lazy|replay_async'
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
 # keys are read wherever they are ([sections] only group lines): ours go first, the rest of the file stays as it was
 function Write-Block([string[]]$Lines) {
@@ -99,6 +104,7 @@ $SW = [int][Math]::Round($OW * $Pct / 100.0); $SH = [int][Math]::Round($OH * $Pc
 $Fps = if ($Tier -eq 'integrated' -or $Hz -lt 60) { 30 } else { 60 }
 $Shadow = if ($Tier -eq 'integrated') { '256' } else { 'game' }
 $Grass = if ($Tier -eq 'mid') { 75 } else { 50 }
+$RamGB = if ($env:SIGAME_TEST_RAMGB) { [int]$env:SIGAME_TEST_RAMGB } else { try { [int][Math]::Round((Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).TotalPhysicalMemory / 1GB) } catch { 16 } }
 Write-Output "[INFO] GPU class $Tier ($($Gpus -join ', ')). Monitor $W x $H @ $Hz Hz -> game $OW x $OH, FSR 3 $Mode = scene $SW x $SH, limit $Fps fps"
 foreach ($e in 'TOTK_OUTPUT_RES', 'TOTK_RENDER_SCALE', 'TOTK_FPS_LIMIT', 'TOTK_SCENE_UPSCALER', 'TOTK_DLSS', 'TOTK_SHADOW_RES', 'TOTK_GRASS_RANGE') {
     if ([Environment]::GetEnvironmentVariable($e, 'User') -or [Environment]::GetEnvironmentVariable($e, 'Machine')) {
@@ -113,6 +119,8 @@ $Order = @(
     'output_res', 'fullscreen', 'scene_upscaler', 'dlss', 'render_scale', 'fps_limit', 'frame_queue',
     'shadow_res', 'shadow_scale', 'contact_shadows', 'pcss', 'grass_range', 'lod_steady', 'perf_overlay'
 )
+if ($RamGB -le 8) { $Order += 'heap_lazy' }
+if ($Tier -eq 'integrated') { $Order += 'replay_async' }
 $Ours = @{
     'output_res'      = "${OW}x${OH}"
     'fullscreen'      = '1'
@@ -128,6 +136,8 @@ $Ours = @{
     'grass_range'     = "$Grass"
     'lod_steady'      = '0'
     'perf_overlay'    = 'fps'
+    'heap_lazy'       = '1'
+    'replay_async'    = '1'
 }
 $Why = @{
     'output_res'     = 'at most 1920x1080: smaller texture heap and memory pool'
@@ -139,6 +149,8 @@ $Why = @{
     'shadow_res'     = $(if ($Shadow -eq '256') { 'the port''s value for integrated graphics' } else { 'the game''s own' })
     'grass_range'    = 'less grass around you'
     'lod_steady'     = 'the game may lower detail to keep the frame rate'
+    'heap_lazy'      = "$RamGB GB of RAM: 600-800 MiB less, no 'Memory commit' crash (port 0.5.1)"
+    'replay_async'   = 'helps where the game waits for the GPU (port 0.5.1)'
 }
 $new = @('# SI LITE by SI NEWS (SIGAME): weak PCs, FSR 3 for your GPU, at most 1080p, lighter shadows and grass')
 foreach ($k in $Order) {
@@ -147,6 +159,9 @@ foreach ($k in $Order) {
 }
 [IO.File]::WriteAllLines($Block, [string[]]$new, $Utf8)
 Write-Block $new
+if (@($Gpus | Where-Object { $_ -match '(?i)Intel.*\b(HD|UHD)\b' }).Count -gt 0 -and $Tier -eq 'integrated') {
+    Write-Output '[TIP]  Game closes right after the Nintendo logo on Intel HD/UHD? The port''s workaround: null_attach = 1 in totk.ini (#1343).'
+}
 Write-Output '[INFO] FSR 3 helps where the graphics card limits the frame rate; on a PC where the CPU limits it, UNDO puts your settings back.'
 Write-Output "[OK]   SI LITE applied, free. Start totk.exe: $SW x $SH scene upscaled to $OW x $OH, up to $Fps fps. APPLY again and Yes = Undo."
 exit 0
