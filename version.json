@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.10",
-  "Notes": "Two new Pro tweaks with a Microsoft source, on mains only (battery value stays): SATA link power management (AHCI HIPM/DIPM) set to Active, and Device idle policy set to Performance. UNDO puts the old values back.",
+  "Version": "2026.11.28.11",
+  "Notes": "Two new Pro tweaks with a Microsoft source, on mains only (battery value stays), for every processor class: CPU energy performance preference set to performance (PerfEnergyPreference 0) and CPU performance increase policy set to Rocket (PerfIncreasePolicy). UNDO puts the old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "5773e5451add6aba3d2f18bd55be079f45853e90dbf836ca770ce1ee1473a2fd"
+      "Sha256": "4acccd6435ff63c00fed8840f164e5a409e49598128e82f18c37671fc742f338"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "eb067977acd89207e70205ff595fbf1f71d966c7d69af80b3498178029f9ae00"
+      "Sha256": "8e4a0b76d9d761cbbc636a3bf6e051e4e41f83dd71fc11d85a51945b30274cf6"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "1856982ce93001de68d1f98493000daecfbe068005ef3c1099bb2a8a58c0a486"
+      "Sha256": "ad0a919a40e0ae51f186494d07ecec98a68192cb568a9d5c40a737465763e545"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "284f044bd8e33b022c05b976bb4a627b0ab160596fbe5fd4e907b453ea8f5cac"
+      "Sha256": "07d991ea0014f1f577cc8d9c9287d1a0b9b93a6be166afe57f83040c840d5bd3"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con fonte Microsoft, solo a corrente (la batteria resta com e): risparmio energetico del link SATA (AHCI HIPM/DIPM) su Attivo e criterio di inattivita dei dispositivi su Prestazioni. UNDO rimette i valori precedenti.",
-    "pt-BR": "Dois novos tweaks Pro com fonte Microsoft, so na tomada (a bateria fica como esta): economia de energia do link SATA (AHCI HIPM/DIPM) em Ativo e politica de ociosidade de dispositivos em Desempenho. UNDO devolve os valores anteriores.",
-    "es": "Dos nuevos tweaks Pro con fuente Microsoft, solo con corriente (la bateria queda como esta): ahorro de energia del enlace SATA (AHCI HIPM/DIPM) en Activo y directiva de inactividad de dispositivos en Rendimiento. UNDO devuelve los valores anteriores.",
-    "de": "Zwei neue Pro-Tweaks mit Microsoft-Quelle, nur im Netzbetrieb (Akku bleibt, wie er ist): SATA-Verbindungsenergieverwaltung (AHCI HIPM/DIPM) auf Aktiv und Geraete-Leerlaufrichtlinie auf Leistung. UNDO stellt die alten Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec source Microsoft, sur secteur seulement (la batterie reste telle quelle) : gestion d alimentation du lien SATA (AHCI HIPM/DIPM) sur Actif et strategie d inactivite des peripheriques sur Performances. UNDO remet les anciennes valeurs."
+    "it": "Due nuovi tweak Pro con fonte Microsoft, solo a corrente (la batteria resta com e), per ogni classe di processore: preferenza energetica della CPU su prestazioni (PerfEnergyPreference 0) e aumento di velocita subito al massimo (PerfIncreasePolicy Rocket). UNDO rimette i valori precedenti.",
+    "pt-BR": "Dois novos tweaks Pro com fonte Microsoft, so na tomada (a bateria fica como esta), para cada classe de processador: preferencia de energia da CPU em desempenho (PerfEnergyPreference 0) e aumento de velocidade direto ao maximo (PerfIncreasePolicy Rocket). UNDO devolve os valores anteriores.",
+    "es": "Dos nuevos tweaks Pro con fuente Microsoft, solo con corriente (la bateria queda como esta), para cada clase de procesador: preferencia de energia de la CPU en rendimiento (PerfEnergyPreference 0) y aumento de velocidad directo al maximo (PerfIncreasePolicy Rocket). UNDO devuelve los valores anteriores.",
+    "de": "Zwei neue Pro-Tweaks mit Microsoft-Quelle, nur im Netzbetrieb (Akku bleibt, wie er ist), fuer jede Prozessorklasse: CPU-Energievorgabe auf Leistung (PerfEnergyPreference 0) und Taktanstieg direkt auf Maximum (PerfIncreasePolicy Rocket). UNDO stellt die alten Werte wieder her.",
+    "fr": "Deux nouveaux tweaks Pro avec source Microsoft, sur secteur seulement (la batterie reste telle quelle), pour chaque classe de processeur : preference energetique du CPU sur performances (PerfEnergyPreference 0) et montee en frequence directement au maximum (PerfIncreasePolicy Rocket). UNDO remet les anciennes valeurs."
   }
 }

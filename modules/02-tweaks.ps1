@@ -1686,6 +1686,100 @@ function Get-SITweakTable {
         }
     }
 
+    $tweaks += @{
+        Id          = 'EnergyPreferencePerformance'
+        Name        = 'CPU energy preference to performance on mains'
+        Description = 'Sets PerfEnergyPreference (energy performance preference) of the active power plan to 0 when the PC is on mains power, for every processor class: Microsoft documents that 0 programs the energy performance preference register to favor performance. It acts on systems that implement version 2 of the CPPC interface with autonomous mode enabled. Battery value stays as it is. UNDO puts your old values back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, PerfEnergyPreference'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('EppIndex', 'EppIndex1')
+        OnText      = 'CPU energy preference favors performance on mains'
+        OffText     = 'CPU energy preference is not set to performance on mains'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP' -Key 'EppIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The CPU energy preference setting could not be read' } }
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP1' -Key 'EppIndex1'
+            if ($i.AC -eq 0 -and ($j.AC -lt 0 -or $j.AC -eq 0)) { return @{ Status = 'Applied'; Text = 'CPU energy preference favors performance on mains' } }
+            $v = if ($i.AC -ne 0) { [int]$i.AC } else { [int]$j.AC }
+            $name = [string]$v + '%'
+            return @{ Status = 'NotApplied'; Text = ('CPU energy preference on mains: ' + $name) }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('EppIndex', 'EppIndex1')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP' -Key 'EppIndex'
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP1' -Key 'EppIndex1'
+            return @{ EppScheme = [string]$i.Scheme; EppAC = [int]$i.AC; EppDC = [int]$i.DC; EppAC1 = [int]$j.AC; EppDC1 = [int]$j.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP' -Key 'EppIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The CPU energy preference setting could not be read.' }
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP' -AC 0 -DC ([int]$i.DC) -Keys @('EppIndex')
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP1' -Key 'EppIndex1'
+            if ($j.AC -ge 0) { Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP1' -AC 0 -DC ([int]$j.DC) -Keys @('EppIndex1') }
+            Write-SILog -Component 'Tweak' -Message 'CPU energy performance preference set to 0 on mains in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('EppScheme') -and $Extra.EppScheme -and [int]$Extra.EppAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.EppScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP' -AC ([int]$Extra.EppAC) -DC ([int]$Extra.EppDC) -Keys @('EppIndex')
+                if ($Extra.Contains('EppAC1') -and [int]$Extra.EppAC1 -ge 0) {
+                    Set-SIPowerIndex -Scheme $Extra.EppScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFEPP1' -AC ([int]$Extra.EppAC1) -DC ([int]$Extra.EppDC1) -Keys @('EppIndex1')
+                }
+            }
+            Write-SILog -Component 'Tweak' -Message 'CPU energy performance preference put back.'
+        }
+    }
+
+    $tweaks += @{
+        Id          = 'IncreasePolicyRocket'
+        Name        = 'CPU speed increase straight to the highest state on mains'
+        Description = 'Sets PerfIncreasePolicy of the active power plan to Rocket when the PC is on mains power, for every processor class: Microsoft documents that this value selects the highest speed/power processor performance state when the CPU needs more performance, instead of stepping up. Microsoft notes it does not apply to systems with autonomous performance states enabled. Battery value stays as it is. UNDO puts your old values back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, PerfIncreasePolicy'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('IncPolIndex', 'IncPolIndex1')
+        OnText      = 'CPU speed goes straight to the highest state on mains'
+        OffText     = 'CPU speed steps up gradually on mains'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL' -Key 'IncPolIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The CPU performance increase policy could not be read' } }
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL1' -Key 'IncPolIndex1'
+            if ($i.AC -eq 2 -and ($j.AC -lt 0 -or $j.AC -eq 2)) { return @{ Status = 'Applied'; Text = 'CPU speed goes straight to the highest state on mains' } }
+            $v = if ($i.AC -ne 2) { [int]$i.AC } else { [int]$j.AC }
+            $names = @{ 0 = 'Ideal'; 1 = 'Single'; 3 = 'Ideal for responsiveness' }; $name = if ($names.ContainsKey($v)) { $names[$v] } else { [string]$v }
+            return @{ Status = 'NotApplied'; Text = ('CPU performance increase policy on mains: ' + $name) }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('IncPolIndex', 'IncPolIndex1')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL' -Key 'IncPolIndex'
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL1' -Key 'IncPolIndex1'
+            return @{ IncpScheme = [string]$i.Scheme; IncpAC = [int]$i.AC; IncpDC = [int]$i.DC; IncpAC1 = [int]$j.AC; IncpDC1 = [int]$j.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL' -Key 'IncPolIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The CPU performance increase policy could not be read.' }
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL' -AC 2 -DC ([int]$i.DC) -Keys @('IncPolIndex')
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL1' -Key 'IncPolIndex1'
+            if ($j.AC -ge 0) { Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL1' -AC 2 -DC ([int]$j.DC) -Keys @('IncPolIndex1') }
+            Write-SILog -Component 'Tweak' -Message 'CPU performance increase policy set to Rocket on mains in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('IncpScheme') -and $Extra.IncpScheme -and [int]$Extra.IncpAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.IncpScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL' -AC ([int]$Extra.IncpAC) -DC ([int]$Extra.IncpDC) -Keys @('IncPolIndex')
+                if ($Extra.Contains('IncpAC1') -and [int]$Extra.IncpAC1 -ge 0) {
+                    Set-SIPowerIndex -Scheme $Extra.IncpScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'PERFINCPOL1' -AC ([int]$Extra.IncpAC1) -DC ([int]$Extra.IncpDC1) -Keys @('IncPolIndex1')
+                }
+            }
+            Write-SILog -Component 'Tweak' -Message 'CPU performance increase policy put back.'
+        }
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

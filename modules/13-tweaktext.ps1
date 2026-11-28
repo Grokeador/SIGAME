@@ -40,6 +40,8 @@ $script:SITweakText = @{
         BoostAggressive = @('Modalita boost del processore Aggressiva a corrente', 'Imposta Modalita boost prestazioni processore del piano energetico attivo su Aggressiva quando il PC e a corrente. Microsoft documenta che con Aggressiva il sistema sceglie il boost massimo sui processori CPPC (con Abilitata sceglie un boost obiettivo). I valori a batteria restano come sono. Piu consumo e calore. UNDO rimette il tuo valore.')
         AhciLinkActive = @('Risparmio energetico del link SATA spento a corrente', 'Imposta Gestione risparmio energia collegamento AHCI - HIPM/DIPM del piano energetico attivo su Attivo quando il PC e a corrente: Microsoft documenta che con Attivo non si usa il risparmio energetico del link per dischi e SSD collegati via AHCI (SATA). Il valore a batteria resta com e. UNDO rimette il tuo valore.')
         DeviceIdlePerformance = @('Criterio inattivita dispositivi Prestazioni a corrente', 'Imposta Criterio di inattivita dispositivi del piano energetico attivo su Prestazioni quando il PC e a corrente: Microsoft documenta che Prestazioni usa i timeout di inattivita per le prestazioni invece di quelli per il risparmio, per i dispositivi controllati dal gestore energia del kernel di Windows. Il valore a batteria resta com e. UNDO rimette il tuo valore.')
+        EnergyPreferencePerformance = @('Preferenza energetica della CPU su prestazioni a corrente', 'Imposta PerfEnergyPreference (preferenza prestazioni/energia) del piano energetico attivo a 0 quando il PC e a corrente, per ogni classe di processore: Microsoft documenta che 0 programma il registro della preferenza energetica per favorire le prestazioni. Agisce sui sistemi con CPPC versione 2 e modalita autonoma attiva. Il valore a batteria resta com e. UNDO rimette i tuoi valori.')
+        IncreasePolicyRocket = @('Aumento di velocita della CPU subito al massimo a corrente', 'Imposta PerfIncreasePolicy del piano energetico attivo su Rocket quando il PC e a corrente, per ogni classe di processore: Microsoft documenta che questo valore sceglie lo stato di prestazioni piu veloce quando la CPU ha bisogno di piu prestazioni, invece di salire a gradini. Microsoft indica che non si applica ai sistemi con stati di prestazioni autonomi attivi. Il valore a batteria resta com e. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -77,6 +79,8 @@ $script:SITweakText = @{
         BoostAggressive = @('Modo de boost do processador Agressivo na tomada', 'Define o Modo de aumento de desempenho do processador do plano de energia ativo como Agressivo quando o PC esta na tomada. A Microsoft documenta que com Agressivo o sistema escolhe o boost maximo em processadores CPPC (com Habilitado escolhe um boost alvo). Os valores na bateria ficam como estao. Mais consumo e calor. UNDO devolve seu valor.')
         AhciLinkActive = @('Economia de energia do link SATA desligada na tomada', 'Define o Gerenciamento de energia do link AHCI - HIPM/DIPM do plano de energia ativo como Ativo quando o PC esta na tomada: a Microsoft documenta que com Ativo nao se usa a economia de energia do link para discos e SSDs ligados via AHCI (SATA). O valor na bateria fica como esta. UNDO devolve seu valor.')
         DeviceIdlePerformance = @('Politica de ociosidade de dispositivos Desempenho na tomada', 'Define a Politica de ociosidade de dispositivos do plano de energia ativo como Desempenho quando o PC esta na tomada: a Microsoft documenta que Desempenho usa os tempos de ociosidade de desempenho em vez dos de economia, para os dispositivos vigiados pelo gerenciador de energia do kernel do Windows. O valor na bateria fica como esta. UNDO devolve seu valor.')
+        EnergyPreferencePerformance = @('Preferencia de energia da CPU em desempenho na tomada', 'Define PerfEnergyPreference (preferencia de desempenho/energia) do plano de energia ativo como 0 quando o PC esta na tomada, para cada classe de processador: a Microsoft documenta que 0 programa o registro de preferencia de energia para favorecer o desempenho. Atua em sistemas com CPPC versao 2 e modo autonomo ativo. O valor na bateria fica como esta. UNDO devolve seus valores.')
+        IncreasePolicyRocket = @('Aumento de velocidade da CPU direto ao maximo na tomada', 'Define PerfIncreasePolicy do plano de energia ativo como Rocket quando o PC esta na tomada, para cada classe de processador: a Microsoft documenta que esse valor escolhe o estado de desempenho mais rapido quando a CPU precisa de mais desempenho, em vez de subir aos poucos. A Microsoft indica que nao se aplica a sistemas com estados de desempenho autonomos ativos. O valor na bateria fica como esta. UNDO devolve seus valores.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -114,6 +118,8 @@ $script:SITweakText = @{
         BoostAggressive = @('Modo de boost del procesador Agresivo con corriente', 'Pone el Modo de aumento de rendimiento del procesador del plan de energia activo en Agresivo cuando el PC esta con corriente. Microsoft documenta que con Agresivo el sistema elige el boost maximo en procesadores CPPC (con Habilitado elige un boost objetivo). Los valores con bateria quedan como estan. Mas consumo y calor. UNDO devuelve tu valor.')
         AhciLinkActive = @('Ahorro de energia del enlace SATA desactivado con corriente', 'Pone la Administracion de energia del vinculo AHCI - HIPM/DIPM del plan de energia activo en Activo cuando el PC esta con corriente: Microsoft documenta que con Activo no se usa el ahorro de energia del enlace para discos y SSD conectados por AHCI (SATA). El valor con bateria queda como esta. UNDO devuelve tu valor.')
         DeviceIdlePerformance = @('Directiva de inactividad de dispositivos Rendimiento con corriente', 'Pone la Directiva de inactividad de dispositivos del plan de energia activo en Rendimiento cuando el PC esta con corriente: Microsoft documenta que Rendimiento usa los tiempos de inactividad de rendimiento en vez de los de ahorro, para los dispositivos vigilados por el administrador de energia del kernel de Windows. El valor con bateria queda como esta. UNDO devuelve tu valor.')
+        EnergyPreferencePerformance = @('Preferencia de energia de la CPU en rendimiento con corriente', 'Pone PerfEnergyPreference (preferencia de rendimiento/energia) del plan de energia activo en 0 cuando el PC esta con corriente, para cada clase de procesador: Microsoft documenta que 0 programa el registro de preferencia de energia para favorecer el rendimiento. Actua en sistemas con CPPC version 2 y modo autonomo activo. El valor con bateria queda como esta. UNDO devuelve tus valores.')
+        IncreasePolicyRocket = @('Aumento de velocidad de la CPU directo al maximo con corriente', 'Pone PerfIncreasePolicy del plan de energia activo en Rocket cuando el PC esta con corriente, para cada clase de procesador: Microsoft documenta que este valor elige el estado de rendimiento mas rapido cuando la CPU necesita mas rendimiento, en vez de subir poco a poco. Microsoft indica que no se aplica a sistemas con estados de rendimiento autonomos activos. El valor con bateria queda como esta. UNDO devuelve tus valores.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -151,6 +157,8 @@ $script:SITweakText = @{
         BoostAggressive = @('Prozessor-Boostmodus Aggressiv im Netzbetrieb', 'Setzt Modus zur Leistungssteigerung des Prozessors im aktiven Energiesparplan auf Aggressiv, wenn der PC am Netz ist. Microsoft dokumentiert, dass das System bei Aggressiv auf CPPC-Prozessoren den maximalen Boost waehlt (bei Aktiviert einen Ziel-Boost). Die Akkuwerte bleiben, wie sie sind. Mehr Stromverbrauch und Waerme. UNDO stellt deinen alten Wert wieder her.')
         AhciLinkActive = @('SATA-Verbindungsenergiesparen aus im Netzbetrieb', 'Setzt AHCI-Verbindungsenergieverwaltung - HIPM/DIPM im aktiven Energiesparplan auf Aktiv, wenn der PC am Netz ist: Microsoft dokumentiert, dass bei Aktiv keine Verbindungsenergieverwaltung fuer per AHCI (SATA) angeschlossene Festplatten und SSDs genutzt wird. Der Akkuwert bleibt, wie er ist. UNDO stellt deinen alten Wert wieder her.')
         DeviceIdlePerformance = @('Geraete-Leerlaufrichtlinie Leistung im Netzbetrieb', 'Setzt Leerlaufrichtlinie fuer Geraete im aktiven Energiesparplan auf Leistung, wenn der PC am Netz ist: Microsoft dokumentiert, dass Leistung die Leistungs-Leerlaufzeiten statt der Energiespar-Leerlaufzeiten fuer Geraete nutzt, die der Energie-Manager des Windows-Kernels ueberwacht. Der Akkuwert bleibt, wie er ist. UNDO stellt deinen alten Wert wieder her.')
+        EnergyPreferencePerformance = @('CPU-Energievorgabe auf Leistung im Netzbetrieb', 'Setzt PerfEnergyPreference (Energie-Leistungs-Vorgabe) im aktiven Energiesparplan auf 0, wenn der PC am Netz ist, fuer jede Prozessorklasse: Microsoft dokumentiert, dass 0 das Register der Energie-Leistungs-Vorgabe so programmiert, dass Leistung bevorzugt wird. Wirkt auf Systemen mit CPPC Version 2 und aktivem autonomen Modus. Der Akkuwert bleibt, wie er ist. UNDO stellt deine alten Werte wieder her.')
+        IncreasePolicyRocket = @('CPU-Takt steigt direkt auf den hoechsten Zustand im Netzbetrieb', 'Setzt PerfIncreasePolicy im aktiven Energiesparplan auf Rocket, wenn der PC am Netz ist, fuer jede Prozessorklasse: Microsoft dokumentiert, dass dieser Wert den schnellsten Leistungszustand waehlt, wenn die CPU mehr Leistung braucht, statt stufenweise zu steigen. Microsoft weist darauf hin, dass es nicht fuer Systeme mit aktiven autonomen Leistungszustaenden gilt. Der Akkuwert bleibt, wie er ist. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -188,6 +196,8 @@ $script:SITweakText = @{
         BoostAggressive = @('Mode boost du processeur Agressif sur secteur', 'Met le Mode d amelioration des performances du processeur du mode d alimentation actif sur Agressif quand le PC est sur secteur. Microsoft documente qu avec Agressif le systeme choisit le boost maximal sur les processeurs CPPC (avec Active il choisit un boost cible). Les valeurs sur batterie restent telles quelles. Plus de consommation et de chaleur. UNDO remet votre ancienne valeur.')
         AhciLinkActive = @('Economie d energie du lien SATA coupee sur secteur', 'Met la Gestion de l alimentation du lien AHCI - HIPM/DIPM du mode d alimentation actif sur Actif quand le PC est sur secteur : Microsoft documente qu avec Actif la gestion d alimentation du lien n est pas utilisee pour les disques et SSD branches en AHCI (SATA). La valeur sur batterie reste telle quelle. UNDO remet votre ancienne valeur.')
         DeviceIdlePerformance = @('Strategie d inactivite des peripheriques Performances sur secteur', 'Met la Strategie d inactivite des peripheriques du mode d alimentation actif sur Performances quand le PC est sur secteur : Microsoft documente que Performances utilise les delais d inactivite de performance au lieu de ceux d economie, pour les peripheriques surveilles par le gestionnaire d alimentation du noyau Windows. La valeur sur batterie reste telle quelle. UNDO remet votre ancienne valeur.')
+        EnergyPreferencePerformance = @('Preference energetique du CPU sur performances sur secteur', 'Met PerfEnergyPreference (preference performances/energie) du mode d alimentation actif a 0 quand le PC est sur secteur, pour chaque classe de processeur : Microsoft documente que 0 programme le registre de preference energetique pour favoriser les performances. Agit sur les systemes avec CPPC version 2 et mode autonome actif. La valeur sur batterie reste telle quelle. UNDO remet vos anciennes valeurs.')
+        IncreasePolicyRocket = @('Montee en frequence du CPU directement au maximum sur secteur', 'Met PerfIncreasePolicy du mode d alimentation actif sur Rocket quand le PC est sur secteur, pour chaque classe de processeur : Microsoft documente que cette valeur choisit l etat de performances le plus rapide quand le CPU a besoin de plus de performances, au lieu de monter par paliers. Microsoft indique que cela ne s applique pas aux systemes avec etats de performances autonomes actifs. La valeur sur batterie reste telle quelle. UNDO remet vos anciennes valeurs.')
     }
 }
 
@@ -228,6 +238,8 @@ $script:SITweakStateText = @{
         BoostAggressive = @('Boost del processore Aggressivo a corrente', 'Boost del processore non Aggressivo a corrente')
         AhciLinkActive = @('Risparmio del link SATA spento a corrente', 'Risparmio del link SATA attivo a corrente')
         DeviceIdlePerformance = @('Inattivita dispositivi Prestazioni a corrente', 'Inattivita dispositivi Risparmio energia a corrente')
+        EnergyPreferencePerformance = @('Preferenza energetica CPU su prestazioni a corrente', 'Preferenza energetica CPU non su prestazioni a corrente')
+        IncreasePolicyRocket = @('CPU sale subito al massimo a corrente', 'CPU sale a gradini a corrente')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -264,6 +276,8 @@ $script:SITweakStateText = @{
         BoostAggressive = @('Boost do processador Agressivo na tomada', 'Boost do processador nao Agressivo na tomada')
         AhciLinkActive = @('Economia do link SATA desligada na tomada', 'Economia do link SATA ligada na tomada')
         DeviceIdlePerformance = @('Ociosidade de dispositivos Desempenho na tomada', 'Ociosidade de dispositivos Economia na tomada')
+        EnergyPreferencePerformance = @('Preferencia de energia da CPU em desempenho na tomada', 'Preferencia de energia da CPU fora de desempenho na tomada')
+        IncreasePolicyRocket = @('CPU sobe direto ao maximo na tomada', 'CPU sobe aos poucos na tomada')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -300,6 +314,8 @@ $script:SITweakStateText = @{
         BoostAggressive = @('Boost del procesador Agresivo con corriente', 'Boost del procesador no Agresivo con corriente')
         AhciLinkActive = @('Ahorro del enlace SATA desactivado con corriente', 'Ahorro del enlace SATA activo con corriente')
         DeviceIdlePerformance = @('Inactividad de dispositivos Rendimiento con corriente', 'Inactividad de dispositivos Ahorro con corriente')
+        EnergyPreferencePerformance = @('Preferencia de energia de la CPU en rendimiento con corriente', 'Preferencia de energia de la CPU fuera de rendimiento con corriente')
+        IncreasePolicyRocket = @('CPU sube directo al maximo con corriente', 'CPU sube poco a poco con corriente')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -336,6 +352,8 @@ $script:SITweakStateText = @{
         BoostAggressive = @('Prozessor-Boost Aggressiv im Netzbetrieb', 'Prozessor-Boost nicht Aggressiv im Netzbetrieb')
         AhciLinkActive = @('SATA-Verbindungssparen aus im Netzbetrieb', 'SATA-Verbindungssparen an im Netzbetrieb')
         DeviceIdlePerformance = @('Geraete-Leerlauf Leistung im Netzbetrieb', 'Geraete-Leerlauf Energiesparen im Netzbetrieb')
+        EnergyPreferencePerformance = @('CPU-Energievorgabe auf Leistung im Netzbetrieb', 'CPU-Energievorgabe nicht auf Leistung im Netzbetrieb')
+        IncreasePolicyRocket = @('CPU steigt direkt auf Maximum im Netzbetrieb', 'CPU steigt stufenweise im Netzbetrieb')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -372,6 +390,8 @@ $script:SITweakStateText = @{
         BoostAggressive = @('Boost du processeur Agressif sur secteur', 'Boost du processeur non Agressif sur secteur')
         AhciLinkActive = @('Economie du lien SATA coupee sur secteur', 'Economie du lien SATA active sur secteur')
         DeviceIdlePerformance = @('Inactivite des peripheriques Performances sur secteur', 'Inactivite des peripheriques Economie sur secteur')
+        EnergyPreferencePerformance = @('Preference energetique CPU sur performances sur secteur', 'Preference energetique CPU hors performances sur secteur')
+        IncreasePolicyRocket = @('CPU monte directement au maximum sur secteur', 'CPU monte par paliers sur secteur')
     }
 }
 
