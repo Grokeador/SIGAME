@@ -1244,6 +1244,8 @@ function Start-SISlowStart {
         # that the user knows why some tweaks do not work.
         # A newer SIGAME on GitHub? Asked in the background, at every start.
         try { Start-SIUpdateCheck } catch { }
+        # Old SIGAME versions wrote two Control Panel values with the wrong type.
+        try { Repair-SIControlPanelTypes } catch { }
 
         if ($script:SIWithoutAdmin) {
             Set-SIStatusText -Text 'SIGAME is running without administrator rights: some tweaks will not work.'

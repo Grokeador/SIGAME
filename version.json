@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.17",
-  "Notes": "Visual effects: window contents while dragging, the menu delay and the minimize/maximize animation now work at once too, no sign-out needed (SystemParametersInfo). UNDO works at once too.",
+  "Version": "2026.11.28.18",
+  "Notes": "At start SIGAME fixes the mouse acceleration and keyboard delay values that older versions wrote as DWord: they are written again as text (REG_SZ), the Windows type, with the same number.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "d03a5f00426db448efbe3b938b4b42cb513c55f62edc03fdbc3973536b8df891"
+      "Sha256": "8413c6200d21a256b322130798361b41d93c669dd5c7389bc27cf0612a578a59"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -36,7 +36,7 @@
     },
     {
       "Path": "modules/07-startup.ps1",
-      "Sha256": "8e797cf25b42175b1c43548a058f3241230dc2674827503617d65f21185e6a8f"
+      "Sha256": "c13238dc79062e3aab92ad17edade0162bd64b2fe49dbd28bd6bf1594d9fd86d"
     },
     {
       "Path": "modules/08-boost.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "8d16afcd4564ae4963c7cdfdc1ddc2957575dccc903ed891cad8805492a3f309"
+      "Sha256": "6e90751dc0ed648e0c327c444d57b3d30e0294755c46119d5728b1a329c867f2"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Effetti visivi: anche contenuto della finestra durante il trascinamento, ritardo dei menu e animazione riduci/ingrandisci ora valgono subito, senza uscire da Windows (SystemParametersInfo). Anche UNDO vale subito.",
-    "pt-BR": "Efeitos visuais: conteudo da janela ao arrastar, atraso dos menus e animacao de minimizar/maximizar agora valem na hora, sem sair do Windows (SystemParametersInfo). O UNDO tambem vale na hora.",
-    "es": "Efectos visuales: el contenido de la ventana al arrastrar, el retraso de los menus y la animacion de minimizar/maximizar ahora valen al instante, sin cerrar sesion (SystemParametersInfo). UNDO tambien vale al instante.",
-    "de": "Visuelle Effekte: Fensterinhalt beim Ziehen, Menueverzoegerung und Minimieren/Maximieren-Animation wirken jetzt sofort, ohne Abmelden (SystemParametersInfo). Auch UNDO wirkt sofort.",
-    "fr": "Effets visuels : le contenu de la fenetre pendant le deplacement, le delai des menus et l animation reduire/agrandir s appliquent maintenant tout de suite, sans fermer la session (SystemParametersInfo). UNDO agit aussi tout de suite."
+    "it": "All avvio SIGAME corregge i valori di accelerazione del mouse e ritardo della tastiera che le versioni precedenti avevano scritto come DWord: li riscrive come testo (REG_SZ), il tipo di Windows, con lo stesso numero.",
+    "pt-BR": "Ao iniciar, o SIGAME corrige os valores de aceleracao do mouse e atraso do teclado que versoes anteriores gravaram como DWord: grava de novo como texto (REG_SZ), o tipo do Windows, com o mesmo numero.",
+    "es": "Al iniciar, SIGAME corrige los valores de aceleracion del raton y retraso del teclado que versiones anteriores escribieron como DWord: los vuelve a escribir como texto (REG_SZ), el tipo de Windows, con el mismo numero.",
+    "de": "Beim Start korrigiert SIGAME die Werte fuer Mausbeschleunigung und Tastaturverzoegerung, die aeltere Versionen als DWord geschrieben haben: sie werden mit derselben Zahl als Text (REG_SZ) geschrieben, dem Windows-Typ.",
+    "fr": "Au demarrage, SIGAME corrige les valeurs d acceleration de la souris et de delai du clavier que les anciennes versions ecrivaient en DWord : il les reecrit en texte (REG_SZ), le type de Windows, avec le meme nombre."
   }
 }

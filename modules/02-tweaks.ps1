@@ -266,6 +266,27 @@ public static class SIInputParams {
     if ("$anim" -match '^[01]$') { [void][SIInputParams]::SetMinAnimate("$anim" -eq '1') }
 }
 
+function Repair-SIControlPanelTypes {
+    <#
+    .SYNOPSIS
+        SIGAME 2026.11.28.14 and older wrote the mouse acceleration values and
+        the keyboard delay as DWord. Windows keeps them as text (REG_SZ), so a
+        DWord one is written again as text with the same number. Four reads at
+        start, nothing is written when the type is already right.
+    #>
+    foreach ($pair in @(
+            @('HKCU:\Control Panel\Mouse', 'MouseSpeed'),
+            @('HKCU:\Control Panel\Mouse', 'MouseThreshold1'),
+            @('HKCU:\Control Panel\Mouse', 'MouseThreshold2'),
+            @('HKCU:\Control Panel\Keyboard', 'KeyboardDelay'))) {
+        $read = Get-SIRegistryValue -Path $pair[0] -Name $pair[1]
+        if ($read.Exists -and $read.Kind -eq 'DWord') {
+            Set-SIRegistryValue -Path $pair[0] -Name $pair[1] -Type 'String' -Value ([string]$read.Value)
+            Write-SILog -Component 'Registry' -Message "$($pair[0])\$($pair[1]) written again as text (REG_SZ), value $($read.Value)"
+        }
+    }
+}
+
 function Get-SIPowerIndex {
     <#
     .SYNOPSIS
