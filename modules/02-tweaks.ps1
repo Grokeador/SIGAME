@@ -1984,6 +1984,36 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'FeedbackNotificationsOff'
+        Name        = 'No feedback notifications'
+        Description = 'Sets the Microsoft policy Do not show feedback notifications to enabled. Microsoft documents: if you enable this policy setting, users will no longer see feedback notifications through the Windows Feedback app. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Experience Policy CSP, DoNotShowFeedbackNotifications'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Windows does not ask for feedback'
+        OffText     = 'Windows may ask for feedback'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'DoNotShowFeedbackNotifications'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'TailoredExperiencesOff'
+        Name        = 'No tailored experiences from diagnostic data'
+        Description = 'Sets the Microsoft policy Do not use diagnostic data for tailored experiences to enabled for your user. Microsoft documents: if you enable this policy setting, Windows will not use diagnostic data from this device to customize content shown on the lock screen, Windows tips, Microsoft consumer features, or other related features; tips and offers still appear but may be less relevant. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Experience Policy CSP, AllowTailoredExperiencesWithDiagnosticData (DisableTailoredExperiencesWithDiagnosticData)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Diagnostic data is not used for tailored experiences'
+        OffText     = 'Diagnostic data may be used for tailored experiences'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableTailoredExperiencesWithDiagnosticData'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

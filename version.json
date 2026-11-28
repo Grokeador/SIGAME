@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.19",
-  "Notes": "New Pro tweak: Power Throttling off. Enables the Microsoft policy Turn off Power Throttling (PowerThrottlingOff = 1); Microsoft documents that with the policy enabled Power Throttling is turned off. UNDO puts your value back.",
+  "Version": "2026.11.28.20",
+  "Notes": "Two new Pro tweaks with documented Microsoft policies: No feedback notifications (Do not show feedback notifications) and No tailored experiences from diagnostic data (Do not use diagnostic data for tailored experiences). UNDO puts your values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "f29109eb21023580383b5bc766a426d825f7c31de797784945f7a2c53d04847f"
+      "Sha256": "ab0e58a38c53bde8f63e84054fbc769ae0f899d35f8da633c73e8ec6cda715f5"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "95cd9d8c7cf0385425346eb67fb15e8db2ca36dc3220460d93a4545cd368b8d2"
+      "Sha256": "b95f51323ba073fc2cd23f51555fe5a4c86e63860f38fb7201f8eeb1d958a2b2"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "e5c77db169a14005326505598a208475b2a2b3bfb3bf8340aa5edd16fe188263"
+      "Sha256": "78080b6dbfabdf0b4f1540f8757e044b99f02cdcab40a0bdaa77ceb1a1aac850"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "6bc0b4ebe8ff1758469ebecf81f4463d7b31529dca5fe60d22c47059a84bc6a7"
+      "Sha256": "ec0757df62598667c3892092167a044355e3ff165465906110ab8aa137ac20a0"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak Pro: Power Throttling disattivato. Attiva la policy Microsoft Turn off Power Throttling (PowerThrottlingOff = 1); Microsoft documenta che con la policy attiva Power Throttling viene disattivato. UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak Pro: Power Throttling desligado. Habilita a politica da Microsoft Turn off Power Throttling (PowerThrottlingOff = 1); a Microsoft documenta que com a politica habilitada o Power Throttling e desligado. UNDO devolve seu valor.",
-    "es": "Nuevo tweak Pro: Power Throttling desactivado. Habilita la directiva de Microsoft Turn off Power Throttling (PowerThrottlingOff = 1); Microsoft documenta que con la directiva habilitada Power Throttling se desactiva. UNDO devuelve tu valor.",
-    "de": "Neuer Pro-Tweak: Power Throttling aus. Aktiviert die Microsoft-Richtlinie Turn off Power Throttling (PowerThrottlingOff = 1); Microsoft dokumentiert, dass Power Throttling mit aktivierter Richtlinie ausgeschaltet wird. UNDO stellt deinen Wert wieder her.",
-    "fr": "Nouveau tweak Pro : Power Throttling desactive. Active la strategie Microsoft Turn off Power Throttling (PowerThrottlingOff = 1) ; Microsoft documente que la strategie activee desactive Power Throttling. UNDO remet votre valeur."
+    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Niente notifiche di feedback (Do not show feedback notifications) e Niente esperienze personalizzate dai dati diagnostici (Do not use diagnostic data for tailored experiences). UNDO rimette i tuoi valori.",
+    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Sem notificacoes de feedback (Do not show feedback notifications) e Sem experiencias personalizadas com dados de diagnostico (Do not use diagnostic data for tailored experiences). UNDO devolve seus valores.",
+    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Sin notificaciones de comentarios (Do not show feedback notifications) y Sin experiencias personalizadas con datos de diagnostico (Do not use diagnostic data for tailored experiences). UNDO devuelve tus valores.",
+    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Keine Feedback-Benachrichtigungen (Do not show feedback notifications) und Keine massgeschneiderten Erfahrungen aus Diagnosedaten (Do not use diagnostic data for tailored experiences). UNDO stellt deine Werte wieder her.",
+    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Pas de notifications de commentaires (Do not show feedback notifications) et Pas d experiences personnalisees avec les donnees de diagnostic (Do not use diagnostic data for tailored experiences). UNDO remet vos valeurs."
   }
 }

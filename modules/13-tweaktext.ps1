@@ -46,6 +46,8 @@ $script:SITweakText = @{
         DutyCyclingOff = @('Duty cycling della CPU spento a corrente', 'Imposta DutyCycling del piano energetico attivo su Disattivato quando il PC e a corrente: Microsoft documenta che con Disattivato il duty cycling del processore non e consentito, sui sistemi che lo supportano. Il valore a batteria resta com e. UNDO rimette il tuo valore.')
         FastStartupOff = @('Avvio rapido spento', 'Imposta HiberbootEnabled a 0, il valore che Microsoft documenta per disattivare l avvio rapido, cosi Arresta il sistema non usa piu l avvio rapido. UNDO rimette il tuo valore.')
         PowerThrottlingOff = @('Power Throttling disattivato', 'Imposta su attivata la policy Microsoft Turn off Power Throttling. Microsoft documenta: se attivi questa policy, Power Throttling viene disattivato; se la disattivi o non la configuri, sono gli utenti a controllare questa impostazione. Microsoft indica questa policy per le edizioni Pro, Enterprise ed Education. UNDO rimette il tuo valore.')
+        FeedbackNotificationsOff = @('Niente notifiche di feedback', 'Imposta su attivata la policy Microsoft Do not show feedback notifications. Microsoft documenta: se attivi questa policy, gli utenti non vedono piu le notifiche di feedback tramite l app Hub di Feedback. UNDO rimette il tuo valore.')
+        TailoredExperiencesOff = @('Niente esperienze personalizzate dai dati diagnostici', 'Imposta su attivata per il tuo utente la policy Microsoft Do not use diagnostic data for tailored experiences. Microsoft documenta: se attivi questa policy, Windows non usa i dati diagnostici di questo dispositivo per personalizzare i contenuti della schermata di blocco, i suggerimenti di Windows, le funzionalita consumer Microsoft e funzioni simili; suggerimenti e offerte restano ma possono essere meno pertinenti. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -90,6 +92,8 @@ $script:SITweakText = @{
         DutyCyclingOff = @('Duty cycling da CPU desligado na tomada', 'Define DutyCycling do plano de energia ativo como Desativado quando o PC esta na tomada: a Microsoft documenta que com Desativado o duty cycling do processador nao e permitido, nos sistemas que o suportam. O valor na bateria fica como esta. UNDO devolve seu valor.')
         FastStartupOff = @('Inicializacao rapida desligada', 'Define HiberbootEnabled como 0, o valor que a Microsoft documenta para desativar a inicializacao rapida, assim Desligar nao usa mais a inicializacao rapida. UNDO devolve seu valor.')
         PowerThrottlingOff = @('Power Throttling desligado', 'Define como habilitada a politica da Microsoft Turn off Power Throttling. A Microsoft documenta: se voce habilitar esta politica, o Power Throttling sera desligado; se desabilitar ou nao configurar, os usuarios controlam essa configuracao. A Microsoft lista esta politica para as edicoes Pro, Enterprise e Education. UNDO devolve seu valor.')
+        FeedbackNotificationsOff = @('Sem notificacoes de feedback', 'Define como habilitada a politica da Microsoft Do not show feedback notifications. A Microsoft documenta: se voce habilitar esta politica, os usuarios nao veem mais notificacoes de feedback pelo app Hub de Feedback. UNDO devolve seu valor.')
+        TailoredExperiencesOff = @('Sem experiencias personalizadas com dados de diagnostico', 'Define como habilitada para o seu usuario a politica da Microsoft Do not use diagnostic data for tailored experiences. A Microsoft documenta: se voce habilitar esta politica, o Windows nao usa os dados de diagnostico deste dispositivo para personalizar o conteudo da tela de bloqueio, as dicas do Windows, os recursos de consumidor da Microsoft e recursos parecidos; dicas e ofertas continuam aparecendo, mas podem ser menos relevantes. UNDO devolve seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -134,6 +138,8 @@ $script:SITweakText = @{
         DutyCyclingOff = @('Duty cycling de la CPU desactivado con corriente', 'Pone DutyCycling del plan de energia activo en Deshabilitado cuando el PC esta con corriente: Microsoft documenta que con Deshabilitado el duty cycling del procesador no esta permitido, en los sistemas que lo admiten. El valor con bateria queda como esta. UNDO devuelve tu valor.')
         FastStartupOff = @('Inicio rapido desactivado', 'Pone HiberbootEnabled en 0, el valor que Microsoft documenta para desactivar el inicio rapido, asi Apagar ya no usa el inicio rapido. UNDO devuelve tu valor.')
         PowerThrottlingOff = @('Power Throttling desactivado', 'Pone en habilitada la directiva de Microsoft Turn off Power Throttling. Microsoft documenta: si habilitas esta directiva, Power Throttling se desactiva; si la deshabilitas o no la configuras, los usuarios controlan esta opcion. Microsoft indica esta directiva para las ediciones Pro, Enterprise y Education. UNDO devuelve tu valor.')
+        FeedbackNotificationsOff = @('Sin notificaciones de comentarios', 'Pone en habilitada la directiva de Microsoft Do not show feedback notifications. Microsoft documenta: si habilitas esta directiva, los usuarios ya no ven notificaciones de comentarios a traves de la app Centro de opiniones. UNDO devuelve tu valor.')
+        TailoredExperiencesOff = @('Sin experiencias personalizadas con datos de diagnostico', 'Pone en habilitada para tu usuario la directiva de Microsoft Do not use diagnostic data for tailored experiences. Microsoft documenta: si habilitas esta directiva, Windows no usa los datos de diagnostico de este dispositivo para personalizar el contenido de la pantalla de bloqueo, las sugerencias de Windows, las caracteristicas de consumidor de Microsoft y funciones similares; las sugerencias y ofertas siguen apareciendo, pero pueden ser menos relevantes. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -178,6 +184,8 @@ $script:SITweakText = @{
         DutyCyclingOff = @('CPU-Duty-Cycling aus im Netzbetrieb', 'Setzt DutyCycling im aktiven Energiesparplan auf Deaktiviert, wenn der PC am Netz ist: Microsoft dokumentiert, dass bei Deaktiviert kein Prozessor-Duty-Cycling erlaubt ist, auf Systemen, die es unterstuetzen. Der Akkuwert bleibt, wie er ist. UNDO stellt deinen alten Wert wieder her.')
         FastStartupOff = @('Schnellstart aus', 'Setzt HiberbootEnabled auf 0, den Wert, den Microsoft zum Abschalten des Schnellstarts dokumentiert, damit Herunterfahren keinen Schnellstart mehr nutzt. UNDO stellt deinen alten Wert wieder her.')
         PowerThrottlingOff = @('Power Throttling aus', 'Setzt die Microsoft-Richtlinie Turn off Power Throttling auf aktiviert. Microsoft dokumentiert: Wenn du diese Richtlinie aktivierst, wird Power Throttling ausgeschaltet; wenn du sie deaktivierst oder nicht konfigurierst, steuern die Benutzer diese Einstellung. Microsoft fuehrt diese Richtlinie fuer die Editionen Pro, Enterprise und Education. UNDO stellt deinen alten Wert wieder her.')
+        FeedbackNotificationsOff = @('Keine Feedback-Benachrichtigungen', 'Setzt die Microsoft-Richtlinie Do not show feedback notifications auf aktiviert. Microsoft dokumentiert: Wenn du diese Richtlinie aktivierst, sehen Benutzer keine Feedback-Benachrichtigungen mehr ueber die Feedback-Hub-App. UNDO stellt deinen alten Wert wieder her.')
+        TailoredExperiencesOff = @('Keine massgeschneiderten Erfahrungen aus Diagnosedaten', 'Setzt fuer deinen Benutzer die Microsoft-Richtlinie Do not use diagnostic data for tailored experiences auf aktiviert. Microsoft dokumentiert: Wenn du diese Richtlinie aktivierst, verwendet Windows die Diagnosedaten dieses Geraets nicht, um Inhalte auf dem Sperrbildschirm, Windows-Tipps, Microsoft-Verbraucherfeatures oder aehnliche Features anzupassen; Tipps und Angebote erscheinen weiter, sind aber eventuell weniger relevant. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -222,6 +230,8 @@ $script:SITweakText = @{
         DutyCyclingOff = @('Duty cycling du CPU coupe sur secteur', 'Met DutyCycling du mode d alimentation actif sur Desactive quand le PC est sur secteur : Microsoft documente qu avec Desactive le duty cycling du processeur n est pas autorise, sur les systemes qui le prennent en charge. La valeur sur batterie reste telle quelle. UNDO remet votre ancienne valeur.')
         FastStartupOff = @('Demarrage rapide coupe', 'Met HiberbootEnabled a 0, la valeur que Microsoft documente pour desactiver le demarrage rapide, donc Arreter n utilise plus le demarrage rapide. UNDO remet votre ancienne valeur.')
         PowerThrottlingOff = @('Power Throttling desactive', 'Met sur active la strategie Microsoft Turn off Power Throttling. Microsoft documente : si vous activez cette strategie, Power Throttling est desactive ; si vous la desactivez ou ne la configurez pas, les utilisateurs controlent ce parametre. Microsoft indique cette strategie pour les editions Pro, Enterprise et Education. UNDO remet votre ancienne valeur.')
+        FeedbackNotificationsOff = @('Pas de notifications de commentaires', 'Met sur active la strategie Microsoft Do not show feedback notifications. Microsoft documente : si vous activez cette strategie, les utilisateurs ne voient plus les notifications de commentaires via l application Hub de commentaires. UNDO remet votre ancienne valeur.')
+        TailoredExperiencesOff = @('Pas d experiences personnalisees avec les donnees de diagnostic', 'Met sur active pour votre utilisateur la strategie Microsoft Do not use diagnostic data for tailored experiences. Microsoft documente : si vous activez cette strategie, Windows n utilise pas les donnees de diagnostic de cet appareil pour personnaliser le contenu de l ecran de verrouillage, les conseils Windows, les fonctionnalites grand public Microsoft ou des fonctionnalites similaires ; conseils et offres restent affiches mais peuvent etre moins pertinents. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -269,6 +279,8 @@ $script:SITweakStateText = @{
         DutyCyclingOff = @('Duty cycling della CPU spento a corrente', 'Duty cycling della CPU consentito a corrente')
         FastStartupOff = @('Avvio rapido spento', 'Avvio rapido attivo')
         PowerThrottlingOff = @('Power Throttling disattivato dalla policy', 'Power Throttling controllato dagli utenti')
+        FeedbackNotificationsOff = @('Windows non chiede feedback', 'Windows puo chiedere feedback')
+        TailoredExperiencesOff = @('I dati diagnostici non personalizzano le esperienze', 'I dati diagnostici possono personalizzare le esperienze')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -312,6 +324,8 @@ $script:SITweakStateText = @{
         DutyCyclingOff = @('Duty cycling da CPU desligado na tomada', 'Duty cycling da CPU permitido na tomada')
         FastStartupOff = @('Inicializacao rapida desligada', 'Inicializacao rapida ligada')
         PowerThrottlingOff = @('Power Throttling desligado pela politica', 'Os usuarios controlam o Power Throttling')
+        FeedbackNotificationsOff = @('O Windows nao pede feedback', 'O Windows pode pedir feedback')
+        TailoredExperiencesOff = @('Os dados de diagnostico nao personalizam experiencias', 'Os dados de diagnostico podem personalizar experiencias')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -355,6 +369,8 @@ $script:SITweakStateText = @{
         DutyCyclingOff = @('Duty cycling de la CPU desactivado con corriente', 'Duty cycling de la CPU permitido con corriente')
         FastStartupOff = @('Inicio rapido desactivado', 'Inicio rapido activo')
         PowerThrottlingOff = @('Power Throttling desactivado por directiva', 'Los usuarios controlan Power Throttling')
+        FeedbackNotificationsOff = @('Windows no pide comentarios', 'Windows puede pedir comentarios')
+        TailoredExperiencesOff = @('Los datos de diagnostico no personalizan experiencias', 'Los datos de diagnostico pueden personalizar experiencias')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -398,6 +414,8 @@ $script:SITweakStateText = @{
         DutyCyclingOff = @('CPU-Duty-Cycling aus im Netzbetrieb', 'CPU-Duty-Cycling erlaubt im Netzbetrieb')
         FastStartupOff = @('Schnellstart aus', 'Schnellstart an')
         PowerThrottlingOff = @('Power Throttling per Richtlinie ausgeschaltet', 'Benutzer steuern Power Throttling')
+        FeedbackNotificationsOff = @('Windows fragt nicht nach Feedback', 'Windows kann nach Feedback fragen')
+        TailoredExperiencesOff = @('Diagnosedaten passen keine Erfahrungen an', 'Diagnosedaten koennen Erfahrungen anpassen')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -441,6 +459,8 @@ $script:SITweakStateText = @{
         DutyCyclingOff = @('Duty cycling du CPU coupe sur secteur', 'Duty cycling du CPU autorise sur secteur')
         FastStartupOff = @('Demarrage rapide coupe', 'Demarrage rapide actif')
         PowerThrottlingOff = @('Power Throttling desactive par strategie', 'Les utilisateurs controlent Power Throttling')
+        FeedbackNotificationsOff = @('Windows ne demande pas de commentaires', 'Windows peut demander des commentaires')
+        TailoredExperiencesOff = @('Les donnees de diagnostic ne personnalisent pas les experiences', 'Les donnees de diagnostic peuvent personnaliser les experiences')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

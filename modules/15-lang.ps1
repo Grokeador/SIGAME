@@ -310,6 +310,8 @@ $script:SITweakText['ja'] = @{
     DutyCyclingOff = @("電源接続時に CPU のデューティ サイクリングをオフ", "電源接続時に、アクティブな電源プランの DutyCycling を「無効」にします。Microsoft は、無効ではプロセッサのデューティ サイクリングが許可されないと説明しています (対応システムのみ)。バッテリー時の値はそのままです。UNDO で元の値に戻ります。")
     FastStartupOff = @("高速スタートアップをオフ", "HiberbootEnabled を 0 にします。これは Microsoft が高速スタートアップを無効にする値として説明しているもので、シャットダウン時に高速スタートアップが使われなくなります。UNDO で元の値に戻ります。")
     PowerThrottlingOff = @("Power Throttling をオフ", "Microsoft のポリシー Turn off Power Throttling を有効にします。Microsoft の説明: このポリシーを有効にすると Power Throttling はオフになります。無効または未構成の場合は、ユーザーがこの設定を制御します。Microsoft はこのポリシーを Pro、Enterprise、Education エディション向けとしています。UNDO で元の値に戻ります。")
+    FeedbackNotificationsOff = @("フィードバック通知なし", "Microsoft のポリシー Do not show feedback notifications を有効にします。Microsoft の説明: このポリシーを有効にすると、ユーザーにはフィードバック Hub アプリによるフィードバック通知が表示されなくなります。UNDO で元の値に戻ります。")
+    TailoredExperiencesOff = @("診断データによるカスタマイズなし", "Microsoft のポリシー Do not use diagnostic data for tailored experiences をあなたのユーザーで有効にします。Microsoft の説明: このポリシーを有効にすると、Windows はこのデバイスの診断データを使ってロック画面のコンテンツ、Windows のヒント、Microsoft のコンシューマー機能などをカスタマイズしません。ヒントやオファーは表示されますが、関連性が低くなる場合があります。UNDO で元の値に戻ります。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -353,6 +355,8 @@ $script:SITweakStateText['ja'] = @{
     DutyCyclingOff = @("電源接続時の CPU デューティ サイクリング オフ", "電源接続時の CPU デューティ サイクリング 許可")
     FastStartupOff = @("高速スタートアップ オフ", "高速スタートアップ オン")
     PowerThrottlingOff = @("Power Throttling はポリシーでオフ", "Power Throttling はユーザーが制御")
+    FeedbackNotificationsOff = @("Windows はフィードバックを求めない", "Windows がフィードバックを求める場合がある")
+    TailoredExperiencesOff = @("診断データでエクスペリエンスをカスタマイズしない", "診断データでエクスペリエンスがカスタマイズされる場合がある")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -662,6 +666,8 @@ $script:SITweakText['ko'] = @{
     DutyCyclingOff = @("전원 연결 시 CPU 듀티 사이클링 끄기", "전원 연결 시 활성 전원 관리 옵션의 DutyCycling을 '사용 안 함'으로 설정합니다. Microsoft는 사용 안 함일 때 프로세서 듀티 사이클링이 허용되지 않는다고 설명합니다(지원하는 시스템). 배터리 값은 그대로입니다. UNDO로 이전 값을 되돌립니다.")
     FastStartupOff = @("빠른 시작 끄기", "HiberbootEnabled를 0으로 설정합니다. Microsoft가 빠른 시작을 끄는 값으로 설명하는 값이며, 종료할 때 더 이상 빠른 시작을 사용하지 않습니다. UNDO로 이전 값을 되돌립니다.")
     PowerThrottlingOff = @("Power Throttling 끄기", "Microsoft 정책 Turn off Power Throttling을 사용으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 Power Throttling이 꺼지고, 사용 안 함 또는 구성되지 않음이면 사용자가 이 설정을 제어합니다. Microsoft는 이 정책을 Pro, Enterprise, Education 에디션용으로 안내합니다. UNDO로 이전 값을 되돌립니다.")
+    FeedbackNotificationsOff = @("피드백 알림 없음", "Microsoft 정책 Do not show feedback notifications를 사용으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 사용자는 피드백 허브 앱을 통한 피드백 알림을 더 이상 보지 않습니다. UNDO로 이전 값을 되돌립니다.")
+    TailoredExperiencesOff = @("진단 데이터로 맞춤형 환경 사용 안 함", "Microsoft 정책 Do not use diagnostic data for tailored experiences를 현재 사용자에 대해 사용으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 Windows는 이 장치의 진단 데이터를 사용해 잠금 화면 콘텐츠, Windows 팁, Microsoft 소비자 기능 등을 맞춤화하지 않습니다. 팁과 제안은 계속 표시되지만 관련성이 낮을 수 있습니다. UNDO로 이전 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -705,6 +711,8 @@ $script:SITweakStateText['ko'] = @{
     DutyCyclingOff = @("전원 연결 시 CPU 듀티 사이클링 꺼짐", "전원 연결 시 CPU 듀티 사이클링 허용")
     FastStartupOff = @("빠른 시작 꺼짐", "빠른 시작 켜짐")
     PowerThrottlingOff = @("Power Throttling이 정책으로 꺼짐", "사용자가 Power Throttling을 제어")
+    FeedbackNotificationsOff = @("Windows가 피드백을 요청하지 않음", "Windows가 피드백을 요청할 수 있음")
+    TailoredExperiencesOff = @("진단 데이터로 환경을 맞춤화하지 않음", "진단 데이터로 환경이 맞춤화될 수 있음")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1014,6 +1022,8 @@ $script:SITweakText['zh-Hans'] = @{
     DutyCyclingOff = @("接通电源时关闭 CPU 占空比调节", "接通电源时将当前电源计划的 DutyCycling 设为「已禁用」：Microsoft 说明禁用后不允许处理器占空比调节（适用于支持它的系统）。电池时的值保持不变。UNDO 恢复你原来的值。")
     FastStartupOff = @("关闭快速启动", "将 HiberbootEnabled 设为 0，这是 Microsoft 说明的关闭快速启动的值，关机时不再使用快速启动。UNDO 恢复你原来的值。")
     PowerThrottlingOff = @("关闭 Power Throttling", "将 Microsoft 策略 Turn off Power Throttling 设为已启用。Microsoft 说明：启用此策略后，Power Throttling 将被关闭；禁用或未配置时，由用户控制此设置。Microsoft 将此策略列为适用于 Pro、Enterprise 和 Education 版本。UNDO 恢复你原来的值。")
+    FeedbackNotificationsOff = @("不显示反馈通知", "将 Microsoft 策略 Do not show feedback notifications 设为已启用。Microsoft 说明：启用此策略后，用户将不再通过反馈中心应用看到反馈通知。UNDO 恢复你原来的值。")
+    TailoredExperiencesOff = @("不使用诊断数据提供量身定制的体验", "为你的用户将 Microsoft 策略 Do not use diagnostic data for tailored experiences 设为已启用。Microsoft 说明：启用此策略后，Windows 不会使用此设备的诊断数据来自定义锁屏内容、Windows 提示、Microsoft 消费者功能或其他相关功能；提示和优惠仍会显示，但可能不那么相关。UNDO 恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1057,6 +1067,8 @@ $script:SITweakStateText['zh-Hans'] = @{
     DutyCyclingOff = @("接通电源时 CPU 占空比调节已关闭", "接通电源时 CPU 占空比调节已允许")
     FastStartupOff = @("快速启动已关闭", "快速启动已开启")
     PowerThrottlingOff = @("Power Throttling 已由策略关闭", "由用户控制 Power Throttling")
+    FeedbackNotificationsOff = @("Windows 不请求反馈", "Windows 可能请求反馈")
+    TailoredExperiencesOff = @("诊断数据不用于定制体验", "诊断数据可能用于定制体验")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1366,6 +1378,8 @@ $script:SITweakText['ru'] = @{
     DutyCyclingOff = @("Duty cycling CPU выключен от сети", "Ставит DutyCycling активной схемы электропитания на Отключено при работе от сети: Microsoft указывает, что в этом режиме duty cycling процессора не разрешен (на системах, которые его поддерживают). Значение от батареи не меняется. UNDO возвращает ваше прежнее значение.")
     FastStartupOff = @("Быстрый запуск выключен", "Ставит HiberbootEnabled на 0 — значение, которое Microsoft указывает для отключения быстрого запуска, поэтому Завершение работы больше не использует быстрый запуск. UNDO возвращает ваше прежнее значение.")
     PowerThrottlingOff = @("Power Throttling выключен", "Включает политику Microsoft Turn off Power Throttling. Microsoft указывает: если включить эту политику, Power Throttling выключается; если отключить или не настраивать ее, этим параметром управляют пользователи. Microsoft указывает эту политику для выпусков Pro, Enterprise и Education. UNDO возвращает прежнее значение.")
+    FeedbackNotificationsOff = @("Без уведомлений об отзывах", "Включает политику Microsoft Do not show feedback notifications. Microsoft указывает: если включить эту политику, пользователи больше не видят уведомления с запросом отзыва через приложение Центр отзывов. UNDO возвращает прежнее значение.")
+    TailoredExperiencesOff = @("Без персонализации по диагностическим данным", "Включает для вашего пользователя политику Microsoft Do not use diagnostic data for tailored experiences. Microsoft указывает: если включить эту политику, Windows не использует диагностические данные этого устройства для настройки содержимого экрана блокировки, советов Windows, потребительских функций Microsoft и похожих функций; советы и предложения остаются, но могут быть менее релевантными. UNDO возвращает прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1409,6 +1423,8 @@ $script:SITweakStateText['ru'] = @{
     DutyCyclingOff = @("Duty cycling CPU выключен от сети", "Duty cycling CPU разрешен от сети")
     FastStartupOff = @("Быстрый запуск выключен", "Быстрый запуск включен")
     PowerThrottlingOff = @("Power Throttling выключен политикой", "Power Throttling управляют пользователи")
+    FeedbackNotificationsOff = @("Windows не просит отзыв", "Windows может просить отзыв")
+    TailoredExperiencesOff = @("Диагностические данные не используются для персонализации", "Диагностические данные могут использоваться для персонализации")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1718,6 +1734,8 @@ $script:SITweakText['hi'] = @{
     DutyCyclingOff = @("बिजली पर CPU ड्यूटी साइक्लिंग बंद", "बिजली पर चलते समय सक्रिय पावर प्लान का DutyCycling अक्षम पर सेट करता है: Microsoft बताता है कि अक्षम होने पर प्रोसेसर ड्यूटी साइक्लिंग की अनुमति नहीं होती (जो सिस्टम इसे सपोर्ट करते हैं)। बैटरी का मान वैसा ही रहता है। UNDO आपका पुराना मान वापस लाता है।")
     FastStartupOff = @("फ़ास्ट स्टार्टअप बंद", "HiberbootEnabled को 0 पर सेट करता है, जिसे Microsoft फ़ास्ट स्टार्टअप बंद करने का मान बताता है, इसलिए शट डाउन अब फ़ास्ट स्टार्टअप का उपयोग नहीं करता। UNDO आपका पुराना मान वापस लाता है।")
     PowerThrottlingOff = @("Power Throttling बंद", "Microsoft की नीति Turn off Power Throttling को सक्षम करता है। Microsoft बताता है: यह नीति सक्षम करने पर Power Throttling बंद हो जाता है; अक्षम या कॉन्फ़िगर न करने पर उपयोगकर्ता यह सेटिंग नियंत्रित करते हैं। Microsoft इस नीति को Pro, Enterprise और Education संस्करणों के लिए बताता है। UNDO आपका पुराना मान वापस लाता है।")
+    FeedbackNotificationsOff = @("फ़ीडबैक सूचनाएं नहीं", "Microsoft की नीति Do not show feedback notifications को सक्षम करता है। Microsoft बताता है: यह नीति सक्षम करने पर उपयोगकर्ताओं को Feedback Hub ऐप के जरिए फ़ीडबैक सूचनाएं नहीं दिखतीं। UNDO आपका पुराना मान वापस लाता है।")
+    TailoredExperiencesOff = @("डायग्नोस्टिक डेटा से अनुकूलित अनुभव नहीं", "आपके उपयोगकर्ता के लिए Microsoft की नीति Do not use diagnostic data for tailored experiences को सक्षम करता है। Microsoft बताता है: यह नीति सक्षम करने पर Windows इस डिवाइस के डायग्नोस्टिक डेटा से लॉक स्क्रीन सामग्री, Windows टिप्स, Microsoft उपभोक्ता सुविधाएं या संबंधित सुविधाएं अनुकूलित नहीं करता; टिप्स और ऑफ़र दिखते रहते हैं पर कम प्रासंगिक हो सकते हैं। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -1761,6 +1779,8 @@ $script:SITweakStateText['hi'] = @{
     DutyCyclingOff = @("बिजली पर CPU ड्यूटी साइक्लिंग बंद", "बिजली पर CPU ड्यूटी साइक्लिंग की अनुमति")
     FastStartupOff = @("फ़ास्ट स्टार्टअप बंद", "फ़ास्ट स्टार्टअप चालू")
     PowerThrottlingOff = @("Power Throttling नीति से बंद", "उपयोगकर्ता Power Throttling नियंत्रित करते हैं")
+    FeedbackNotificationsOff = @("Windows फ़ीडबैक नहीं मांगता", "Windows फ़ीडबैक मांग सकता है")
+    TailoredExperiencesOff = @("डायग्नोस्टिक डेटा से अनुभव अनुकूलित नहीं होते", "डायग्नोस्टिक डेटा से अनुभव अनुकूलित हो सकते हैं")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
