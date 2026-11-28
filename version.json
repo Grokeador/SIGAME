@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.25",
-  "Notes": "Two new Pro tweaks with documented Microsoft Search policies: Search highlights off (EnableDynamicContentInWSB = 0), No web results in Windows Search (ConnectedSearchUseWeb = 0). UNDO puts your old values back.",
+  "Version": "2026.11.28.26",
+  "Notes": "Three new Pro tweaks with documented Microsoft policies: No automatic map downloads (AutoDownloadAndUpdateMapData = 0), Windows Error Reporting off by policy (Disabled = 1), No additional error report data (DontSendAdditionalData = 1). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "d28b756ab1025e5f343ba2bb61e0a540cb4b06f94618885c4ce29e742e2ebf4a"
+      "Sha256": "f3edc295a6e6767764829f043852d1d94141985eb56ffb4b1b298c7a01d7f236"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "69d0556df4ed6fc5ff6aeac853a8d79d7e6435a940a528ff4fa7c3c54340c47c"
+      "Sha256": "ad1ebcce7020f5e8e61d76d64b5d2c8cc033823a1cd0a470de5ee8888bd4b873"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "1da46236007a9335512658afce8908f5815a9ed604d64426ea1b47e47ad10c6c"
+      "Sha256": "4e19ecb404235518df0df1657baa37b745099dda6db2320e19c0da80ea792ed9"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "1f16882463440c2021188eb47734dff0519c27100830b3f0a02ad38766724938"
+      "Sha256": "bbd9577129bbe43c3d15d5ab1e1dfb48c1fccc963cf0f3a2ea9954f0d5d07849"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Evidenziazioni della ricerca disattivate (EnableDynamicContentInWSB = 0), Niente risultati web nella ricerca di Windows (ConnectedSearchUseWeb = 0). UNDO rimette i tuoi valori.",
-    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Destaques da pesquisa desligados (EnableDynamicContentInWSB = 0), Sem resultados da web na Pesquisa do Windows (ConnectedSearchUseWeb = 0). UNDO devolve seus valores.",
-    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Resaltados de busqueda desactivados (EnableDynamicContentInWSB = 0), Sin resultados web en la Busqueda de Windows (ConnectedSearchUseWeb = 0). UNDO devuelve tus valores.",
-    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Suchhighlights aus (EnableDynamicContentInWSB = 0), Keine Webergebnisse in der Windows-Suche (ConnectedSearchUseWeb = 0). UNDO stellt deine Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Points forts de la recherche desactives (EnableDynamicContentInWSB = 0), Pas de resultats web dans la recherche Windows (ConnectedSearchUseWeb = 0). UNDO remet vos valeurs."
+    "it": "Tre nuovi tweak Pro con policy Microsoft documentate: Niente download automatico delle mappe (AutoDownloadAndUpdateMapData = 0), Segnalazione errori Windows disattivata (Disabled = 1), Niente dati aggiuntivi nei report errori (DontSendAdditionalData = 1). UNDO rimette i tuoi valori.",
+    "pt-BR": "Tres novos tweaks Pro com politicas documentadas da Microsoft: Sem download automatico de mapas (AutoDownloadAndUpdateMapData = 0), Relatorio de erros do Windows desligado (Disabled = 1), Sem dados adicionais nos relatorios de erro (DontSendAdditionalData = 1). UNDO devolve seus valores.",
+    "es": "Tres nuevos tweaks Pro con directivas documentadas de Microsoft: Sin descarga automatica de mapas (AutoDownloadAndUpdateMapData = 0), Informe de errores de Windows desactivado (Disabled = 1), Sin datos adicionales en los informes de errores (DontSendAdditionalData = 1). UNDO devuelve tus valores.",
+    "de": "Drei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Kein automatischer Kartendownload (AutoDownloadAndUpdateMapData = 0), Windows-Fehlerberichterstattung aus (Disabled = 1), Keine zusaetzlichen Fehlerberichtsdaten (DontSendAdditionalData = 1). UNDO stellt deine Werte wieder her.",
+    "fr": "Trois nouveaux tweaks Pro avec des strategies Microsoft documentees : Pas de telechargement automatique des cartes (AutoDownloadAndUpdateMapData = 0), Rapport d erreurs Windows desactive (Disabled = 1), Pas de donnees supplementaires dans les rapports d erreurs (DontSendAdditionalData = 1). UNDO remet vos valeurs."
   }
 }

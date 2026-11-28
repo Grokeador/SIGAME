@@ -324,6 +324,9 @@ $script:SITweakText['ja'] = @{
     AdvertisingIdPolicyOff = @("広告 ID を全員でオフ (ポリシー)", "Microsoft のポリシー Turn off the advertising ID を PC 全体で有効 (1) にします。Microsoft の説明: このポリシーを有効にすると広告 ID はオフになり、アプリはアプリ間のエクスペリエンスに ID を使えません。通常の広告 ID の tweak はあなたのユーザーだけを変更し、これはデバイスのポリシーです。UNDO で元の値に戻ります。")
     SearchHighlightsOff = @("検索のハイライトをオフ", "Microsoft のポリシー Allow search highlights をオフ (0) にします。Microsoft の説明: この設定を無効にすると、検索ホームとタスクバーの検索ボックス (Windows 10) またはスタート メニューの検索ボックス (Windows 11) の検索のハイライトがオフになります。UNDO で元の値に戻ります。")
     WebSearchResultsOff = @("Windows 検索で Web の結果なし", "Microsoft のポリシー Do not search the web or display web results in Search を許可しない (0) に設定します。Microsoft の説明: ユーザーが検索でクエリを実行しても Web では検索されず、Web の結果は表示されません。UNDO で元の値に戻ります。")
+    MapsAutoUpdateOff = @("マップの自動ダウンロードなし", "Microsoft のポリシー Turn off Automatic Download and Update of Map Data を強制オフ (0) にします。Microsoft の説明: マップ データの自動ダウンロードと更新を無効にします。システム > オフライン マップ で確認できます。UNDO で元の値に戻ります。")
+    WerPolicyOff = @("Windows エラー報告をオフ (ポリシー)", "Microsoft のポリシー Disable Windows Error Reporting を有効 (1) にします。Microsoft の説明: ソフトウェアが動作を停止したり失敗したりしても、レポートは収集されず Microsoft に送信されません。また、コントロール パネルのセキュリティとメンテナンスで解決策の情報は利用できません。UNDO で元の値に戻ります。")
+    WerAdditionalDataOff = @("エラー報告の追加データなし", "Microsoft のポリシー Do not send additional data を有効 (1) にします。Microsoft の説明: Windows エラー報告のレポートに対する Microsoft からの追加データ要求は、ユーザーに通知せずに自動的に拒否されます。UNDO で元の値に戻ります。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -381,6 +384,9 @@ $script:SITweakStateText['ja'] = @{
     AdvertisingIdPolicyOff = @("広告 ID はポリシーでオフ", "広告 ID はユーザーの選択")
     SearchHighlightsOff = @("検索のハイライトはオフ", "検索のハイライトはオン")
     WebSearchResultsOff = @("検索に Web の結果は表示されない", "検索に Web の結果が表示される場合がある")
+    MapsAutoUpdateOff = @("マップは自動更新されない", "マップの自動更新はユーザーの選択")
+    WerPolicyOff = @("Windows エラー報告はオフ", "エラー報告はコントロール パネルに従う")
+    WerAdditionalDataOff = @("追加のエラー データは拒否される", "追加データは同意設定に従う")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -704,6 +710,9 @@ $script:SITweakText['ko'] = @{
     AdvertisingIdPolicyOff = @("모든 사용자 광고 ID 끔 (정책)", "Microsoft 정책 Turn off the advertising ID를 PC 전체에 사용(1)으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 광고 ID가 꺼지고 앱이 앱 간 환경에 ID를 사용할 수 없습니다. 일반 광고 ID tweak는 현재 사용자만 바꾸며, 이것은 장치 정책입니다. UNDO로 이전 값을 되돌립니다.")
     SearchHighlightsOff = @("검색 하이라이트 끔", "Microsoft 정책 Allow search highlights를 끔(0)으로 설정합니다. Microsoft 설명: 이 설정을 사용 안 함으로 하면 검색 홈과 작업 표시줄 검색 상자(Windows 10) 또는 시작 메뉴 검색 상자(Windows 11)의 검색 하이라이트가 꺼집니다. UNDO로 이전 값을 되돌립니다.")
     WebSearchResultsOff = @("Windows 검색에 웹 결과 없음", "Microsoft 정책 Do not search the web or display web results in Search를 허용 안 함(0)으로 설정합니다. Microsoft 설명: 사용자가 검색할 때 웹에서 쿼리가 수행되지 않고 웹 결과가 표시되지 않습니다. UNDO로 이전 값을 되돌립니다.")
+    MapsAutoUpdateOff = @("지도 자동 다운로드 안 함", "Microsoft 정책 Turn off Automatic Download and Update of Map Data를 강제 끔(0)으로 설정합니다. Microsoft 설명: 지도 데이터의 자동 다운로드와 업데이트를 사용하지 않으며, 시스템 > 오프라인 지도에서 확인할 수 있습니다. UNDO로 이전 값을 되돌립니다.")
+    WerPolicyOff = @("Windows 오류 보고 끔 (정책)", "Microsoft 정책 Disable Windows Error Reporting를 사용(1)으로 설정합니다. Microsoft 설명: 소프트웨어가 작동을 멈추거나 실패해도 보고서가 수집되거나 Microsoft로 전송되지 않으며, 제어판의 보안 및 유지 관리에서 해결 정보를 사용할 수 없습니다. UNDO로 이전 값을 되돌립니다.")
+    WerAdditionalDataOff = @("오류 보고 추가 데이터 안 보냄", "Microsoft 정책 Do not send additional data를 사용(1)으로 설정합니다. Microsoft 설명: Windows 오류 보고 보고서에 대한 Microsoft의 추가 데이터 요청은 사용자에게 알리지 않고 자동으로 거부됩니다. UNDO로 이전 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -761,6 +770,9 @@ $script:SITweakStateText['ko'] = @{
     AdvertisingIdPolicyOff = @("정책으로 광고 ID 꺼짐", "광고 ID는 사용자 선택")
     SearchHighlightsOff = @("검색 하이라이트 꺼짐", "검색 하이라이트 켜짐")
     WebSearchResultsOff = @("검색에 웹 결과 표시 안 함", "검색에 웹 결과가 표시될 수 있음")
+    MapsAutoUpdateOff = @("지도가 자동 업데이트되지 않음", "지도 자동 업데이트는 사용자 선택")
+    WerPolicyOff = @("Windows 오류 보고 꺼짐", "오류 보고는 제어판 설정을 따름")
+    WerAdditionalDataOff = @("추가 오류 데이터 거부됨", "추가 데이터는 동의 설정을 따름")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1084,6 +1096,9 @@ $script:SITweakText['zh-Hans'] = @{
     AdvertisingIdPolicyOff = @("为所有用户关闭广告 ID（策略）", "为整台电脑将 Microsoft 策略 Turn off the advertising ID 设为已启用 (1)。Microsoft 说明：启用此策略后广告 ID 被关闭，应用不能将其用于跨应用体验。普通的广告 ID tweak 只更改你的用户；这是设备策略。UNDO 恢复你原来的值。")
     SearchHighlightsOff = @("关闭搜索要点", "将 Microsoft 策略 Allow search highlights 设为关闭 (0)。Microsoft 说明：禁用此设置会关闭搜索主页以及任务栏搜索框 (Windows 10) 或开始菜单搜索框 (Windows 11) 中的搜索要点。UNDO 恢复你原来的值。")
     WebSearchResultsOff = @("Windows 搜索中不显示网页结果", "将 Microsoft 策略 Do not search the web or display web results in Search 设为不允许 (0)。Microsoft 说明：用户在搜索中查询时不会在网页上执行查询，也不会显示网页结果。UNDO 恢复你原来的值。")
+    MapsAutoUpdateOff = @("不自动下载地图", "将 Microsoft 策略 Turn off Automatic Download and Update of Map Data 设为强制关闭 (0)。Microsoft 说明：禁用地图数据的自动下载和更新；可在 系统 > 离线地图 中确认。UNDO 恢复你原来的值。")
+    WerPolicyOff = @("关闭 Windows 错误报告（策略）", "将 Microsoft 策略 Disable Windows Error Reporting 设为已启用 (1)。Microsoft 说明：软件停止工作或失败时不会收集报告或将其发送给 Microsoft，并且控制面板的安全和维护中不提供解决方案信息。UNDO 恢复你原来的值。")
+    WerAdditionalDataOff = @("错误报告不发送附加数据", "将 Microsoft 策略 Do not send additional data 设为已启用 (1)。Microsoft 说明：Microsoft 针对 Windows 错误报告提出的任何附加数据请求都会被自动拒绝，且不通知用户。UNDO 恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1141,6 +1156,9 @@ $script:SITweakStateText['zh-Hans'] = @{
     AdvertisingIdPolicyOff = @("广告 ID 已由策略关闭", "广告 ID 由用户选择")
     SearchHighlightsOff = @("搜索要点已关闭", "搜索要点已开启")
     WebSearchResultsOff = @("搜索不显示网页结果", "搜索可以显示网页结果")
+    MapsAutoUpdateOff = @("地图不会自动更新", "地图自动更新由用户选择")
+    WerPolicyOff = @("Windows 错误报告已关闭", "错误报告遵循控制面板设置")
+    WerAdditionalDataOff = @("附加错误数据被拒绝", "附加数据遵循同意设置")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1464,6 +1482,9 @@ $script:SITweakText['ru'] = @{
     AdvertisingIdPolicyOff = @("Рекламный ID выключен для всех (политика)", "Включает (1) для всего ПК политику Microsoft Turn off the advertising ID. Microsoft указывает: если включить эту политику, рекламный идентификатор выключается и приложения не могут использовать его для взаимодействия между приложениями. Обычный tweak рекламного ID меняет только вашего пользователя; это политика устройства. UNDO возвращает прежнее значение.")
     SearchHighlightsOff = @("Основные моменты поиска выключены", "Ставит политику Microsoft Allow search highlights в значение выкл (0). Microsoft указывает: отключение этого параметра выключает основные моменты поиска на домашней странице поиска и в поле поиска на панели задач (Windows 10) или в меню Пуск (Windows 11). UNDO возвращает прежнее значение.")
     WebSearchResultsOff = @("Без веб-результатов в поиске Windows", "Ставит политику Microsoft Do not search the web or display web results in Search в значение не разрешено (0). Microsoft указывает: запросы не выполняются в интернете и веб-результаты не показываются, когда пользователь ищет в Search. UNDO возвращает прежнее значение.")
+    MapsAutoUpdateOff = @("Без автозагрузки карт", "Ставит политику Microsoft Turn off Automatic Download and Update of Map Data в значение принудительно выкл (0). Microsoft указывает: отключает автоматическую загрузку и обновление картографических данных; проверить можно в Система > Автономные карты. UNDO возвращает прежнее значение.")
+    WerPolicyOff = @("Отчеты об ошибках Windows выключены (политика)", "Включает (1) политику Microsoft Disable Windows Error Reporting. Microsoft указывает: отчеты не собираются и не отправляются в Microsoft, когда программа перестает работать или дает сбой, а сведения о решениях недоступны в разделе Безопасность и обслуживание панели управления. UNDO возвращает прежнее значение.")
+    WerAdditionalDataOff = @("Без дополнительных данных в отчетах об ошибках", "Включает (1) политику Microsoft Do not send additional data. Microsoft указывает: любые запросы Microsoft на дополнительные данные в ответ на отчет об ошибках Windows автоматически отклоняются без уведомления пользователя. UNDO возвращает прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1521,6 +1542,9 @@ $script:SITweakStateText['ru'] = @{
     AdvertisingIdPolicyOff = @("Рекламный ID выключен политикой", "Рекламный ID на выбор пользователя")
     SearchHighlightsOff = @("Основные моменты поиска выключены", "Основные моменты поиска включены")
     WebSearchResultsOff = @("Поиск не показывает веб-результаты", "Поиск может показывать веб-результаты")
+    MapsAutoUpdateOff = @("Карты не обновляются автоматически", "Обновление карт на выбор пользователя")
+    WerPolicyOff = @("Отчеты об ошибках Windows выключены", "Отчеты об ошибках по панели управления")
+    WerAdditionalDataOff = @("Дополнительные данные об ошибках отклоняются", "Дополнительные данные по настройкам согласия")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1844,6 +1868,9 @@ $script:SITweakText['hi'] = @{
     AdvertisingIdPolicyOff = @("सभी के लिए विज्ञापन ID बंद (नीति)", "पूरे PC के लिए Microsoft की नीति Turn off the advertising ID को सक्षम (1) करता है। Microsoft बताता है: यह नीति सक्षम करने पर विज्ञापन ID बंद हो जाती है और ऐप इसे ऐप-पार अनुभवों के लिए उपयोग नहीं कर सकते। सामान्य विज्ञापन ID tweak केवल आपके उपयोगकर्ता को बदलता है; यह डिवाइस नीति है। UNDO आपका पुराना मान वापस लाता है।")
     SearchHighlightsOff = @("खोज हाइलाइट्स बंद", "Microsoft की नीति Allow search highlights को बंद (0) पर सेट करता है। Microsoft बताता है: यह सेटिंग अक्षम करने से खोज होम और टास्कबार खोज बॉक्स (Windows 10) या स्टार्ट मेनू खोज बॉक्स (Windows 11) में खोज हाइलाइट्स बंद हो जाते हैं। UNDO आपका पुराना मान वापस लाता है।")
     WebSearchResultsOff = @("Windows खोज में वेब परिणाम नहीं", "Microsoft की नीति Do not search the web or display web results in Search को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: उपयोगकर्ता के खोजने पर वेब पर क्वेरी नहीं होती और वेब परिणाम नहीं दिखते। UNDO आपका पुराना मान वापस लाता है।")
+    MapsAutoUpdateOff = @("मानचित्र स्वतः डाउनलोड नहीं", "Microsoft की नीति Turn off Automatic Download and Update of Map Data को जबरन बंद (0) पर सेट करता है। Microsoft बताता है: मानचित्र डेटा का स्वचालित डाउनलोड और अपडेट बंद होता है; सिस्टम > ऑफ़लाइन मानचित्र में जांच सकते हैं। UNDO आपका पुराना मान वापस लाता है।")
+    WerPolicyOff = @("Windows त्रुटि रिपोर्टिंग बंद (नीति)", "Microsoft की नीति Disable Windows Error Reporting को सक्षम (1) करता है। Microsoft बताता है: सॉफ़्टवेयर के काम करना बंद करने या विफल होने पर रिपोर्ट एकत्र नहीं होतीं और Microsoft को नहीं भेजी जातीं, और नियंत्रण कक्ष के सुरक्षा और रखरखाव में समाधान जानकारी उपलब्ध नहीं होती। UNDO आपका पुराना मान वापस लाता है।")
+    WerAdditionalDataOff = @("त्रुटि रिपोर्ट में अतिरिक्त डेटा नहीं", "Microsoft की नीति Do not send additional data को सक्षम (1) करता है। Microsoft बताता है: Windows त्रुटि रिपोर्ट के जवाब में Microsoft के अतिरिक्त डेटा अनुरोध उपयोगकर्ता को बताए बिना स्वतः अस्वीकार हो जाते हैं। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -1901,6 +1928,9 @@ $script:SITweakStateText['hi'] = @{
     AdvertisingIdPolicyOff = @("विज्ञापन ID नीति से बंद", "विज्ञापन ID उपयोगकर्ता की पसंद")
     SearchHighlightsOff = @("खोज हाइलाइट्स बंद हैं", "खोज हाइलाइट्स चालू हैं")
     WebSearchResultsOff = @("खोज वेब परिणाम नहीं दिखाती", "खोज वेब परिणाम दिखा सकती है")
+    MapsAutoUpdateOff = @("मानचित्र स्वतः अपडेट नहीं होते", "मानचित्र अपडेट उपयोगकर्ता की पसंद")
+    WerPolicyOff = @("Windows त्रुटि रिपोर्टिंग बंद है", "त्रुटि रिपोर्टिंग नियंत्रण कक्ष के अनुसार")
+    WerAdditionalDataOff = @("अतिरिक्त त्रुटि डेटा अस्वीकार", "अतिरिक्त डेटा सहमति सेटिंग्स के अनुसार")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

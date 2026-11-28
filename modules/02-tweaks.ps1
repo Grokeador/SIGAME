@@ -2194,6 +2194,51 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'MapsAutoUpdateOff'
+        Name        = 'No automatic map downloads'
+        Description = 'Sets the Microsoft policy Turn off Automatic Download and Update of Map Data to force off (0). Microsoft documents that it disables the automatic download and update of map data; you can verify it in System > Offline Maps. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Maps Policy CSP, EnableOfflineMapsAutoUpdate (AutoDownloadAndUpdateMapData)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Maps do not auto-update'
+        OffText     = 'Maps auto-update is the user choice'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Maps'; Name = 'AutoDownloadAndUpdateMapData'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'WerPolicyOff'
+        Name        = 'Windows Error Reporting off (policy)'
+        Description = 'Sets the Microsoft policy Disable Windows Error Reporting to enabled (1). Microsoft documents that reports are not collected or sent to Microsoft when software stops working or fails, and solution information is not available in Security and Maintenance in Control Panel. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com ErrorReporting Policy CSP, DisableWindowsErrorReporting (Disabled)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Windows Error Reporting is off'
+        OffText     = 'Windows Error Reporting follows Control Panel'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Name = 'Disabled'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'WerAdditionalDataOff'
+        Name        = 'No additional error report data'
+        Description = 'Sets the Microsoft policy Do not send additional data to enabled (1). Microsoft documents that any additional data requests from Microsoft in response to a Windows Error Reporting report are automatically declined, without notification to the user. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com ErrorReporting Policy CSP, DoNotSendAdditionalData (DontSendAdditionalData)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Additional error data is declined'
+        OffText     = 'Additional error data follows consent settings'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Name = 'DontSendAdditionalData'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -60,6 +60,9 @@ $script:SITweakText = @{
         AdvertisingIdPolicyOff = @('ID pubblicita disattivato per tutti (policy)', 'Imposta su attivata (1) per tutto il PC la policy Microsoft Turn off the advertising ID. Microsoft documenta che se attivi questa policy l ID pubblicita viene disattivato e le app non possono usarlo per esperienze tra app. Il tweak normale ID pubblicita cambia solo il tuo utente; questo e la policy del dispositivo. UNDO rimette il tuo valore.')
         SearchHighlightsOff = @('Evidenziazioni della ricerca disattivate', 'Imposta su disattivata (0) la policy Microsoft Allow search highlights. Microsoft documenta che disattivarla spegne le evidenziazioni della ricerca nella home della ricerca e nella casella di ricerca della barra delle applicazioni (Windows 10) o del menu Start (Windows 11). UNDO rimette il tuo valore.')
         WebSearchResultsOff = @('Niente risultati web nella ricerca di Windows', 'Imposta su non consentito (0) la policy Microsoft Do not search the web or display web results in Search. Microsoft documenta che le ricerche non vengono eseguite sul web e i risultati web non vengono mostrati quando un utente cerca in Search. UNDO rimette il tuo valore.')
+        MapsAutoUpdateOff = @('Niente download automatico delle mappe', 'Imposta su forzato off (0) la policy Microsoft Turn off Automatic Download and Update of Map Data. Microsoft documenta che disattiva il download e l aggiornamento automatico dei dati delle mappe; lo verifichi in Sistema > Mappe offline. UNDO rimette il tuo valore.')
+        WerPolicyOff = @('Segnalazione errori Windows disattivata (policy)', 'Imposta su attivata (1) la policy Microsoft Disable Windows Error Reporting. Microsoft documenta che i report non vengono raccolti ne inviati a Microsoft quando un software smette di funzionare o va in errore, e le informazioni sulle soluzioni non sono disponibili in Sicurezza e manutenzione nel Pannello di controllo. UNDO rimette il tuo valore.')
+        WerAdditionalDataOff = @('Niente dati aggiuntivi nei report errori', 'Imposta su attivata (1) la policy Microsoft Do not send additional data. Microsoft documenta che ogni richiesta di dati aggiuntivi di Microsoft in risposta a un report di Segnalazione errori Windows viene rifiutata automaticamente, senza avvisare l utente. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -118,6 +121,9 @@ $script:SITweakText = @{
         AdvertisingIdPolicyOff = @('ID de publicidade desligado para todos (politica)', 'Define como habilitada (1) para todo o PC a politica da Microsoft Turn off the advertising ID. A Microsoft documenta que se voce habilitar esta politica o ID de publicidade e desligado e os apps nao podem usa-lo para experiencias entre apps. O tweak normal de ID de publicidade muda so o seu usuario; este e a politica do dispositivo. UNDO devolve seu valor.')
         SearchHighlightsOff = @('Destaques da pesquisa desligados', 'Define como desligada (0) a politica da Microsoft Allow search highlights. A Microsoft documenta que desabilita-la desliga os destaques da pesquisa na pagina inicial da pesquisa e na caixa de pesquisa da barra de tarefas (Windows 10) ou do menu Iniciar (Windows 11). UNDO devolve seu valor.')
         WebSearchResultsOff = @('Sem resultados da web na Pesquisa do Windows', 'Define como nao permitido (0) a politica da Microsoft Do not search the web or display web results in Search. A Microsoft documenta que as consultas nao sao feitas na web e os resultados da web nao sao exibidos quando um usuario pesquisa no Search. UNDO devolve seu valor.')
+        MapsAutoUpdateOff = @('Sem download automatico de mapas', 'Define como forcado desligado (0) a politica da Microsoft Turn off Automatic Download and Update of Map Data. A Microsoft documenta que desativa o download e a atualizacao automatica dos dados de mapas; voce confere em Sistema > Mapas offline. UNDO devolve seu valor.')
+        WerPolicyOff = @('Relatorio de erros do Windows desligado (politica)', 'Define como habilitada (1) a politica da Microsoft Disable Windows Error Reporting. A Microsoft documenta que os relatorios nao sao coletados nem enviados a Microsoft quando um software para de funcionar ou falha, e as informacoes de solucao nao ficam disponiveis em Seguranca e Manutencao no Painel de Controle. UNDO devolve seu valor.')
+        WerAdditionalDataOff = @('Sem dados adicionais nos relatorios de erro', 'Define como habilitada (1) a politica da Microsoft Do not send additional data. A Microsoft documenta que qualquer pedido de dados adicionais da Microsoft em resposta a um relatorio do Relatorio de Erros do Windows e recusado automaticamente, sem avisar o usuario. UNDO devolve seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -176,6 +182,9 @@ $script:SITweakText = @{
         AdvertisingIdPolicyOff = @('ID de publicidad desactivado para todos (directiva)', 'Pone en habilitada (1) para todo el PC la directiva de Microsoft Turn off the advertising ID. Microsoft documenta que si habilitas esta directiva el ID de publicidad se desactiva y las apps no pueden usarlo para experiencias entre apps. El tweak normal de ID de publicidad cambia solo tu usuario; este es la directiva del dispositivo. UNDO devuelve tu valor.')
         SearchHighlightsOff = @('Resaltados de busqueda desactivados', 'Pone en desactivada (0) la directiva de Microsoft Allow search highlights. Microsoft documenta que deshabilitarla apaga los resaltados de busqueda en el inicio de la busqueda y en el cuadro de busqueda de la barra de tareas (Windows 10) o del menu Inicio (Windows 11). UNDO devuelve tu valor.')
         WebSearchResultsOff = @('Sin resultados web en la Busqueda de Windows', 'Pone en no permitido (0) la directiva de Microsoft Do not search the web or display web results in Search. Microsoft documenta que las consultas no se hacen en la web y los resultados web no se muestran cuando un usuario busca en Search. UNDO devuelve tu valor.')
+        MapsAutoUpdateOff = @('Sin descarga automatica de mapas', 'Pone en forzado apagado (0) la directiva de Microsoft Turn off Automatic Download and Update of Map Data. Microsoft documenta que desactiva la descarga y actualizacion automatica de datos de mapas; lo compruebas en Sistema > Mapas sin conexion. UNDO devuelve tu valor.')
+        WerPolicyOff = @('Informe de errores de Windows desactivado (directiva)', 'Pone en habilitada (1) la directiva de Microsoft Disable Windows Error Reporting. Microsoft documenta que los informes no se recopilan ni se envian a Microsoft cuando un software deja de funcionar o falla, y la informacion de soluciones no esta disponible en Seguridad y mantenimiento del Panel de control. UNDO devuelve tu valor.')
+        WerAdditionalDataOff = @('Sin datos adicionales en los informes de errores', 'Pone en habilitada (1) la directiva de Microsoft Do not send additional data. Microsoft documenta que cualquier solicitud de datos adicionales de Microsoft en respuesta a un informe de errores de Windows se rechaza automaticamente, sin avisar al usuario. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -234,6 +243,9 @@ $script:SITweakText = @{
         AdvertisingIdPolicyOff = @('Werbe-ID fuer alle aus (Richtlinie)', 'Setzt die Microsoft-Richtlinie Turn off the advertising ID fuer den ganzen PC auf aktiviert (1). Microsoft dokumentiert: Wenn du diese Richtlinie aktivierst, wird die Werbe-ID ausgeschaltet und Apps koennen sie nicht fuer app-uebergreifende Erfahrungen verwenden. Der normale Werbe-ID-Tweak aendert nur deinen Benutzer; dieser ist die Geraeterichtlinie. UNDO stellt deinen alten Wert wieder her.')
         SearchHighlightsOff = @('Suchhighlights aus', 'Setzt die Microsoft-Richtlinie Allow search highlights auf aus (0). Microsoft dokumentiert: Das Deaktivieren schaltet die Suchhighlights in der Suchstartseite und im Suchfeld der Taskleiste (Windows 10) bzw. des Startmenues (Windows 11) aus. UNDO stellt deinen alten Wert wieder her.')
         WebSearchResultsOff = @('Keine Webergebnisse in der Windows-Suche', 'Setzt die Microsoft-Richtlinie Do not search the web or display web results in Search auf nicht erlaubt (0). Microsoft dokumentiert: Abfragen werden nicht im Web ausgefuehrt und Webergebnisse werden nicht angezeigt, wenn ein Benutzer in Search sucht. UNDO stellt deinen alten Wert wieder her.')
+        MapsAutoUpdateOff = @('Kein automatischer Kartendownload', 'Setzt die Microsoft-Richtlinie Turn off Automatic Download and Update of Map Data auf erzwungen aus (0). Microsoft dokumentiert: Der automatische Download und die Aktualisierung von Kartendaten werden deaktiviert; pruefen kannst du es unter System > Offlinekarten. UNDO stellt deinen alten Wert wieder her.')
+        WerPolicyOff = @('Windows-Fehlerberichterstattung aus (Richtlinie)', 'Setzt die Microsoft-Richtlinie Disable Windows Error Reporting auf aktiviert (1). Microsoft dokumentiert: Berichte werden nicht gesammelt oder an Microsoft gesendet, wenn Software nicht mehr funktioniert oder fehlschlaegt, und Loesungsinformationen sind unter Sicherheit und Wartung in der Systemsteuerung nicht verfuegbar. UNDO stellt deinen alten Wert wieder her.')
+        WerAdditionalDataOff = @('Keine zusaetzlichen Fehlerberichtsdaten', 'Setzt die Microsoft-Richtlinie Do not send additional data auf aktiviert (1). Microsoft dokumentiert: Anfragen von Microsoft nach zusaetzlichen Daten zu einem Windows-Fehlerbericht werden automatisch abgelehnt, ohne den Benutzer zu benachrichtigen. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -292,6 +304,9 @@ $script:SITweakText = @{
         AdvertisingIdPolicyOff = @('ID de publicite desactive pour tous (strategie)', 'Met sur active (1) pour tout le PC la strategie Microsoft Turn off the advertising ID. Microsoft documente que si vous activez cette strategie, l ID de publicite est desactive et les applications ne peuvent pas l utiliser pour des experiences entre applications. Le tweak normal ID de publicite change seulement votre utilisateur ; celui-ci est la strategie de l appareil. UNDO remet votre ancienne valeur.')
         SearchHighlightsOff = @('Points forts de la recherche desactives', 'Met sur desactive (0) la strategie Microsoft Allow search highlights. Microsoft documente que la desactiver eteint les points forts de la recherche dans l accueil de la recherche et dans la zone de recherche de la barre des taches (Windows 10) ou du menu Demarrer (Windows 11). UNDO remet votre ancienne valeur.')
         WebSearchResultsOff = @('Pas de resultats web dans la recherche Windows', 'Met sur non autorise (0) la strategie Microsoft Do not search the web or display web results in Search. Microsoft documente que les requetes ne sont pas effectuees sur le web et que les resultats web ne sont pas affiches quand un utilisateur cherche dans Search. UNDO remet votre ancienne valeur.')
+        MapsAutoUpdateOff = @('Pas de telechargement automatique des cartes', 'Met sur force desactive (0) la strategie Microsoft Turn off Automatic Download and Update of Map Data. Microsoft documente qu elle desactive le telechargement et la mise a jour automatiques des donnees cartographiques ; vous le verifiez dans Systeme > Cartes hors connexion. UNDO remet votre ancienne valeur.')
+        WerPolicyOff = @('Rapport d erreurs Windows desactive (strategie)', 'Met sur active (1) la strategie Microsoft Disable Windows Error Reporting. Microsoft documente que les rapports ne sont ni collectes ni envoyes a Microsoft quand un logiciel cesse de fonctionner ou echoue, et les informations de solution ne sont pas disponibles dans Securite et maintenance du Panneau de configuration. UNDO remet votre ancienne valeur.')
+        WerAdditionalDataOff = @('Pas de donnees supplementaires dans les rapports d erreurs', 'Met sur active (1) la strategie Microsoft Do not send additional data. Microsoft documente que toute demande de donnees supplementaires de Microsoft en reponse a un rapport d erreurs Windows est refusee automatiquement, sans notifier l utilisateur. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -353,6 +368,9 @@ $script:SITweakStateText = @{
         AdvertisingIdPolicyOff = @('ID pubblicita disattivato dalla policy', 'ID pubblicita a scelta dell utente')
         SearchHighlightsOff = @('Evidenziazioni della ricerca disattivate', 'Evidenziazioni della ricerca attive')
         WebSearchResultsOff = @('La ricerca non mostra risultati web', 'La ricerca puo mostrare risultati web')
+        MapsAutoUpdateOff = @('Le mappe non si aggiornano da sole', 'Aggiornamento mappe a scelta dell utente')
+        WerPolicyOff = @('Segnalazione errori Windows disattivata', 'Segnalazione errori segue il Pannello di controllo')
+        WerAdditionalDataOff = @('I dati aggiuntivi sugli errori vengono rifiutati', 'Dati aggiuntivi secondo le impostazioni di consenso')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -410,6 +428,9 @@ $script:SITweakStateText = @{
         AdvertisingIdPolicyOff = @('ID de publicidade desligado pela politica', 'ID de publicidade a escolha do usuario')
         SearchHighlightsOff = @('Destaques da pesquisa desligados', 'Destaques da pesquisa ligados')
         WebSearchResultsOff = @('A pesquisa nao mostra resultados da web', 'A pesquisa pode mostrar resultados da web')
+        MapsAutoUpdateOff = @('Os mapas nao se atualizam sozinhos', 'Atualizacao de mapas a escolha do usuario')
+        WerPolicyOff = @('Relatorio de erros do Windows desligado', 'Relatorio de erros segue o Painel de Controle')
+        WerAdditionalDataOff = @('Dados adicionais de erro sao recusados', 'Dados adicionais conforme o consentimento')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -467,6 +488,9 @@ $script:SITweakStateText = @{
         AdvertisingIdPolicyOff = @('ID de publicidad desactivado por directiva', 'ID de publicidad a eleccion del usuario')
         SearchHighlightsOff = @('Resaltados de busqueda desactivados', 'Resaltados de busqueda activados')
         WebSearchResultsOff = @('La busqueda no muestra resultados web', 'La busqueda puede mostrar resultados web')
+        MapsAutoUpdateOff = @('Los mapas no se actualizan solos', 'Actualizacion de mapas a eleccion del usuario')
+        WerPolicyOff = @('Informe de errores de Windows desactivado', 'Informe de errores sigue el Panel de control')
+        WerAdditionalDataOff = @('Los datos adicionales de errores se rechazan', 'Datos adicionales segun el consentimiento')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -524,6 +548,9 @@ $script:SITweakStateText = @{
         AdvertisingIdPolicyOff = @('Werbe-ID per Richtlinie aus', 'Werbe-ID nach Wahl des Benutzers')
         SearchHighlightsOff = @('Suchhighlights sind aus', 'Suchhighlights sind an')
         WebSearchResultsOff = @('Suche zeigt keine Webergebnisse', 'Suche kann Webergebnisse zeigen')
+        MapsAutoUpdateOff = @('Karten aktualisieren sich nicht automatisch', 'Kartenaktualisierung nach Wahl des Benutzers')
+        WerPolicyOff = @('Windows-Fehlerberichterstattung ist aus', 'Fehlerberichterstattung folgt der Systemsteuerung')
+        WerAdditionalDataOff = @('Zusaetzliche Fehlerdaten werden abgelehnt', 'Zusaetzliche Fehlerdaten nach Zustimmung')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -581,6 +608,9 @@ $script:SITweakStateText = @{
         AdvertisingIdPolicyOff = @('ID de publicite desactive par strategie', 'ID de publicite au choix de l utilisateur')
         SearchHighlightsOff = @('Points forts de la recherche desactives', 'Points forts de la recherche actives')
         WebSearchResultsOff = @('La recherche n affiche pas de resultats web', 'La recherche peut afficher des resultats web')
+        MapsAutoUpdateOff = @('Les cartes ne se mettent pas a jour seules', 'Mise a jour des cartes au choix de l utilisateur')
+        WerPolicyOff = @('Rapport d erreurs Windows desactive', 'Rapport d erreurs selon le Panneau de configuration')
+        WerAdditionalDataOff = @('Les donnees d erreur supplementaires sont refusees', 'Donnees supplementaires selon le consentement')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }
