@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.14",
-  "Notes": "New Pro tweak with a Microsoft source: Edge does not run in the background (policies StartupBoostEnabled and BackgroundModeEnabled disabled: Edge does not start at Windows sign-in and does not keep running after the last window is closed). UNDO puts your old values back.",
+  "Version": "2026.11.28.15",
+  "Notes": "Fix: mouse acceleration and keyboard delay values are now written as text (REG_SZ), the same type Windows uses, instead of DWord. UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "585280b54d3f9c4c70b95ca30cb7382f0b9c98f18abc15cc8baf0ddaece978ed"
+      "Sha256": "7a6f7e63ff9ed1f87f61f93678fd8add2edd303297bcb09c090d10a68e444fcd"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "1a072a8b43f9e5ab89704c626e64544d73cf739d02d97ee9a863d2f0123b0277"
+      "Sha256": "9addc6deaf6711b6bd0f6e62afe9bfbc777767417516c9284a6f667e1401f1e3"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak Pro con fonte Microsoft: Edge non resta in background (policy StartupBoostEnabled e BackgroundModeEnabled disattivate: Edge non parte all accesso a Windows e non resta attivo dopo la chiusura dell ultima finestra). UNDO rimette i valori precedenti.",
-    "pt-BR": "Novo tweak Pro com fonte Microsoft: Edge nao fica em segundo plano (politicas StartupBoostEnabled e BackgroundModeEnabled desativadas: o Edge nao inicia no login do Windows nem continua rodando depois da ultima janela). UNDO devolve os valores anteriores.",
-    "es": "Nuevo tweak Pro con fuente Microsoft: Edge no se queda en segundo plano (directivas StartupBoostEnabled y BackgroundModeEnabled deshabilitadas: Edge no arranca al iniciar sesion en Windows ni sigue activo tras la ultima ventana). UNDO devuelve los valores anteriores.",
-    "de": "Neuer Pro-Tweak mit Microsoft-Quelle: Edge laeuft nicht im Hintergrund (Richtlinien StartupBoostEnabled und BackgroundModeEnabled deaktiviert: Edge startet nicht bei der Windows-Anmeldung und laeuft nach dem letzten Fenster nicht weiter). UNDO stellt die alten Werte wieder her.",
-    "fr": "Nouveau tweak Pro avec source Microsoft : Edge ne tourne pas en arriere-plan (strategies StartupBoostEnabled et BackgroundModeEnabled desactivees : Edge ne demarre pas a l ouverture de session Windows et ne reste pas actif apres la derniere fenetre). UNDO remet les anciennes valeurs."
+    "it": "Correzione: accelerazione del mouse e ritardo della tastiera ora vengono scritti come testo (REG_SZ), lo stesso tipo che usa Windows, invece di DWord. UNDO rimette i valori precedenti.",
+    "pt-BR": "Correcao: aceleracao do mouse e atraso do teclado agora sao gravados como texto (REG_SZ), o mesmo tipo que o Windows usa, em vez de DWord. UNDO devolve os valores anteriores.",
+    "es": "Correccion: la aceleracion del raton y el retraso del teclado ahora se escriben como texto (REG_SZ), el mismo tipo que usa Windows, en lugar de DWord. UNDO devuelve los valores anteriores.",
+    "de": "Korrektur: Mausbeschleunigung und Tastaturverzoegerung werden jetzt als Text (REG_SZ) geschrieben, derselbe Typ, den Windows verwendet, statt als DWord. UNDO stellt die alten Werte wieder her.",
+    "fr": "Correctif : l acceleration de la souris et le delai du clavier sont maintenant ecrits en texte (REG_SZ), le meme type que Windows utilise, au lieu de DWord. UNDO remet les anciennes valeurs."
   }
 }
