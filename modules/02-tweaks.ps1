@@ -952,7 +952,9 @@ function Get-SITweakTable {
         OffText     = 'TCP auto-tuning is not normal'
         AvailabilityScript = {
             param($option)
-            if (-not (Test-SIHasCommand 'Get-NetTCPSetting')) {
+            # The fast CIM reading answers first; the slow command check runs
+            # only when that reading fails.
+            if (-not (Get-SITcpAutoTuningLevel)) {
                 return 'not available on this Windows version: the TCP settings cannot be read'
             }
             return ''
@@ -1001,10 +1003,12 @@ function Get-SITweakTable {
         OffText     = 'The DNS server is the one of Windows'
         AvailabilityScript = {
             param($option)
-            if (-not (Test-SIHasCommand 'Get-DnsClientServerAddress')) {
+            # The fast reading answers first; the slow command check runs only
+            # when no adapter was found, to tell the two reasons apart.
+            $state = Get-SIDnsState
+            if ($state.Index -le 0 -and -not (Test-SIHasCommand 'Get-DnsClientServerAddress')) {
                 return 'not available on this Windows version: the DNS of the adapter cannot be read'
             }
-            $state = Get-SIDnsState
             if ($state.Index -le 0) {
                 return 'not available: this computer has no network adapter with a default route'
             }

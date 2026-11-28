@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.6",
-  "Notes": "New Pro tweak: PCIe link power saving off (PCI Express ASPM = Off in the active power plan, mains and battery). UNDO puts the old values back. Microsoft source shown in the app.",
+  "Version": "2026.11.28.7",
+  "Notes": "Faster: the tweak states load in about 4 s instead of 18 on a slow PC. DNS and TCP auto-tuning now read the Windows classes directly (CIM and .NET) instead of loading three network modules; the old commands stay as the fallback.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,11 +16,11 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "1c22ba5f07c7cb4fb2462499ef98e95b07f93f269a177c3be5fdb82e3981c161"
+      "Sha256": "79cbc56643b949fd347dcdb008581fd8d4e02c679f47783da194f11f971bb4e8"
     },
     {
       "Path": "modules/03-features.ps1",
-      "Sha256": "ff7ed897d40941c5f3c57590b501826cf4e66c79a9a26dcdb9d3bea0b20e995a"
+      "Sha256": "390d95738bd3fc367277402af4b7e582886163d5dddf779a8e3f966417196c8e"
     },
     {
       "Path": "modules/04-state.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "ea1c36c018d7104a497279a682297bbf6671cd9779e5740c95798f19b03b8524"
+      "Sha256": "e4c080bfd81bf753cd76f0e64d9b65a6a2aafcf063fe0a38082fb05ec6913a56"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak Pro: risparmio energetico dei link PCIe spento (PCI Express ASPM = Disattivato nel piano energetico attivo, a corrente e a batteria). UNDO rimette i valori precedenti. Fonte Microsoft nell app.",
-    "pt-BR": "Novo tweak Pro: economia de energia dos links PCIe desligada (PCI Express ASPM = Desligado no plano de energia ativo, na tomada e na bateria). UNDO devolve os valores anteriores. Fonte Microsoft no app.",
-    "es": "Nuevo tweak Pro: ahorro de energia de los enlaces PCIe desactivado (PCI Express ASPM = Desactivado en el plan de energia activo, con corriente y bateria). UNDO devuelve los valores anteriores. Fuente Microsoft en la app.",
-    "de": "Neuer Pro-Tweak: PCIe-Verbindungsenergiesparen aus (PCI Express ASPM = Aus im aktiven Energiesparplan, Netz- und Akkubetrieb). UNDO stellt die alten Werte wieder her. Microsoft-Quelle in der App.",
-    "fr": "Nouveau tweak Pro : economie d energie des liens PCIe coupee (PCI Express ASPM = Desactive dans le mode d alimentation actif, secteur et batterie). UNDO remet les anciennes valeurs. Source Microsoft dans l app."
+    "it": "Piu veloce: lo stato dei tweak si legge in circa 4 s invece di 18 su un PC lento. DNS e TCP auto-tuning ora leggono le classi di Windows direttamente (CIM e .NET) invece di caricare tre moduli di rete; i vecchi comandi restano come riserva.",
+    "pt-BR": "Mais rapido: o estado dos tweaks e lido em cerca de 4 s em vez de 18 em um PC lento. DNS e TCP auto-tuning agora leem as classes do Windows diretamente (CIM e .NET) em vez de carregar tres modulos de rede; os comandos antigos ficam como reserva.",
+    "es": "Mas rapido: el estado de los tweaks se lee en unos 4 s en vez de 18 en un PC lento. DNS y TCP auto-tuning ahora leen las clases de Windows directamente (CIM y .NET) en vez de cargar tres modulos de red; los comandos antiguos quedan como reserva.",
+    "de": "Schneller: der Status der Tweaks wird auf einem langsamen PC in etwa 4 s statt 18 gelesen. DNS und TCP-Auto-Tuning lesen die Windows-Klassen jetzt direkt (CIM und .NET), statt drei Netzwerkmodule zu laden; die alten Befehle bleiben als Reserve.",
+    "fr": "Plus rapide : l etat des tweaks se lit en environ 4 s au lieu de 18 sur un PC lent. DNS et TCP auto-tuning lisent maintenant les classes de Windows directement (CIM et .NET) au lieu de charger trois modules reseau ; les anciennes commandes restent en secours."
   }
 }

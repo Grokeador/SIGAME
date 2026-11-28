@@ -70,6 +70,35 @@ function Get-SINetworkAdapter {
     $guid = ''
     $servers = @()
 
+    # Fast path: one CIM query for the default route and .NET for the
+    # adapter and its DNS. Loading the NetTCPIP, NetAdapter and DnsClient
+    # modules takes seconds on a slow PC; the classes behind them answer at
+    # once. The cmdlets below stay as the fallback.
+    try {
+        $route = Get-CimInstance -Namespace 'root/StandardCimv2' -ClassName 'MSFT_NetRoute' -Filter "DestinationPrefix='0.0.0.0/0'" -ErrorAction Stop |
+            Sort-Object -Property RouteMetric | Select-Object -First 1
+        if ($route) { $index = [int]$route.InterfaceIndex }
+    } catch { $index = 0 }
+    if ($index -gt 0) {
+        try {
+            foreach ($nic in [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()) {
+                $ip = $nic.GetIPProperties()
+                $v4 = $null
+                try { $v4 = $ip.GetIPv4Properties() } catch { $v4 = $null }
+                if (-not $v4 -or $v4.Index -ne $index) { continue }
+                $alias = [string]$nic.Name
+                $guid = [string]$nic.Id
+                $servers = @($ip.DnsAddresses | Where-Object { $_.AddressFamily -eq [System.Net.Sockets.AddressFamily]::InterNetwork } | ForEach-Object { $_.IPAddressToString })
+                break
+            }
+        } catch { $guid = '' }
+        if ($guid) { return @{ Index = $index; Alias = $alias; Guid = $guid; Servers = $servers } }
+    }
+    $index = 0
+    $alias = ''
+    $guid = ''
+    $servers = @()
+
     if (Test-SIHasCommand 'Get-NetRoute') {
         try {
             $route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction Stop |
@@ -615,6 +644,17 @@ function Get-SITcpAutoTuningLevel {
         The TCP receive window auto-tuning level of Windows, or '' when it
         cannot be read.
     #>
+    # Fast path: the CIM class behind Get-NetTCPSetting, without loading
+    # the NetTCPIP module (seconds on a slow PC). The names of the numbers
+    # are the ones of the module itself (MSFT_NetTCPSetting.cdxml).
+    try {
+        $raw = Get-CimInstance -Namespace 'root/StandardCimv2' -ClassName 'MSFT_NetTCPSetting' -Filter "SettingName='Internet'" -ErrorAction Stop | Select-Object -First 1
+        if ($raw -and $null -ne $raw.AutoTuningLevelLocal) {
+            $names = @{ 0 = 'Disabled'; 1 = 'HighlyRestricted'; 2 = 'Restricted'; 3 = 'Normal'; 4 = 'Experimental' }
+            $number = [int]$raw.AutoTuningLevelLocal
+            if ($names.ContainsKey($number)) { return $names[$number] }
+        }
+    } catch { }
     if (-not (Test-SIHasCommand 'Get-NetTCPSetting')) { return '' }
     try {
         $setting = Get-NetTCPSetting -SettingName Internet -ErrorAction Stop | Select-Object -First 1
