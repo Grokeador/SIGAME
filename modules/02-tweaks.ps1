@@ -1969,6 +1969,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'PowerThrottlingOff'
+        Name        = 'Power Throttling off'
+        Description = 'Sets the Microsoft policy Turn off Power Throttling to enabled. Microsoft documents: if you enable this policy setting, Power Throttling will be turned off; if you disable or do not configure it, users control this setting. Microsoft lists this policy for the Pro, Enterprise and Education editions. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com ADMX_Power Policy CSP, PowerThrottlingTurnOff (Turn off Power Throttling)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Power Throttling is turned off by policy'
+        OffText     = 'Users control Power Throttling'
+        Registry    = @(
+            @{ Path = 'HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling'; Name = 'PowerThrottlingOff'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.18",
-  "Notes": "At start SIGAME fixes the mouse acceleration and keyboard delay values that older versions wrote as DWord: they are written again as text (REG_SZ), the Windows type, with the same number.",
+  "Version": "2026.11.28.19",
+  "Notes": "New Pro tweak: Power Throttling off. Enables the Microsoft policy Turn off Power Throttling (PowerThrottlingOff = 1); Microsoft documents that with the policy enabled Power Throttling is turned off. UNDO puts your value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "8413c6200d21a256b322130798361b41d93c669dd5c7389bc27cf0612a578a59"
+      "Sha256": "f29109eb21023580383b5bc766a426d825f7c31de797784945f7a2c53d04847f"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "6e90751dc0ed648e0c327c444d57b3d30e0294755c46119d5728b1a329c867f2"
+      "Sha256": "95cd9d8c7cf0385425346eb67fb15e8db2ca36dc3220460d93a4545cd368b8d2"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "2466466e994e7824c40326f159fc3f8a6e7b4cfa00c80252f7f6ffaeabca7d7b"
+      "Sha256": "e5c77db169a14005326505598a208475b2a2b3bfb3bf8340aa5edd16fe188263"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "457d239eaeac06da065c93660be24a29aacf6e9e0ee0839b75f60cd2b405872c"
+      "Sha256": "6bc0b4ebe8ff1758469ebecf81f4463d7b31529dca5fe60d22c47059a84bc6a7"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "All avvio SIGAME corregge i valori di accelerazione del mouse e ritardo della tastiera che le versioni precedenti avevano scritto come DWord: li riscrive come testo (REG_SZ), il tipo di Windows, con lo stesso numero.",
-    "pt-BR": "Ao iniciar, o SIGAME corrige os valores de aceleracao do mouse e atraso do teclado que versoes anteriores gravaram como DWord: grava de novo como texto (REG_SZ), o tipo do Windows, com o mesmo numero.",
-    "es": "Al iniciar, SIGAME corrige los valores de aceleracion del raton y retraso del teclado que versiones anteriores escribieron como DWord: los vuelve a escribir como texto (REG_SZ), el tipo de Windows, con el mismo numero.",
-    "de": "Beim Start korrigiert SIGAME die Werte fuer Mausbeschleunigung und Tastaturverzoegerung, die aeltere Versionen als DWord geschrieben haben: sie werden mit derselben Zahl als Text (REG_SZ) geschrieben, dem Windows-Typ.",
-    "fr": "Au demarrage, SIGAME corrige les valeurs d acceleration de la souris et de delai du clavier que les anciennes versions ecrivaient en DWord : il les reecrit en texte (REG_SZ), le type de Windows, avec le meme nombre."
+    "it": "Nuovo tweak Pro: Power Throttling disattivato. Attiva la policy Microsoft Turn off Power Throttling (PowerThrottlingOff = 1); Microsoft documenta che con la policy attiva Power Throttling viene disattivato. UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak Pro: Power Throttling desligado. Habilita a politica da Microsoft Turn off Power Throttling (PowerThrottlingOff = 1); a Microsoft documenta que com a politica habilitada o Power Throttling e desligado. UNDO devolve seu valor.",
+    "es": "Nuevo tweak Pro: Power Throttling desactivado. Habilita la directiva de Microsoft Turn off Power Throttling (PowerThrottlingOff = 1); Microsoft documenta que con la directiva habilitada Power Throttling se desactiva. UNDO devuelve tu valor.",
+    "de": "Neuer Pro-Tweak: Power Throttling aus. Aktiviert die Microsoft-Richtlinie Turn off Power Throttling (PowerThrottlingOff = 1); Microsoft dokumentiert, dass Power Throttling mit aktivierter Richtlinie ausgeschaltet wird. UNDO stellt deinen Wert wieder her.",
+    "fr": "Nouveau tweak Pro : Power Throttling desactive. Active la strategie Microsoft Turn off Power Throttling (PowerThrottlingOff = 1) ; Microsoft documente que la strategie activee desactive Power Throttling. UNDO remet votre valeur."
   }
 }
