@@ -2164,6 +2164,36 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'SearchHighlightsOff'
+        Name        = 'Search highlights off'
+        Description = 'Sets the Microsoft policy Allow search highlights to off (0). Microsoft documents that disabling this setting turns off search highlights in search home and in the taskbar search box (Windows 10) or the Start menu search box (Windows 11). UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Search Policy CSP, AllowSearchHighlights (EnableDynamicContentInWSB)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Search highlights are off'
+        OffText     = 'Search highlights are on'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'EnableDynamicContentInWSB'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'WebSearchResultsOff'
+        Name        = 'No web results in Windows Search'
+        Description = 'Sets the Microsoft policy Do not search the web or display web results in Search to not allowed (0). Microsoft documents that queries will not be performed on the web and web results will not be displayed when a user performs a query in Search. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Search Policy CSP, DoNotUseWebResults (ConnectedSearchUseWeb)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Search shows no web results'
+        OffText     = 'Search can show web results'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'ConnectedSearchUseWeb'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -322,6 +322,8 @@ $script:SITweakText['ja'] = @{
     BrowserSyncOff = @("ブラウザー設定を同期しない", "Microsoft のポリシー Do not sync browser settings を Disable Syncing (2) に設定します。Microsoft の説明: この PC との間で「ブラウザー」グループが同期されなくなり、履歴やお気に入りなどの情報は同期されず、「設定の同期」ページでオフになります。UNDO で元の値に戻ります。")
     OnlineSpeechOff = @("オンライン音声認識オフ", "Microsoft のポリシー Allow users to enable online speech recognition services を許可しない (0) に設定します。Microsoft の説明: このポリシーを無効にすると音声サービスは無効になり、ユーザーは設定から有効にできません。0 が最も制限の強い値です。UNDO で元の値に戻ります。")
     AdvertisingIdPolicyOff = @("広告 ID を全員でオフ (ポリシー)", "Microsoft のポリシー Turn off the advertising ID を PC 全体で有効 (1) にします。Microsoft の説明: このポリシーを有効にすると広告 ID はオフになり、アプリはアプリ間のエクスペリエンスに ID を使えません。通常の広告 ID の tweak はあなたのユーザーだけを変更し、これはデバイスのポリシーです。UNDO で元の値に戻ります。")
+    SearchHighlightsOff = @("検索のハイライトをオフ", "Microsoft のポリシー Allow search highlights をオフ (0) にします。Microsoft の説明: この設定を無効にすると、検索ホームとタスクバーの検索ボックス (Windows 10) またはスタート メニューの検索ボックス (Windows 11) の検索のハイライトがオフになります。UNDO で元の値に戻ります。")
+    WebSearchResultsOff = @("Windows 検索で Web の結果なし", "Microsoft のポリシー Do not search the web or display web results in Search を許可しない (0) に設定します。Microsoft の説明: ユーザーが検索でクエリを実行しても Web では検索されず、Web の結果は表示されません。UNDO で元の値に戻ります。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -377,6 +379,8 @@ $script:SITweakStateText['ja'] = @{
     BrowserSyncOff = @("ブラウザー設定は同期されない", "ブラウザー設定が同期される場合がある")
     OnlineSpeechOff = @("オンライン音声認識はオフ", "オンライン音声認識はユーザーの選択")
     AdvertisingIdPolicyOff = @("広告 ID はポリシーでオフ", "広告 ID はユーザーの選択")
+    SearchHighlightsOff = @("検索のハイライトはオフ", "検索のハイライトはオン")
+    WebSearchResultsOff = @("検索に Web の結果は表示されない", "検索に Web の結果が表示される場合がある")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -698,6 +702,8 @@ $script:SITweakText['ko'] = @{
     BrowserSyncOff = @("브라우저 설정 동기화 안 함", "Microsoft 정책 Do not sync browser settings를 Disable Syncing(2)으로 설정합니다. Microsoft 설명: 이 PC와 브라우저 그룹이 동기화되지 않으며, 기록과 즐겨찾기 같은 정보가 동기화되지 않고 설정 동기화 페이지에서 꺼집니다. UNDO로 이전 값을 되돌립니다.")
     OnlineSpeechOff = @("온라인 음성 인식 끔", "Microsoft 정책 Allow users to enable online speech recognition services를 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 정책을 사용 안 함으로 하면 음성 서비스가 꺼지고 사용자가 설정에서 켤 수 없습니다. 0이 가장 제한적인 값입니다. UNDO로 이전 값을 되돌립니다.")
     AdvertisingIdPolicyOff = @("모든 사용자 광고 ID 끔 (정책)", "Microsoft 정책 Turn off the advertising ID를 PC 전체에 사용(1)으로 설정합니다. Microsoft 설명: 이 정책을 사용하면 광고 ID가 꺼지고 앱이 앱 간 환경에 ID를 사용할 수 없습니다. 일반 광고 ID tweak는 현재 사용자만 바꾸며, 이것은 장치 정책입니다. UNDO로 이전 값을 되돌립니다.")
+    SearchHighlightsOff = @("검색 하이라이트 끔", "Microsoft 정책 Allow search highlights를 끔(0)으로 설정합니다. Microsoft 설명: 이 설정을 사용 안 함으로 하면 검색 홈과 작업 표시줄 검색 상자(Windows 10) 또는 시작 메뉴 검색 상자(Windows 11)의 검색 하이라이트가 꺼집니다. UNDO로 이전 값을 되돌립니다.")
+    WebSearchResultsOff = @("Windows 검색에 웹 결과 없음", "Microsoft 정책 Do not search the web or display web results in Search를 허용 안 함(0)으로 설정합니다. Microsoft 설명: 사용자가 검색할 때 웹에서 쿼리가 수행되지 않고 웹 결과가 표시되지 않습니다. UNDO로 이전 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -753,6 +759,8 @@ $script:SITweakStateText['ko'] = @{
     BrowserSyncOff = @("브라우저 설정이 동기화되지 않음", "브라우저 설정이 동기화될 수 있음")
     OnlineSpeechOff = @("온라인 음성 인식 꺼짐", "온라인 음성 인식은 사용자 선택")
     AdvertisingIdPolicyOff = @("정책으로 광고 ID 꺼짐", "광고 ID는 사용자 선택")
+    SearchHighlightsOff = @("검색 하이라이트 꺼짐", "검색 하이라이트 켜짐")
+    WebSearchResultsOff = @("검색에 웹 결과 표시 안 함", "검색에 웹 결과가 표시될 수 있음")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1074,6 +1082,8 @@ $script:SITweakText['zh-Hans'] = @{
     BrowserSyncOff = @("不同步浏览器设置", "将 Microsoft 策略 Do not sync browser settings 设为 Disable Syncing (2)。Microsoft 说明：阻止浏览器组与此电脑同步：包含历史记录和收藏夹等信息的浏览器组不会同步，并在同步你的设置页面中关闭。UNDO 恢复你原来的值。")
     OnlineSpeechOff = @("关闭联机语音识别", "将 Microsoft 策略 Allow users to enable online speech recognition services 设为不允许 (0)。Microsoft 说明：禁用此策略后语音服务被禁用，用户无法在设置中启用；0 是限制最严格的值。UNDO 恢复你原来的值。")
     AdvertisingIdPolicyOff = @("为所有用户关闭广告 ID（策略）", "为整台电脑将 Microsoft 策略 Turn off the advertising ID 设为已启用 (1)。Microsoft 说明：启用此策略后广告 ID 被关闭，应用不能将其用于跨应用体验。普通的广告 ID tweak 只更改你的用户；这是设备策略。UNDO 恢复你原来的值。")
+    SearchHighlightsOff = @("关闭搜索要点", "将 Microsoft 策略 Allow search highlights 设为关闭 (0)。Microsoft 说明：禁用此设置会关闭搜索主页以及任务栏搜索框 (Windows 10) 或开始菜单搜索框 (Windows 11) 中的搜索要点。UNDO 恢复你原来的值。")
+    WebSearchResultsOff = @("Windows 搜索中不显示网页结果", "将 Microsoft 策略 Do not search the web or display web results in Search 设为不允许 (0)。Microsoft 说明：用户在搜索中查询时不会在网页上执行查询，也不会显示网页结果。UNDO 恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1129,6 +1139,8 @@ $script:SITweakStateText['zh-Hans'] = @{
     BrowserSyncOff = @("浏览器设置不同步", "浏览器设置可以同步")
     OnlineSpeechOff = @("联机语音识别已关闭", "联机语音识别由用户选择")
     AdvertisingIdPolicyOff = @("广告 ID 已由策略关闭", "广告 ID 由用户选择")
+    SearchHighlightsOff = @("搜索要点已关闭", "搜索要点已开启")
+    WebSearchResultsOff = @("搜索不显示网页结果", "搜索可以显示网页结果")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1450,6 +1462,8 @@ $script:SITweakText['ru'] = @{
     BrowserSyncOff = @("Без синхронизации параметров браузера", "Ставит политику Microsoft Do not sync browser settings в значение Disable Syncing (2). Microsoft указывает, что группа браузер больше не синхронизируется с этим ПК: группа браузер, включая журнал и избранное, не синхронизируется и выключена на странице синхронизации параметров. UNDO возвращает прежнее значение.")
     OnlineSpeechOff = @("Онлайн-распознавание речи выключено", "Ставит политику Microsoft Allow users to enable online speech recognition services в значение не разрешено (0). Microsoft указывает: если отключить эту политику, речевые службы отключаются и пользователи не могут включить их в параметрах; 0 самое строгое значение. UNDO возвращает прежнее значение.")
     AdvertisingIdPolicyOff = @("Рекламный ID выключен для всех (политика)", "Включает (1) для всего ПК политику Microsoft Turn off the advertising ID. Microsoft указывает: если включить эту политику, рекламный идентификатор выключается и приложения не могут использовать его для взаимодействия между приложениями. Обычный tweak рекламного ID меняет только вашего пользователя; это политика устройства. UNDO возвращает прежнее значение.")
+    SearchHighlightsOff = @("Основные моменты поиска выключены", "Ставит политику Microsoft Allow search highlights в значение выкл (0). Microsoft указывает: отключение этого параметра выключает основные моменты поиска на домашней странице поиска и в поле поиска на панели задач (Windows 10) или в меню Пуск (Windows 11). UNDO возвращает прежнее значение.")
+    WebSearchResultsOff = @("Без веб-результатов в поиске Windows", "Ставит политику Microsoft Do not search the web or display web results in Search в значение не разрешено (0). Microsoft указывает: запросы не выполняются в интернете и веб-результаты не показываются, когда пользователь ищет в Search. UNDO возвращает прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1505,6 +1519,8 @@ $script:SITweakStateText['ru'] = @{
     BrowserSyncOff = @("Параметры браузера не синхронизируются", "Параметры браузера могут синхронизироваться")
     OnlineSpeechOff = @("Онлайн-распознавание речи выключено", "Онлайн-распознавание речи на выбор пользователя")
     AdvertisingIdPolicyOff = @("Рекламный ID выключен политикой", "Рекламный ID на выбор пользователя")
+    SearchHighlightsOff = @("Основные моменты поиска выключены", "Основные моменты поиска включены")
+    WebSearchResultsOff = @("Поиск не показывает веб-результаты", "Поиск может показывать веб-результаты")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1826,6 +1842,8 @@ $script:SITweakText['hi'] = @{
     BrowserSyncOff = @("ब्राउज़र सेटिंग्स सिंक नहीं", "Microsoft की नीति Do not sync browser settings को Disable Syncing (2) पर सेट करता है। Microsoft बताता है कि ब्राउज़र समूह इस PC से सिंक नहीं होता: इतिहास और पसंदीदा जैसी जानकारी वाला ब्राउज़र समूह सिंक नहीं होता और सेटिंग्स सिंक पेज पर बंद रहता है। UNDO आपका पुराना मान वापस लाता है।")
     OnlineSpeechOff = @("ऑनलाइन वाक् पहचान बंद", "Microsoft की नीति Allow users to enable online speech recognition services को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: यह नीति अक्षम करने पर वाक् सेवाएं बंद हो जाती हैं और उपयोगकर्ता उन्हें सेटिंग्स से चालू नहीं कर सकते; 0 सबसे प्रतिबंधात्मक मान है। UNDO आपका पुराना मान वापस लाता है।")
     AdvertisingIdPolicyOff = @("सभी के लिए विज्ञापन ID बंद (नीति)", "पूरे PC के लिए Microsoft की नीति Turn off the advertising ID को सक्षम (1) करता है। Microsoft बताता है: यह नीति सक्षम करने पर विज्ञापन ID बंद हो जाती है और ऐप इसे ऐप-पार अनुभवों के लिए उपयोग नहीं कर सकते। सामान्य विज्ञापन ID tweak केवल आपके उपयोगकर्ता को बदलता है; यह डिवाइस नीति है। UNDO आपका पुराना मान वापस लाता है।")
+    SearchHighlightsOff = @("खोज हाइलाइट्स बंद", "Microsoft की नीति Allow search highlights को बंद (0) पर सेट करता है। Microsoft बताता है: यह सेटिंग अक्षम करने से खोज होम और टास्कबार खोज बॉक्स (Windows 10) या स्टार्ट मेनू खोज बॉक्स (Windows 11) में खोज हाइलाइट्स बंद हो जाते हैं। UNDO आपका पुराना मान वापस लाता है।")
+    WebSearchResultsOff = @("Windows खोज में वेब परिणाम नहीं", "Microsoft की नीति Do not search the web or display web results in Search को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: उपयोगकर्ता के खोजने पर वेब पर क्वेरी नहीं होती और वेब परिणाम नहीं दिखते। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -1881,6 +1899,8 @@ $script:SITweakStateText['hi'] = @{
     BrowserSyncOff = @("ब्राउज़र सेटिंग्स सिंक नहीं होतीं", "ब्राउज़र सेटिंग्स सिंक हो सकती हैं")
     OnlineSpeechOff = @("ऑनलाइन वाक् पहचान बंद है", "ऑनलाइन वाक् पहचान उपयोगकर्ता की पसंद")
     AdvertisingIdPolicyOff = @("विज्ञापन ID नीति से बंद", "विज्ञापन ID उपयोगकर्ता की पसंद")
+    SearchHighlightsOff = @("खोज हाइलाइट्स बंद हैं", "खोज हाइलाइट्स चालू हैं")
+    WebSearchResultsOff = @("खोज वेब परिणाम नहीं दिखाती", "खोज वेब परिणाम दिखा सकती है")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

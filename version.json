@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.24",
-  "Notes": "Two new Pro tweaks with documented Microsoft policies: Online speech recognition off (AllowInputPersonalization = 0), Advertising ID off for all users (DisabledByGroupPolicy = 1). UNDO puts your old values back.",
+  "Version": "2026.11.28.25",
+  "Notes": "Two new Pro tweaks with documented Microsoft Search policies: Search highlights off (EnableDynamicContentInWSB = 0), No web results in Windows Search (ConnectedSearchUseWeb = 0). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "096b7355309f052a41ba2ffc212b71d79eae66e07c18bb8af71268f3cca69be0"
+      "Sha256": "d28b756ab1025e5f343ba2bb61e0a540cb4b06f94618885c4ce29e742e2ebf4a"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "c901bd7f6cccad4ed155ad29e3710627ea87b46f373a6dd770a9d46db1213482"
+      "Sha256": "69d0556df4ed6fc5ff6aeac853a8d79d7e6435a940a528ff4fa7c3c54340c47c"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "577d3a89adf750b5c2082c8bca16c6eeaeb961bec07d4053440a45ec9d52736c"
+      "Sha256": "1da46236007a9335512658afce8908f5815a9ed604d64426ea1b47e47ad10c6c"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "74b7dee44325899bf18239f26c8ac9668f0114092db4c86b7672c3bc215666f2"
+      "Sha256": "1f16882463440c2021188eb47734dff0519c27100830b3f0a02ad38766724938"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Riconoscimento vocale online disattivato (AllowInputPersonalization = 0), ID pubblicita disattivato per tutti (DisabledByGroupPolicy = 1). UNDO rimette i tuoi valori.",
-    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Reconhecimento de fala online desligado (AllowInputPersonalization = 0), ID de publicidade desligado para todos (DisabledByGroupPolicy = 1). UNDO devolve seus valores.",
-    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Reconocimiento de voz en linea desactivado (AllowInputPersonalization = 0), ID de publicidad desactivado para todos (DisabledByGroupPolicy = 1). UNDO devuelve tus valores.",
-    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Online-Spracherkennung aus (AllowInputPersonalization = 0), Werbe-ID fuer alle aus (DisabledByGroupPolicy = 1). UNDO stellt deine Werte wieder her.",
-    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Reconnaissance vocale en ligne desactivee (AllowInputPersonalization = 0), ID de publicite desactive pour tous (DisabledByGroupPolicy = 1). UNDO remet vos valeurs."
+    "it": "Due nuovi tweak Pro con policy Microsoft documentate: Evidenziazioni della ricerca disattivate (EnableDynamicContentInWSB = 0), Niente risultati web nella ricerca di Windows (ConnectedSearchUseWeb = 0). UNDO rimette i tuoi valori.",
+    "pt-BR": "Dois novos tweaks Pro com politicas documentadas da Microsoft: Destaques da pesquisa desligados (EnableDynamicContentInWSB = 0), Sem resultados da web na Pesquisa do Windows (ConnectedSearchUseWeb = 0). UNDO devolve seus valores.",
+    "es": "Dos nuevos tweaks Pro con directivas documentadas de Microsoft: Resaltados de busqueda desactivados (EnableDynamicContentInWSB = 0), Sin resultados web en la Busqueda de Windows (ConnectedSearchUseWeb = 0). UNDO devuelve tus valores.",
+    "de": "Zwei neue Pro-Tweaks mit dokumentierten Microsoft-Richtlinien: Suchhighlights aus (EnableDynamicContentInWSB = 0), Keine Webergebnisse in der Windows-Suche (ConnectedSearchUseWeb = 0). UNDO stellt deine Werte wieder her.",
+    "fr": "Deux nouveaux tweaks Pro avec des strategies Microsoft documentees : Points forts de la recherche desactives (EnableDynamicContentInWSB = 0), Pas de resultats web dans la recherche Windows (ConnectedSearchUseWeb = 0). UNDO remet vos valeurs."
   }
 }
