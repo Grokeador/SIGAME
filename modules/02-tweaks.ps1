@@ -2239,6 +2239,36 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'TileNotificationsOff'
+        Name        = 'Live tile notifications off'
+        Description = 'Sets the Microsoft policy Turn off tile notifications to enabled (1) for your user. Microsoft documents that applications and system features will not be able to update their tiles and tile badges in the Start screen; no reboot or service restart is needed. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Notifications Policy CSP, DisallowTileNotification (NoTileApplicationNotification)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Tiles do not update'
+        OffText     = 'Tiles can update'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Name = 'NoTileApplicationNotification'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
+    $tweaks += @{
+        Id          = 'LinguisticDataOff'
+        Name        = 'No inking and typing data to Microsoft'
+        Description = 'Sets the Microsoft policy Improve inking and typing recognition to not allowed (0). Microsoft documents that this policy controls the ability to send inking and typing data to Microsoft to improve the language recognition and suggestion capabilities of apps and services running on Windows. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com TextInput Policy CSP, AllowLinguisticDataCollection'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Inking and typing data is not sent'
+        OffText     = 'Inking and typing data can be sent'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\TextInput'; Name = 'AllowLinguisticDataCollection'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

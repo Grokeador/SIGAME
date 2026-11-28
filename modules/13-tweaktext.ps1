@@ -63,6 +63,8 @@ $script:SITweakText = @{
         MapsAutoUpdateOff = @('Niente download automatico delle mappe', 'Imposta su forzato off (0) la policy Microsoft Turn off Automatic Download and Update of Map Data. Microsoft documenta che disattiva il download e l aggiornamento automatico dei dati delle mappe; lo verifichi in Sistema > Mappe offline. UNDO rimette il tuo valore.')
         WerPolicyOff = @('Segnalazione errori Windows disattivata (policy)', 'Imposta su attivata (1) la policy Microsoft Disable Windows Error Reporting. Microsoft documenta che i report non vengono raccolti ne inviati a Microsoft quando un software smette di funzionare o va in errore, e le informazioni sulle soluzioni non sono disponibili in Sicurezza e manutenzione nel Pannello di controllo. UNDO rimette il tuo valore.')
         WerAdditionalDataOff = @('Niente dati aggiuntivi nei report errori', 'Imposta su attivata (1) la policy Microsoft Do not send additional data. Microsoft documenta che ogni richiesta di dati aggiuntivi di Microsoft in risposta a un report di Segnalazione errori Windows viene rifiutata automaticamente, senza avvisare l utente. UNDO rimette il tuo valore.')
+        TileNotificationsOff = @('Notifiche dei riquadri animati disattivate', 'Imposta su attivata (1) per il tuo utente la policy Microsoft Turn off tile notifications. Microsoft documenta che app e funzioni di sistema non possono aggiornare i loro riquadri e badge nella schermata Start; non serve riavviare. UNDO rimette il tuo valore.')
+        LinguisticDataOff = @('Niente dati di penna e digitazione a Microsoft', 'Imposta su non consentito (0) la policy Microsoft Improve inking and typing recognition. Microsoft documenta che questa policy controlla l invio a Microsoft dei dati di penna e digitazione per migliorare il riconoscimento della lingua e i suggerimenti di app e servizi su Windows. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -124,6 +126,8 @@ $script:SITweakText = @{
         MapsAutoUpdateOff = @('Sem download automatico de mapas', 'Define como forcado desligado (0) a politica da Microsoft Turn off Automatic Download and Update of Map Data. A Microsoft documenta que desativa o download e a atualizacao automatica dos dados de mapas; voce confere em Sistema > Mapas offline. UNDO devolve seu valor.')
         WerPolicyOff = @('Relatorio de erros do Windows desligado (politica)', 'Define como habilitada (1) a politica da Microsoft Disable Windows Error Reporting. A Microsoft documenta que os relatorios nao sao coletados nem enviados a Microsoft quando um software para de funcionar ou falha, e as informacoes de solucao nao ficam disponiveis em Seguranca e Manutencao no Painel de Controle. UNDO devolve seu valor.')
         WerAdditionalDataOff = @('Sem dados adicionais nos relatorios de erro', 'Define como habilitada (1) a politica da Microsoft Do not send additional data. A Microsoft documenta que qualquer pedido de dados adicionais da Microsoft em resposta a um relatorio do Relatorio de Erros do Windows e recusado automaticamente, sem avisar o usuario. UNDO devolve seu valor.')
+        TileNotificationsOff = @('Notificacoes de blocos dinamicos desligadas', 'Define como habilitada (1) para o seu usuario a politica da Microsoft Turn off tile notifications. A Microsoft documenta que apps e recursos do sistema nao podem atualizar seus blocos e selos na tela Iniciar; nao precisa reiniciar. UNDO devolve seu valor.')
+        LinguisticDataOff = @('Sem dados de escrita a tinta e digitacao para a Microsoft', 'Define como nao permitido (0) a politica da Microsoft Improve inking and typing recognition. A Microsoft documenta que esta politica controla o envio a Microsoft de dados de escrita a tinta e digitacao para melhorar o reconhecimento de idioma e as sugestoes de apps e servicos no Windows. UNDO devolve seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -185,6 +189,8 @@ $script:SITweakText = @{
         MapsAutoUpdateOff = @('Sin descarga automatica de mapas', 'Pone en forzado apagado (0) la directiva de Microsoft Turn off Automatic Download and Update of Map Data. Microsoft documenta que desactiva la descarga y actualizacion automatica de datos de mapas; lo compruebas en Sistema > Mapas sin conexion. UNDO devuelve tu valor.')
         WerPolicyOff = @('Informe de errores de Windows desactivado (directiva)', 'Pone en habilitada (1) la directiva de Microsoft Disable Windows Error Reporting. Microsoft documenta que los informes no se recopilan ni se envian a Microsoft cuando un software deja de funcionar o falla, y la informacion de soluciones no esta disponible en Seguridad y mantenimiento del Panel de control. UNDO devuelve tu valor.')
         WerAdditionalDataOff = @('Sin datos adicionales en los informes de errores', 'Pone en habilitada (1) la directiva de Microsoft Do not send additional data. Microsoft documenta que cualquier solicitud de datos adicionales de Microsoft en respuesta a un informe de errores de Windows se rechaza automaticamente, sin avisar al usuario. UNDO devuelve tu valor.')
+        TileNotificationsOff = @('Notificaciones de iconos dinamicos desactivadas', 'Pone en habilitada (1) para tu usuario la directiva de Microsoft Turn off tile notifications. Microsoft documenta que las apps y funciones del sistema no pueden actualizar sus iconos y distintivos en la pantalla Inicio; no hace falta reiniciar. UNDO devuelve tu valor.')
+        LinguisticDataOff = @('Sin datos de entrada manuscrita y escritura a Microsoft', 'Pone en no permitido (0) la directiva de Microsoft Improve inking and typing recognition. Microsoft documenta que esta directiva controla el envio a Microsoft de datos de entrada manuscrita y escritura para mejorar el reconocimiento de idioma y las sugerencias de apps y servicios en Windows. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -246,6 +252,8 @@ $script:SITweakText = @{
         MapsAutoUpdateOff = @('Kein automatischer Kartendownload', 'Setzt die Microsoft-Richtlinie Turn off Automatic Download and Update of Map Data auf erzwungen aus (0). Microsoft dokumentiert: Der automatische Download und die Aktualisierung von Kartendaten werden deaktiviert; pruefen kannst du es unter System > Offlinekarten. UNDO stellt deinen alten Wert wieder her.')
         WerPolicyOff = @('Windows-Fehlerberichterstattung aus (Richtlinie)', 'Setzt die Microsoft-Richtlinie Disable Windows Error Reporting auf aktiviert (1). Microsoft dokumentiert: Berichte werden nicht gesammelt oder an Microsoft gesendet, wenn Software nicht mehr funktioniert oder fehlschlaegt, und Loesungsinformationen sind unter Sicherheit und Wartung in der Systemsteuerung nicht verfuegbar. UNDO stellt deinen alten Wert wieder her.')
         WerAdditionalDataOff = @('Keine zusaetzlichen Fehlerberichtsdaten', 'Setzt die Microsoft-Richtlinie Do not send additional data auf aktiviert (1). Microsoft dokumentiert: Anfragen von Microsoft nach zusaetzlichen Daten zu einem Windows-Fehlerbericht werden automatisch abgelehnt, ohne den Benutzer zu benachrichtigen. UNDO stellt deinen alten Wert wieder her.')
+        TileNotificationsOff = @('Live-Kachel-Benachrichtigungen aus', 'Setzt die Microsoft-Richtlinie Turn off tile notifications fuer deinen Benutzer auf aktiviert (1). Microsoft dokumentiert: Apps und Systemfunktionen koennen ihre Kacheln und Kachel-Badges auf dem Startbildschirm nicht aktualisieren; kein Neustart noetig. UNDO stellt deinen alten Wert wieder her.')
+        LinguisticDataOff = @('Keine Freihand- und Eingabedaten an Microsoft', 'Setzt die Microsoft-Richtlinie Improve inking and typing recognition auf nicht erlaubt (0). Microsoft dokumentiert: Diese Richtlinie steuert das Senden von Freihand- und Eingabedaten an Microsoft, um die Spracherkennung und Vorschlaege von Apps und Diensten unter Windows zu verbessern. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -307,6 +315,8 @@ $script:SITweakText = @{
         MapsAutoUpdateOff = @('Pas de telechargement automatique des cartes', 'Met sur force desactive (0) la strategie Microsoft Turn off Automatic Download and Update of Map Data. Microsoft documente qu elle desactive le telechargement et la mise a jour automatiques des donnees cartographiques ; vous le verifiez dans Systeme > Cartes hors connexion. UNDO remet votre ancienne valeur.')
         WerPolicyOff = @('Rapport d erreurs Windows desactive (strategie)', 'Met sur active (1) la strategie Microsoft Disable Windows Error Reporting. Microsoft documente que les rapports ne sont ni collectes ni envoyes a Microsoft quand un logiciel cesse de fonctionner ou echoue, et les informations de solution ne sont pas disponibles dans Securite et maintenance du Panneau de configuration. UNDO remet votre ancienne valeur.')
         WerAdditionalDataOff = @('Pas de donnees supplementaires dans les rapports d erreurs', 'Met sur active (1) la strategie Microsoft Do not send additional data. Microsoft documente que toute demande de donnees supplementaires de Microsoft en reponse a un rapport d erreurs Windows est refusee automatiquement, sans notifier l utilisateur. UNDO remet votre ancienne valeur.')
+        TileNotificationsOff = @('Notifications des vignettes dynamiques desactivees', 'Met sur active (1) pour votre utilisateur la strategie Microsoft Turn off tile notifications. Microsoft documente que les applications et fonctions systeme ne peuvent pas mettre a jour leurs vignettes et badges dans l ecran Demarrer ; aucun redemarrage necessaire. UNDO remet votre ancienne valeur.')
+        LinguisticDataOff = @('Pas de donnees d encre et de saisie vers Microsoft', 'Met sur non autorise (0) la strategie Microsoft Improve inking and typing recognition. Microsoft documente que cette strategie controle l envoi a Microsoft des donnees d encre et de saisie pour ameliorer la reconnaissance de la langue et les suggestions des applications et services sous Windows. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -371,6 +381,8 @@ $script:SITweakStateText = @{
         MapsAutoUpdateOff = @('Le mappe non si aggiornano da sole', 'Aggiornamento mappe a scelta dell utente')
         WerPolicyOff = @('Segnalazione errori Windows disattivata', 'Segnalazione errori segue il Pannello di controllo')
         WerAdditionalDataOff = @('I dati aggiuntivi sugli errori vengono rifiutati', 'Dati aggiuntivi secondo le impostazioni di consenso')
+        TileNotificationsOff = @('I riquadri non si aggiornano', 'I riquadri possono aggiornarsi')
+        LinguisticDataOff = @('I dati di penna e digitazione non vengono inviati', 'I dati di penna e digitazione possono essere inviati')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -431,6 +443,8 @@ $script:SITweakStateText = @{
         MapsAutoUpdateOff = @('Os mapas nao se atualizam sozinhos', 'Atualizacao de mapas a escolha do usuario')
         WerPolicyOff = @('Relatorio de erros do Windows desligado', 'Relatorio de erros segue o Painel de Controle')
         WerAdditionalDataOff = @('Dados adicionais de erro sao recusados', 'Dados adicionais conforme o consentimento')
+        TileNotificationsOff = @('Os blocos nao se atualizam', 'Os blocos podem se atualizar')
+        LinguisticDataOff = @('Dados de escrita e digitacao nao sao enviados', 'Dados de escrita e digitacao podem ser enviados')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -491,6 +505,8 @@ $script:SITweakStateText = @{
         MapsAutoUpdateOff = @('Los mapas no se actualizan solos', 'Actualizacion de mapas a eleccion del usuario')
         WerPolicyOff = @('Informe de errores de Windows desactivado', 'Informe de errores sigue el Panel de control')
         WerAdditionalDataOff = @('Los datos adicionales de errores se rechazan', 'Datos adicionales segun el consentimiento')
+        TileNotificationsOff = @('Los iconos no se actualizan', 'Los iconos pueden actualizarse')
+        LinguisticDataOff = @('Los datos de escritura no se envian', 'Los datos de escritura se pueden enviar')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -551,6 +567,8 @@ $script:SITweakStateText = @{
         MapsAutoUpdateOff = @('Karten aktualisieren sich nicht automatisch', 'Kartenaktualisierung nach Wahl des Benutzers')
         WerPolicyOff = @('Windows-Fehlerberichterstattung ist aus', 'Fehlerberichterstattung folgt der Systemsteuerung')
         WerAdditionalDataOff = @('Zusaetzliche Fehlerdaten werden abgelehnt', 'Zusaetzliche Fehlerdaten nach Zustimmung')
+        TileNotificationsOff = @('Kacheln werden nicht aktualisiert', 'Kacheln koennen aktualisiert werden')
+        LinguisticDataOff = @('Freihand- und Eingabedaten werden nicht gesendet', 'Freihand- und Eingabedaten koennen gesendet werden')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -611,6 +629,8 @@ $script:SITweakStateText = @{
         MapsAutoUpdateOff = @('Les cartes ne se mettent pas a jour seules', 'Mise a jour des cartes au choix de l utilisateur')
         WerPolicyOff = @('Rapport d erreurs Windows desactive', 'Rapport d erreurs selon le Panneau de configuration')
         WerAdditionalDataOff = @('Les donnees d erreur supplementaires sont refusees', 'Donnees supplementaires selon le consentement')
+        TileNotificationsOff = @('Les vignettes ne se mettent pas a jour', 'Les vignettes peuvent se mettre a jour')
+        LinguisticDataOff = @('Les donnees d encre et de saisie ne sont pas envoyees', 'Les donnees d encre et de saisie peuvent etre envoyees')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

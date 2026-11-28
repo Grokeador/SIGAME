@@ -327,6 +327,8 @@ $script:SITweakText['ja'] = @{
     MapsAutoUpdateOff = @("マップの自動ダウンロードなし", "Microsoft のポリシー Turn off Automatic Download and Update of Map Data を強制オフ (0) にします。Microsoft の説明: マップ データの自動ダウンロードと更新を無効にします。システム > オフライン マップ で確認できます。UNDO で元の値に戻ります。")
     WerPolicyOff = @("Windows エラー報告をオフ (ポリシー)", "Microsoft のポリシー Disable Windows Error Reporting を有効 (1) にします。Microsoft の説明: ソフトウェアが動作を停止したり失敗したりしても、レポートは収集されず Microsoft に送信されません。また、コントロール パネルのセキュリティとメンテナンスで解決策の情報は利用できません。UNDO で元の値に戻ります。")
     WerAdditionalDataOff = @("エラー報告の追加データなし", "Microsoft のポリシー Do not send additional data を有効 (1) にします。Microsoft の説明: Windows エラー報告のレポートに対する Microsoft からの追加データ要求は、ユーザーに通知せずに自動的に拒否されます。UNDO で元の値に戻ります。")
+    TileNotificationsOff = @("ライブ タイル通知をオフ", "Microsoft のポリシー Turn off tile notifications をあなたのユーザーで有効 (1) にします。Microsoft の説明: アプリとシステム機能はスタート画面のタイルとタイル バッジを更新できなくなります。再起動は不要です。UNDO で元の値に戻ります。")
+    LinguisticDataOff = @("手書きと入力のデータを Microsoft に送らない", "Microsoft のポリシー Improve inking and typing recognition を許可しない (0) に設定します。Microsoft の説明: このポリシーは、Windows で動作するアプリとサービスの言語認識と候補機能を改善するために、手書きと入力のデータを Microsoft に送信する機能を制御します。UNDO で元の値に戻ります。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -387,6 +389,8 @@ $script:SITweakStateText['ja'] = @{
     MapsAutoUpdateOff = @("マップは自動更新されない", "マップの自動更新はユーザーの選択")
     WerPolicyOff = @("Windows エラー報告はオフ", "エラー報告はコントロール パネルに従う")
     WerAdditionalDataOff = @("追加のエラー データは拒否される", "追加データは同意設定に従う")
+    TileNotificationsOff = @("タイルは更新されない", "タイルは更新できる")
+    LinguisticDataOff = @("手書きと入力のデータは送信されない", "手書きと入力のデータは送信される場合がある")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -713,6 +717,8 @@ $script:SITweakText['ko'] = @{
     MapsAutoUpdateOff = @("지도 자동 다운로드 안 함", "Microsoft 정책 Turn off Automatic Download and Update of Map Data를 강제 끔(0)으로 설정합니다. Microsoft 설명: 지도 데이터의 자동 다운로드와 업데이트를 사용하지 않으며, 시스템 > 오프라인 지도에서 확인할 수 있습니다. UNDO로 이전 값을 되돌립니다.")
     WerPolicyOff = @("Windows 오류 보고 끔 (정책)", "Microsoft 정책 Disable Windows Error Reporting를 사용(1)으로 설정합니다. Microsoft 설명: 소프트웨어가 작동을 멈추거나 실패해도 보고서가 수집되거나 Microsoft로 전송되지 않으며, 제어판의 보안 및 유지 관리에서 해결 정보를 사용할 수 없습니다. UNDO로 이전 값을 되돌립니다.")
     WerAdditionalDataOff = @("오류 보고 추가 데이터 안 보냄", "Microsoft 정책 Do not send additional data를 사용(1)으로 설정합니다. Microsoft 설명: Windows 오류 보고 보고서에 대한 Microsoft의 추가 데이터 요청은 사용자에게 알리지 않고 자동으로 거부됩니다. UNDO로 이전 값을 되돌립니다.")
+    TileNotificationsOff = @("라이브 타일 알림 끔", "Microsoft 정책 Turn off tile notifications를 현재 사용자에 사용(1)으로 설정합니다. Microsoft 설명: 앱과 시스템 기능이 시작 화면의 타일과 타일 배지를 업데이트할 수 없으며, 다시 시작할 필요가 없습니다. UNDO로 이전 값을 되돌립니다.")
+    LinguisticDataOff = @("잉크 및 입력 데이터 Microsoft로 보내지 않음", "Microsoft 정책 Improve inking and typing recognition을 허용 안 함(0)으로 설정합니다. Microsoft 설명: 이 정책은 Windows에서 실행되는 앱과 서비스의 언어 인식 및 제안 기능을 개선하기 위해 잉크 및 입력 데이터를 Microsoft로 보내는 기능을 제어합니다. UNDO로 이전 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -773,6 +779,8 @@ $script:SITweakStateText['ko'] = @{
     MapsAutoUpdateOff = @("지도가 자동 업데이트되지 않음", "지도 자동 업데이트는 사용자 선택")
     WerPolicyOff = @("Windows 오류 보고 꺼짐", "오류 보고는 제어판 설정을 따름")
     WerAdditionalDataOff = @("추가 오류 데이터 거부됨", "추가 데이터는 동의 설정을 따름")
+    TileNotificationsOff = @("타일이 업데이트되지 않음", "타일이 업데이트될 수 있음")
+    LinguisticDataOff = @("잉크 및 입력 데이터 전송 안 함", "잉크 및 입력 데이터가 전송될 수 있음")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1099,6 +1107,8 @@ $script:SITweakText['zh-Hans'] = @{
     MapsAutoUpdateOff = @("不自动下载地图", "将 Microsoft 策略 Turn off Automatic Download and Update of Map Data 设为强制关闭 (0)。Microsoft 说明：禁用地图数据的自动下载和更新；可在 系统 > 离线地图 中确认。UNDO 恢复你原来的值。")
     WerPolicyOff = @("关闭 Windows 错误报告（策略）", "将 Microsoft 策略 Disable Windows Error Reporting 设为已启用 (1)。Microsoft 说明：软件停止工作或失败时不会收集报告或将其发送给 Microsoft，并且控制面板的安全和维护中不提供解决方案信息。UNDO 恢复你原来的值。")
     WerAdditionalDataOff = @("错误报告不发送附加数据", "将 Microsoft 策略 Do not send additional data 设为已启用 (1)。Microsoft 说明：Microsoft 针对 Windows 错误报告提出的任何附加数据请求都会被自动拒绝，且不通知用户。UNDO 恢复你原来的值。")
+    TileNotificationsOff = @("关闭动态磁贴通知", "为你的用户将 Microsoft 策略 Turn off tile notifications 设为已启用 (1)。Microsoft 说明：应用和系统功能无法更新开始屏幕中的磁贴和磁贴徽章；无需重启。UNDO 恢复你原来的值。")
+    LinguisticDataOff = @("不向 Microsoft 发送墨迹和键入数据", "将 Microsoft 策略 Improve inking and typing recognition 设为不允许 (0)。Microsoft 说明：此策略控制是否向 Microsoft 发送墨迹和键入数据，以改进 Windows 上应用和服务的语言识别和建议功能。UNDO 恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1159,6 +1169,8 @@ $script:SITweakStateText['zh-Hans'] = @{
     MapsAutoUpdateOff = @("地图不会自动更新", "地图自动更新由用户选择")
     WerPolicyOff = @("Windows 错误报告已关闭", "错误报告遵循控制面板设置")
     WerAdditionalDataOff = @("附加错误数据被拒绝", "附加数据遵循同意设置")
+    TileNotificationsOff = @("磁贴不更新", "磁贴可以更新")
+    LinguisticDataOff = @("不发送墨迹和键入数据", "可以发送墨迹和键入数据")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1485,6 +1497,8 @@ $script:SITweakText['ru'] = @{
     MapsAutoUpdateOff = @("Без автозагрузки карт", "Ставит политику Microsoft Turn off Automatic Download and Update of Map Data в значение принудительно выкл (0). Microsoft указывает: отключает автоматическую загрузку и обновление картографических данных; проверить можно в Система > Автономные карты. UNDO возвращает прежнее значение.")
     WerPolicyOff = @("Отчеты об ошибках Windows выключены (политика)", "Включает (1) политику Microsoft Disable Windows Error Reporting. Microsoft указывает: отчеты не собираются и не отправляются в Microsoft, когда программа перестает работать или дает сбой, а сведения о решениях недоступны в разделе Безопасность и обслуживание панели управления. UNDO возвращает прежнее значение.")
     WerAdditionalDataOff = @("Без дополнительных данных в отчетах об ошибках", "Включает (1) политику Microsoft Do not send additional data. Microsoft указывает: любые запросы Microsoft на дополнительные данные в ответ на отчет об ошибках Windows автоматически отклоняются без уведомления пользователя. UNDO возвращает прежнее значение.")
+    TileNotificationsOff = @("Уведомления живых плиток выключены", "Включает (1) для вашего пользователя политику Microsoft Turn off tile notifications. Microsoft указывает: приложения и функции системы не могут обновлять свои плитки и значки плиток на начальном экране; перезагрузка не нужна. UNDO возвращает прежнее значение.")
+    LinguisticDataOff = @("Без отправки данных рукописного ввода и набора в Microsoft", "Ставит политику Microsoft Improve inking and typing recognition в значение не разрешено (0). Microsoft указывает: эта политика управляет отправкой данных рукописного ввода и набора текста в Microsoft для улучшения распознавания языка и подсказок приложений и служб Windows. UNDO возвращает прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1545,6 +1559,8 @@ $script:SITweakStateText['ru'] = @{
     MapsAutoUpdateOff = @("Карты не обновляются автоматически", "Обновление карт на выбор пользователя")
     WerPolicyOff = @("Отчеты об ошибках Windows выключены", "Отчеты об ошибках по панели управления")
     WerAdditionalDataOff = @("Дополнительные данные об ошибках отклоняются", "Дополнительные данные по настройкам согласия")
+    TileNotificationsOff = @("Плитки не обновляются", "Плитки могут обновляться")
+    LinguisticDataOff = @("Данные рукописного ввода и набора не отправляются", "Данные рукописного ввода и набора могут отправляться")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1871,6 +1887,8 @@ $script:SITweakText['hi'] = @{
     MapsAutoUpdateOff = @("मानचित्र स्वतः डाउनलोड नहीं", "Microsoft की नीति Turn off Automatic Download and Update of Map Data को जबरन बंद (0) पर सेट करता है। Microsoft बताता है: मानचित्र डेटा का स्वचालित डाउनलोड और अपडेट बंद होता है; सिस्टम > ऑफ़लाइन मानचित्र में जांच सकते हैं। UNDO आपका पुराना मान वापस लाता है।")
     WerPolicyOff = @("Windows त्रुटि रिपोर्टिंग बंद (नीति)", "Microsoft की नीति Disable Windows Error Reporting को सक्षम (1) करता है। Microsoft बताता है: सॉफ़्टवेयर के काम करना बंद करने या विफल होने पर रिपोर्ट एकत्र नहीं होतीं और Microsoft को नहीं भेजी जातीं, और नियंत्रण कक्ष के सुरक्षा और रखरखाव में समाधान जानकारी उपलब्ध नहीं होती। UNDO आपका पुराना मान वापस लाता है।")
     WerAdditionalDataOff = @("त्रुटि रिपोर्ट में अतिरिक्त डेटा नहीं", "Microsoft की नीति Do not send additional data को सक्षम (1) करता है। Microsoft बताता है: Windows त्रुटि रिपोर्ट के जवाब में Microsoft के अतिरिक्त डेटा अनुरोध उपयोगकर्ता को बताए बिना स्वतः अस्वीकार हो जाते हैं। UNDO आपका पुराना मान वापस लाता है।")
+    TileNotificationsOff = @("लाइव टाइल सूचनाएं बंद", "आपके उपयोगकर्ता के लिए Microsoft की नीति Turn off tile notifications को सक्षम (1) करता है। Microsoft बताता है: ऐप और सिस्टम सुविधाएं स्टार्ट स्क्रीन में अपनी टाइल और टाइल बैज अपडेट नहीं कर सकतीं; रीबूट की जरूरत नहीं। UNDO आपका पुराना मान वापस लाता है।")
+    LinguisticDataOff = @("स्याही और टाइपिंग डेटा Microsoft को नहीं", "Microsoft की नीति Improve inking and typing recognition को अनुमति नहीं (0) पर सेट करता है। Microsoft बताता है: यह नीति Windows पर चलने वाले ऐप और सेवाओं की भाषा पहचान और सुझाव क्षमताओं को बेहतर बनाने के लिए स्याही और टाइपिंग डेटा Microsoft को भेजने को नियंत्रित करती है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -1931,6 +1949,8 @@ $script:SITweakStateText['hi'] = @{
     MapsAutoUpdateOff = @("मानचित्र स्वतः अपडेट नहीं होते", "मानचित्र अपडेट उपयोगकर्ता की पसंद")
     WerPolicyOff = @("Windows त्रुटि रिपोर्टिंग बंद है", "त्रुटि रिपोर्टिंग नियंत्रण कक्ष के अनुसार")
     WerAdditionalDataOff = @("अतिरिक्त त्रुटि डेटा अस्वीकार", "अतिरिक्त डेटा सहमति सेटिंग्स के अनुसार")
+    TileNotificationsOff = @("टाइल अपडेट नहीं होतीं", "टाइल अपडेट हो सकती हैं")
+    LinguisticDataOff = @("स्याही और टाइपिंग डेटा नहीं भेजा जाता", "स्याही और टाइपिंग डेटा भेजा जा सकता है")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
