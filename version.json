@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.7",
-  "Notes": "Faster: the tweak states load in about 4 s instead of 18 on a slow PC. DNS and TCP auto-tuning now read the Windows classes directly (CIM and .NET) instead of loading three network modules; the old commands stay as the fallback.",
+  "Version": "2026.11.28.8",
+  "Notes": "Two new Pro tweaks with a Microsoft source: hard disk never powers down (Disk idle timeout = 0 in the active power plan) and CPU core parking off (CPMinCores = 100%, also for the second core class). UNDO puts the old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "79cbc56643b949fd347dcdb008581fd8d4e02c679f47783da194f11f971bb4e8"
+      "Sha256": "010ba16e6932bbc077805c8b180d008e8f2a22d9069d1c5afa668cb8be7a4419"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "e4c080bfd81bf753cd76f0e64d9b65a6a2aafcf063fe0a38082fb05ec6913a56"
+      "Sha256": "a6c067cd58edf2b6e7de69f88f7742924b2c6716148d51eb9da34cddc9b6f929"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "7e5a058a747fbf1ebefef2e1fadfbd346f7f6b610dd4a3b22a5375bf124fc07c"
+      "Sha256": "2c3a759c7ab1ef995a9122a1c0334d4b7358a60620d6d6cda2f8dcd462a61b60"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "98e469a2b5c63712a75a7198f2d4039b4317f878c999131483b08c34aa419008"
+      "Sha256": "e944bfed41dbdf8edc2cf82c52a1e5df41d4714afe0ddbe72247c9fe8661bf8e"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Piu veloce: lo stato dei tweak si legge in circa 4 s invece di 18 su un PC lento. DNS e TCP auto-tuning ora leggono le classi di Windows direttamente (CIM e .NET) invece di caricare tre moduli di rete; i vecchi comandi restano come riserva.",
-    "pt-BR": "Mais rapido: o estado dos tweaks e lido em cerca de 4 s em vez de 18 em um PC lento. DNS e TCP auto-tuning agora leem as classes do Windows diretamente (CIM e .NET) em vez de carregar tres modulos de rede; os comandos antigos ficam como reserva.",
-    "es": "Mas rapido: el estado de los tweaks se lee en unos 4 s en vez de 18 en un PC lento. DNS y TCP auto-tuning ahora leen las clases de Windows directamente (CIM y .NET) en vez de cargar tres modulos de red; los comandos antiguos quedan como reserva.",
-    "de": "Schneller: der Status der Tweaks wird auf einem langsamen PC in etwa 4 s statt 18 gelesen. DNS und TCP-Auto-Tuning lesen die Windows-Klassen jetzt direkt (CIM und .NET), statt drei Netzwerkmodule zu laden; die alten Befehle bleiben als Reserve.",
-    "fr": "Plus rapide : l etat des tweaks se lit en environ 4 s au lieu de 18 sur un PC lent. DNS et TCP auto-tuning lisent maintenant les classes de Windows directement (CIM et .NET) au lieu de charger trois modules reseau ; les anciennes commandes restent en secours."
+    "it": "Due nuovi tweak Pro con fonte Microsoft: disco rigido mai spento (Spegni disco rigido dopo = 0 nel piano energetico attivo) e core parking della CPU spento (CPMinCores = 100%, anche per la seconda classe di core). UNDO rimette i valori precedenti.",
+    "pt-BR": "Dois novos tweaks Pro com fonte Microsoft: disco rigido nunca desliga (Desligar disco rigido apos = 0 no plano de energia ativo) e core parking da CPU desligado (CPMinCores = 100%, tambem para a segunda classe de nucleos). UNDO devolve os valores anteriores.",
+    "es": "Dos nuevos tweaks Pro con fuente Microsoft: el disco duro nunca se apaga (Apagar el disco duro tras = 0 en el plan de energia activo) y core parking de la CPU desactivado (CPMinCores = 100%, tambien para la segunda clase de nucleos). UNDO devuelve los valores anteriores.",
+    "de": "Zwei neue Pro-Tweaks mit Microsoft-Quelle: Festplatte schaltet nie ab (Festplatte ausschalten nach = 0 im aktiven Energiesparplan) und CPU-Core-Parking aus (CPMinCores = 100%, auch fuer die zweite Kernklasse). UNDO stellt die alten Werte wieder her.",
+    "fr": "Deux nouveaux tweaks Pro avec source Microsoft : le disque dur ne s arrete jamais (Arreter le disque dur apres = 0 dans le mode d alimentation actif) et core parking du CPU desactive (CPMinCores = 100%, aussi pour la seconde classe de coeurs). UNDO remet les anciennes valeurs."
   }
 }

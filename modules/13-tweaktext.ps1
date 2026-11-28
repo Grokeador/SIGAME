@@ -34,6 +34,8 @@ $script:SITweakText = @{
         AccessHotkeysOff = @('Scorciatoia Tasti permanenti spenta nei giochi', 'Spegne le scorciatoie che aprono Tasti permanenti (SHIFT cinque volte), Filtro tasti (SHIFT destro per otto secondi) e Tasti di attivazione (BLOC NUM tenuto), cosi un gioco non viene mai portato al desktop. Le funzioni restano come sono. UNDO rimette le scorciatoie.')
         NtfsLastAccessOff = @('Ultimo accesso NTFS spento', 'Windows smette di aggiornare la data di ultimo accesso di ogni cartella quando le cartelle vengono elencate su un disco NTFS, cosi elencare grandi cartelle di giochi e mod scrive meno sul disco. UNDO rimette il tuo valore. Serve un riavvio.')
         PcieAspmOff = @('Risparmio energetico dei link PCIe spento', 'Imposta Gestione risparmio energia stato collegamento PCI Express del piano energetico attivo su Disattivato, a corrente e a batteria, cosi i link PCIe inattivi (scheda video, disco NVMe) non scendono negli stati a basso consumo. Piu consumo, soprattutto sui portatili. UNDO rimette i tuoi valori.')
+        DiskIdleOff = @('Il disco rigido non si spegne mai', 'Imposta Spegni disco rigido dopo del piano energetico attivo su 0 = mai, a corrente e a batteria, cosi un disco rigido non si ferma e non deve ripartire mentre un gioco carica da li. Piu consumo, soprattutto sui portatili. UNDO rimette i tuoi valori.')
+        CoreParkingOff = @('Core parking della CPU spento', 'Imposta il minimo di core non parcheggiati (CPMinCores) del piano energetico attivo al 100%, a corrente e a batteria: Microsoft documenta che al 100% l algoritmo di core parking e disattivato, quindi tutti i processori logici restano attivi. Sulle CPU con due classi di core vale anche per la seconda. Piu consumo. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo', 'O Windows prioriza o jogo em execucao e libera recursos para ele.')
@@ -65,6 +67,8 @@ $script:SITweakText = @{
         AccessHotkeysOff = @('Atalho das Teclas de Aderencia desligado nos jogos', 'Desliga os atalhos que abrem Teclas de Aderencia (SHIFT cinco vezes), Teclas de Filtragem (SHIFT direito por oito segundos) e Teclas de Alternancia (NUM LOCK pressionado), assim um jogo nunca e jogado para a area de trabalho. Os recursos ficam como estao. UNDO devolve os atalhos.')
         NtfsLastAccessOff = @('Ultimo acesso NTFS desligado', 'O Windows para de atualizar a data de ultimo acesso de cada pasta quando as pastas sao listadas em um disco NTFS, assim listar pastas grandes de jogos e mods grava menos no disco. UNDO devolve seu valor. Precisa reiniciar.')
         PcieAspmOff = @('Economia de energia dos links PCIe desligada', 'Define o Gerenciamento de Energia do Estado da Conexao PCI Express do plano de energia ativo como Desligado, na tomada e na bateria, assim os links PCIe ociosos (placa de video, SSD NVMe) nao descem para os estados de baixo consumo. Mais consumo, principalmente em notebooks. UNDO devolve seus valores.')
+        DiskIdleOff = @('O disco rigido nunca desliga', 'Define Desligar disco rigido apos do plano de energia ativo como 0 = nunca, na tomada e na bateria, assim um disco rigido nao para e nao precisa girar de novo enquanto um jogo carrega dele. Mais consumo, principalmente em notebooks. UNDO devolve seus valores.')
+        CoreParkingOff = @('Core parking da CPU desligado', 'Define o minimo de nucleos nao estacionados (CPMinCores) do plano de energia ativo em 100%, na tomada e na bateria: a Microsoft documenta que em 100% o algoritmo de core parking fica desativado, entao todos os processadores logicos ficam ativos. Em CPUs com duas classes de nucleos vale tambem para a segunda. Mais consumo. UNDO devolve seus valores.')
     }
     'es' = @{
         GameMode = @('Modo juego', 'Windows prioriza el juego en ejecucion y libera recursos para el.')
@@ -96,6 +100,8 @@ $script:SITweakText = @{
         AccessHotkeysOff = @('Atajo de Teclas especiales desactivado en juegos', 'Desactiva los atajos que abren Teclas especiales (SHIFT cinco veces), Teclas filtro (SHIFT derecho durante ocho segundos) y Teclas de alternancia (BLOQ NUM mantenido), asi un juego nunca te saca al escritorio. Las funciones quedan como estan. UNDO devuelve los atajos.')
         NtfsLastAccessOff = @('Ultimo acceso NTFS desactivado', 'Windows deja de actualizar la fecha de ultimo acceso de cada carpeta cuando se listan carpetas en un disco NTFS, asi listar carpetas grandes de juegos y mods escribe menos en el disco. UNDO devuelve tu valor. Hace falta reiniciar.')
         PcieAspmOff = @('Ahorro de energia de los enlaces PCIe desactivado', 'Pone la Administracion de energia del estado de vinculos PCI Express del plan de energia activo en Desactivado, con corriente y con bateria, para que los enlaces PCIe inactivos (tarjeta grafica, disco NVMe) no bajen a los estados de bajo consumo. Mas consumo, sobre todo en portatiles. UNDO devuelve tus valores.')
+        DiskIdleOff = @('El disco duro nunca se apaga', 'Pone Apagar el disco duro tras del plan de energia activo en 0 = nunca, con corriente y con bateria, para que un disco duro no se detenga y tenga que volver a girar mientras un juego carga desde el. Mas consumo, sobre todo en portatiles. UNDO devuelve tus valores.')
+        CoreParkingOff = @('Core parking de la CPU desactivado', 'Pone el minimo de nucleos no aparcados (CPMinCores) del plan de energia activo en 100%, con corriente y con bateria: Microsoft documenta que al 100% el algoritmo de core parking queda desactivado, asi todos los procesadores logicos quedan activos. En CPU con dos clases de nucleos vale tambien para la segunda. Mas consumo. UNDO devuelve tus valores.')
     }
     'de' = @{
         GameMode = @('Spielmodus', 'Windows bevorzugt das laufende Spiel und gibt Ressourcen dafuer frei.')
@@ -127,6 +133,8 @@ $script:SITweakText = @{
         AccessHotkeysOff = @('Einrastfunktion-Tastenkuerzel in Spielen aus', 'Schaltet die Kuerzel aus, die Einrastfunktion (fuenfmal UMSCHALT), Anschlagverzoegerung (rechte UMSCHALT acht Sekunden) und Statusanzeige (NUM gehalten) oeffnen, damit ein Spiel nie zum Desktop springt. Die Funktionen selbst bleiben, wie sie sind. UNDO stellt die Kuerzel wieder her.')
         NtfsLastAccessOff = @('NTFS-Letzter-Zugriff aus', 'Windows aktualisiert den Zeitstempel des letzten Zugriffs nicht mehr bei jedem Ordner, wenn Ordner auf einem NTFS-Laufwerk aufgelistet werden, damit das Auflisten grosser Spiel- und Mod-Ordner weniger auf die Platte schreibt. UNDO stellt deinen Wert wieder her. Ein Neustart ist noetig.')
         PcieAspmOff = @('PCIe-Verbindungsenergiesparen aus', 'Stellt die Verbindungszustand-Energieverwaltung von PCI Express im aktiven Energiesparplan auf Aus, im Netz- und im Akkubetrieb, damit ungenutzte PCIe-Verbindungen (Grafikkarte, NVMe-SSD) nicht in Stromsparzustaende wechseln. Mehr Stromverbrauch, vor allem bei Laptops. UNDO stellt deine alten Werte wieder her.')
+        DiskIdleOff = @('Festplatte schaltet nie ab', 'Setzt Festplatte ausschalten nach im aktiven Energiesparplan auf 0 = nie, im Netz- und Akkubetrieb, damit eine Festplatte nicht anhaelt und wieder anlaufen muss, waehrend ein Spiel von ihr laedt. Mehr Stromverbrauch, vor allem bei Laptops. UNDO stellt deine alten Werte wieder her.')
+        CoreParkingOff = @('CPU-Core-Parking aus', 'Setzt die minimale Anzahl nicht geparkter Kerne (CPMinCores) im aktiven Energiesparplan auf 100%, im Netz- und Akkubetrieb: Microsoft dokumentiert, dass der Core-Parking-Algorithmus bei 100% deaktiviert ist, also bleiben alle logischen Prozessoren aktiv. Bei CPUs mit zwei Kernklassen gilt das auch fuer die zweite. Mehr Stromverbrauch. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
         GameMode = @('Mode jeu', 'Windows donne la priorite au jeu lance et libere des ressources pour lui.')
@@ -158,6 +166,8 @@ $script:SITweakText = @{
         AccessHotkeysOff = @('Raccourci Touches remanentes coupe en jeu', 'Coupe les raccourcis qui ouvrent Touches remanentes (MAJ cinq fois), Touches filtres (MAJ droite huit secondes) et Touches bascules (VERR NUM maintenue), pour qu''un jeu ne soit jamais renvoye au bureau. Les fonctions restent comme elles sont. UNDO remet les raccourcis.')
         NtfsLastAccessOff = @('Dernier acces NTFS coupe', 'Windows arrete de mettre a jour la date de dernier acces de chaque dossier quand des dossiers sont listes sur un disque NTFS, pour que lister de gros dossiers de jeux et de mods ecrive moins sur le disque. UNDO remet ta valeur. Un redemarrage est necessaire.')
         PcieAspmOff = @('Economie d energie des liens PCIe coupee', 'Regle la Gestion de l alimentation de l etat de liaison PCI Express du mode d alimentation actif sur Desactive, sur secteur et sur batterie, pour que les liens PCIe inactifs (carte graphique, SSD NVMe) ne passent pas dans les etats basse consommation. Plus de consommation, surtout sur les portables. UNDO remet tes valeurs.')
+        DiskIdleOff = @('Le disque dur ne s arrete jamais', 'Met Arreter le disque dur apres du mode d alimentation actif sur 0 = jamais, sur secteur et sur batterie, pour qu un disque dur ne s arrete pas et n ait pas a redemarrer pendant qu un jeu charge depuis lui. Plus de consommation, surtout sur les portables. UNDO remet vos anciennes valeurs.')
+        CoreParkingOff = @('Core parking du CPU desactive', 'Met le minimum de coeurs non parques (CPMinCores) du mode d alimentation actif a 100%, sur secteur et sur batterie : Microsoft documente qu a 100% l algorithme de core parking est desactive, donc tous les processeurs logiques restent actifs. Sur les CPU a deux classes de coeurs, la seconde aussi. Plus de consommation. UNDO remet vos anciennes valeurs.')
     }
 }
 
@@ -192,6 +202,8 @@ $script:SITweakStateText = @{
         AccessHotkeysOff = @('Scorciatoie Tasti permanenti, Filtro e Attivazione spente', 'Una scorciatoia di Tasti permanenti, Filtro o Attivazione e attiva')
         NtfsLastAccessOff = @('Aggiornamenti di ultimo accesso spenti', 'Aggiornamenti di ultimo accesso attivi')
         PcieAspmOff = @('Risparmio energetico dei link PCIe spento', 'Risparmio energetico dei link PCIe acceso')
+        DiskIdleOff = @('Il disco rigido non si spegne mai', 'Il disco rigido si spegne quando e inattivo')
+        CoreParkingOff = @('Core parking della CPU spento', 'Core parking della CPU attivo')
     }
     'pt-BR' = @{
         GameMode = @('Modo de jogo LIGADO', 'Modo de jogo DESLIGADO')
@@ -222,6 +234,8 @@ $script:SITweakStateText = @{
         AccessHotkeysOff = @('Atalhos de Aderencia, Filtragem e Alternancia desligados', 'Um atalho de Aderencia, Filtragem ou Alternancia esta ligado')
         NtfsLastAccessOff = @('Atualizacoes de ultimo acesso desligadas', 'Atualizacoes de ultimo acesso ligadas')
         PcieAspmOff = @('Economia de energia dos links PCIe desligada', 'Economia de energia dos links PCIe ligada')
+        DiskIdleOff = @('O disco rigido nunca desliga', 'O disco rigido desliga quando ocioso')
+        CoreParkingOff = @('Core parking da CPU desligado', 'Core parking da CPU ligado')
     }
     'es' = @{
         GameMode = @('Modo juego ACTIVADO', 'Modo juego DESACTIVADO')
@@ -252,6 +266,8 @@ $script:SITweakStateText = @{
         AccessHotkeysOff = @('Atajos de Teclas especiales, filtro y alternancia desactivados', 'Un atajo de Teclas especiales, filtro o alternancia esta activo')
         NtfsLastAccessOff = @('Actualizaciones de ultimo acceso desactivadas', 'Actualizaciones de ultimo acceso activadas')
         PcieAspmOff = @('Ahorro de energia de los enlaces PCIe desactivado', 'Ahorro de energia de los enlaces PCIe activado')
+        DiskIdleOff = @('El disco duro nunca se apaga', 'El disco duro se apaga cuando esta inactivo')
+        CoreParkingOff = @('Core parking de la CPU desactivado', 'Core parking de la CPU activo')
     }
     'de' = @{
         GameMode = @('Spielmodus ist AN', 'Spielmodus ist AUS')
@@ -282,6 +298,8 @@ $script:SITweakStateText = @{
         AccessHotkeysOff = @('Kuerzel fuer Einrastfunktion, Anschlagverzoegerung und Statusanzeige sind aus', 'Ein Kuerzel fuer Einrastfunktion, Anschlagverzoegerung oder Statusanzeige ist an')
         NtfsLastAccessOff = @('Letzter-Zugriff-Updates sind aus', 'Letzter-Zugriff-Updates sind an')
         PcieAspmOff = @('PCIe-Verbindungsenergiesparen ist aus', 'PCIe-Verbindungsenergiesparen ist an')
+        DiskIdleOff = @('Festplatte schaltet nie ab', 'Festplatte schaltet im Leerlauf ab')
+        CoreParkingOff = @('CPU-Core-Parking aus', 'CPU-Core-Parking an')
     }
     'fr' = @{
         GameMode = @('Mode jeu ACTIVE', 'Mode jeu DESACTIVE')
@@ -312,6 +330,8 @@ $script:SITweakStateText = @{
         AccessHotkeysOff = @('Raccourcis Touches remanentes, filtres et bascules coupes', 'Un raccourci Touches remanentes, filtres ou bascules est actif')
         NtfsLastAccessOff = @('Mises a jour du dernier acces coupees', 'Mises a jour du dernier acces actives')
         PcieAspmOff = @('Economie d energie des liens PCIe coupee', 'Economie d energie des liens PCIe active')
+        DiskIdleOff = @('Le disque dur ne s arrete jamais', 'Le disque dur s arrete au repos')
+        CoreParkingOff = @('Core parking du CPU desactive', 'Core parking du CPU actif')
     }
 }
 

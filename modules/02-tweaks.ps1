@@ -220,6 +220,55 @@ public static class SIAccessKeys {
     }
 }
 
+function Get-SIPowerIndex {
+    <#
+    .SYNOPSIS
+        One setting of the active power plan: Scheme GUID, AC and DC index
+        (-1 when Windows does not have it). /qh also shows hidden settings.
+        powercfg prints its labels in the Windows language, so only the GUID
+        and the two hex values at the end are read. Cached under -Key.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$PowerSub,
+        [Parameter(Mandatory = $true)][string]$PowerSetting,
+        [Parameter(Mandatory = $true)][string]$Key
+    )
+    return Get-SICachedValue -Key $Key -Producer {
+        $out = [ordered]@{ Scheme = ''; AC = -1; DC = -1 }
+        try {
+            $lines = @(powercfg /qh SCHEME_CURRENT $PowerSub $PowerSetting 2>$null)
+            $m = [regex]::Match(($lines -join "`n"), '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}')
+            if ($m.Success) { $out.Scheme = $m.Value }
+            $hex = @($lines | ForEach-Object { $x = [regex]::Match([string]$_, ':\s*0x([0-9a-fA-F]{8})\s*$'); if ($x.Success) { [Convert]::ToInt32($x.Groups[1].Value, 16) } })
+            if ($hex.Count -ge 2) { $out.AC = $hex[$hex.Count - 2]; $out.DC = $hex[$hex.Count - 1] }
+        } catch { }
+        return $out
+    }
+}
+
+function Set-SIPowerIndex {
+    <#
+    .SYNOPSIS
+        Writes one setting of a power plan (AC and DC) and, when that plan is
+        the active one, makes Windows use it at once.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$Scheme,
+        [Parameter(Mandatory = $true)][string]$PowerSub,
+        [Parameter(Mandatory = $true)][string]$PowerSetting,
+        [Parameter(Mandatory = $true)][int]$AC,
+        [Parameter(Mandatory = $true)][int]$DC,
+        [string[]]$Keys = @()
+    )
+    (powercfg /setacvalueindex $Scheme $PowerSub $PowerSetting $AC) | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "powercfg could not set $PowerSetting on mains (exit code $LASTEXITCODE)." }
+    (powercfg /setdcvalueindex $Scheme $PowerSub $PowerSetting $DC) | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "powercfg could not set $PowerSetting on battery (exit code $LASTEXITCODE)." }
+    $active = [regex]::Match(((powercfg /getactivescheme 2>$null) -join ' '), '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}').Value
+    if ($active -and $active -ieq $Scheme) { (powercfg /setactive $Scheme) | Out-Null }
+    if ($Keys.Count -gt 0) { Clear-SICache -Keys $Keys }
+}
+
 function Get-SIAspmIndex {
     <#
     .SYNOPSIS
@@ -1383,6 +1432,91 @@ function Get-SITweakTable {
                 Set-SIAspmIndex -Scheme $Extra.AspmScheme -AC ([int]$Extra.AspmAC) -DC ([int]$Extra.AspmDC)
             }
             Write-SILog -Component 'Tweak' -Message 'PCIe link power saving values put back.'
+        }
+    }
+
+    $tweaks += @{
+        Id          = 'DiskIdleOff'
+        Name        = 'Hard disk never powers down'
+        Description = 'Sets Turn off hard disk after (Disk idle timeout) of the active power plan to 0 = never, on mains and battery, so a hard disk does not stop and spin up again while a game loads from it. More power used, mostly on laptops. UNDO puts your old values back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, Disk idle timeout (DISKIDLE)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('DiskIdleIndex')
+        OnText      = 'The hard disk never powers down'
+        OffText     = 'The hard disk powers down when idle'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_DISK' -PowerSetting 'DISKIDLE' -Key 'DiskIdleIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The disk power setting could not be read' } }
+            if ($i.AC -eq 0 -and $i.DC -eq 0) { return @{ Status = 'Applied'; Text = 'The hard disk never powers down' } }
+            return @{ Status = 'NotApplied'; Text = ('Hard disk off after: AC ' + $i.AC + ' s, DC ' + $i.DC + ' s') }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('DiskIdleIndex')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_DISK' -PowerSetting 'DISKIDLE' -Key 'DiskIdleIndex'
+            return @{ DiskScheme = [string]$i.Scheme; DiskAC = [int]$i.AC; DiskDC = [int]$i.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_DISK' -PowerSetting 'DISKIDLE' -Key 'DiskIdleIndex'
+            if (-not $i.Scheme) { throw 'The active power plan could not be read.' }
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_DISK' -PowerSetting 'DISKIDLE' -AC 0 -DC 0 -Keys @('DiskIdleIndex')
+            Write-SILog -Component 'Tweak' -Message 'Hard disk idle timeout set to never in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('DiskScheme') -and $Extra.DiskScheme -and [int]$Extra.DiskAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.DiskScheme -PowerSub 'SUB_DISK' -PowerSetting 'DISKIDLE' -AC ([int]$Extra.DiskAC) -DC ([int]$Extra.DiskDC) -Keys @('DiskIdleIndex')
+            }
+            Write-SILog -Component 'Tweak' -Message 'Hard disk idle timeout put back.'
+        }
+    }
+
+    $tweaks += @{
+        Id          = 'CoreParkingOff'
+        Name        = 'CPU core parking off'
+        Description = 'Sets Processor performance core parking min cores (CPMinCores) of the active power plan to 100%, on mains and battery: Microsoft documents that the core parking algorithm is disabled at 100%, so every logical processor stays unparked. On CPUs with two core classes the same is done for the second class. More power used. UNDO puts your old values back.'
+        Source      = 'Microsoft: learn.microsoft.com Power settings, CPMinCores (core parking)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('CoreParkIndex', 'CoreParkIndex1')
+        OnText      = 'CPU core parking is off'
+        OffText     = 'CPU core parking is on'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES' -Key 'CoreParkIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The core parking setting could not be read' } }
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES1' -Key 'CoreParkIndex1'
+            $off = ($i.AC -eq 100 -and $i.DC -eq 100) -and ($j.AC -lt 0 -or ($j.AC -eq 100 -and $j.DC -eq 100))
+            if ($off) { return @{ Status = 'Applied'; Text = 'CPU core parking is off' } }
+            if ($i.AC -eq 100 -and $i.DC -eq 100) { return @{ Status = 'NotApplied'; Text = ('Minimum unparked cores of the second core class: AC ' + $j.AC + '%, DC ' + $j.DC + '%') } }
+            return @{ Status = 'NotApplied'; Text = ('Minimum unparked cores: AC ' + $i.AC + '%, DC ' + $i.DC + '%') }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('CoreParkIndex', 'CoreParkIndex1')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES' -Key 'CoreParkIndex'
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES1' -Key 'CoreParkIndex1'
+            return @{ ParkScheme = [string]$i.Scheme; ParkAC = [int]$i.AC; ParkDC = [int]$i.DC; Park1AC = [int]$j.AC; Park1DC = [int]$j.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES' -Key 'CoreParkIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The core parking setting of the active power plan could not be read.' }
+            $j = Get-SIPowerIndex -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES1' -Key 'CoreParkIndex1'
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES' -AC 100 -DC 100 -Keys @('CoreParkIndex')
+            if ($j.AC -ge 0) { Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES1' -AC 100 -DC 100 -Keys @('CoreParkIndex1') }
+            Write-SILog -Component 'Tweak' -Message 'CPU core parking switched off in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('ParkScheme') -and $Extra.ParkScheme -and [int]$Extra.ParkAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.ParkScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES' -AC ([int]$Extra.ParkAC) -DC ([int]$Extra.ParkDC) -Keys @('CoreParkIndex')
+                if ($Extra.Contains('Park1AC') -and [int]$Extra.Park1AC -ge 0) {
+                    Set-SIPowerIndex -Scheme $Extra.ParkScheme -PowerSub 'SUB_PROCESSOR' -PowerSetting 'CPMINCORES1' -AC ([int]$Extra.Park1AC) -DC ([int]$Extra.Park1DC) -Keys @('CoreParkIndex1')
+                }
+            }
+            Write-SILog -Component 'Tweak' -Message 'CPU core parking values put back.'
         }
     }
 
