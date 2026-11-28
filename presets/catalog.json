@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "Updated": "2026-11-18",
+  "Updated": "2026-11-28",
   "Presets": [
     {
       "Id": "stalker-si-tactical",
@@ -446,6 +446,28 @@
       },
       "Group": "totk-ini",
       "Variant": "Ultrawide 21:9 / 32:9 / 16:10"
+    },
+    {
+      "Id": "totk-si-lite",
+      "Game": "Zelda: Tears of the Kingdom (totk-pc-recomp native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)tears.?of.?the.?kingdom|totk",
+      "DetectPath": "",
+      "Script": "totk-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/valentderah/totk-pc-recomp",
+      "Video": "https://youtu.be/Txgw49K6AcE",
+      "Summary": {
+        "en": "For WEAK PCs (integrated graphics, entry cards): writes the totk.ini keys the port itself gives for them: AMD FSR 3.1 upscaling on any GPU (scene at 50% on integrated graphics, 58% on entry cards, 67% on others), game resolution at most 1920x1080 (smaller texture heap), a steady 30 fps on integrated graphics (60 on others), frame queue on (fewer dropped frames), sun shadows 256 on integrated graphics, no extra shadow passes, less grass, and the game's own detail drop under load. Close the game first. Backup first, UNDO puts it back.",
+        "it": "Per PC DEBOLI (grafica integrata, schede entry): scrive le chiavi di totk.ini che il port stesso indica per loro: upscaling AMD FSR 3.1 su qualsiasi GPU (scena al 50% con grafica integrata, 58% su schede entry, 67% sulle altre), risoluzione del gioco al massimo 1920x1080 (meno memoria texture), 30 fps stabili con grafica integrata (60 sulle altre), coda dei frame attiva (meno frame persi), ombre del sole 256 con grafica integrata, niente passaggi d'ombra extra, meno erba e il calo di dettaglio del gioco sotto carico. Chiudi prima il gioco. Backup prima, UNDO rimette tutto.",
+        "pt-BR": "Para PCs FRACOS (video integrado, placas de entrada): escreve as chaves do totk.ini que o proprio port indica para eles: upscaling AMD FSR 3.1 em qualquer GPU (cena a 50% no video integrado, 58% em placas de entrada, 67% nas outras), resolucao do jogo no maximo 1920x1080 (menos memoria de texturas), 30 fps estaveis no video integrado (60 nas outras), fila de frames ligada (menos frames perdidos), sombras do sol 256 no video integrado, sem passes de sombra extras, menos grama e a reducao de detalhe do proprio jogo sob carga. Feche o jogo antes. Backup antes, UNDO devolve tudo.",
+        "es": "Para PCs DEBILES (graficos integrados, tarjetas de entrada): escribe las claves de totk.ini que el propio port indica para ellos: escalado AMD FSR 3.1 en cualquier GPU (escena al 50% con graficos integrados, 58% en tarjetas de entrada, 67% en las demas), resolucion del juego como maximo 1920x1080 (menos memoria de texturas), 30 fps estables con graficos integrados (60 en las demas), cola de frames activa (menos frames perdidos), sombras del sol 256 con graficos integrados, sin pasadas de sombra extra, menos hierba y la bajada de detalle del propio juego bajo carga. Cierra el juego antes. Copia antes, UNDO lo devuelve.",
+        "de": "Fuer SCHWACHE PCs (integrierte Grafik, Einsteigerkarten): schreibt die totk.ini-Schluessel, die der Port selbst dafuer angibt: AMD FSR 3.1 Upscaling auf jeder GPU (Szene bei 50% mit integrierter Grafik, 58% auf Einsteigerkarten, 67% auf anderen), Spielaufloesung hoechstens 1920x1080 (weniger Texturspeicher), stabile 30 fps mit integrierter Grafik (60 auf anderen), Frame-Warteschlange an (weniger verlorene Frames), Sonnenschatten 256 mit integrierter Grafik, keine extra Schattendurchgaenge, weniger Gras und die eigene Detailabsenkung des Spiels unter Last. Spiel vorher schliessen. Backup zuerst, UNDO stellt alles wieder her.",
+        "fr": "Pour les PC FAIBLES (puce graphique integree, cartes d'entree de gamme) : ecrit les cles de totk.ini que le port lui-meme donne pour eux : upscaling AMD FSR 3.1 sur tout GPU (scene a 50% en graphique integre, 58% sur cartes d'entree de gamme, 67% sur les autres), resolution du jeu au plus 1920x1080 (moins de memoire de textures), 30 fps stables en graphique integre (60 sur les autres), file d'images active (moins d'images perdues), ombres du soleil 256 en graphique integre, pas de passes d'ombre en plus, moins d'herbe et la baisse de detail du jeu sous charge. Ferme le jeu d'abord. Sauvegarde d'abord, UNDO remet tout."
+      },
+      "Group": "totk-ini",
+      "Variant": "weak PCs"
     },
     {
       "Id": "silksong-si-coop",

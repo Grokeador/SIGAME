@@ -18,7 +18,7 @@
 #   - Sending never blocks the window and never shows an error to the player.
 # ===========================================================================
 
-$script:SIGameVersion     = '2026.11.22.2'
+$script:SIGameVersion     = '2026.11.28.1'
 $script:SIPresetsPath     = [System.IO.Path]::Combine($script:SIRoot, 'presets')
 $script:SICatalogPath     = [System.IO.Path]::Combine($script:SIPresetsPath, 'catalog.json')
 $script:SIFeedbackCfgPath = [System.IO.Path]::Combine($script:SIRoot, 'SI-GAME-feedback.json')
@@ -564,6 +564,15 @@ function Invoke-SIGamePreset {
     if ($top) { $win = $top }
     $state = Get-SICommunityState
     $already = ($state.Applied.PSObject.Properties.Name -contains [string]$Entry.Id)
+    # a preset for strong graphics cards on a weak PC: offer its SI LITE variant or ask first (17-more)
+    if (-not $already -and (Get-Command Select-SIPresetForPc -ErrorAction SilentlyContinue)) {
+        $pick = Select-SIPresetForPc -Entry $Entry -Window $win
+        if (-not $pick) { return }
+        if ([string]$pick.Id -ne [string]$Entry.Id) {
+            $Entry = $pick
+            $already = ($state.Applied.PSObject.Properties.Name -contains [string]$Entry.Id)
+        }
+    }
     # a variant of the same Group already applied: undo it first (17-more)
     if (-not $already -and (Get-Command Test-SIPresetGroup -ErrorAction SilentlyContinue)) {
         if (-not (Test-SIPresetGroup -Entry $Entry -Window $win)) { return }

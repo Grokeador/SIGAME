@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.22.2",
-  "Notes": "When a preset stops because its game is open, SIGAME asks you to close the game and applies again in 1 click (no need to find the preset again)",
+  "Version": "2026.11.28.1",
+  "Notes": "New SI LITE preset for Zelda TOTK on weak PCs (integrated graphics, entry cards): AMD FSR 3.1 on any GPU, at most 1080p, steady 30 fps on integrated graphics, lighter shadows and grass, with the port's own keys. On a PC with integrated graphics only or 8 GB of RAM or less, SIGAME now offers the SI LITE variant when you pick an SI ULTRA or SI PHOTOREAL preset, or asks before applying it.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "52d0223ab247f235b75c42876c1d98d93e5bc6fb2a5e0ce65c2a7151cd325c33"
+      "Sha256": "39f205aed8efcd861dec7739bf0da3d435af07255cad924f381cb34e9379f599"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -76,14 +76,14 @@
     },
     {
       "Path": "modules/17-more.ps1",
-      "Sha256": "bbbb14f605f77c411387273e8ea0e756b233b4f5e9933310b6146a903fe95bb5"
+      "Sha256": "eacf4ce972ffd59b2a5c018d7fcd644402155950b898f43d78ba77cc417129b1"
     }
   ],
   "NotesLang": {
-    "it": "Se un preset si ferma perche' il gioco e' aperto, SIGAME ti chiede di chiudere il gioco e riapplica in 1 clic",
-    "pt-BR": "Quando um preset para porque o jogo esta aberto, o SIGAME pede para fechar o jogo e aplica de novo em 1 clique",
-    "es": "Si un preset se detiene porque el juego esta abierto, SIGAME te pide cerrar el juego y aplica de nuevo en 1 clic",
-    "de": "Stoppt ein Preset, weil das Spiel offen ist, bittet SIGAME dich, das Spiel zu schliessen, und wendet mit 1 Klick erneut an",
-    "fr": "Si un preset s'arrete parce que le jeu est ouvert, SIGAME te demande de fermer le jeu et applique a nouveau en 1 clic"
+    "it": "Nuovo preset SI LITE per Zelda TOTK su PC deboli (grafica integrata, schede entry): AMD FSR 3.1 su qualsiasi GPU, massimo 1080p, 30 fps stabili sulla grafica integrata, ombre ed erba piu leggere, con le chiavi del port. Su un PC con sola grafica integrata o 8 GB di RAM o meno, SIGAME ora propone la variante SI LITE quando scegli un preset SI ULTRA o SI PHOTOREAL, oppure chiede prima di applicarlo.",
+    "pt-BR": "Novo preset SI LITE para Zelda TOTK em PCs fracos (grafico integrado, placas de entrada): AMD FSR 3.1 em qualquer GPU, no maximo 1080p, 30 fps estaveis no grafico integrado, sombras e grama mais leves, com as chaves do proprio port. Em um PC so com grafico integrado ou com 8 GB de RAM ou menos, o SIGAME agora oferece a variante SI LITE quando voce escolhe um preset SI ULTRA ou SI PHOTOREAL, ou pergunta antes de aplicar.",
+    "es": "Nuevo preset SI LITE para Zelda TOTK en PCs debiles (graficos integrados, tarjetas de entrada): AMD FSR 3.1 en cualquier GPU, maximo 1080p, 30 fps estables en graficos integrados, sombras y hierba mas ligeras, con las claves del propio port. En un PC solo con graficos integrados o con 8 GB de RAM o menos, SIGAME ahora ofrece la variante SI LITE cuando eliges un preset SI ULTRA o SI PHOTOREAL, o pregunta antes de aplicarlo.",
+    "de": "Neues SI LITE Preset fuer Zelda TOTK auf schwachen PCs (integrierte Grafik, Einsteigerkarten): AMD FSR 3.1 auf jeder GPU, hoechstens 1080p, stabile 30 fps auf integrierter Grafik, leichtere Schatten und Gras, mit den Schluesseln des Ports. Auf einem PC nur mit integrierter Grafik oder mit 8 GB RAM oder weniger bietet SIGAME jetzt die Variante SI LITE an, wenn du ein SI ULTRA oder SI PHOTOREAL Preset waehlst, oder fragt vor dem Anwenden.",
+    "fr": "Nouveau preset SI LITE pour Zelda TOTK sur PC faibles (graphique integre, cartes d'entree de gamme) : AMD FSR 3.1 sur tout GPU, 1080p maximum, 30 fps stables sur graphique integre, ombres et herbe plus legeres, avec les cles du port. Sur un PC avec seulement un graphique integre ou 8 Go de RAM ou moins, SIGAME propose maintenant la variante SI LITE quand vous choisissez un preset SI ULTRA ou SI PHOTOREAL, ou demande avant de l'appliquer."
   }
 }

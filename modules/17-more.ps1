@@ -47,6 +47,10 @@ $script:SIMoreText = @{
         NewPreset   = 'New or updated SI PRESET for a game on this computer: {0}'
         GroupAsk    = "{0} is applied and changes the same settings as {1}.`nUndo {0} first and apply {1}?"
         GroupFail   = 'UNDO of {0} failed: {1}'
+        WeakIgpu    = 'integrated graphics only'
+        WeakRam     = '{0} GB of RAM'
+        WeakLite    = "This PC has {0}. {1} is made for strong graphics cards and can lower the FPS here.`n{2} is made for PCs like this one. Apply {2} instead?"
+        WeakAsk     = "This PC has {0}. {1} is made for strong graphics cards and can lower the FPS here.`nApply it anyway?"
     }
     it      = @{
         Title       = 'ALTRI STRUMENTI'
@@ -86,6 +90,10 @@ $script:SIMoreText = @{
         NewPreset   = 'SI PRESET nuovo o aggiornato per un gioco di questo computer: {0}'
         GroupAsk    = "{0} e applicato e cambia le stesse impostazioni di {1}.`nAnnullare prima {0} e applicare {1}?"
         GroupFail   = 'UNDO di {0} non riuscito: {1}'
+        WeakIgpu    = 'solo la grafica integrata'
+        WeakRam     = '{0} GB di RAM'
+        WeakLite    = "Questo PC ha {0}. {1} e fatto per schede video potenti e qui puo abbassare gli FPS.`n{2} e fatto per PC come questo. Applicare {2} al suo posto?"
+        WeakAsk     = "Questo PC ha {0}. {1} e fatto per schede video potenti e qui puo abbassare gli FPS.`nApplicarlo lo stesso?"
     }
     'pt-BR' = @{
         Title       = 'MAIS FERRAMENTAS'
@@ -125,6 +133,10 @@ $script:SIMoreText = @{
         NewPreset   = 'SI PRESET novo ou atualizado para um jogo deste computador: {0}'
         GroupAsk    = "{0} esta aplicado e muda as mesmas configuracoes de {1}.`nDesfazer {0} antes e aplicar {1}?"
         GroupFail   = 'UNDO de {0} falhou: {1}'
+        WeakIgpu    = 'so a placa de video integrada'
+        WeakRam     = '{0} GB de RAM'
+        WeakLite    = "Este PC tem {0}. {1} e feito para placas de video fortes e aqui pode baixar o FPS.`n{2} e feito para PCs como este. Aplicar {2} no lugar?"
+        WeakAsk     = "Este PC tem {0}. {1} e feito para placas de video fortes e aqui pode baixar o FPS.`nAplicar mesmo assim?"
     }
     es      = @{
         Title       = 'MAS HERRAMIENTAS'
@@ -164,6 +176,22 @@ $script:SIMoreText = @{
         NewPreset   = 'SI PRESET nuevo o actualizado para un juego de este equipo: {0}'
         GroupAsk    = "{0} esta aplicado y cambia los mismos ajustes que {1}.`nDeshacer {0} antes y aplicar {1}?"
         GroupFail   = 'UNDO de {0} fallo: {1}'
+        WeakIgpu    = 'solo graficos integrados'
+        WeakRam     = '{0} GB de RAM'
+        WeakLite    = "Este PC tiene {0}. {1} esta hecho para tarjetas graficas potentes y aqui puede bajar los FPS.`n{2} esta hecho para PCs como este. Aplicar {2} en su lugar?"
+        WeakAsk     = "Este PC tiene {0}. {1} esta hecho para tarjetas graficas potentes y aqui puede bajar los FPS.`nAplicarlo de todos modos?"
+    }
+    fr      = @{
+        WeakIgpu    = 'seulement la puce graphique integree'
+        WeakRam     = '{0} Go de RAM'
+        WeakLite    = "Ce PC a {0}. {1} est fait pour les cartes graphiques puissantes et peut baisser les FPS ici.`n{2} est fait pour les PC comme celui-ci. Appliquer {2} a la place ?"
+        WeakAsk     = "Ce PC a {0}. {1} est fait pour les cartes graphiques puissantes et peut baisser les FPS ici.`nL'appliquer quand meme ?"
+    }
+    de      = @{
+        WeakIgpu    = 'nur integrierte Grafik'
+        WeakRam     = '{0} GB RAM'
+        WeakLite    = "Dieser PC hat {0}. {1} ist fuer starke Grafikkarten gemacht und kann hier die FPS senken.`n{2} ist fuer PCs wie diesen gemacht. Stattdessen {2} anwenden?"
+        WeakAsk     = "Dieser PC hat {0}. {1} ist fuer starke Grafikkarten gemacht und kann hier die FPS senken.`nTrotzdem anwenden?"
     }
 }
 
@@ -574,6 +602,43 @@ function Get-SIPresetLabel {
     param($Entry)
     if ($Entry.PSObject.Properties.Name -contains 'Variant' -and $Entry.Variant) { return "$($Entry.Title) ($($Entry.Variant))" }
     return [string]$Entry.Title
+}
+
+function Get-SIPcWeakness {
+    # '' on a PC with a graphics card and more than 8 GB of RAM, else what makes it weak (cached)
+    if ($null -ne $script:SIPcWeak) { return $script:SIPcWeak }
+    $parts = @()
+    try {
+        $gpus = if ($env:SIGAME_TEST_GPU) { @($env:SIGAME_TEST_GPU -split ';') } else { @(Get-CimInstance Win32_VideoController -ErrorAction Stop | ForEach-Object { [string]$_.Name }) }
+        $card = @($gpus | Where-Object { $_ -match '(?i)NVIDIA|GeForce|Quadro|Radeon\s*(\(TM\)\s*)?(RX\s*\d{3,4}|R[579]\s|Pro\s|HD\s)|RX\s*Vega\s*(56|64)|Arc.*\b[AB]\d{3}\b' })
+        if ($gpus -and -not $card) { $parts += "$(Get-SIMoreText 'WeakIgpu') ($(($gpus | Select-Object -First 1)))" }
+        $gb = if ($env:SIGAME_TEST_RAMGB) { [int]$env:SIGAME_TEST_RAMGB } else { [int][Math]::Round((Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).TotalPhysicalMemory / 1GB) }
+        if ($gb -gt 0 -and $gb -le 8) { $parts += ((Get-SIMoreText 'WeakRam') -f $gb) }
+    } catch { Write-SILog -Level 'WARN' -Component 'Presets' -Message "PC check: $($_.Exception.Message)" }
+    $script:SIPcWeak = ($parts -join ', ')
+    return $script:SIPcWeak
+}
+
+function Select-SIPresetForPc {
+    # a preset for strong graphics cards (SI ULTRA, SI PHOTOREAL) on a weak PC: offer the SI LITE variant of the same
+    # Group, or ask before applying it. Returns the entry to apply, or $null to stop.
+    param($Entry, $Window)
+    if ([string]$Entry.Title -notmatch '(?i)\bULTRA\b|PHOTOREAL') { return $Entry }
+    $weak = Get-SIPcWeakness
+    if (-not $weak) { return $Entry }
+    $a = Get-SIPresetLabel -Entry $Entry
+    $lite = $null
+    if (($Entry.PSObject.Properties.Name -contains 'Group') -and $Entry.Group) {
+        $lite = @(Get-SIPresetCatalog | Where-Object { ($_.PSObject.Properties.Name -contains 'Group') -and $_.Group -eq $Entry.Group -and [string]$_.Title -match '(?i)\bLITE\b' }) | Select-Object -First 1
+    }
+    Write-SILog -Component "Preset $($Entry.Id)" -Message "weak PC: $weak; lite variant: $(if ($lite) { $lite.Id } else { 'none' })"
+    if ($lite) {
+        $b = Get-SIPresetLabel -Entry $lite
+        if (Show-SIMessage -Window $Window -Title 'SI PRESET' -Text ((Get-SIMoreText 'WeakLite') -f $weak, $a, $b)) { return $lite }
+        return $Entry
+    }
+    if (Show-SIMessage -Window $Window -Title 'SI PRESET' -Text ((Get-SIMoreText 'WeakAsk') -f $weak, $a)) { return $Entry }
+    return $null
 }
 
 function Test-SIPresetGroup {
