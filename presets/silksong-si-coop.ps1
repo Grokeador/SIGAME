@@ -100,7 +100,7 @@ foreach ($o in $Ours) {
     if (-not $done) {
         if ($end -lt 0) {
             if ($lines.Count -and $lines[$lines.Count - 1].Trim()) { $lines.Add('') }
-            $lines.Add("[$sec]"); $lines.Add('')
+            $lines.Add("[$sec]")
             $end = $lines.Count
         }
         $lines.Insert($end, "$key = $val")

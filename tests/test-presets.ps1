@@ -381,6 +381,159 @@ Check 'mw4 undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $fa
 $r = Invoke-PresetArgs 'mw4-si-fps.ps1' @('-PlayersPath', (Join-Path $tmp 'no-mw4'))
 Check 'mw4 missing file exit' $r.Code 2
 
+# --- F1 25 SI ULTRA (hardware_settings_config.xml: only cheaper, BOM and CRLF kept) ---
+$f1 = Join-Path $tmp 'f125'; $null = New-Item -ItemType Directory -Path $f1
+$env:SIGAME_F125_CFG = $f1
+$f = Join-Path $f1 'hardware_settings_config.xml'
+$xml = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`r`n<hardware_settings_config version=`"1`">`r`n  <ssao algorithm=`"2`" />`r`n" +
+    "  <ssrt quality=`"3`" enabled=`"true`" />`r`n  <weather_effects proceduralCloudRTScale=`"1.0`" />`r`n  <ground_cover drawDistance=`"40.0`" />`r`n</hardware_settings_config>`r`n"
+[IO.File]::WriteAllText($f, $xml, (New-Object System.Text.UTF8Encoding($true)))
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'f125-si-ultra.ps1' @()
+Check 'f125 apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'f125 ssao algorithm set' ($t -match '<ssao algorithm="1" />') $true
+Check 'f125 ssr quality set, other attribute kept' ($t -match '<ssrt quality="2" enabled="true" />') $true
+Check 'f125 cloud scale set' ($t -match 'proceduralCloudRTScale="2.0"') $true
+Check 'f125 cheaper grass distance kept' ($t -match 'drawDistance="40.0"') $true
+Check 'f125 missing tag never added' ($t -match 'vehicle_reflections') $false
+$b = [IO.File]::ReadAllBytes($f)
+Check 'f125 BOM kept' ($b[0] -eq 0xEF -and $b[1] -eq 0xBB) $true
+Check 'f125 no bare LF' ([regex]::Matches($t, "(?<!`r)`n").Count) 0
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'f125-si-ultra.ps1' @()
+Check 'f125 apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'f125-si-ultra.ps1' @('-Undo')
+Check 'f125 undo exit' $r.Code 0
+Check 'f125 undo gives the same bytes' (Get-Hash $f) $h0
+Check 'f125 undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+[IO.File]::WriteAllText($f, '<settings />')
+$r = Invoke-PresetArgs 'f125-si-ultra.ps1' @()
+Check 'f125 other xml exit' $r.Code 5
+Check 'f125 other xml no backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+Remove-Item -LiteralPath $f
+$r = Invoke-PresetArgs 'f125-si-ultra.ps1' @()
+Check 'f125 missing file exit' $r.Code 2
+Remove-Item Env:\SIGAME_F125_CFG
+
+# --- Starfield SI ULTRA (StarfieldCustom.ini: texture bias from your render scale, VRAM and thread gates) ---
+$sfd = Join-Path $tmp 'starfield'; $null = New-Item -ItemType Directory -Path $sfd
+$env:SIGAME_SF_CFG = $sfd; $env:SIGAME_TEST_CPU = '8'; $env:SIGAME_TEST_VRAM_MB = '16384'
+$f = Join-Path $sfd 'StarfieldCustom.ini'
+$r = Invoke-PresetArgs 'sf-si-ultra.ps1' @()
+Check 'sf no StarfieldPrefs.ini exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $sfd 'StarfieldPrefs.ini'), "[Display]`r`nfRenderResolutionScaleFactor=0.6600`r`n")
+$r = Invoke-PresetArgs 'sf-si-ultra.ps1' @()
+Check 'sf create exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'sf created: bias -0.5 for 66%' ($t -match "(?m)^fMipBiasOffset=-0\.5`r$") $true
+Check 'sf created: async compute at 8 threads' ($t -match "(?m)^bEnableMultiFrameAsyncCompute=1`r$") $true
+Check 'sf created: streaming off at 16 GB' ($t -match "(?m)^\[Terrain\]`r`nbDisableStreaming=1`r$") $true
+Check 'sf created: one Display section' ([regex]::Matches($t, '\[Display\]').Count) 1
+$r = Invoke-PresetArgs 'sf-si-ultra.ps1' @('-Undo')
+Check 'sf undo of a created file exit' $r.Code 0
+Check 'sf undo removes the created file' (Test-Path -LiteralPath $f) $false
+Check 'sf undo removes the marker' (Test-Path -LiteralPath "$f.sigame.new") $false
+$env:SIGAME_TEST_VRAM_MB = '8192'
+[IO.File]::WriteAllText($f, "[Display]`r`nfMipBiasOffset=-1.0`r`n[General]`r`nsFoo=bar`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'sf-si-ultra.ps1' @()
+Check 'sf apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'sf better bias kept' ($t -match "(?m)^fMipBiasOffset=-1\.0`r$") $true
+Check 'sf key added inside its section' ($t -match "^\[Display\]`r`nbEnableMultiFrameAsyncCompute=1`r`nfMipBiasOffset") $true
+Check 'sf 8 GB: no streaming line' ($t -match 'bDisableStreaming') $false
+Check 'sf own line kept' ($t -match "(?m)^sFoo=bar`r$") $true
+Check 'sf BOM kept' ([IO.File]::ReadAllBytes($f)[0]) 0xEF
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'sf-si-ultra.ps1' @()
+Check 'sf apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'sf-si-ultra.ps1' @('-Undo')
+Check 'sf undo exit' $r.Code 0
+Check 'sf undo gives the same bytes' (Get-Hash $f) $h0
+Check 'sf undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$r = Invoke-PresetArgs 'sf-si-ultra.ps1' @('-Undo')
+Check 'sf second undo exit' $r.Code 3
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $true
+$r = Invoke-PresetArgs 'sf-si-ultra.ps1' @()
+Check 'sf read-only exit' $r.Code 5
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false
+$env:SIGAME_SF_CFG = Join-Path $tmp 'no-starfield'
+$r = Invoke-PresetArgs 'sf-si-ultra.ps1' @()
+Check 'sf missing folder exit' $r.Code 2
+Remove-Item Env:\SIGAME_SF_CFG, Env:\SIGAME_TEST_CPU, Env:\SIGAME_TEST_VRAM_MB
+
+# --- Subnautica 2 SI ULTRA (Engine.ini past Cinematic, pool 60% of VRAM, 21:9 FOV, file left read-only) ---
+$snd = Join-Path $tmp 'sn2'; $null = New-Item -ItemType Directory -Path $snd
+$env:SIGAME_SN2_CFG = $snd; $env:SIGAME_TEST_W = '3440'; $env:SIGAME_TEST_H = '1440'; $env:SIGAME_TEST_VRAM_MB = '8192'
+$f = Join-Path $snd 'Engine.ini'
+[IO.File]::WriteAllText($f, "[Core.System]`r`nPaths=../x`r`n`r`n[SystemSettings]`r`nr.MaxAnisotropy=8`r`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'sn2-si-ultra.ps1' @()
+Check 'sn2 apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'sn2 value replaced in place' ($t -match "(?m)^r\.MaxAnisotropy=16`r$") $true
+Check 'sn2 one MaxAnisotropy line' ([regex]::Matches($t, 'r\.MaxAnisotropy').Count) 1
+Check 'sn2 pool 60% of 8192' ($t -match "(?m)^r\.Streaming\.PoolSize=4900`r$") $true
+Check 'sn2 21:9 FOV section' ($t -match "(?m)^\[/Script/Engine\.LocalPlayer\]`r`nAspectRatioAxisConstraint=AspectRatio_MaintainYFOV`r$") $true
+Check 'sn2 own line kept' ($t -match "(?m)^Paths=\.\./x`r$") $true
+Check 'sn2 file left read-only' (Get-Item -LiteralPath $f).IsReadOnly $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'sn2-si-ultra.ps1' @()
+Check 'sn2 apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'sn2-si-ultra.ps1' @('-Undo')
+Check 'sn2 undo exit' $r.Code 0
+Check 'sn2 undo gives the same bytes' (Get-Hash $f) $h0
+Check 'sn2 undo clears read-only' (Get-Item -LiteralPath $f).IsReadOnly $false
+Check 'sn2 undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+Remove-Item -LiteralPath $f
+$env:SIGAME_TEST_W = '1920'; $env:SIGAME_TEST_H = '1080'
+$r = Invoke-PresetArgs 'sn2-si-ultra.ps1' @()
+Check 'sn2 create exit' $r.Code 0
+Check 'sn2 16:9: no FOV section' ([IO.File]::ReadAllText($f) -match 'LocalPlayer') $false
+$r = Invoke-PresetArgs 'sn2-si-ultra.ps1' @('-Undo')
+Check 'sn2 undo removes the created file' (Test-Path -LiteralPath $f) $false
+Check 'sn2 undo of a created file removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$env:SIGAME_SN2_CFG = Join-Path $tmp 'no-sn2'
+$r = Invoke-PresetArgs 'sn2-si-ultra.ps1' @()
+Check 'sn2 missing folder exit' $r.Code 2
+Remove-Item Env:\SIGAME_SN2_CFG, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_VRAM_MB
+
+# --- Silksong SI CO-OP (BepInEx\config\com.silksong.coop.cfg: keys set in their sections, missing ones added) ---
+$ss = Join-Path $tmp 'silksong'; $null = New-Item -ItemType Directory -Path $ss
+$env:SIGAME_SILKSONG_ROOT = $ss
+$r = Invoke-PresetArgs 'silksong-si-coop.ps1' @()
+Check 'silksong no game exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $ss 'Hollow Knight Silksong.exe'), '')
+$r = Invoke-PresetArgs 'silksong-si-coop.ps1' @()
+Check 'silksong no BepInEx exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $ss 'BepInEx\plugins'), (Join-Path $ss 'BepInEx\config')
+$f = Join-Path $ss 'BepInEx\config\com.silksong.coop.cfg'
+[IO.File]::WriteAllText($f, "[Network]`r`n`r`n## tick`r`nTickRateHz = 30`r`n`r`n[Quality]`r`n`r`nPreset = Medium`r`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'silksong-si-coop.ps1' @()
+Check 'silksong apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'silksong tick rate set in place' ($t -match "(?m)^## tick`r`nTickRateHz = 60`r`nAutoReconnect = true`r`nMaxReconnectAttempts = 10`r$") $true
+Check 'silksong preset Custom' ($t -match "(?m)^Preset = Custom`r$") $true
+Check 'silksong new section, key right under it' ($t -match "(?m)^\[Gameplay\]`r`nReviveCooldownSeconds = 15`r$") $true
+Check 'silksong one TickRateHz line' ([regex]::Matches($t, 'TickRateHz').Count) 1
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'silksong-si-coop.ps1' @()
+Check 'silksong apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'silksong-si-coop.ps1' @('-Undo')
+Check 'silksong undo exit' $r.Code 0
+Check 'silksong undo gives the same bytes' (Get-Hash $f) $h0
+Check 'silksong undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+Remove-Item -LiteralPath $f
+$null = Invoke-PresetArgs 'silksong-si-coop.ps1' @()
+Check 'silksong created file' (Test-Path -LiteralPath $f) $true
+$r = Invoke-PresetArgs 'silksong-si-coop.ps1' @('-Undo')
+Check 'silksong undo removes the created file' (Test-Path -LiteralPath $f) $false
+$r = Invoke-PresetArgs 'silksong-si-coop.ps1' @('-Undo')
+Check 'silksong second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_SILKSONG_ROOT
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

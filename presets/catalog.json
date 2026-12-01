@@ -476,7 +476,7 @@
       "Match": "(?i)silksong",
       "DetectPath": "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\Hollow Knight Silksong",
       "Script": "silksong-si-coop.ps1",
-      "Version": 2,
+      "Version": 3,
       "Undo": true,
       "Source": "https://github.com/Nirok85/silksong-coop-mod",
       "Video": "https://youtu.be/bUK48Zqy0sw",
