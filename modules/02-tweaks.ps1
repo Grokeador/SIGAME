@@ -2991,6 +2991,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WerLoggingOff'
+        Name        = 'No Windows Error Reporting log entries (policy)'
+        Description = 'Sets the Microsoft Group Policy Disable logging (LoggingDisabled = 1) for the whole PC. Microsoft documents in ErrorReporting.admx that with this policy enabled Windows Error Reporting events are not logged to the system event log; when it is disabled or not configured, Windows Error Reporting events and errors are logged to the system event log, like other Windows programs. Note: WER crash entries then no longer show up in Event Viewer. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ErrorReporting.admx (Windows PolicyDefinitions), WerNoLogging_2 / LoggingDisabled (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'WER event log entries off'
+        OffText     = 'WER event log entries as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'; Name = 'LoggingDisabled'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
