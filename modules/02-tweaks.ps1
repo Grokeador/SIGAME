@@ -2719,6 +2719,22 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WebWizardTasksOff'
+        Name        = 'Order prints and Publish to Web tasks off (policy)'
+        Description = 'Sets two Microsoft Group Policies for the whole PC: Turn off the Order Prints picture task (NoOnlinePrintsWizard = 1) and Turn off the Publish to Web task for files and folders (NoPublishingWizard = 1). Microsoft documents in ICM.admx that the Online Print Ordering Wizard and the Web Publishing Wizard download a list of providers so users can order prints or publish content online, and that with these policies enabled the Order Prints Online task and the Publish this file, folder or selected items to the Web tasks are removed from Windows folders. UNDO puts your old values back.'
+        Source      = 'Microsoft: Group Policy ICM.admx (Windows PolicyDefinitions), ShellRemoveOrderPrints NoOnlinePrintsWizard and ShellRemovePublishToWeb NoPublishingWizard (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Order prints and Publish to Web tasks off'
+        OffText     = 'Order prints and Publish to Web as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoOnlinePrintsWizard'; Type = 'DWord'; Value = 1 }
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoPublishingWizard'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

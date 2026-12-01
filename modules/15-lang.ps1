@@ -359,6 +359,7 @@ $script:SITweakText['ja'] = @{
     HandwritingSharingOff = @("手書きサンプルを共有しない (ポリシー)", "Microsoft のグループ ポリシー「手書き認識の個人用設定データの共有を無効にする」(PreventHandwritingDataSharing = 1) を PC 全体に設定します。Microsoft の ShapeCollector.admx の説明: 手書き認識の個人用設定ツールでは、タブレット PC のユーザーが手書きサンプルを提供して認識を自分の書き方に合わせられます。このツールはサンプルを任意で Microsoft と共有でき、セキュリティで保護された接続でレポートを Microsoft に送信します。このポリシーを有効にすると、ユーザーはサンプルを Microsoft と共有することを選べません。UNDO で元の値に戻します。")
     HandwritingErrorReportsOff = @("手書き認識のエラー報告をオフ (ポリシー)", "Microsoft のグループ ポリシー「手書き認識のエラー報告を無効にする」(PreventHandwritingErrorReports = 1) を PC 全体に設定します。Microsoft の InkWatson.admx の説明: このツールではタブレット PC 入力パネルで見つかったエラーを報告でき、エラー報告を作成してセキュリティで保護された接続で Microsoft に送信します。このポリシーを有効にすると、ユーザーはツールを起動することも Microsoft にエラー報告を送ることもできません。UNDO で元の値に戻します。")
     WebWizardDownloadOff = @("Web ウィザードのプロバイダーをダウンロードしない (ポリシー)", "Microsoft のグループ ポリシー「Web 発行とオンライン注文ウィザードのインターネット ダウンロードを無効にする」(NoWebServices = 1) を PC 全体に設定します。Microsoft の ICM.admx の説明: これらのウィザードでは、オンライン ストレージや写真印刷などのサービス会社を選べます。既定では Windows は Windows の Web サイトからダウンロードしたプロバイダーとレジストリのプロバイダーを表示します。このポリシーを有効にすると Windows はプロバイダーをダウンロードせず、ローカル レジストリにキャッシュされたプロバイダーだけを表示します。UNDO で元の値に戻します。")
+    WebWizardTasksOff = @("「プリントの注文」と「Web に公開」タスクをオフ (ポリシー)", "Microsoft のグループ ポリシー 2 つを PC 全体に設定します:「画像の［プリントの注文］タスクを無効にする」(NoOnlinePrintsWizard = 1) と「ファイルとフォルダーの［Web に公開］タスクを無効にする」(NoPublishingWizard = 1)。Microsoft の ICM.admx の説明: オンライン プリント注文ウィザードと Web 発行ウィザードは、ユーザーがプリントを注文したりコンテンツを Web に公開したりできるようにプロバイダーの一覧をダウンロードします。これらのポリシーを有効にすると、これらのタスクが Windows のフォルダーから削除されます。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -451,6 +452,7 @@ $script:SITweakStateText['ja'] = @{
     HandwritingSharingOff = @("手書きサンプルは共有しない", "手書きの共有は以前のまま")
     HandwritingErrorReportsOff = @("手書きエラー報告はオフ", "手書きエラー報告は以前のまま")
     WebWizardDownloadOff = @("Web ウィザードのプロバイダーはダウンロードしない", "Web ウィザードのプロバイダーは以前のまま")
+    WebWizardTasksOff = @("プリント注文と Web 公開はオフ", "プリント注文と Web 公開は以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -809,6 +811,7 @@ $script:SITweakText['ko'] = @{
     HandwritingSharingOff = @("필기 샘플 공유 안 함 (정책)", "Microsoft 그룹 정책 '필기 개인 설정 데이터 공유 끄기'(PreventHandwritingDataSharing = 1)를 PC 전체에 설정합니다. Microsoft ShapeCollector.admx 설명: 필기 인식 개인 설정 도구를 사용하면 태블릿 PC 사용자가 필기 샘플을 제공해 인식을 자신의 글씨체에 맞출 수 있습니다. 이 도구는 샘플을 선택적으로 Microsoft와 공유할 수 있고 보안 연결로 Microsoft에 보고서를 보냅니다. 이 정책을 사용하면 사용자는 샘플을 Microsoft와 공유하도록 선택할 수 없습니다. UNDO로 원래 값을 되돌립니다.")
     HandwritingErrorReportsOff = @("필기 인식 오류 보고 끄기 (정책)", "Microsoft 그룹 정책 '필기 인식 오류 보고 끄기'(PreventHandwritingErrorReports = 1)를 PC 전체에 설정합니다. Microsoft InkWatson.admx 설명: 이 도구로 사용자는 태블릿 PC 입력 패널에서 발견한 오류를 보고할 수 있으며, 도구는 오류 보고서를 만들어 보안 연결로 Microsoft에 보냅니다. 이 정책을 사용하면 사용자는 도구를 시작하거나 Microsoft에 오류 보고서를 보낼 수 없습니다. UNDO로 원래 값을 되돌립니다.")
     WebWizardDownloadOff = @("웹 마법사 공급자 다운로드 안 함 (정책)", "Microsoft 그룹 정책 '웹 게시 및 온라인 주문 마법사의 인터넷 다운로드 끄기'(NoWebServices = 1)를 PC 전체에 설정합니다. Microsoft ICM.admx 설명: 이 마법사로 사용자는 온라인 저장소, 사진 인쇄 같은 서비스 회사를 고를 수 있습니다. 기본적으로 Windows는 Windows 웹 사이트에서 다운로드한 공급자와 레지스트리의 공급자를 표시합니다. 이 정책을 사용하면 Windows는 공급자를 다운로드하지 않고 로컬 레지스트리에 캐시된 공급자만 표시합니다. UNDO로 원래 값을 되돌립니다.")
+    WebWizardTasksOff = @("'인화 주문' 및 '웹에 게시' 작업 끄기 (정책)", "Microsoft 그룹 정책 2개를 PC 전체에 설정합니다: '사진 인화 주문 작업 끄기'(NoOnlinePrintsWizard = 1)와 '파일 및 폴더의 웹에 게시 작업 끄기'(NoPublishingWizard = 1). Microsoft ICM.admx 설명: 온라인 인화 주문 마법사와 웹 게시 마법사는 사용자가 인화를 주문하거나 콘텐츠를 웹에 게시할 수 있도록 공급자 목록을 다운로드합니다. 이 정책을 사용하면 해당 작업이 Windows 폴더에서 제거됩니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -901,6 +904,7 @@ $script:SITweakStateText['ko'] = @{
     HandwritingSharingOff = @("필기 샘플 공유 안 됨", "필기 공유 이전 상태")
     HandwritingErrorReportsOff = @("필기 오류 보고 꺼짐", "필기 오류 보고 이전 상태")
     WebWizardDownloadOff = @("웹 마법사 공급자 다운로드 안 됨", "웹 마법사 공급자 이전 상태")
+    WebWizardTasksOff = @("인화 주문과 웹 게시 꺼짐", "인화 주문과 웹 게시 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1259,6 +1263,7 @@ $script:SITweakText['zh-Hans'] = @{
     HandwritingSharingOff = @("从不共享手写样本（策略）", "为整台电脑设置 Microsoft 组策略「关闭手写个性化数据共享」(PreventHandwritingDataSharing = 1)。Microsoft 在 ShapeCollector.admx 中说明：手写识别个性化工具让 Tablet PC 用户通过提供手写样本使识别适应自己的书写风格；该工具可选择与 Microsoft 共享这些样本，并通过安全连接向 Microsoft 发送报告；启用此策略后，用户无法选择与 Microsoft 共享样本。UNDO 会恢复你原来的值。")
     HandwritingErrorReportsOff = @("关闭手写识别错误报告（策略）", "为整台电脑设置 Microsoft 组策略「关闭手写识别错误报告」(PreventHandwritingErrorReports = 1)。Microsoft 在 InkWatson.admx 中说明：此工具让用户报告在 Tablet PC 输入面板中发现的错误，会生成错误报告并通过安全连接发送给 Microsoft；启用此策略后，用户无法启动该工具，也无法向 Microsoft 发送错误报告。UNDO 会恢复你原来的值。")
     WebWizardDownloadOff = @("不为 Web 向导下载提供商（策略）", "为整台电脑设置 Microsoft 组策略「关闭 Web 发布和联机订购向导的 Internet 下载」(NoWebServices = 1)。Microsoft 在 ICM.admx 中说明：这些向导让用户选择联机存储和照片打印等服务公司；默认情况下 Windows 会显示从 Windows 网站下载的提供商以及注册表中的提供商；启用此策略后 Windows 不下载提供商，只显示本地注册表中缓存的服务提供商。UNDO 会恢复你原来的值。")
+    WebWizardTasksOff = @("关闭「订购照片」和「发布到 Web」任务（策略）", "为整台电脑设置两项 Microsoft 组策略：「关闭图片的订购照片任务」(NoOnlinePrintsWizard = 1) 和「关闭文件和文件夹的发布到 Web 任务」(NoPublishingWizard = 1)。Microsoft 在 ICM.admx 中说明：联机照片订购向导和 Web 发布向导会下载提供商列表，让用户订购照片或将内容发布到 Web；启用这些策略后，这些任务会从 Windows 文件夹中移除。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1351,6 +1356,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     HandwritingSharingOff = @("手写样本从不共享", "手写共享保持原样")
     HandwritingErrorReportsOff = @("手写错误报告已关闭", "手写错误报告保持原样")
     WebWizardDownloadOff = @("Web 向导提供商不下载", "Web 向导提供商保持原样")
+    WebWizardTasksOff = @("订购照片和发布到 Web 已关闭", "订购照片和发布到 Web 保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1709,6 +1715,7 @@ $script:SITweakText['ru'] = @{
     HandwritingSharingOff = @("Образцы рукописного ввода не передаются (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить общий доступ к данным персонализации рукописного ввода» (PreventHandwritingDataSharing = 1). Microsoft документирует в ShapeCollector.admx: средство персонализации распознавания рукописного ввода позволяет пользователям планшетных ПК подстроить распознавание под свой почерк с помощью образцов; средство может по желанию передавать эти образцы в Microsoft и отправляет отчеты в Microsoft по защищенному соединению; при включенной политике пользователи не могут выбрать передачу образцов в Microsoft. UNDO возвращает ваше прежнее значение.")
     HandwritingErrorReportsOff = @("Отчеты об ошибках рукописного ввода выключены (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить отчеты об ошибках распознавания рукописного ввода» (PreventHandwritingErrorReports = 1). Microsoft документирует в InkWatson.admx: это средство позволяет сообщать об ошибках, найденных в панели ввода планшетного ПК, создает отчеты об ошибках и отправляет их в Microsoft по защищенному соединению; при включенной политике пользователи не могут запустить средство или отправить отчеты об ошибках в Microsoft. UNDO возвращает ваше прежнее значение.")
     WebWizardDownloadOff = @("Без загрузки поставщиков для веб-мастеров (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить загрузку из Интернета для мастеров веб-публикаций и интернет-заказов» (NoWebServices = 1). Microsoft документирует в ICM.admx: эти мастера позволяют выбрать компании-поставщики услуг, например онлайн-хранилище и печать фотографий; по умолчанию Windows показывает поставщиков, загруженных с сайта Windows, и поставщиков из реестра; при включенной политике Windows не загружает поставщиков и показывает только кэшированных в локальном реестре. UNDO возвращает ваше прежнее значение.")
+    WebWizardTasksOff = @("Задачи «Заказ отпечатков» и «Опубликовать в Интернете» выключены (политика)", "Задает для всего ПК две групповые политики Microsoft: «Отключить задачу заказа отпечатков фотографий» (NoOnlinePrintsWizard = 1) и «Отключить задачу публикации файлов и папок в Интернете» (NoPublishingWizard = 1). Microsoft документирует в ICM.admx: мастер заказа отпечатков через Интернет и мастер веб-публикаций загружают список поставщиков, чтобы пользователи могли заказать отпечатки или опубликовать содержимое в Интернете; при включенных политиках эти задачи удаляются из папок Windows. UNDO возвращает ваши прежние значения.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1801,6 +1808,7 @@ $script:SITweakStateText['ru'] = @{
     HandwritingSharingOff = @("Образцы почерка не передаются", "Передача почерка как раньше")
     HandwritingErrorReportsOff = @("Отчеты об ошибках почерка выключены", "Отчеты об ошибках почерка как раньше")
     WebWizardDownloadOff = @("Поставщики веб-мастеров не загружаются", "Поставщики веб-мастеров как раньше")
+    WebWizardTasksOff = @("Заказ отпечатков и веб-публикация выключены", "Заказ отпечатков и веб-публикация как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2159,6 +2167,7 @@ $script:SITweakText['hi'] = @{
     HandwritingSharingOff = @("हस्तलेखन नमूने कभी साझा नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'हस्तलेखन वैयक्तिकरण डेटा साझाकरण बंद करें' (PreventHandwritingDataSharing = 1) सेट करता है। Microsoft ShapeCollector.admx में बताता है: हस्तलेखन पहचान वैयक्तिकरण टूल से Tablet PC यूज़र हस्तलेखन नमूने देकर पहचान को अपनी लिखावट के अनुसार ढाल सकते हैं; टूल चाहें तो ये नमूने Microsoft के साथ साझा कर सकता है और सुरक्षित कनेक्शन से Microsoft को रिपोर्ट भेजता है; नीति सक्षम होने पर यूज़र नमूने Microsoft के साथ साझा करना नहीं चुन सकते। UNDO आपका पुराना मान वापस लाता है।")
     HandwritingErrorReportsOff = @("हस्तलेखन त्रुटि रिपोर्ट बंद (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'हस्तलेखन पहचान त्रुटि रिपोर्टिंग बंद करें' (PreventHandwritingErrorReports = 1) सेट करता है। Microsoft InkWatson.admx में बताता है: इस टूल से यूज़र Tablet PC इनपुट पैनल में मिली त्रुटियों की रिपोर्ट कर सकते हैं; टूल त्रुटि रिपोर्ट बनाकर सुरक्षित कनेक्शन से Microsoft को भेजता है; नीति सक्षम होने पर यूज़र न टूल शुरू कर सकते हैं न Microsoft को त्रुटि रिपोर्ट भेज सकते हैं। UNDO आपका पुराना मान वापस लाता है।")
     WebWizardDownloadOff = @("वेब विज़ार्ड प्रदाता डाउनलोड नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'वेब प्रकाशन और ऑनलाइन ऑर्डरिंग विज़ार्ड के लिए इंटरनेट डाउनलोड बंद करें' (NoWebServices = 1) सेट करता है। Microsoft ICM.admx में बताता है: इन विज़ार्ड से यूज़र ऑनलाइन स्टोरेज और फ़ोटो प्रिंटिंग जैसी सेवा कंपनियाँ चुन सकते हैं; डिफ़ॉल्ट रूप से Windows एक Windows वेबसाइट से डाउनलोड किए प्रदाता और रजिस्ट्री वाले प्रदाता दिखाता है; नीति सक्षम होने पर Windows प्रदाता डाउनलोड नहीं करता और केवल लोकल रजिस्ट्री में कैश किए प्रदाता दिखाता है। UNDO आपका पुराना मान वापस लाता है।")
+    WebWizardTasksOff = @("'प्रिंट ऑर्डर करें' और 'वेब पर प्रकाशित करें' कार्य बंद (नीति)", "पूरे PC के लिए Microsoft की दो समूह नीतियाँ सेट करता है: 'चित्रों का प्रिंट ऑर्डर करें कार्य बंद करें' (NoOnlinePrintsWizard = 1) और 'फ़ाइलों और फ़ोल्डरों का वेब पर प्रकाशित करें कार्य बंद करें' (NoPublishingWizard = 1)। Microsoft ICM.admx में बताता है: ऑनलाइन प्रिंट ऑर्डरिंग विज़ार्ड और वेब प्रकाशन विज़ार्ड प्रदाताओं की सूची डाउनलोड करते हैं ताकि यूज़र प्रिंट ऑर्डर कर सकें या सामग्री वेब पर प्रकाशित कर सकें; नीतियाँ सक्षम होने पर ये कार्य Windows फ़ोल्डरों से हटा दिए जाते हैं। UNDO आपके पुराने मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2251,6 +2260,7 @@ $script:SITweakStateText['hi'] = @{
     HandwritingSharingOff = @("हस्तलेखन नमूने साझा नहीं होते", "हस्तलेखन साझाकरण पहले जैसा")
     HandwritingErrorReportsOff = @("हस्तलेखन त्रुटि रिपोर्ट बंद", "हस्तलेखन त्रुटि रिपोर्ट पहले जैसी")
     WebWizardDownloadOff = @("वेब विज़ार्ड प्रदाता डाउनलोड नहीं होते", "वेब विज़ार्ड प्रदाता पहले जैसे")
+    WebWizardTasksOff = @("प्रिंट ऑर्डर और वेब प्रकाशन बंद", "प्रिंट ऑर्डर और वेब प्रकाशन पहले जैसे")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

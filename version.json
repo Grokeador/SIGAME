@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.52",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No provider download for web wizards (ICM.admx NoWebServices = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.53",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Order prints and Publish to Web tasks off (ICM.admx NoOnlinePrintsWizard = 1, NoPublishingWizard = 1). UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "14efbb247e3769a890536446bd459d5a784edef8194053043390a36c00326714"
+      "Sha256": "9fedc282d50361eaf7e4306b59b1be07a4746a9ea62d99a75468a67057f58d38"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "cc1f53dd7d4e32e265b2679af945eeed5572d9d0aeda1da77efac956214136a9"
+      "Sha256": "100f7ef2425f943307777d4282a1ba03bd5745ae0da0d71da9064adc9d8b2f04"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "48dd2f2ed5baa366d44a4edc0a8ada8a0c6f1f91f6904bb18fb8c8aac2e46dfb"
+      "Sha256": "80588197e8e3d69a4c10cac521e66781432436e4ece353bcd5aa287ea714e94b"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "9c2b8ee0eb4452398adbbad90985ab6ff7dce9b4d180db8986a5849bd5f29dc2"
+      "Sha256": "336f1de55d3630f091cd78161d61566f3ed096354c2a824dbf7a294294b82dd4"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun download dei fornitori per le procedure web (ICM.admx NoWebServices = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem download de provedores para assistentes web (ICM.admx NoWebServices = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin descarga de proveedores para asistentes web (ICM.admx NoWebServices = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Anbieter-Download fuer Web-Assistenten (ICM.admx NoWebServices = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de telechargement de fournisseurs pour les assistants web (ICM.admx NoWebServices = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Attivita Ordina stampe e Pubblica sul Web spente (ICM.admx NoOnlinePrintsWizard = 1, NoPublishingWizard = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Tarefas Encomendar Copias e Publicar na Web desligadas (ICM.admx NoOnlinePrintsWizard = 1, NoPublishingWizard = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Tareas Pedir copias y Publicar en web apagadas (ICM.admx NoOnlinePrintsWizard = 1, NoPublishingWizard = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Aufgaben Abzuege bestellen und Im Web veroeffentlichen aus (ICM.admx NoOnlinePrintsWizard = 1, NoPublishingWizard = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Taches Commander des tirages et Publier sur le Web desactivees (ICM.admx NoOnlinePrintsWizard = 1, NoPublishingWizard = 1). UNDO remet votre ancienne valeur."
   }
 }
