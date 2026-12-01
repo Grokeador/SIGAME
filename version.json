@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.60",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Events.asp links in Event Viewer (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.61",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Recently added list in Start (StartMenu.admx HideRecentlyAddedApps = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "423361d3b99ec9b42e93f8223199dd2a3db5df4ac581cb7d9e04a4d45f497410"
+      "Sha256": "d1cd69f8c166d64be01c0bbab086c3c6559ead373a5c67641fb7afdb1051da46"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "77b8eb2c100b7f4817f608a3dd156d41ac075c429987e1cfe39e710c5c40110e"
+      "Sha256": "fed9c07dfa14b4f60ad185ed1a7ea46591bc90efe3f97e7ad5022faf438b474e"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "d30b2a8f8cba82e8a34b904d5103531cabe1b8dfc66032e632193f08de86b71e"
+      "Sha256": "ee9a3dd90ae85a2865e02a52fed018dcd7c0d8037cffe268ce2724ea615762f7"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "bc1136a7b76147de7735e21630bcee15198f27d17559683d475dff8e9f333d16"
+      "Sha256": "25018ab5a3aeb37fcf718a057b613be5a4dbcc11fe08e47aecdb0a59255fa0fe"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun link Events.asp nel Visualizzatore eventi (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem links Events.asp no Visualizador de Eventos (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin vinculos Events.asp en el Visor de eventos (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Events.asp-Links in der Ereignisanzeige (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de liens Events.asp dans l Observateur d evenements (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna lista Aggiunte di recente in Start (StartMenu.admx HideRecentlyAddedApps = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem lista Adicionados recentemente no Iniciar (StartMenu.admx HideRecentlyAddedApps = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin lista Agregados recientemente en Inicio (StartMenu.admx HideRecentlyAddedApps = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Liste Zuletzt hinzugefuegt im Start (StartMenu.admx HideRecentlyAddedApps = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de liste Ajouts recents dans Demarrer (StartMenu.admx HideRecentlyAddedApps = 1). UNDO remet votre ancienne valeur."
   }
 }

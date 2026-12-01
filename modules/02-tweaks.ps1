@@ -2840,6 +2840,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'StartRecentlyAddedOff'
+        Name        = 'No Recently added list in Start (policy)'
+        Description = 'Sets the Microsoft Group Policy Remove Recently added list from Start Menu (HideRecentlyAddedApps = 1) for the whole PC. Microsoft documents in StartMenu.admx that with this policy Start does not show the Recently added list of recently installed apps, and the matching setting in Settings is also disabled. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy StartMenu.admx (Windows PolicyDefinitions), HideRecentlyAddedApps (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Recently added list hidden'
+        OffText     = 'Recently added list as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'HideRecentlyAddedApps'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

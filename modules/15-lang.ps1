@@ -367,6 +367,7 @@ $script:SITweakText['ja'] = @{
     HttpPrintingOff = @("HTTP 経由で印刷しない (ポリシー)", "Microsoft のグループ ポリシー「HTTP 経由の印刷をオフにする」(DisableHTTPPrinting = 1) を PC 全体に設定します。Microsoft の ICM.admx の説明: HTTP 経由の印刷により、クライアントはイントラネットやインターネット上のプリンターに印刷できます。このポリシーはクライアント側のみに影響し、有効にするとクライアントは HTTP 経由でインターネット プリンターに印刷できなくなります。UNDO で元の値に戻します。")
     WebPnPDownloadOff = @("HTTP 経由で印刷ドライバーをダウンロードしない (ポリシー)", "Microsoft のグループ ポリシー「HTTP 経由での印刷ドライバーのダウンロードをオフにする」(DisableWebPnPDownload = 1) を PC 全体に設定します。Microsoft の ICM.admx の説明: このポリシーはクライアントが HTTP 経由で印刷ドライバー パッケージをダウンロードできるかを指定します。ローカルにまだインストールされていないドライバーのダウンロードだけを禁止し、HTTP 経由の印刷は妨げません。有効にすると、印刷ドライバーを HTTP 経由でダウンロードできなくなります。UNDO で元の値に戻します。")
     EventViewerLinksOff = @("イベント ビューアーの Events.asp リンクを使わない (ポリシー)", "Microsoft のグループ ポリシー「イベント ビューアーの Events.asp リンクをオフにする」(MicrosoftEventVwrDisableLinks = 1) を PC 全体に設定します。Microsoft の ICM.admx の説明: イベント ビューアーは通常 HTTP(S) の URL をハイパーリンクにし、Microsoft のコンポーネントが作成したイベントには「詳細情報」リンクを追加します。このリンクはイベントの情報を Microsoft に送信します。このポリシーを使うと、イベントの説明のハイパーリンクは有効にならず、「詳細情報」のテキストも表示されません。UNDO で元の値に戻します。")
+    StartRecentlyAddedOff = @("スタートに「最近追加されたもの」を表示しない (ポリシー)", "Microsoft のグループ ポリシー「[スタート] メニューから [最近追加されたもの] の一覧を削除する」(HideRecentlyAddedApps = 1) を PC 全体に設定します。Microsoft の StartMenu.admx の説明: このポリシーを使うと、スタート メニューは最近インストールしたアプリの「最近追加されたもの」一覧を表示せず、設定アプリの対応する設定も無効になります。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -467,6 +468,7 @@ $script:SITweakStateText['ja'] = @{
     HttpPrintingOff = @("HTTP 経由の印刷はオフ", "HTTP 経由の印刷は以前のまま")
     WebPnPDownloadOff = @("HTTP 経由の印刷ドライバー ダウンロードはオフ", "HTTP 経由の印刷ドライバー ダウンロードは以前のまま")
     EventViewerLinksOff = @("イベント ビューアーのリンクはオフ", "イベント ビューアーのリンクは以前のまま")
+    StartRecentlyAddedOff = @("「最近追加されたもの」一覧は非表示", "「最近追加されたもの」一覧は以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -833,6 +835,7 @@ $script:SITweakText['ko'] = @{
     HttpPrintingOff = @("HTTP를 통한 인쇄 사용 안 함 (정책)", "Microsoft 그룹 정책 'HTTP를 통한 인쇄 끄기'(DisableHTTPPrinting = 1)를 PC 전체에 설정합니다. Microsoft ICM.admx 설명: HTTP를 통한 인쇄를 사용하면 클라이언트가 인트라넷과 인터넷의 프린터로 인쇄할 수 있습니다. 이 정책은 클라이언트 쪽에만 적용되며, 사용하면 클라이언트는 HTTP를 통해 인터넷 프린터로 인쇄할 수 없습니다. UNDO로 원래 값을 되돌립니다.")
     WebPnPDownloadOff = @("HTTP를 통한 인쇄 드라이버 다운로드 사용 안 함 (정책)", "Microsoft 그룹 정책 'HTTP를 통한 인쇄 드라이버 다운로드 끄기'(DisableWebPnPDownload = 1)를 PC 전체에 설정합니다. Microsoft ICM.admx 설명: 이 정책은 클라이언트가 HTTP를 통해 인쇄 드라이버 패키지를 다운로드할 수 있는지 지정합니다. 로컬에 아직 설치되지 않은 드라이버의 다운로드만 막으며 HTTP를 통한 인쇄는 막지 않습니다. 사용하면 인쇄 드라이버를 HTTP를 통해 다운로드할 수 없습니다. UNDO로 원래 값을 되돌립니다.")
     EventViewerLinksOff = @("이벤트 뷰어의 Events.asp 링크 사용 안 함 (정책)", "Microsoft 그룹 정책 '이벤트 뷰어 Events.asp 링크 끄기'(MicrosoftEventVwrDisableLinks = 1)를 PC 전체에 설정합니다. Microsoft ICM.admx 설명: 이벤트 뷰어는 보통 HTTP(S) URL을 하이퍼링크로 바꾸고 Microsoft 구성 요소가 만든 이벤트에 '추가 정보' 링크를 추가하며, 이 링크는 이벤트 정보를 Microsoft에 보냅니다. 이 정책을 사용하면 이벤트 설명의 하이퍼링크가 활성화되지 않고 '추가 정보' 텍스트가 표시되지 않습니다. UNDO로 원래 값을 되돌립니다.")
+    StartRecentlyAddedOff = @("시작에 '최근에 추가한 앱' 목록 표시 안 함 (정책)", "Microsoft 그룹 정책 '시작 메뉴에서 최근에 추가한 앱 목록 제거'(HideRecentlyAddedApps = 1)를 PC 전체에 설정합니다. Microsoft StartMenu.admx 설명: 이 정책을 사용하면 시작 메뉴에 최근에 설치한 앱의 '최근에 추가한 앱' 목록이 표시되지 않으며, 설정의 해당 옵션도 사용할 수 없게 됩니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -933,6 +936,7 @@ $script:SITweakStateText['ko'] = @{
     HttpPrintingOff = @("HTTP 인쇄 꺼짐", "HTTP 인쇄 이전 상태")
     WebPnPDownloadOff = @("HTTP 인쇄 드라이버 다운로드 꺼짐", "HTTP 인쇄 드라이버 다운로드 이전 상태")
     EventViewerLinksOff = @("이벤트 뷰어 링크 꺼짐", "이벤트 뷰어 링크 이전 상태")
+    StartRecentlyAddedOff = @("'최근에 추가한 앱' 목록 숨김", "'최근에 추가한 앱' 목록 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1299,6 +1303,7 @@ $script:SITweakText['zh-Hans'] = @{
     HttpPrintingOff = @("不通过 HTTP 打印（策略）", "为整台电脑设置 Microsoft 组策略「关闭通过 HTTP 打印」(DisableHTTPPrinting = 1)。Microsoft 在 ICM.admx 中说明：通过 HTTP 打印可让客户端打印到 Intranet 和 Internet 上的打印机；此策略只影响客户端，启用后客户端无法通过 HTTP 打印到 Internet 打印机。UNDO 会恢复你原来的值。")
     WebPnPDownloadOff = @("不通过 HTTP 下载打印驱动程序（策略）", "为整台电脑设置 Microsoft 组策略「关闭通过 HTTP 下载打印驱动程序」(DisableWebPnPDownload = 1)。Microsoft 在 ICM.admx 中说明：此策略指定客户端能否通过 HTTP 下载打印驱动程序包；它只禁止下载本地尚未安装的驱动程序，不会阻止通过 HTTP 打印；启用后无法通过 HTTP 下载打印驱动程序。UNDO 会恢复你原来的值。")
     EventViewerLinksOff = @("事件查看器中不使用 Events.asp 链接（策略）", "为整台电脑设置 Microsoft 组策略「关闭事件查看器 Events.asp 链接」(MicrosoftEventVwrDisableLinks = 1)。Microsoft 在 ICM.admx 中说明：事件查看器通常会把 HTTP(S) URL 变成超链接，并为 Microsoft 组件创建的事件添加「详细信息」链接，该链接会把事件信息发送给 Microsoft；使用此策略后，事件描述中的超链接不会激活，也不会显示「详细信息」文字。UNDO 会恢复你原来的值。")
+    StartRecentlyAddedOff = @("「开始」中不显示「最近添加」列表（策略）", "为整台电脑设置 Microsoft 组策略「从「开始」菜单中删除「最近添加」列表」(HideRecentlyAddedApps = 1)。Microsoft 在 StartMenu.admx 中说明：使用此策略后，「开始」菜单不会显示最近安装的应用的「最近添加」列表，「设置」中的相应选项也会被禁用。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1399,6 +1404,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     HttpPrintingOff = @("HTTP 打印已关闭", "HTTP 打印保持原样")
     WebPnPDownloadOff = @("通过 HTTP 下载打印驱动程序已关闭", "通过 HTTP 下载打印驱动程序保持原样")
     EventViewerLinksOff = @("事件查看器链接已关闭", "事件查看器链接保持原样")
+    StartRecentlyAddedOff = @("「最近添加」列表已隐藏", "「最近添加」列表保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1765,6 +1771,7 @@ $script:SITweakText['ru'] = @{
     HttpPrintingOff = @("Без печати по HTTP (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить печать через HTTP» (DisableHTTPPrinting = 1). Microsoft документирует в ICM.admx: печать через HTTP позволяет клиенту печатать на принтеры в интрасети и Интернете; политика влияет только на клиентскую сторону, и при ее включении клиент не может печатать на интернет-принтеры через HTTP. UNDO возвращает ваше прежнее значение.")
     WebPnPDownloadOff = @("Без загрузки драйверов печати по HTTP (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить загрузку драйверов печати по HTTP» (DisableWebPnPDownload = 1). Microsoft документирует в ICM.admx: политика определяет, может ли клиент загружать пакеты драйверов печати по HTTP; она запрещает только загрузку драйверов, еще не установленных локально, и не мешает печати по HTTP; при ее включении драйверы печати нельзя загрузить по HTTP. UNDO возвращает ваше прежнее значение.")
     EventViewerLinksOff = @("Без ссылок Events.asp в просмотре событий (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить ссылки Events.asp в средстве просмотра событий» (MicrosoftEventVwrDisableLinks = 1). Microsoft документирует в ICM.admx: средство просмотра событий обычно превращает URL HTTP(S) в гиперссылки и добавляет к событиям компонентов Microsoft ссылку «Дополнительные сведения», которая отправляет сведения о событии в Microsoft; с этой политикой гиперссылки в описании событий не активируются и текст «Дополнительные сведения» не отображается. UNDO возвращает ваше прежнее значение.")
+    StartRecentlyAddedOff = @("Без списка «Недавно добавленные» в «Пуске» (политика)", "Задает для всего ПК групповую политику Microsoft «Удалить список недавно добавленных приложений из меню Пуск» (HideRecentlyAddedApps = 1). Microsoft документирует в StartMenu.admx: с этой политикой меню «Пуск» не показывает список «Недавно добавленные» с недавно установленными приложениями, а соответствующий параметр в «Параметрах» тоже отключается. UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1865,6 +1872,7 @@ $script:SITweakStateText['ru'] = @{
     HttpPrintingOff = @("Печать через HTTP выключена", "Печать через HTTP как раньше")
     WebPnPDownloadOff = @("Загрузка драйверов печати по HTTP выключена", "Загрузка драйверов печати по HTTP как раньше")
     EventViewerLinksOff = @("Ссылки в просмотре событий выключены", "Ссылки в просмотре событий как раньше")
+    StartRecentlyAddedOff = @("Список «Недавно добавленные» скрыт", "Список «Недавно добавленные» как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2231,6 +2239,7 @@ $script:SITweakText['hi'] = @{
     HttpPrintingOff = @("HTTP पर प्रिंटिंग नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'HTTP पर प्रिंटिंग बंद करें' (DisableHTTPPrinting = 1) सेट करता है। Microsoft ICM.admx में बताता है: HTTP पर प्रिंटिंग से क्लाइंट इंट्रानेट और इंटरनेट के प्रिंटरों पर प्रिंट कर सकता है; यह नीति केवल क्लाइंट पक्ष पर लागू होती है, और सक्षम होने पर क्लाइंट HTTP पर इंटरनेट प्रिंटरों पर प्रिंट नहीं कर सकता। UNDO आपका पुराना मान वापस लाता है।")
     WebPnPDownloadOff = @("HTTP पर प्रिंट ड्राइवर डाउनलोड नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'HTTP पर प्रिंट ड्राइवर डाउनलोड बंद करें' (DisableWebPnPDownload = 1) सेट करता है। Microsoft ICM.admx में बताता है: यह नीति तय करती है कि क्लाइंट HTTP पर प्रिंट ड्राइवर पैकेज डाउनलोड कर सकता है या नहीं; यह केवल उन ड्राइवरों का डाउनलोड रोकती है जो अभी लोकल रूप से इंस्टॉल नहीं हैं और HTTP पर प्रिंटिंग नहीं रोकती; सक्षम होने पर प्रिंट ड्राइवर HTTP पर डाउनलोड नहीं किए जा सकते। UNDO आपका पुराना मान वापस लाता है।")
     EventViewerLinksOff = @("इवेंट व्यूअर में Events.asp लिंक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'इवेंट व्यूअर Events.asp लिंक बंद करें' (MicrosoftEventVwrDisableLinks = 1) सेट करता है। Microsoft ICM.admx में बताता है: इवेंट व्यूअर आम तौर पर HTTP(S) URL को हाइपरलिंक बनाता है और Microsoft घटकों के इवेंट में 'अधिक जानकारी' लिंक जोड़ता है, जो इवेंट की जानकारी Microsoft को भेजता है; इस नीति से इवेंट विवरण के हाइपरलिंक सक्रिय नहीं होते और 'अधिक जानकारी' टेक्स्ट नहीं दिखता। UNDO आपका पुराना मान वापस लाता है।")
+    StartRecentlyAddedOff = @("स्टार्ट में 'हाल ही में जोड़े गए' सूची नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'स्टार्ट मेनू से हाल ही में जोड़े गए की सूची निकालें' (HideRecentlyAddedApps = 1) सेट करता है। Microsoft StartMenu.admx में बताता है: इस नीति से स्टार्ट मेनू हाल ही में इंस्टॉल किए गए ऐप्स की 'हाल ही में जोड़े गए' सूची नहीं दिखाता, और सेटिंग्स में संबंधित विकल्प भी अक्षम हो जाता है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2331,6 +2340,7 @@ $script:SITweakStateText['hi'] = @{
     HttpPrintingOff = @("HTTP प्रिंटिंग बंद", "HTTP प्रिंटिंग पहले जैसी")
     WebPnPDownloadOff = @("HTTP प्रिंट ड्राइवर डाउनलोड बंद", "HTTP प्रिंट ड्राइवर डाउनलोड पहले जैसा")
     EventViewerLinksOff = @("इवेंट व्यूअर लिंक बंद", "इवेंट व्यूअर लिंक पहले जैसे")
+    StartRecentlyAddedOff = @("'हाल ही में जोड़े गए' सूची छिपी", "'हाल ही में जोड़े गए' सूची पहले जैसी")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
