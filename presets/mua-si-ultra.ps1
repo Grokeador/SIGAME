@@ -74,6 +74,7 @@ $vc = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue |
     Where-Object { $_.CurrentVerticalResolution -gt 0 } | Select-Object -First 1
 $W = if ($vc) { [int]$vc.CurrentHorizontalResolution } else { 1920 }
 $H = if ($vc) { [int]$vc.CurrentVerticalResolution } else { 1080 }
+if ($env:SIGAME_TEST_W -and $env:SIGAME_TEST_H) { $W = [int]$env:SIGAME_TEST_W; $H = [int]$env:SIGAME_TEST_H }   # tests only
 $Scale = [Math]::Min(4, [Math]::Max(2, [int][Math]::Ceiling(2 * $H / 720)))
 $shapes = [ordered]@{ '16:9' = 16 / 9; '16:10' = 16 / 10; '21:9' = 21 / 9; '32:9' = 32 / 9; '4:3' = 4 / 3; '5:4' = 5 / 4 }
 $Aspect = ($shapes.Keys | Sort-Object { [Math]::Abs($shapes[$_] - $W / $H) } | Select-Object -First 1)

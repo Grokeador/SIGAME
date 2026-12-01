@@ -8,9 +8,9 @@ param(
     [bool]$Fast = $true
 )
 
-$Root = Join-Path $env:LOCALAPPDATA 'Ocarina ReTuned'
-$cfg = Get-ChildItem $Root -Recurse -Filter *.json -ErrorAction SilentlyContinue |
-    Where-Object { (Get-Content $_.FullName -Raw) -match '"Graphics"\s*:\s*\{' } | Select-Object -First 1
+$Root = if ($env:SIGAME_OOT3D_DIR) { $env:SIGAME_OOT3D_DIR } else { Join-Path $env:LOCALAPPDATA 'Ocarina ReTuned' }
+$cfg = Get-ChildItem -LiteralPath $Root -Recurse -Filter *.json -ErrorAction SilentlyContinue |
+    Where-Object { [IO.File]::ReadAllText($_.FullName) -match '"Graphics"\s*:\s*\{' } | Select-Object -First 1
 if (-not $cfg) {
     Write-Output "[FAIL] No Ocarina ReTuned config with Graphics in $Root : start the game once, close it, then apply again."
     exit 2
@@ -30,7 +30,8 @@ if (Get-Process -Name '*retuned*', '*ocarina*' -ErrorAction SilentlyContinue) {
     exit 4
 }
 
-$j = Get-Content $cfg.FullName -Raw | ConvertFrom-Json
+# ReadAllText: Get-Content in Windows PowerShell 5.1 reads a UTF-8 file without BOM as ANSI and the write would mangle accents.
+$j = [IO.File]::ReadAllText($cfg.FullName) | ConvertFrom-Json
 function S($o, $path, $v) {
     $k = $path.Split('.')
     for ($i = 0; $i -lt $k.Count - 1; $i++) {
@@ -63,7 +64,7 @@ $j | Add-Member GraphicsPresets $lib -Force
 
 if ($Fast -and $j.Reframed) {
     $r = $j.Reframed
-    $r.movement_speed = 2; $r.roll_speed = 2; $r.roll_recovery = 2; $r.camera_distance = 6
+    foreach ($kv in @(@('movement_speed', 2), @('roll_speed', 2), @('roll_recovery', 2), @('camera_distance', 6))) { $r | Add-Member $kv[0] $kv[1] -Force }
     Write-Output '[SET]  Link: run +20%, roll +20%, roll recovery -20%, camera 150%'
 }
 

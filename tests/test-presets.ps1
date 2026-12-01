@@ -880,6 +880,120 @@ $r = Invoke-PresetArgs 'botw-si-ultra.ps1' @('-Undo')
 Check 'botw second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_BOTW_ROOT, Env:\SIGAME_BOTW_NO_ENV, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
 
+# --- Zelda OoT3D Ocarina ReTuned SI ULTRA (user preset in the port's config, active settings untouched, UTF-8 kept) ---
+$oo = Join-Path $tmp 'oot3d'; $null = New-Item -ItemType Directory -Path $oo
+$env:SIGAME_OOT3D_DIR = $oo
+$r = Invoke-PresetArgs 'oot3d-si-ultra.ps1' @()
+Check 'oot3d no config exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $oo 'cfg')
+$f = Join-Path $oo 'cfg\config.json'
+$city = 'Citt' + [char]0xE0
+[IO.File]::WriteAllText($f, '{"Name": "' + $city + '", "Graphics": {"Preset": "High", "RenderScale": 1.0}, "GraphicsPresets": {"SchemaVersion": 1, "Presets": [{"Name": "Mine", "Graphics": {"RenderScale": 1.5}}]}, "Reframed": {"movement_speed": 1}}')
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'oot3d-si-ultra.ps1' @()
+Check 'oot3d apply exit' $r.Code 0
+$j = [IO.File]::ReadAllText($f) | ConvertFrom-Json
+$si = @($j.GraphicsPresets.Presets | Where-Object { $_.Name -eq 'SI ULTRA' })
+Check 'oot3d one SI ULTRA preset' $si.Count 1
+Check 'oot3d preset render scale 2' $si[0].Graphics.RenderScale 2
+Check 'oot3d active settings untouched' $j.Graphics.RenderScale 1
+Check 'oot3d own preset kept' (@($j.GraphicsPresets.Presets | Where-Object { $_.Name -eq 'Mine' }).Count) 1
+Check 'oot3d accents kept (UTF-8 read)' $j.Name $city
+Check 'oot3d run +20%' $j.Reframed.movement_speed 2
+Check 'oot3d missing Reframed key added' $j.Reframed.camera_distance 6
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'oot3d-si-ultra.ps1' @()
+Check 'oot3d apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'oot3d-si-ultra.ps1' @('-Undo')
+Check 'oot3d undo exit' $r.Code 0
+Check 'oot3d undo gives the same bytes' (Get-Hash $f) $h0
+Check 'oot3d undo removes the backup' (Test-Path -LiteralPath "$f.bak") $false
+$r = Invoke-PresetArgs 'oot3d-si-ultra.ps1' @('-Undo')
+Check 'oot3d second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_OOT3D_DIR
+
+# --- Rayman 3 HD Recompiled SI ULTRA (bin\r3hd.toml top-level keys + settings.json render scale) ---
+$rh = Join-Path $tmp 'r3hd'; $null = New-Item -ItemType Directory -Path (Join-Path $rh 'bin')
+$env:SIGAME_R3HD_DIR = $rh
+$r = Invoke-PresetArgs 'r3hd-si-ultra.ps1' @()
+Check 'r3hd no exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $rh 'bin\r3hd.exe'), '')
+$f = Join-Path $rh 'bin\r3hd.toml'; $sj = Join-Path $rh 'settings.json'
+[IO.File]::WriteAllText($f, "anisotropic_override = 2`r`nmine = 1`r`n[gpu]`r`nswap_post_effect = `"none`"`r`n")
+[IO.File]::WriteAllText($sj, '{"schema": 2, "preferences": {"vsync": "1"}}')
+$h0 = Get-Hash $f; $s0 = Get-Hash $sj
+$r = Invoke-PresetArgs 'r3hd-si-ultra.ps1' @()
+Check 'r3hd apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'r3hd 16x anisotropic once' ([regex]::Matches($t, '(?m)^anisotropic_override = 5\r$').Count) 1
+Check 'r3hd old top value gone' ($t -match 'anisotropic_override = 2') $false
+Check 'r3hd key inside a table kept' ($t -match "(?m)^swap_post_effect = `"none`"\r$") $true
+Check 'r3hd own key kept' ($t -match "(?m)^mine = 1\r$") $true
+$j = [IO.File]::ReadAllText($sj) | ConvertFrom-Json
+Check 'r3hd render scale 2160p' $j.preferences.render_scale '3'
+Check 'r3hd own preference kept' $j.preferences.vsync '1'
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'r3hd-si-ultra.ps1' @()
+Check 'r3hd apply again changes nothing (one header)' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'r3hd-si-ultra.ps1' @('-Undo')
+Check 'r3hd undo exit' $r.Code 0
+Check 'r3hd undo toml same bytes' (Get-Hash $f) $h0
+Check 'r3hd undo settings same bytes' (Get-Hash $sj) $s0
+Check 'r3hd undo removes the backups' ((Test-Path -LiteralPath "$f.sigame.bak") -or (Test-Path -LiteralPath "$sj.sigame.bak")) $false
+Remove-Item -LiteralPath $f
+[IO.File]::WriteAllText($sj, '{"schema": 1}')
+$s0 = Get-Hash $sj
+$null = Invoke-PresetArgs 'r3hd-si-ultra.ps1' @()
+Check 'r3hd old settings schema untouched' (Get-Hash $sj) $s0
+$r = Invoke-PresetArgs 'r3hd-si-ultra.ps1' @('-Undo')
+Check 'r3hd undo removes the created toml' (Test-Path -LiteralPath $f) $false
+$r = Invoke-PresetArgs 'r3hd-si-ultra.ps1' @('-Undo')
+Check 'r3hd second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_R3HD_DIR
+
+# --- Marvel Ultimate Alliance Recompiled SI ULTRA (settings.toml + each game's file, scale and aspect by monitor) ---
+$mu = Join-Path $tmp 'mua'; $null = New-Item -ItemType Directory -Path (Join-Path $mu 'user_data\mua2')
+$env:SIGAME_MUA_ROOT = $mu; $env:SIGAME_TEST_W = '2560'; $env:SIGAME_TEST_H = '1440'
+$r = Invoke-PresetArgs 'mua-si-ultra.ps1' @()
+Check 'mua no exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $mu 'marvel_ultimate_alliance_bundle.exe'), '')
+$f = Join-Path $mu 'user_data\settings.toml'; $g = Join-Path $mu 'user_data\mua2\game_settings.toml'
+[IO.File]::WriteAllText($f, "fullscreen = false`r`n# present_effect = `"none`"`r`nmine = 1`r`n")
+[IO.File]::WriteAllText($g, "mua_upscaler = `"fsr1`"`r`nother = 2`r`n")
+$h0 = Get-Hash $f; $g0 = Get-Hash $g
+$r = Invoke-PresetArgs 'mua-si-ultra.ps1' @()
+Check 'mua apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'mua 1440 lines: scale 4' ($t -match "(?m)^resolution_scale = 4\r$") $true
+Check 'mua hidden CAS' ($t -match "(?m)^present_effect = `"cas`"\r$") $true
+Check 'mua 16:9 monitor' ($t -match "(?m)^mua_aspect_ratio = `"16:9`"\r$") $true
+Check 'mua one fullscreen line' ([regex]::Matches($t, '(?m)^fullscreen').Count) 1
+Check 'mua commented key dropped' ($t -match '# present_effect') $false
+Check 'mua own line kept' ($t -match "(?m)^mine = 1\r$") $true
+$u = [IO.File]::ReadAllText($g)
+Check 'mua game file upscaler off' ($u -match "(?m)^mua_upscaler = `"off`"\r$") $true
+Check 'mua game file gets only its keys' ($u -match 'present_effect') $false
+Check 'mua game file own line kept' ($u -match "(?m)^other = 2\r$") $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'mua-si-ultra.ps1' @()
+Check 'mua apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'mua-si-ultra.ps1' @('-Undo')
+Check 'mua undo exit' $r.Code 0
+Check 'mua undo settings same bytes' (Get-Hash $f) $h0
+Check 'mua undo game file same bytes' (Get-Hash $g) $g0
+Check 'mua undo removes the backups' (@(Get-ChildItem -LiteralPath $mu -Recurse -Filter '*.sigame.bak').Count) 0
+Remove-Item -LiteralPath $f
+$env:SIGAME_TEST_H = '1080'
+$null = Invoke-PresetArgs 'mua-si-ultra.ps1' @()
+$t = [IO.File]::ReadAllText($f)
+Check 'mua 1080 lines: scale 3' ($t -match "(?m)^resolution_scale = 3\r$") $true
+Check 'mua 2560x1080: 21:9' ($t -match "(?m)^mua_aspect_ratio = `"21:9`"\r$") $true
+$r = Invoke-PresetArgs 'mua-si-ultra.ps1' @('-Undo')
+Check 'mua undo removes the created settings' (Test-Path -LiteralPath $f) $false
+$r = Invoke-PresetArgs 'mua-si-ultra.ps1' @('-Undo')
+Check 'mua second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_MUA_ROOT, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

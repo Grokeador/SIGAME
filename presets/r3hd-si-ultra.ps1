@@ -12,8 +12,8 @@ param(
 )
 
 # Default folder of the installer ({localappdata}\Rayman3HDRecomp), else the folder chosen at setup (uninstall key).
-$Home3 = Join-Path $env:LOCALAPPDATA 'Rayman3HDRecomp'
-if (-not (Test-Path -LiteralPath (Join-Path $Home3 'bin\r3hd.exe'))) {
+$Home3 = if ($env:SIGAME_R3HD_DIR) { $env:SIGAME_R3HD_DIR } else { Join-Path $env:LOCALAPPDATA 'Rayman3HDRecomp' }
+if (-not $env:SIGAME_R3HD_DIR -and -not (Test-Path -LiteralPath (Join-Path $Home3 'bin\r3hd.exe'))) {
     $key = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F2C9A41-7D3B-4E58-B1A2-5841123F0029}_is1'
     foreach ($hive in 'HKCU:', 'HKLM:') {
         $loc = (Get-ItemProperty -Path "$hive\$key" -ErrorAction SilentlyContinue).InstallLocation
@@ -58,11 +58,13 @@ if (-not (Test-Path -LiteralPath $tomlBak)) {
 
 # Top-level keys go before any [table]; drop our keys from the old top level so none is written twice.
 $ours = [ordered]@{ anisotropic_override = '5'; swap_post_effect = '"fxaa_extreme"' }
-$old = @(if (Test-Path -LiteralPath $toml) { Get-Content -LiteralPath $toml } else { @() })
+$old = @(if (Test-Path -LiteralPath $toml) { [IO.File]::ReadAllLines($toml) } else { @() })
 $top = $true
 $kept = foreach ($line in $old) {
     if ($line -match '^\s*\[') { $top = $false }
     if ($top -and $line -match '^\s*(anisotropic_override|swap_post_effect)\s*=') { continue }
+    # our own header line: dropped too, or every APPLY adds one more
+    if ($top -and $line -like '# SI ULTRA by SI NEWS*') { continue }
     $line
 }
 $new = @('# SI ULTRA by SI NEWS (SIGAME): 16x anisotropic filtering + FXAA Extreme')
@@ -73,7 +75,7 @@ if ($Fast) {
     if (-not (Test-Path -LiteralPath $json)) {
         Write-Output '[SKIP] settings.json not found: open Rayman 3 HD Settings once, then pick Rendering resolution 2160p.'
     } else {
-        $j = Get-Content -LiteralPath $json -Raw | ConvertFrom-Json
+        $j = [IO.File]::ReadAllText($json) | ConvertFrom-Json
         if ([int]$j.schema -lt 2) {
             Write-Output '[SKIP] Old settings file: in Rayman 3 HD Settings pick Rendering resolution 2160p.'
         } else {
