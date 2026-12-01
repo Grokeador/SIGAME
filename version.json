@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.69",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No settings sync (SettingSync.admx DisableSettingSync = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.70",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No OneSettings downloads (DataCollection.admx DisableOneSettingsDownloads = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "be855bed887c30884feab1ca04b365596e3a556cb9c6878d333a78f99a3d51a9"
+      "Sha256": "ed927cf5595817e4b36ca972a49766498d80393ea82497d36776135d363ef04e"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "b8434bd68978578ff84fbba71c83db890999ac407bcd32730fe699956aa55e26"
+      "Sha256": "6a5bb97cffcbbe304a7336d014dc206c125036cd3a97d9d7ff0b60ad0b6095eb"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "8e2b487e01874e80c438a20b996ffb957b263b68c2e324a62393bea9f3f437bc"
+      "Sha256": "8110380d2f9189c908296a26767b33263db71d4a81831b219ccd9d03308b6a90"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "7214191323eebec234a5226cbcd87dc02f4adfaafa35225e13540a8516c689c5"
+      "Sha256": "6ae9028d883bbc283098e7e0f84d080e9b04f34527f6d9d7c4f47c488bd01f47"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna sincronizzazione impostazioni (SettingSync.admx DisableSettingSync = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de configuracoes (SettingSync.admx DisableSettingSync = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de configuracion (SettingSync.admx DisableSettingSync = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Synchronisierung der Einstellungen (SettingSync.admx DisableSettingSync = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation des parametres (SettingSync.admx DisableSettingSync = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun download OneSettings (DataCollection.admx DisableOneSettingsDownloads = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem downloads OneSettings (DataCollection.admx DisableOneSettingsDownloads = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin descargas de OneSettings (DataCollection.admx DisableOneSettingsDownloads = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine OneSettings-Downloads (DataCollection.admx DisableOneSettingsDownloads = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de telechargements OneSettings (DataCollection.admx DisableOneSettingsDownloads = 1). UNDO remet votre ancienne valeur."
   }
 }

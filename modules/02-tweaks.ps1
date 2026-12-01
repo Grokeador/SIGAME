@@ -2976,6 +2976,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'OneSettingsOff'
+        Name        = 'No OneSettings downloads (policy)'
+        Description = 'Sets the Microsoft Group Policy Disable OneSettings Downloads (DisableOneSettingsDownloads = 1) for the whole PC. Microsoft documents in DataCollection.admx that with this policy enabled Windows does not try to connect to the OneSettings service; when it is disabled or not configured, Windows periodically connects to the OneSettings service to download configuration settings. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy DataCollection.admx (Windows PolicyDefinitions), DisableOneSettingsDownloads (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'OneSettings downloads off'
+        OffText     = 'OneSettings downloads as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'DisableOneSettingsDownloads'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

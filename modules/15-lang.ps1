@@ -376,6 +376,7 @@ $script:SITweakText['ja'] = @{
     InventoryCollectorOff = @("インベントリ コレクターを使わない (ポリシー)", "Microsoft のグループ ポリシー「インベントリ コレクターをオフにする」(DisableInventory = 1) を PC 全体に設定します。Microsoft の AppCompat.admx の説明: インベントリ コレクターはシステム上のアプリ、ファイル、デバイス、ドライバーを記録し、互換性の問題の診断に役立てるため Microsoft に送信します。このポリシーを有効にするとオフになり、データは送信されず、プログラム互換性アシスタントによるインストール データの収集も無効になります。カスタマー エクスペリエンス向上プログラムが既にオフの場合、このポリシーは効果がありません。UNDO で元の値に戻します。")
     ProgramCompatAssistantOff = @("プログラム互換性アシスタントを使わない (ポリシー)", "Microsoft のグループ ポリシー「プログラム互換性アシスタントをオフにする」(DisablePCA = 1) を PC 全体に設定します。Microsoft の AppCompat.admx の説明: PCA は実行するアプリを監視し、互換性の問題の可能性を検出すると推奨される解決策を表示します。このポリシーを有効にすると PCA はオフになり、既知の互換性の問題に対する解決策は表示されなくなります。Microsoft によると、パフォーマンスを重視し、アプリの互換性の問題を既に把握している管理者に役立つ場合があります。UNDO で元の値に戻します。")
     SettingSyncOff = @("設定を同期しない (ポリシー)", "Microsoft のグループ ポリシー「同期しない」を「有効」(DisableSettingSync = 2) で PC 全体に設定し、「ユーザーが同期をオンにできるようにする」はオフ (DisableSettingSyncUserOverride = 1) にします。Microsoft の SettingSync.admx の説明: この PC との同期を禁止し、「設定の同期」はオフになって無効化され、どの設定グループもこの PC で同期されません。UNDO で元の値に戻します。")
+    OneSettingsOff = @("OneSettings のダウンロードを使わない (ポリシー)", "Microsoft のグループ ポリシー「OneSettings のダウンロードを無効にする」(DisableOneSettingsDownloads = 1) を PC 全体に設定します。Microsoft の DataCollection.admx の説明: このポリシーを有効にすると、Windows は OneSettings サービスへの接続を試みません。無効または未構成の場合、Windows は構成設定をダウンロードするため定期的に OneSettings サービスに接続します。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -485,6 +486,7 @@ $script:SITweakStateText['ja'] = @{
     InventoryCollectorOff = @("インベントリ コレクターはオフ", "インベントリ コレクターは以前のまま")
     ProgramCompatAssistantOff = @("プログラム互換性アシスタントはオフ", "プログラム互換性アシスタントは以前のまま")
     SettingSyncOff = @("設定の同期はオフ", "設定の同期は以前のまま")
+    OneSettingsOff = @("OneSettings のダウンロードはオフ", "OneSettings のダウンロードは以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -860,6 +862,7 @@ $script:SITweakText['ko'] = @{
     InventoryCollectorOff = @("인벤토리 수집기 사용 안 함 (정책)", "Microsoft 그룹 정책 '인벤토리 수집기 끄기'(DisableInventory = 1)를 PC 전체에 설정합니다. Microsoft AppCompat.admx 설명: 인벤토리 수집기는 시스템의 앱, 파일, 장치, 드라이버 목록을 만들어 호환성 문제 진단을 위해 Microsoft로 보냅니다. 이 정책을 사용하면 수집기가 꺼지고 데이터가 전송되지 않으며 프로그램 호환성 관리자를 통한 설치 데이터 수집도 사용 안 함이 됩니다. 사용자 환경 개선 프로그램이 이미 꺼져 있으면 이 정책은 효과가 없습니다. UNDO로 원래 값을 되돌립니다.")
     ProgramCompatAssistantOff = @("프로그램 호환성 관리자 사용 안 함 (정책)", "Microsoft 그룹 정책 '프로그램 호환성 관리자 끄기'(DisablePCA = 1)를 PC 전체에 설정합니다. Microsoft AppCompat.admx 설명: PCA는 실행하는 앱을 모니터링하고 호환성 문제 가능성을 감지하면 권장 해결 방법을 제시합니다. 이 정책을 사용하면 PCA가 꺼지고 알려진 호환성 문제에 대한 해결 방법을 더 이상 받지 않습니다. Microsoft는 더 나은 성능이 필요하고 앱의 호환성 문제를 이미 알고 있는 관리자에게 유용할 수 있다고 설명합니다. UNDO로 원래 값을 되돌립니다.")
     SettingSyncOff = @("설정 동기화 안 함 (정책)", "Microsoft 그룹 정책 '동기화 안 함'을 '사용'(DisableSettingSync = 2)으로 PC 전체에 설정하고, '사용자가 동기화를 켤 수 있도록 허용' 옵션은 선택 해제(DisableSettingSyncUserOverride = 1)합니다. Microsoft SettingSync.admx 설명: 이 PC와의 동기화를 막으며, '설정 동기화'가 꺼지고 비활성화되고 어떤 설정 그룹도 PC에서 동기화되지 않습니다. UNDO로 원래 값을 되돌립니다.")
+    OneSettingsOff = @("OneSettings 다운로드 사용 안 함 (정책)", "Microsoft 그룹 정책 'OneSettings 다운로드 사용 안 함'(DisableOneSettingsDownloads = 1)을 PC 전체에 설정합니다. Microsoft DataCollection.admx 설명: 이 정책을 사용하면 Windows는 OneSettings 서비스에 연결하지 않으며, 사용 안 함 또는 구성되지 않음이면 Windows는 구성 설정을 다운로드하기 위해 주기적으로 OneSettings 서비스에 연결합니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -969,6 +972,7 @@ $script:SITweakStateText['ko'] = @{
     InventoryCollectorOff = @("인벤토리 수집기 꺼짐", "인벤토리 수집기 이전 상태")
     ProgramCompatAssistantOff = @("프로그램 호환성 관리자 꺼짐", "프로그램 호환성 관리자 이전 상태")
     SettingSyncOff = @("설정 동기화 꺼짐", "설정 동기화 이전 상태")
+    OneSettingsOff = @("OneSettings 다운로드 꺼짐", "OneSettings 다운로드 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1344,6 +1348,7 @@ $script:SITweakText['zh-Hans'] = @{
     InventoryCollectorOff = @("不使用清单收集器（策略）", "为整台电脑设置 Microsoft 组策略「关闭清单收集器」(DisableInventory = 1)。Microsoft 在 AppCompat.admx 中说明：清单收集器会记录系统上的应用、文件、设备和驱动程序，并将信息发送给 Microsoft 以帮助诊断兼容性问题；启用此策略后它会被关闭，不再发送数据，通过程序兼容性助手收集安装数据的功能也会被禁用。如果客户体验改善计划已关闭，此策略不起作用。UNDO 会恢复你原来的值。")
     ProgramCompatAssistantOff = @("不使用程序兼容性助手（策略）", "为整台电脑设置 Microsoft 组策略「关闭程序兼容性助手」(DisablePCA = 1)。Microsoft 在 AppCompat.admx 中说明：PCA 会监视你运行的应用，检测到可能的兼容性问题时给出推荐的解决方案；启用此策略后 PCA 会被关闭，你将不再收到已知兼容性问题的解决方案。Microsoft 写道，关闭它对需要更好性能且已了解应用兼容性问题的管理员可能有用。UNDO 会恢复你原来的值。")
     SettingSyncOff = @("不同步设置（策略）", "为整台电脑把 Microsoft 组策略「不同步」设为「已启用」(DisableSettingSync = 2)，并且不勾选「允许用户启用同步」(DisableSettingSyncUserOverride = 1)。Microsoft 在 SettingSync.admx 中说明：这会阻止与此电脑之间的同步，「同步你的设置」被关闭并禁用，电脑上不会同步任何设置组。UNDO 会恢复你原来的值。")
+    OneSettingsOff = @("不下载 OneSettings（策略）", "为整台电脑设置 Microsoft 组策略「禁用 OneSettings 下载」(DisableOneSettingsDownloads = 1)。Microsoft 在 DataCollection.admx 中说明：启用此策略后，Windows 不会尝试连接 OneSettings 服务；禁用或未配置时，Windows 会定期连接 OneSettings 服务以下载配置设置。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1453,6 +1458,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     InventoryCollectorOff = @("清单收集器已关闭", "清单收集器保持原样")
     ProgramCompatAssistantOff = @("程序兼容性助手已关闭", "程序兼容性助手保持原样")
     SettingSyncOff = @("设置同步已关闭", "设置同步保持原样")
+    OneSettingsOff = @("OneSettings 下载已关闭", "OneSettings 下载保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1828,6 +1834,7 @@ $script:SITweakText['ru'] = @{
     InventoryCollectorOff = @("Без сборщика инвентаризации (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить сборщик инвентаризации» (DisableInventory = 1). Microsoft документирует в AppCompat.admx: сборщик инвентаризации учитывает приложения, файлы, устройства и драйверы системы и отправляет сведения в Microsoft для диагностики проблем совместимости; при включенной политике он отключается, данные не отправляются, и сбор данных об установке через помощника по совместимости программ тоже отключается. Политика не действует, если программа улучшения качества программного обеспечения уже отключена. UNDO возвращает ваше прежнее значение.")
     ProgramCompatAssistantOff = @("Без помощника по совместимости программ (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить помощника по совместимости программ» (DisablePCA = 1). Microsoft документирует в AppCompat.admx: PCA отслеживает запускаемые приложения и предлагает решения при обнаружении возможной проблемы совместимости; при включенной политике PCA отключается, и решения для известных проблем совместимости больше не предлагаются. По словам Microsoft, отключение может быть полезно администраторам, которым нужна более высокая производительность и которые уже знают о проблемах совместимости своих приложений. UNDO возвращает ваше прежнее значение.")
     SettingSyncOff = @("Без синхронизации параметров (политика)", "Задает для всего ПК групповую политику Microsoft «Не синхронизировать» в значение «Включено» (DisableSettingSync = 2), параметр «Разрешить пользователям включать синхронизацию» не отмечен (DisableSettingSyncUserOverride = 1). Microsoft документирует в SettingSync.admx: синхронизация с этим ПК и на него запрещается, «Синхронизация параметров» выключается и отключается, и ни одна группа параметров на ПК не синхронизируется. UNDO возвращает ваши прежние значения.")
+    OneSettingsOff = @("Без загрузок OneSettings (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить загрузки OneSettings» (DisableOneSettingsDownloads = 1). Microsoft документирует в DataCollection.admx: при включенной политике Windows не пытается подключиться к службе OneSettings; если она отключена или не настроена, Windows периодически подключается к службе OneSettings для загрузки параметров конфигурации. UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1937,6 +1944,7 @@ $script:SITweakStateText['ru'] = @{
     InventoryCollectorOff = @("Сборщик инвентаризации выключен", "Сборщик инвентаризации как раньше")
     ProgramCompatAssistantOff = @("Помощник по совместимости программ выключен", "Помощник по совместимости программ как раньше")
     SettingSyncOff = @("Синхронизация параметров выключена", "Синхронизация параметров как раньше")
+    OneSettingsOff = @("Загрузки OneSettings выключены", "Загрузки OneSettings как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2312,6 +2320,7 @@ $script:SITweakText['hi'] = @{
     InventoryCollectorOff = @("इन्वेंटरी कलेक्टर नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'इन्वेंटरी कलेक्टर बंद करें' (DisableInventory = 1) सेट करता है। Microsoft AppCompat.admx में बताता है: इन्वेंटरी कलेक्टर सिस्टम के ऐप, फ़ाइलें, डिवाइस और ड्राइवर दर्ज करता है और संगतता समस्याओं के निदान के लिए जानकारी Microsoft को भेजता है; नीति सक्षम होने पर यह बंद हो जाता है, डेटा नहीं भेजा जाता और प्रोग्राम संगतता सहायक द्वारा इंस्टॉलेशन डेटा का संग्रह भी बंद हो जाता है। ग्राहक अनुभव सुधार कार्यक्रम पहले से बंद हो तो इस नीति का कोई असर नहीं होता। UNDO आपका पुराना मान वापस लाता है।")
     ProgramCompatAssistantOff = @("प्रोग्राम संगतता सहायक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'प्रोग्राम संगतता सहायक बंद करें' (DisablePCA = 1) सेट करता है। Microsoft AppCompat.admx में बताता है: PCA आपके चलाए गए ऐप पर नज़र रखता है और संभावित संगतता समस्या मिलने पर सुझाए गए समाधान दिखाता है; नीति सक्षम होने पर PCA बंद हो जाता है और ज्ञात संगतता समस्याओं के समाधान अब नहीं मिलते। Microsoft के अनुसार यह उन व्यवस्थापकों के लिए उपयोगी हो सकता है जिन्हें बेहतर प्रदर्शन चाहिए और जो अपने ऐप की संगतता समस्याएँ पहले से जानते हैं। UNDO आपका पुराना मान वापस लाता है।")
     SettingSyncOff = @("सेटिंग सिंक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'सिंक न करें' को 'सक्षम' (DisableSettingSync = 2) पर सेट करता है, और 'उपयोगकर्ताओं को सिंक चालू करने दें' विकल्प बंद रहता है (DisableSettingSyncUserOverride = 1)। Microsoft SettingSync.admx में बताता है: इससे इस PC से और इस PC पर सिंक रुक जाता है, 'अपनी सेटिंग सिंक करें' बंद और अक्षम हो जाता है, और PC पर कोई सेटिंग समूह सिंक नहीं होता। UNDO आपके पुराने मान वापस लाता है।")
+    OneSettingsOff = @("OneSettings डाउनलोड नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'OneSettings डाउनलोड अक्षम करें' (DisableOneSettingsDownloads = 1) सेट करता है। Microsoft DataCollection.admx में बताता है: नीति सक्षम होने पर Windows OneSettings सेवा से जुड़ने की कोशिश नहीं करता; अक्षम या कॉन्फ़िगर न होने पर Windows कॉन्फ़िगरेशन सेटिंग डाउनलोड करने के लिए समय-समय पर OneSettings सेवा से जुड़ता है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2421,6 +2430,7 @@ $script:SITweakStateText['hi'] = @{
     InventoryCollectorOff = @("इन्वेंटरी कलेक्टर बंद", "इन्वेंटरी कलेक्टर पहले जैसा")
     ProgramCompatAssistantOff = @("प्रोग्राम संगतता सहायक बंद", "प्रोग्राम संगतता सहायक पहले जैसा")
     SettingSyncOff = @("सेटिंग सिंक बंद", "सेटिंग सिंक पहले जैसा")
+    OneSettingsOff = @("OneSettings डाउनलोड बंद", "OneSettings डाउनलोड पहले जैसे")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
