@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.56",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No web service lookup for unknown file types (ICM.admx NoInternetOpenWith = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.57",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Store lookup in the Open With dialog (ICM.admx NoUseStoreOpenWith = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "d105557177221c5cbe969980bd7cfbe471846d110adddee2c5faff794bfcde29"
+      "Sha256": "7d76140027088ea2b652c9bbf4d3b0cf61e0d798a21aa994480f942b93d88494"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "fc8ee91829c1ad7d6cb4e05d161e5bbff8a33658bda314dfb10e5f070e31e00d"
+      "Sha256": "0476bb3f6c19f4856eb36bf6f03b484b38d8808687a4df5f908f171a73d1e9cc"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "73965dcfee713402496de755f336935a8b081888101525ee1415acba175f6c25"
+      "Sha256": "f623bd066faa3b38bbad91707618ffaf164659f10eab9e713e1cd5b837253cb7"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "eaa0d69f739dfe9cce6117a94dbf8e708a42e586dee2e7732612634dc76dc2b7"
+      "Sha256": "3c86f4de7fde49d52d92a3f73c011e13db94b8c9f6babe46cf6aacfc9c2c972d"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna ricerca sul web per tipi di file sconosciuti (ICM.admx NoInternetOpenWith = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem busca na web para tipos de arquivo desconhecidos (ICM.admx NoInternetOpenWith = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin busqueda web para tipos de archivo desconocidos (ICM.admx NoInternetOpenWith = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Websuche fuer unbekannte Dateitypen (ICM.admx NoInternetOpenWith = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de recherche Web pour les types de fichiers inconnus (ICM.admx NoInternetOpenWith = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna ricerca nello Store in Apri con (ICM.admx NoUseStoreOpenWith = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem busca na Store em Abrir Com (ICM.admx NoUseStoreOpenWith = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin busqueda en la Store en Abrir con (ICM.admx NoUseStoreOpenWith = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Store-Suche im Dialog Oeffnen mit (ICM.admx NoUseStoreOpenWith = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de recherche dans le Store dans Ouvrir avec (ICM.admx NoUseStoreOpenWith = 1). UNDO remet votre ancienne valeur."
   }
 }

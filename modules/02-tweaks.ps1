@@ -2780,6 +2780,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'StoreOpenWithOff'
+        Name        = 'No Store lookup in the Open With dialog (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off access to the Store (NoUseStoreOpenWith = 1) for the whole PC. Microsoft documents in ICM.admx that when a user opens a file type or protocol not associated with any app on the computer, the user can pick a local app or use the Store service to find one, and that with this policy enabled the Look for an app in the Store item in the Open With dialog is removed. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ICM.admx (Windows PolicyDefinitions), ShellNoUseStoreOpenWith_2 (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Store lookup in Open With off'
+        OffText     = 'Store lookup in Open With as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'NoUseStoreOpenWith'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
