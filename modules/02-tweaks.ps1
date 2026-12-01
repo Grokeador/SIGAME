@@ -3112,6 +3112,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'CopilotPolicyOff'
+        Name        = 'No Windows Copilot (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Windows Copilot (TurnOffWindowsCopilot = 1) for your user. Microsoft documents in WindowsCopilot.admx that with this policy enabled users cannot use Copilot and the Copilot icon does not appear on the taskbar; when it is disabled or not configured, users can use Copilot when it is available to them. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsCopilot.admx (Windows PolicyDefinitions), TurnOffWindowsCopilot (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Windows Copilot off'
+        OffText     = 'Windows Copilot as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot'; Name = 'TurnOffWindowsCopilot'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

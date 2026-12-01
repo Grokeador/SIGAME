@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.78",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Apps cannot access your notifications (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.79",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "4144ce95340bfa418c26fbbe26996573d58f2089087a7cbd5a300fb14815e197"
+      "Sha256": "b5fb3456c592d07dc0eaa866f047469429991291a6b6b7070b6981f49d8cc4e7"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "f2a0a86830292df5c1cc1011153944da954e44bf64eec170018b546c13ea0786"
+      "Sha256": "b8acb5cb363c1a5e622066ae9251474312d3e1e0706b91f98f7ed51a4c425121"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "8eb6b1dd0581eed2ec1d148ebd8bbc1b2af08a26b17a2f713e69d463a4dcf791"
+      "Sha256": "7469e12adb3299164bf0c151465728c296a5b6886ee26504df28a4f2b8757166"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "ad4cea7b31fedab67a93c1542adb267104dd2c32e8a2a08decd902d4ca247a9e"
+      "Sha256": "dcd3ed8ee55d11f413af44258299f0f95ea6856caff85ddd43a418a32c619ed4"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Le app non accedono alle tue notifiche (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Apps nao acessam suas notificacoes (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Las apps no acceden a tus notificaciones (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Apps greifen nicht auf deine Benachrichtigungen zu (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Les apps n accedent pas a vos notifications (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO remet votre ancienne valeur."
   }
 }
