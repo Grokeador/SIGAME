@@ -37,5 +37,26 @@ foreach ($t in $tweaks) {
         if (-not $showOnly -and -not ($script:SITweakStateText[$l] -and $script:SITweakStateText[$l].$id)) { Fail "$id has no on/off text in $l" }
     }
 }
+# Window and HUD texts: every language has the same keys as English and the same {0} placeholders
+# (a missing {n} would show the raw template, an extra one breaks -f). The HUD table is read from the main
+# script's source (parsed, not run), the same way the app builds it.
+$pe = $null; $pt = $null
+$ast = [Management.Automation.Language.Parser]::ParseFile((Join-Path $repo 'SI-GAME-AUTO.ps1'), [ref]$pt, [ref]$pe)
+$hudAst = $ast.Find({ param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and $n.Left.Extent.Text -eq '$script:SIHudText' }, $true)
+$hud = Invoke-Expression $hudAst.Right.Extent.Text
+foreach ($l in @($script:SIHudTextMore.Keys)) { $hud[$l] = $script:SIHudTextMore[$l] }
+foreach ($pair in @(@('window', $script:SIText), @('hud', $hud))) {
+    $tab = $pair[1]; $en = $tab['en']
+    foreach ($l in $langs) {
+        if (-not $tab[$l]) { Fail "$($pair[0]) texts: no $l table"; continue }
+        foreach ($k in @($en.Keys)) {
+            if (-not $tab[$l].Contains($k)) { Fail "$($pair[0]) text $k missing in $l"; continue }
+            $want = ([regex]::Matches([string]$en[$k], '\{\d\}') | ForEach-Object Value | Sort-Object -Unique) -join ''
+            $got = ([regex]::Matches([string]$tab[$l][$k], '\{\d\}') | ForEach-Object Value | Sort-Object -Unique) -join ''
+            if ($want -ne $got) { Fail "$($pair[0]) text $k in $l has placeholders '$got', English '$want'" }
+        }
+        foreach ($k in @($tab[$l].Keys)) { if (-not $en.Contains($k)) { Fail "$($pair[0]) text $k in $l is not in English" } }
+    }
+}
 "tweaks $($tweaks.Count), languages $($langs.Count), failures $fail"
 if ($fail) { exit 1 }
