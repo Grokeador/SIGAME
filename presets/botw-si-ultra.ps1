@@ -50,7 +50,8 @@ $EnvBak = Join-Path $Root 'savagewind.scale.sigame.bak'
 
 if ($Undo) {
     if (-not (Test-Path -LiteralPath $Bak)) { Write-Output '[FAIL] No backup savagewind.ini.sigame.bak to restore.'; exit 3 }
-    Copy-Item -LiteralPath $Bak -Destination $Ini -Force
+    if ((Get-Item -LiteralPath $Bak).Length -eq 0) { Remove-Item -LiteralPath $Ini -Force -ErrorAction SilentlyContinue }
+    else { Copy-Item -LiteralPath $Bak -Destination $Ini -Force }
     Remove-Item -LiteralPath $Bak -Force
     if (Test-Path -LiteralPath $EnvBak) {
         $oldScale = ([IO.File]::ReadAllText($EnvBak)).Trim()

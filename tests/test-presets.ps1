@@ -32,6 +32,12 @@ foreach ($p in Get-ChildItem -LiteralPath (Join-Path $repo 'presets') -Filter '*
         if ($win -notmatch ('Remove-Item -LiteralPath ' + $src) -and $win -notmatch ('Move-Item')) { Fail "$($p.Name):$($i + 1) UNDO keeps its backup" }
     }
 }
+# An empty backup = there was no file before: UNDO must delete the file, not copy 0 bytes back (8 presets fixed 01/12/2026).
+foreach ($p in Get-ChildItem -LiteralPath (Join-Path $repo 'presets') -Filter '*.ps1') {
+    $t = [IO.File]::ReadAllText($p.FullName)
+    if ($t -match "WriteAllText\([^,]*[Bb]ak[^,]*,\s*''\)" -and $t -notmatch 'Length -eq 0') { Fail "$($p.Name) UNDO copies an empty backup back" }
+    if ($t -match 'Set-Content.*[Bb]ak.*-Value ''''') { Fail "$($p.Name) Set-Content '' writes CRLF, not an empty backup" }
+}
 
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("sigame-test-" + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $tmp

@@ -32,7 +32,8 @@ $jsonBak = "$json.sigame.bak"
 
 if ($Undo) {
     if (-not (Test-Path -LiteralPath $tomlBak)) { Write-Output '[FAIL] No backup r3hd.toml.sigame.bak to restore.'; exit 3 }
-    Copy-Item -LiteralPath $tomlBak -Destination $toml -Force
+    if ((Get-Item -LiteralPath $tomlBak).Length -eq 0) { Remove-Item -LiteralPath $toml -Force -ErrorAction SilentlyContinue }
+    else { Copy-Item -LiteralPath $tomlBak -Destination $toml -Force }
     Remove-Item -LiteralPath $tomlBak -Force
     Write-Output '[OK]   r3hd.toml restored from the backup.'
     if (Test-Path -LiteralPath $jsonBak) {

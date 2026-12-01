@@ -48,7 +48,8 @@ $IniBak  = "$IniPath.sigame.bak"
 
 if ($Undo) {
     if (-not (Test-Path -LiteralPath $IniBak)) { Write-Output '[FAIL] No backup pd.ini.sigame.bak to restore.'; exit 3 }
-    Copy-Item -LiteralPath $IniBak -Destination $IniPath -Force
+    if ((Get-Item -LiteralPath $IniBak).Length -eq 0) { Remove-Item -LiteralPath $IniPath -Force -ErrorAction SilentlyContinue }
+    else { Copy-Item -LiteralPath $IniBak -Destination $IniPath -Force }
     Remove-Item -LiteralPath $IniBak -Force
     Write-Output '[OK]   pd.ini restored from the backup.'
     exit 0

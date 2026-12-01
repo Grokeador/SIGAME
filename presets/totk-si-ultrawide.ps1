@@ -83,7 +83,8 @@ if ($Undo) {
         exit 0
     }
     if (-not (Test-Path -LiteralPath $Bak)) { Write-Output '[OK]   Nothing to undo: this preset is not in totk.ini.'; exit 0 }
-    Move-Item -LiteralPath $Bak -Destination $Ini -Force
+    if ((Get-Item -LiteralPath $Bak).Length -eq 0) { Remove-Item -LiteralPath $Ini -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $Bak -Force }
+    else { Move-Item -LiteralPath $Bak -Destination $Ini -Force }
     Write-Output '[OK]   totk.ini restored from the backup.'
     exit 0
 }
