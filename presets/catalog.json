@@ -347,7 +347,7 @@
       "Match": "(?i)mario.?kart.?64|mk64",
       "DetectPath": "%LOCALAPPDATA%\\MarioKart64Recompiled",
       "Script": "mk64-si-ultra.ps1",
-      "Version": 2,
+      "Version": 3,
       "Undo": true,
       "Source": "https://github.com/sonicdcer/MarioKart64Recomp",
       "Video": "https://youtu.be/xwkqTXA-kT0",

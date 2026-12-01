@@ -60,9 +60,13 @@ $GenBak  = "$GenPath.sigame.bak"
 
 if ($Undo) {
     if (-not (Test-Path -LiteralPath $GfxBak)) { Write-Output '[FAIL] No backup graphics.json.sigame.bak to restore.'; exit 3 }
-    Copy-Item -LiteralPath $GfxBak -Destination $GfxPath -Force
-    Remove-Item -LiteralPath $GfxBak -Force
-    if (Test-Path -LiteralPath $GenBak) { Copy-Item -LiteralPath $GenBak -Destination $GenPath -Force; Remove-Item -LiteralPath $GenBak -Force }
+    foreach ($pair in @(@($GfxPath, $GfxBak), @($GenPath, $GenBak))) {
+        if (-not (Test-Path -LiteralPath $pair[1])) { continue }
+        # empty backup = the file did not exist before SIGAME: remove it instead of leaving an empty one
+        if ((Get-Item -LiteralPath $pair[1]).Length -eq 0) { Remove-Item -LiteralPath $pair[0] -Force -ErrorAction SilentlyContinue }
+        else { Copy-Item -LiteralPath $pair[1] -Destination $pair[0] -Force }
+        Remove-Item -LiteralPath $pair[1] -Force
+    }
     Write-Output '[OK]   graphics.json and general.json restored from the backup.'
     exit 0
 }
@@ -86,7 +90,7 @@ Write-Output "[INFO] Monitor $W x $H @ $Hz Hz -> RT64 4K supersampling (Original
 foreach ($pair in @(@($GfxPath, $GfxBak), @($GenPath, $GenBak))) {
     if (-not (Test-Path -LiteralPath $pair[1])) {
         if (Test-Path -LiteralPath $pair[0]) { Copy-Item -LiteralPath $pair[0] -Destination $pair[1] -Force }
-        else { [IO.File]::WriteAllText($pair[1], '{}') }
+        else { [IO.File]::WriteAllText($pair[1], '') }
     }
 }
 

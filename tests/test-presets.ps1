@@ -610,6 +610,65 @@ $r = Invoke-PresetArgs 'tmnt-ps2-si-unlocker.ps1' @('-Undo')
 Check 'tmnt undo removes the created ini' (Test-Path -LiteralPath $f) $false
 Remove-Item Env:\SIGAME_PCSX2_ROOT, Env:\SIGAME_TEST_H
 
+# --- Perfect Dark SI ULTRA (pd.ini: Video / Game / Game.Player1, FPS cap <= 165, wider FOV on 21:9) ---
+$pd = Join-Path $tmp 'pdark'; $null = New-Item -ItemType Directory -Path $pd
+$env:SIGAME_PD_DIR = $pd; $env:SIGAME_TEST_W = '2560'; $env:SIGAME_TEST_H = '1080'; $env:SIGAME_TEST_HZ = '240'
+$f = Join-Path $pd 'pd.ini'
+[IO.File]::WriteAllText($f, "[Video]`r`nDefaultWidth=640`r`nMSAA=1`r`n`r`n[Audio]`r`nBgmVolume=5`r`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'pdark-si-ultra.ps1' @()
+Check 'pdark apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'pdark width from the monitor' ($t -match "(?m)^DefaultWidth=2560\r$") $true
+Check 'pdark 240 Hz capped at 165' ($t -match "(?m)^FramerateLimit=165\r$") $true
+Check 'pdark one MSAA line' ([regex]::Matches($t, '(?m)^MSAA=').Count) 1
+Check 'pdark 21:9 FOV 80' ($t -match "(?m)^FovY=80\.000000\r$") $true
+Check 'pdark own section kept' ($t -match "(?s)\[Audio\]\r\nBgmVolume=5") $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'pdark-si-ultra.ps1' @()
+Check 'pdark apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'pdark-si-ultra.ps1' @('-Undo')
+Check 'pdark undo exit' $r.Code 0
+Check 'pdark undo gives the same bytes' (Get-Hash $f) $h0
+Check 'pdark undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+Remove-Item -LiteralPath $f
+$env:SIGAME_TEST_W = '1920'; $env:SIGAME_TEST_HZ = '60'
+$null = Invoke-PresetArgs 'pdark-si-ultra.ps1' @()
+$t = [IO.File]::ReadAllText($f)
+Check 'pdark created: 16:9 FOV 75' ($t -match "(?m)^FovY=75\.000000\r$") $true
+Check 'pdark created: 60 Hz floor' ($t -match "(?m)^FramerateLimit=60\r$") $true
+$r = Invoke-PresetArgs 'pdark-si-ultra.ps1' @('-Undo')
+Check 'pdark undo removes the created ini' (Test-Path -LiteralPath $f) $false
+Check 'pdark undo of a created ini removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$r = Invoke-PresetArgs 'pdark-si-ultra.ps1' @('-Undo')
+Check 'pdark second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_PD_DIR, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
+
+# --- MarioKart 64 Recompiled SI ULTRA (graphics.json + general.json, two backups) ---
+$mk = Join-Path $tmp 'mk64'; $null = New-Item -ItemType Directory -Path $mk
+$env:SIGAME_MK64_DIR = $mk; $env:SIGAME_TEST_W = '1920'; $env:SIGAME_TEST_H = '1080'; $env:SIGAME_TEST_HZ = '144'
+$g = Join-Path $mk 'graphics.json'; $n = Join-Path $mk 'general.json'
+[IO.File]::WriteAllText($g, "{`n  `"res_option`": `"Original`"`n}`n")
+$h0 = Get-Hash $g
+$r = Invoke-PresetArgs 'mk64-si-ultra.ps1' @()
+Check 'mk64 apply exit' $r.Code 0
+$j = [IO.File]::ReadAllText($g) | ConvertFrom-Json
+Check 'mk64 Original2x' $j.res_option 'Original2x'
+Check 'mk64 MSAA8X' $j.msaa_option 'MSAA8X'
+Check 'mk64 4x downsample' $j.ds_option 4
+Check 'mk64 general.json created' ((Get-Content -LiteralPath $n -Raw | ConvertFrom-Json).targeting_mode) 'Switch'
+$h1 = Get-Hash $g
+$null = Invoke-PresetArgs 'mk64-si-ultra.ps1' @()
+Check 'mk64 apply again changes nothing' (Get-Hash $g) $h1
+$r = Invoke-PresetArgs 'mk64-si-ultra.ps1' @('-Undo')
+Check 'mk64 undo exit' $r.Code 0
+Check 'mk64 undo gives the same graphics bytes' (Get-Hash $g) $h0
+Check 'mk64 undo removes the created general.json' (Test-Path -LiteralPath $n) $false
+Check 'mk64 undo removes both backups' ((Test-Path -LiteralPath "$g.sigame.bak") -or (Test-Path -LiteralPath "$n.sigame.bak")) $false
+$r = Invoke-PresetArgs 'mk64-si-ultra.ps1' @('-Undo')
+Check 'mk64 second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_MK64_DIR, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
