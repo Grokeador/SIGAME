@@ -61,7 +61,8 @@ $GenBak  = "$GenPath.sigame.bak"
 if ($Undo) {
     if (-not (Test-Path -LiteralPath $GfxBak)) { Write-Output '[FAIL] No backup graphics.json.sigame.bak to restore.'; exit 3 }
     Copy-Item -LiteralPath $GfxBak -Destination $GfxPath -Force
-    if (Test-Path -LiteralPath $GenBak) { Copy-Item -LiteralPath $GenBak -Destination $GenPath -Force }
+    Remove-Item -LiteralPath $GfxBak -Force
+    if (Test-Path -LiteralPath $GenBak) { Copy-Item -LiteralPath $GenBak -Destination $GenPath -Force; Remove-Item -LiteralPath $GenBak -Force }
     Write-Output '[OK]   graphics.json and general.json restored from the backup.'
     exit 0
 }

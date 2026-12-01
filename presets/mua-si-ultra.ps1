@@ -56,6 +56,7 @@ if ($Undo) {
     foreach ($f in @($Main) + @($GameFiles)) {
         if (Test-Path -LiteralPath "$f.sigame.bak") {
             Copy-Item -LiteralPath "$f.sigame.bak" -Destination $f -Force
+            Remove-Item -LiteralPath "$f.sigame.bak" -Force
             Write-Output "[OK]   $(Split-Path $f -Leaf) restored from the backup ($(Split-Path (Split-Path $f) -Leaf))."
         }
     }

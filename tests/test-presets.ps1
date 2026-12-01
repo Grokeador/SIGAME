@@ -155,6 +155,193 @@ Check 'ue read-only file exit' $r.Code 5
 Check 'ue read-only file unchanged' (Get-Hash $f) $h0
 Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false
 
+# --- Hogwarts Legacy SI ULTRA (Engine.ini, pool = half the video memory, file left read-only) ---
+$hl = Join-Path $tmp 'hl'; $null = New-Item -ItemType Directory -Path $hl
+$f = Join-Path $hl 'Engine.ini'
+$ini = "[Core.System]`r`nPaths=../../../Engine/Content`r`n`r`n[SystemSettings]`r`nr.Streaming.PoolSize=1000`r`n"
+[IO.File]::WriteAllText($f, $ini, (New-Object System.Text.UTF8Encoding($false)))
+$h0 = Get-Hash $f
+$env:SIGAME_HL_CFG = $hl; $env:SIGAME_TEST_VRAM_MB = '8192'
+$r = Invoke-PresetArgs 'hl-si-ultra.ps1' @()
+Check 'hl apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'hl pool = half of 8192' ($t -match '(?m)^r\.Streaming\.PoolSize=4096\r?$') $true
+Check 'hl one SystemSettings section' ([regex]::Matches($t, '(?m)^\[SystemSettings\]').Count) 1
+Check 'hl other section kept' ($t -match '(?m)^Paths=\.\./\.\./\.\./Engine/Content\r?$') $true
+Check 'hl ConsoleVariables key' ($t -match '(?m)^\[ConsoleVariables\]\r?\nAllowAsyncRenderThreadUpdates=1\r?$') $true
+Check 'hl no BOM added' ([IO.File]::ReadAllBytes($f)[0]) ([byte][char]'[')
+Check 'hl file read-only' (Get-Item -LiteralPath $f).IsReadOnly $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'hl-si-ultra.ps1' @()
+Check 'hl apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'hl-si-ultra.ps1' @('-Undo')
+Check 'hl undo exit' $r.Code 0
+Check 'hl undo gives the same bytes' (Get-Hash $f) $h0
+Check 'hl undo clears read-only' (Get-Item -LiteralPath $f).IsReadOnly $false
+Check 'hl undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$env:SIGAME_TEST_VRAM_MB = '1024'
+$r = Invoke-PresetArgs 'hl-si-ultra.ps1' @()
+Check 'hl unreadable video memory exit' $r.Code 6
+Check 'hl unreadable video memory unchanged' (Get-Hash $f) $h0
+$hl2 = Join-Path $tmp 'hl2'; $null = New-Item -ItemType Directory -Path $hl2
+$env:SIGAME_HL_CFG = $hl2; $env:SIGAME_TEST_VRAM_MB = '6144'
+$null = Invoke-PresetArgs 'hl-si-ultra.ps1' @()
+Check 'hl makes Engine.ini when there was none' ((Get-Content -LiteralPath (Join-Path $hl2 'Engine.ini') -Raw) -match 'PoolSize=3072') $true
+$null = Invoke-PresetArgs 'hl-si-ultra.ps1' @('-Undo')
+Check 'hl undo removes the file it made' (Test-Path -LiteralPath (Join-Path $hl2 'Engine.ini')) $false
+Check 'hl undo removes the marker' (Test-Path -LiteralPath (Join-Path $hl2 'Engine.ini.sigame.none')) $false
+$env:SIGAME_HL_CFG = Join-Path $tmp 'no-hl'
+$r = Invoke-PresetArgs 'hl-si-ultra.ps1' @()
+Check 'hl missing folder exit' $r.Code 2
+Remove-Item Env:\SIGAME_HL_CFG, Env:\SIGAME_TEST_VRAM_MB
+
+# --- KCD2 SI ULTRA (user.cfg, VRAM gates 8 GB / 12 GB, a better value stays) ---
+$kc = Join-Path $tmp 'kcd2'; $null = New-Item -ItemType Directory -Path $kc
+$f = Join-Path $kc 'user.cfg'
+[IO.File]::WriteAllText($f, "e_ViewDistRatio = 100`r`ne_MergedMeshesViewDistRatio=400`r`nsys_MaxFPS=60", (New-Object System.Text.UTF8Encoding($false)))
+$h0 = Get-Hash $f
+$env:SIGAME_KCD2_CFG = $kc; $env:SIGAME_TEST_VRAM_MB = '4096'
+$r = Invoke-PresetArgs 'kcd2-si-ultra.ps1' @()
+Check 'kcd2 under 8 GB exit' $r.Code 0
+Check 'kcd2 under 8 GB unchanged' (Get-Hash $f) $h0
+Check 'kcd2 under 8 GB no backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$env:SIGAME_TEST_VRAM_MB = '8192'
+$r = Invoke-PresetArgs 'kcd2-si-ultra.ps1' @()
+Check 'kcd2 8 GB exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'kcd2 distance raised, spacing kept' ($t -match '(?m)^e_ViewDistRatio = 200\r?$') $true
+Check 'kcd2 better grass value stays' ($t -match '(?m)^e_MergedMeshesViewDistRatio=400\r?$') $true
+Check 'kcd2 own line kept' ($t -match '(?m)^sys_MaxFPS=60\r?$') $true
+Check 'kcd2 8 GB: no 12 GB lines' ($t -match 'e_LodRatio') $false
+$env:SIGAME_TEST_VRAM_MB = '16384'
+$null = Invoke-PresetArgs 'kcd2-si-ultra.ps1' @()
+$t = [IO.File]::ReadAllText($f)
+Check 'kcd2 12 GB lines added once' ([regex]::Matches($t, '(?m)^e_LodRatio=285\r?$').Count) 1
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'kcd2-si-ultra.ps1' @()
+Check 'kcd2 apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'kcd2-si-ultra.ps1' @('-Undo')
+Check 'kcd2 undo exit' $r.Code 0
+Check 'kcd2 undo gives the same bytes' (Get-Hash $f) $h0
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $true
+$r = Invoke-PresetArgs 'kcd2-si-ultra.ps1' @()
+Check 'kcd2 read-only file exit' $r.Code 5
+Check 'kcd2 read-only file unchanged' (Get-Hash $f) $h0
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false
+$kc2 = Join-Path $tmp 'kcd2b'; $null = New-Item -ItemType Directory -Path $kc2
+$env:SIGAME_KCD2_CFG = $kc2
+$null = Invoke-PresetArgs 'kcd2-si-ultra.ps1' @()
+Check 'kcd2 makes user.cfg when there was none' (Test-Path -LiteralPath (Join-Path $kc2 'user.cfg')) $true
+$null = Invoke-PresetArgs 'kcd2-si-ultra.ps1' @('-Undo')
+Check 'kcd2 undo removes the file it made' (Test-Path -LiteralPath (Join-Path $kc2 'user.cfg')) $false
+Check 'kcd2 undo removes the marker' (Test-Path -LiteralPath (Join-Path $kc2 'user.cfg.sigame.new')) $false
+Remove-Item Env:\SIGAME_KCD2_CFG, Env:\SIGAME_TEST_VRAM_MB
+
+# --- Witcher 3 SI ULTRA (AMDLSS5 dlssnr_on_amd.ini, RX 9070 only, UTF-16 or single-byte file kept as it is) ---
+$w3 = Join-Path $tmp 'w3'; $x64 = Join-Path $w3 'bin\x64_dx12'; $null = New-Item -ItemType Directory -Path $x64
+$f = Join-Path $x64 'dlssnr_on_amd.ini'
+$ini = "[DlssNrOnAmd]`r`nNeuralStyle=0`r`nOwnKey=keep`r`n"
+[IO.File]::WriteAllBytes($f, [byte[]](@(0xFF, 0xFE) + (New-Object Text.UnicodeEncoding($false, $false)).GetBytes($ini)))
+$h0 = Get-Hash $f
+$env:SIGAME_W3_DIR = $w3; $env:SIGAME_TEST_GPU = 'NVIDIA GeForce RTX 4070'
+$r = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @()
+Check 'w3 other card exit' $r.Code 0
+Check 'w3 other card unchanged' (Get-Hash $f) $h0
+$env:SIGAME_TEST_GPU = 'AMD Radeon RX 9070 XT'
+$r = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @()
+Check 'w3 apply exit' $r.Code 0
+$b = [IO.File]::ReadAllBytes($f)
+Check 'w3 UTF-16 kept' ('{0:X2}{1:X2}' -f $b[0], $b[1]) 'FFFE'
+$t = [Text.Encoding]::Unicode.GetString($b, 2, $b.Length - 2)
+Check 'w3 style set' ($t -match '(?m)^NeuralStyle=2\r?$') $true
+Check 'w3 XT network 100' ($t -match '(?m)^NeuralPreScalePercent=100\r?$') $true
+Check 'w3 own line kept' ($t -match '(?m)^OwnKey=keep\r?$') $true
+Check 'w3 one section' ([regex]::Matches($t, '(?m)^\[DlssNrOnAmd\]').Count) 1
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @()
+Check 'w3 apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @('-Undo')
+Check 'w3 undo exit' $r.Code 0
+Check 'w3 undo gives the same bytes' (Get-Hash $f) $h0
+[IO.File]::WriteAllBytes($f, [Text.Encoding]::GetEncoding(28591).GetBytes($ini))
+$h0 = Get-Hash $f
+$env:SIGAME_TEST_GPU = 'AMD Radeon RX 9070'
+$null = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @()
+$t = [IO.File]::ReadAllText($f)
+Check 'w3 single-byte file: no BOM added' ([IO.File]::ReadAllBytes($f)[0]) ([byte][char]'[')
+Check 'w3 non-XT network 75' ($t -match '(?m)^NeuralPreScalePercent=75\r?$') $true
+$null = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @('-Undo')
+Check 'w3 single-byte undo same bytes' (Get-Hash $f) $h0
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $true
+$r = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @()
+Check 'w3 read-only file exit' $r.Code 5
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false
+[IO.File]::WriteAllText($f, "[Other]`r`nA=1`r`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @()
+Check 'w3 no section exit' $r.Code 8
+Check 'w3 no section unchanged' (Get-Hash $f) $h0
+Remove-Item -LiteralPath $f -Force
+$r = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @()
+Check 'w3 mod missing exit' $r.Code 7
+$dx11 = Join-Path $w3 'bin\x64'; $null = New-Item -ItemType Directory -Path $dx11
+[IO.File]::WriteAllText((Join-Path $dx11 'dlssnr_on_amd.ini'), $ini)
+$r = Invoke-PresetArgs 'witcher3-si-ultra.ps1' @()
+Check 'w3 mod in the DirectX 11 folder exit' $r.Code 6
+Remove-Item Env:\SIGAME_W3_DIR, Env:\SIGAME_TEST_GPU
+
+# --- RDR2 SI ULTRA (system.xml + RDR2VulkanFG.ini + Parley.ini: CRLF lines and BOM state kept) ---
+$rd = Join-Path $tmp 'rdr2'; $rs = Join-Path $rd 'Settings'; $null = New-Item -ItemType Directory -Path $rs
+$xml = Join-Path $rs 'system.xml'; $fg = Join-Path $rd 'RDR2VulkanFG.ini'; $pa = Join-Path $rd 'Parley.ini'
+[IO.File]::WriteAllText($xml, "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`r`n<rage__fwuiSystemSettingsCollection>`r`n  <API>kSettingAPI_DX12</API>`r`n</rage__fwuiSystemSettingsCollection>`r`n", (New-Object System.Text.UTF8Encoding($true)))
+[IO.File]::WriteAllText($fg, "[fgvk]`r`nFPSCap=0`r`nOutputFPSCap=200`r`nOwnKey=keep`r`n", (New-Object System.Text.UTF8Encoding($false)))
+[IO.File]::WriteAllText($pa, "AiService=openai`r`n", (New-Object System.Text.UTF8Encoding($false)))
+$hx = Get-Hash $xml; $hf = Get-Hash $fg; $hp = Get-Hash $pa
+$env:SIGAME_RDR2_DIR = $rd; $env:SIGAME_RDR2_SETTINGS = $rs; $env:SIGAME_TEST_GPU = 'NVIDIA GeForce RTX 4070'; $env:SIGAME_TEST_HZ = '144'
+$r = Invoke-PresetArgs 'rdr2-si-ultra.ps1' @()
+Check 'rdr2 apply exit' $r.Code 0
+Check 'rdr2 Vulkan set' ([IO.File]::ReadAllText($xml) -match '<API>kSettingAPI_Vulkan</API>') $true
+Check 'rdr2 system.xml BOM kept' ('{0:X2}' -f [IO.File]::ReadAllBytes($xml)[0]) 'EF'
+$t = [IO.File]::ReadAllText($fg)
+Check 'rdr2 output cap = Hz - 3, line ending kept' ($t -match "(?m)^OutputFPSCap=141`r$") $true
+Check 'rdr2 no bare LF' ([regex]::Matches($t, "(?<!`r)`n").Count) 0
+Check 'rdr2 own line kept' ($t -match "(?m)^OwnKey=keep`r$") $true
+Check 'rdr2 Parley free service' ([IO.File]::ReadAllText($pa) -match "(?m)^AiService=player2`r$") $true
+$r = Invoke-PresetArgs 'rdr2-si-ultra.ps1' @('-Undo')
+Check 'rdr2 undo exit' $r.Code 0
+Check 'rdr2 undo system.xml same bytes' (Get-Hash $xml) $hx
+Check 'rdr2 undo ini same bytes' (Get-Hash $fg) $hf
+Check 'rdr2 undo Parley same bytes' (Get-Hash $pa) $hp
+Check 'rdr2 undo removes the backups' (@(Get-ChildItem -LiteralPath $rd -Recurse -Filter '*.sigame.bak').Count) 0
+$r = Invoke-PresetArgs 'rdr2-si-ultra.ps1' @('-Undo')
+Check 'rdr2 nothing to undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_RDR2_DIR, Env:\SIGAME_RDR2_SETTINGS, Env:\SIGAME_TEST_GPU, Env:\SIGAME_TEST_HZ
+
+# --- CoD4 SI ULTRA (players\profiles\<you>\config_mp.cfg, seta lines) ---
+$c4 = Join-Path $tmp 'cod4'; $pr = Join-Path $c4 'players\profiles\me'; $null = New-Item -ItemType Directory -Path $pr
+$f = Join-Path $pr 'config_mp.cfg'
+[IO.File]::WriteAllText($f, "seta com_maxfps `"85`"`r`nseta name `"me`"`r`n", (New-Object System.Text.UTF8Encoding($false)))
+$h0 = Get-Hash $f
+$env:SIGAME_COD4_ROOT = $c4; $env:SIGAME_TEST_HZ = '144'; $env:SIGAME_TEST_VRAM_GB = '8'
+$r = Invoke-PresetArgs 'cod4-si-ultra.ps1' @()
+Check 'cod4 apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'cod4 fps = Hz' ($t -match "(?m)^seta com_maxfps `"144`"`r$") $true
+Check 'cod4 one com_maxfps line' ([regex]::Matches($t, '(?m)^seta com_maxfps ').Count) 1
+Check 'cod4 8 GB: 8x AA' ($t -match "(?m)^seta r_aaSamples `"8`"`r$") $true
+Check 'cod4 own line kept' ($t -match "(?m)^seta name `"me`"`r$") $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'cod4-si-ultra.ps1' @()
+Check 'cod4 apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'cod4-si-ultra.ps1' @('-Undo')
+Check 'cod4 undo exit' $r.Code 0
+Check 'cod4 undo gives the same bytes' (Get-Hash $f) $h0
+Check 'cod4 undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$env:SIGAME_COD4_ROOT = Join-Path $tmp 'no-cod4'
+$r = Invoke-PresetArgs 'cod4-si-ultra.ps1' @()
+Check 'cod4 no profile exit' $r.Code 2
+Remove-Item Env:\SIGAME_COD4_ROOT, Env:\SIGAME_TEST_HZ, Env:\SIGAME_TEST_VRAM_GB
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

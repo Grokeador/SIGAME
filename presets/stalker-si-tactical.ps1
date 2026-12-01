@@ -36,6 +36,7 @@ $Ltx = Join-Path $Dir 'appdata\user.ltx'
 if ($Undo) {
     if (-not (Test-Path -LiteralPath "$Ltx.sigame.bak")) { Write-Output '[FAIL] No user.ltx.sigame.bak backup to restore.'; exit 3 }
     Copy-Item -LiteralPath "$Ltx.sigame.bak" -Destination $Ltx -Force
+    Remove-Item -LiteralPath "$Ltx.sigame.bak" -Force
     Write-Output '[OK]   user.ltx restored from the backup.'
     exit 0
 }

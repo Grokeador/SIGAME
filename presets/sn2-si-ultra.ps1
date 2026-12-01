@@ -36,6 +36,7 @@ if ($Undo) {
     } else {
         Copy-Item -LiteralPath "$Cfg.sigame.bak" -Destination $Cfg -Force
     }
+    Remove-Item -LiteralPath "$Cfg.sigame.bak" -Force
     Write-Output '[OK]   Engine.ini restored from the backup.'
     exit 0
 }

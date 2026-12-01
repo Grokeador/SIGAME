@@ -38,9 +38,16 @@ function Find-Rdr2Dir {
 }
 
 function Set-IniKey([string]$Text, [string]$Key, [string]$Value) {
-    $rx = '(?m)^(\s*' + [regex]::Escape($Key) + '\s*=).*$'
+    $rx = '(?m)^([ \t]*' + [regex]::Escape($Key) + '[ \t]*=)[^\r\n]*'
     if ([regex]::IsMatch($Text, $rx)) { return [regex]::Replace($Text, $rx, { param($m) $m.Groups[1].Value + $Value }) }
     return $Text.TrimEnd() + "`r`n$Key=$Value`r`n"
+}
+
+# Rewrites a file with the same BOM state it had (ReadAllText drops the BOM, WriteAllText would not put it back).
+function Write-Same([string]$Path, [string]$Text) {
+    $b = [IO.File]::ReadAllBytes($Path)
+    $bom = $b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF
+    [IO.File]::WriteAllText($Path, $Text, (New-Object System.Text.UTF8Encoding($bom)))
 }
 
 function Backup([string]$Path) {
@@ -62,7 +69,7 @@ if ($Undo) {
     $n = 0
     foreach ($f in @($SysXml, $FgIni, $ParleyIni)) {
         if ($f -and (Test-Path -LiteralPath "$f.sigame.bak")) {
-            Copy-Item -LiteralPath "$f.sigame.bak" -Destination $f -Force
+            Move-Item -LiteralPath "$f.sigame.bak" -Destination $f -Force
             Write-Output "[OK]   $(Split-Path $f -Leaf) restored from the backup."; $n++
         }
     }
@@ -89,7 +96,7 @@ if (Test-Path -LiteralPath $SysXml) {
     $x = [IO.File]::ReadAllText($SysXml)
     if ($x -match '<API>[^<]*</API>') {
         $x = [regex]::Replace($x, '<API>[^<]*</API>', '<API>kSettingAPI_Vulkan</API>')
-        [IO.File]::WriteAllText($SysXml, $x)
+        Write-Same $SysXml $x
         Write-Output '[SET]  system.xml <API>kSettingAPI_Vulkan</API>'
     } else { Write-Output '[WARN] system.xml has no <API> line: choose Vulkan in Settings > Graphics > Advanced.' }
 } else { Write-Output '[WARN] system.xml not found: start the game once and choose Vulkan in Settings > Graphics > Advanced.' }
@@ -101,7 +108,7 @@ if ($FgIni -and (Test-Path -LiteralPath $FgIni)) {
     Backup $FgIni
     $t = [IO.File]::ReadAllText($FgIni)
     foreach ($kv in @(@('OutputFPSCap', "$OutCap"), @('ReflexMode', '2'), @('PresentPacing', '1'), @('DLSSGFrames', '1'))) { $t = Set-IniKey $t $kv[0] $kv[1] }
-    [IO.File]::WriteAllText($FgIni, $t)
+    Write-Same $FgIni $t
     Write-Output "[SET]  RDR2VulkanFG.ini [fgvk] OutputFPSCap=$OutCap ReflexMode=2 PresentPacing=1 DLSSGFrames=1 (2x; End cycles more in game)"
     $hags = (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers' -Name HwSchMode -ErrorAction SilentlyContinue).HwSchMode
     if ($hags -ne 2) { Write-Output '[WARN] Hardware-accelerated GPU scheduling is OFF: DLSS-G needs it (Settings > System > Display > Graphics), then restart Windows.' }
@@ -114,7 +121,7 @@ if ($ParleyIni -and (Test-Path -LiteralPath $ParleyIni)) {
     $p = Set-IniKey $p 'AiService' 'player2'
     $lang = (Get-Culture).TwoLetterISOLanguageName.ToUpper()
     if ($lang -in 'EN', 'FR', 'ES', 'DE', 'IT') { $p = Set-IniKey $p 'Language' $lang }
-    [IO.File]::WriteAllText($ParleyIni, $p)
+    Write-Same $ParleyIni $p
     Write-Output "[SET]  Parley.ini AiService=player2 (free, no key) Language=$(if ($lang -in 'EN','FR','ES','DE','IT') { $lang } else { 'unchanged' })"
     Write-Output '[INFO] Open the Player2 app, log in and leave it open while you play.'
 } else { Write-Output '[SKIP] Parley not installed (Parley.ini beside RDR2.exe).' }

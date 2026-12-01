@@ -19,6 +19,7 @@ $bak = "$cfg.sigame.bak"
 if ($Undo) {
     if (-not (Test-Path -LiteralPath $bak)) { Write-Output '[FAIL] No backup s.1.0.cod26.txt.sigame.bak to restore.'; exit 3 }
     Copy-Item -LiteralPath $bak -Destination $cfg -Force
+    Remove-Item -LiteralPath $bak -Force
     Write-Output '[OK]   s.1.0.cod26.txt restored from the backup.'
     exit 0
 }

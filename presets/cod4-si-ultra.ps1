@@ -54,7 +54,7 @@ if (Get-Process -Name 'iw3mp', 'iw3sp' -ErrorAction SilentlyContinue) {
 if ($Undo) {
     $n = 0
     foreach ($f in $Files) {
-        if (Test-Path -LiteralPath "$f.sigame.bak") { Copy-Item -LiteralPath "$f.sigame.bak" -Destination $f -Force; $n++ }
+        if (Test-Path -LiteralPath "$f.sigame.bak") { Move-Item -LiteralPath "$f.sigame.bak" -Destination $f -Force; $n++ }
     }
     if ($n -eq 0) { Write-Output '[FAIL] No .sigame.bak backup to restore.'; exit 3 }
     Write-Output "[OK]   $n CoD4 config file(s) restored from the backup."

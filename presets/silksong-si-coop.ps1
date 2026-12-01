@@ -55,6 +55,7 @@ if ($Undo) {
     if (-not (Test-Path -LiteralPath $Bak)) { Write-Output "[FAIL] No backup $CfgName.sigame.bak to restore."; exit 3 }
     if ((Get-Item -LiteralPath $Bak).Length -eq 0) { Remove-Item -LiteralPath $Cfg -Force -ErrorAction SilentlyContinue }
     else { Copy-Item -LiteralPath $Bak -Destination $Cfg -Force }
+    Remove-Item -LiteralPath $Bak -Force
     Write-Output "[OK]   $CfgName restored from the backup."
     exit 0
 }

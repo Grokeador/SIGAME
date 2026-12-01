@@ -57,6 +57,7 @@ if (-not (Test-Path -LiteralPath $Cfg) -and $Exe) {
 if ($Undo) {
     if (-not (Test-Path -LiteralPath "$Cfg.sigame.bak")) { Write-Output '[FAIL] No .sigame.bak backup to restore.'; exit 3 }
     Copy-Item -LiteralPath "$Cfg.sigame.bak" -Destination $Cfg -Force
+    Remove-Item -LiteralPath "$Cfg.sigame.bak" -Force
     Write-Output '[OK]   REFramework config restored from the backup.'
     exit 0
 }

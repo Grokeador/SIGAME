@@ -20,6 +20,7 @@ $bak = "$($cfg.FullName).bak"
 if ($Undo) {
     if (-not (Test-Path -LiteralPath $bak)) { Write-Output "[FAIL] No backup $($cfg.Name).bak to restore."; exit 3 }
     Copy-Item -LiteralPath $bak -Destination $cfg.FullName -Force
+    Remove-Item -LiteralPath $bak -Force
     Write-Output "[OK]   $($cfg.Name) restored from the backup."
     exit 0
 }

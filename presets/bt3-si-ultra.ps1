@@ -52,8 +52,12 @@ if (Get-Process -Name 'Tenkaichi3Decomp' -ErrorAction SilentlyContinue) {
 
 if ($Undo) {
     if (-not (Test-Path -LiteralPath $Bak)) { Write-Output '[FAIL] No backup bt3_settings.txt.sigame.bak to restore.'; exit 3 }
-    Copy-Item -LiteralPath $Bak -Destination $Cfg -Force
+    # An empty backup = there was no bt3_settings.txt before.
+    if ((Get-Item -LiteralPath $Bak).Length -eq 0) { Remove-Item -LiteralPath $Cfg -Force -ErrorAction SilentlyContinue }
+    else { Copy-Item -LiteralPath $Bak -Destination $Cfg -Force }
+    Remove-Item -LiteralPath $Bak -Force
     $was = if (Test-Path -LiteralPath $PackBak) { ([IO.File]::ReadAllText($PackBak)).Trim() } else { '' }
+    Remove-Item -LiteralPath $PackBak -Force -ErrorAction SilentlyContinue
     [Environment]::SetEnvironmentVariable('BT3_PACK_MB', $(if ($was) { $was } else { $null }), 'User')
     Write-Output '[OK]   bt3_settings.txt restored from the backup, BT3_PACK_MB as it was.'
     exit 0
