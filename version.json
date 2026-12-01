@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.54",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No camera on the lock screen (ControlPanelDisplay.admx NoLockScreenCamera = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.55",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No slideshow on the lock screen (ControlPanelDisplay.admx NoLockScreenSlideshow = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "e05aa636837759478b2996b82260e6e58d5349b007b70f71f0c0a060d6990e9b"
+      "Sha256": "11d0dca189e5a6eeb3b03c283c952fd6c5d5f1784d346e476604ba9b2b13a861"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "2f695bd30b6e7e91a84a15e4026f6ff7a7394fa1b9f62d92079aa6a3d2203b02"
+      "Sha256": "d4b51333d03882ed69f59ea61c576e747442a6e599e39a1a0d9b1b7c6ec22693"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "e16d67751517a50222ca8c45e584f0e7a18ea45bd416705523a75903183507d3"
+      "Sha256": "0e1b000d2abfa9e11bc2cdb9f3cbb5f984e73935d553361c4460baa8be78c55f"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "78177999758281b5d7912f0e9827e5a298905a6b798c91cb0a4ae7eccfd014fe"
+      "Sha256": "5840d52def0e671c1022ec2f33637911dafd0b2eb450539b7b7cad751c6e3a22"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna fotocamera nella schermata di blocco (ControlPanelDisplay.admx NoLockScreenCamera = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem camera na tela de bloqueio (ControlPanelDisplay.admx NoLockScreenCamera = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin camara en la pantalla de bloqueo (ControlPanelDisplay.admx NoLockScreenCamera = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Kamera auf dem Sperrbildschirm (ControlPanelDisplay.admx NoLockScreenCamera = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de camera sur l ecran de verrouillage (ControlPanelDisplay.admx NoLockScreenCamera = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna presentazione nella schermata di blocco (ControlPanelDisplay.admx NoLockScreenSlideshow = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem apresentacao de slides na tela de bloqueio (ControlPanelDisplay.admx NoLockScreenSlideshow = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin presentacion en la pantalla de bloqueo (ControlPanelDisplay.admx NoLockScreenSlideshow = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Diashow auf dem Sperrbildschirm (ControlPanelDisplay.admx NoLockScreenSlideshow = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de diaporama sur l ecran de verrouillage (ControlPanelDisplay.admx NoLockScreenSlideshow = 1). UNDO remet votre ancienne valeur."
   }
 }

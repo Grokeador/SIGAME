@@ -2750,6 +2750,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'LockScreenSlideshowOff'
+        Name        = 'No slideshow on the lock screen (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent enabling lock screen slide show (NoLockScreenSlideshow = 1) for the whole PC. Microsoft documents in ControlPanelDisplay.admx that by default users can enable a slide show that runs after they lock the machine, and that with this policy enabled users cannot change the lock screen slide show settings in PC settings and no slide show will ever start. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ControlPanelDisplay.admx (Windows PolicyDefinitions), CPL_Personalization_NoLockScreenSlideshow (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Lock screen slideshow off'
+        OffText     = 'Lock screen slideshow as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization'; Name = 'NoLockScreenSlideshow'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
