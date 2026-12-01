@@ -3037,6 +3037,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'BalloonAdsOff'
+        Name        = 'No feature advertisement balloons (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off feature advertisement balloon notifications (NoBalloonFeatureAdvertisements = 1) for your user. Microsoft documents in Taskbar.admx that with this policy enabled certain notification balloons that are marked as feature advertisements are not shown; when it is disabled or not configured, feature advertisement balloons are shown. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Taskbar.admx (Windows PolicyDefinitions), NoBalloonFeatureAdvertisements (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Feature advertisement balloons off'
+        OffText     = 'Feature advertisement balloons as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'NoBalloonFeatureAdvertisements'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

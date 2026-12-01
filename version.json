@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.73",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Help feedback programs (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.74",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No feature advertisement balloons (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "acc521915d5e0f89eda4a631d54c264a6905f5e034f3fed63d83715e99a941c0"
+      "Sha256": "8e17e0371ef62526e0006d2029a047321b5d5b97ac31d01270e9c7e673011003"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "e62dadaef8381e428c32ae4cf7dd54f488095b8245b907ede2fb67bfc5868a50"
+      "Sha256": "986dd8c15094bfcd4bbb1bb5d9a992fb71d3674705f4b0a8ba904cdb53ed93b6"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "f0b8b84e4480c96297fb68a9e8d102221296ff01a701158e2a2811d9304ad39e"
+      "Sha256": "57331d2298927afa5b1c5e907cdbad1a801049f45d860bb05ccbb84a0c8512e3"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "aaaa812b6151cfae75bbbb4eb3e0f06bb2ac61c0abc1ac2ab9c6e4a333d162c1"
+      "Sha256": "38c509fb7fd990cc3d425eddf1509acbae3f0be2bcc462c8acfe9847cb41ce8b"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun programma di feedback della Guida (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem programas de feedback da Ajuda (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin programas de comentarios de la Ayuda (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Feedbackprogramme der Hilfe (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de programmes de commentaires de l Aide (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun fumetto pubblicitario delle funzioni (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem baloes de publicidade de recursos (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin globos de publicidad de funciones (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Werbe-Sprechblasen fuer Funktionen (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de bulles de publicite des fonctionnalites (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO remet votre ancienne valeur."
   }
 }
