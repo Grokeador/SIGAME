@@ -2915,6 +2915,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'LogonClearBackground'
+        Name        = 'Clear sign-in background (policy)'
+        Description = 'Sets the Microsoft Group Policy Show clear logon background (DisableAcrylicBackgroundOnLogon = 1) for the whole PC. Microsoft documents in Logon.admx that this policy turns off the frosted-glass (acrylic) blur effect on the sign-in background image, so the image is shown without the blur. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Logon.admx (Windows PolicyDefinitions), DisableAcrylicBackgroundOnLogon (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Sign-in background clear'
+        OffText     = 'Sign-in background as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'DisableAcrylicBackgroundOnLogon'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
