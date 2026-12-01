@@ -39,6 +39,9 @@ jobs:
       - name: Tweak table (ids, fields, registry, 10 languages)
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-tweaks.ps1
+      - name: Preset catalog (ids, scripts, Match regex, game cards get the right preset)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-catalog.ps1
       - name: PSScriptAnalyzer (errors only)
         shell: powershell
         continue-on-error: true

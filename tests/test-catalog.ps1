@@ -1,0 +1,61 @@
+# Checks of presets\catalog.json: unique ids, every script exists, every Match is a valid regex, and the game cards
+# below get the right preset (first catalog match, as Find-SIGamePreset does) or none. The cards are real game names
+# seen on players' PCs, including the false matches fixed on 01/12 (Call of Duty, Team Fortress 2, Minecraft).
+# Reads only, changes nothing on the PC, needs no admin.
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-catalog.ps1
+$repo = Split-Path -Parent $PSScriptRoot
+$fail = 0
+function Fail { param([string]$Text) $script:fail++; "FAIL  $Text" }
+
+$cat = @((Get-Content (Join-Path $repo 'presets\catalog.json') -Raw -Encoding UTF8 | ConvertFrom-Json).Presets)
+$seen = @{}
+foreach ($p in $cat) {
+    $id = [string]$p.Id
+    if (-not $id) { Fail 'a preset has no Id'; continue }
+    if ($seen.ContainsKey($id)) { Fail "$id is in the catalog twice" }
+    $seen[$id] = $true
+    # Source may be empty only when the values come from the game's own settings file (mw4-si-fps: "// one of ...")
+    foreach ($k in 'Game', 'Title', 'Script') { if (-not [string]$p.$k) { Fail "$id has no $k" } }
+    if ($p.Script -and -not (Test-Path -LiteralPath (Join-Path $repo "presets\$($p.Script)"))) { Fail "$id script $($p.Script) is missing" }
+    if ($p.Source -and [string]$p.Source -notmatch '^https://') { Fail "$id Source is not an https link" }
+    if (-not ($p.Summary -and [string]$p.Summary.en)) { Fail "$id has no English Summary" }
+    if ($p.Match) {
+        try { [void][regex]::new([string]$p.Match) } catch { Fail "$id Match is not a valid regex: $($_.Exception.Message)" }
+    }
+}
+
+function Get-FirstPreset {
+    param([string]$Name, [string]$Exe, [string]$Folder)
+    $hay = @($Name, $Exe, $Folder) -join ' | '
+    foreach ($e in $cat) { if ($e.Match -and $hay -match [string]$e.Match) { return [string]$e.Id } }
+    return ''
+}
+
+# Name, exe file name, folder name, expected preset Id ('' = no preset)
+$cards = @(
+    @('Call of Duty', 'cod.exe', 'Call of Duty', 'mw4-si-fps'),
+    @('Call of Duty HQ', 'cod.exe', 'Call of Duty', 'mw4-si-fps'),
+    @('Call of Duty: Black Ops II', 't6mp.exe', 'Call of Duty Black Ops II', ''),
+    @('Call of Duty: Black Ops', 'BlackOps.exe', 'Call of Duty Black Ops', ''),
+    @('Call of Duty 4: Modern Warfare', 'iw3mp.exe', 'Call of Duty 4', 'cod4-si-ultra'),
+    @('Team Fortress 2', 'tf_win64.exe', 'Team Fortress 2', 'tf2-si-comfig'),
+    @('Team Fortress 2 Classified', 'tf2classified.exe', 'Team Fortress 2 Classified', ''),
+    @('Minecraft Launcher', 'MinecraftLauncher.exe', 'Minecraft Launcher', 'minecraft-si-fps'),
+    @('Prism Launcher', 'prismlauncher.exe', 'PrismLauncher', 'minecraft-si-fps'),
+    @('Minecraft for Windows', 'Minecraft.Windows.exe', 'Microsoft.MinecraftUWP_8wekyb3d8bbwe', ''),
+    @('Minecraft Dungeons', 'Dungeons.exe', 'Minecraft Dungeons', ''),
+    @('Cities: Skylines II', 'Cities2.exe', 'Cities Skylines II', 'cs2-si-lite'),
+    @('Cities: Skylines', 'Cities.exe', 'Cities_Skylines', ''),
+    @('Terraria', 'Terraria.exe', 'Terraria', 'terraria-si-lite'),
+    @("Garry's Mod", 'gmod.exe', 'GarrysMod', ''),
+    @('Geometry Dash', 'GeometryDash.exe', 'Geometry Dash', ''),
+    @('Among Us', 'Among Us.exe', 'Among Us', '')
+)
+foreach ($c in $cards) {
+    $got = Get-FirstPreset -Name $c[0] -Exe $c[1] -Folder $c[2]
+    if ($got -ne $c[3]) { Fail "'$($c[0])' gets '$got', expected '$($c[3])'" }
+}
+
+"$(@($cat).Count) presets, $(@($cards).Count) game cards, $fail failed"
+if ($fail) { exit 1 }
+exit 0
