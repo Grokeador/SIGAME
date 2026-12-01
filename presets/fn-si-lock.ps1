@@ -62,7 +62,7 @@ if ($Guard) {
 }
 
 if ($Undo) {
-    Unregister-ScheduledTask -TaskName $Task -Confirm:$false -ErrorAction SilentlyContinue
+    if (-not $env:SIGAME_LOCK_NOTASK) { Unregister-ScheduledTask -TaskName $Task -Confirm:$false -ErrorAction SilentlyContinue }   # test: the real task stays
     if (Test-Path -LiteralPath $Lock) { Remove-Item -LiteralPath $Lock -Recurse -Force }
     Write-Output '[OK]   SI LOCK removed: no task, no copy. Your GameUserSettings.ini stays as it is now.'
     exit 0

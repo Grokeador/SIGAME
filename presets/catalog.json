@@ -589,7 +589,7 @@
       "Match": "(?i)fortnite",
       "DetectPath": "%LOCALAPPDATA%\\FortniteGame",
       "Script": "fn-si-lock.ps1",
-      "Version": 2,
+      "Version": 3,
       "Undo": true,
       "Source": "https://www.epicgames.com/help/fortnite-battle-royale-c-34254770/technical-support-c-38015632/a22311370",
       "Video": "https://youtu.be/0H_UK2nKQOo",

@@ -1238,6 +1238,39 @@ $r = Invoke-PresetArgs 'bt3-si-ultra.ps1' @('-Undo')
 Check 'bt3 second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_BT3_ROOT, Env:\SIGAME_BT3_NO_ENV, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ, Env:\SIGAME_TEST_CPU, Env:\SIGAME_TEST_RAM_MB
 
+# --- Fortnite SI LOCK (copy of your settings; the guard puts it back after an update reset; no real task in tests) ---
+$fc = Join-Path $tmp 'fn-cfg'; $fl = Join-Path $tmp 'fn-lock'; $fm = Join-Path $tmp 'fn-man'
+$null = New-Item -ItemType Directory -Path $fc, $fm
+$env:SIGAME_FN_CFG = $fc; $env:SIGAME_LOCK_DIR = $fl; $env:SIGAME_EPIC_MANIFESTS = $fm; $env:SIGAME_LOCK_NOTASK = '1'
+$f = Join-Path $fc 'GameUserSettings.ini'; $mi = Join-Path $fm 'A1.item'
+$r = Invoke-PresetArgs 'fn-si-lock.ps1' @()
+Check 'fn no settings exit' $r.Code 2
+[IO.File]::WriteAllText($mi, '{"AppName": "Fortnite", "DisplayName": "Fortnite", "AppVersionString": "++Fortnite+Release-33.00-CL-1"}')
+[IO.File]::WriteAllText($f, "[ScalabilityGroups]`r`nsg.ViewDistanceQuality=3`r`n")
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $true
+$r = Invoke-PresetArgs 'fn-si-lock.ps1' @()
+Check 'fn apply exit' $r.Code 0
+Check 'fn read-only cleared' ((Get-Item -LiteralPath $f).IsReadOnly) $false
+Check 'fn copy saved' (Get-Hash (Join-Path $fl 'GameUserSettings.ini')) (Get-Hash $f)
+Check 'fn version read from the manifest' (([IO.File]::ReadAllText((Join-Path $fl 'state.json')) | ConvertFrom-Json).Version) '++Fortnite+Release-33.00-CL-1'
+[IO.File]::WriteAllText($f, "[ScalabilityGroups]`r`nsg.ViewDistanceQuality=1`r`n")
+$mine = Get-Hash $f
+$r = Invoke-PresetArgs 'fn-si-lock.ps1' @('-Guard')
+Check 'fn guard same version: your change followed' (Get-Hash (Join-Path $fl 'GameUserSettings.ini')) $mine
+[IO.File]::WriteAllText($mi, '{"AppName": "Fortnite", "DisplayName": "Fortnite", "AppVersionString": "++Fortnite+Release-33.10-CL-2"}')
+[IO.File]::WriteAllText($f, "[ScalabilityGroups]`r`nsg.ViewDistanceQuality=0`r`n")
+$r = Invoke-PresetArgs 'fn-si-lock.ps1' @('-Guard')
+Check 'fn guard after update: yours back' (Get-Hash $f) $mine
+Check 'fn guard keeps the reset file' (@(Get-ChildItem -LiteralPath $fl -Filter 'reset-*.ini').Count) 1
+Check 'fn guard new version saved' (([IO.File]::ReadAllText((Join-Path $fl 'state.json')) | ConvertFrom-Json).Version) '++Fortnite+Release-33.10-CL-2'
+$null = Invoke-PresetArgs 'fn-si-lock.ps1' @('-Guard')
+Check 'fn guard again changes nothing' (Get-Hash $f) $mine
+$r = Invoke-PresetArgs 'fn-si-lock.ps1' @('-Undo')
+Check 'fn undo exit' $r.Code 0
+Check 'fn undo removes the lock folder' (Test-Path -LiteralPath $fl) $false
+Check 'fn undo leaves your settings' (Get-Hash $f) $mine
+Remove-Item Env:\SIGAME_FN_CFG, Env:\SIGAME_LOCK_DIR, Env:\SIGAME_EPIC_MANIFESTS, Env:\SIGAME_LOCK_NOTASK
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
