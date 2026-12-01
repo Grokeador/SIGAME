@@ -2885,6 +2885,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'RecentDocsHistoryOff'
+        Name        = 'No recent documents history (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not keep history of recently opened documents (NoRecentDocsHistory = 1) for the whole PC. Microsoft documents in StartMenu.admx that Windows and Windows programs then do not create shortcuts to opened documents, keep existing ones but do not show them, the Recent Items menu is emptied, Windows programs do not show the shortcuts at the bottom of the File menu, and the Jump Lists of Start and the taskbar do not show recently or frequently used files, folders or sites. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy StartMenu.admx (Windows PolicyDefinitions), NoRecentDocsHistory (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Recent documents history off'
+        OffText     = 'Recent documents history as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoRecentDocsHistory'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

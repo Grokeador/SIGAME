@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.63",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No new app installed notification (WindowsExplorer.admx NoNewAppAlert = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.64",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No recent documents history (StartMenu.admx NoRecentDocsHistory = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "59530203a2946e5662503128627dd7c6355dae90cec05799f0d2577d3af9e58c"
+      "Sha256": "36d5d703a11bd5ed0c401670ed9fcb38e339544e26e349f982e93b4d78d4bc1b"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "3fc0ab4fe2f5eaf914b6aba3096b18a568d2740064994d802a9f720b948e9eda"
+      "Sha256": "cbad8ce75a20255f4a73af1a6e0d17429de0f2c0f69d46db3e38fb346f9bc54d"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "a6c3b7d1a5d680d5408a00e93bc5b2a0f4d15ed3ef1eb5acdedba5e7af721996"
+      "Sha256": "0027556317df703434a141241885b1ff61620ad2e900b7e9e86aad635144d2fc"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "98cc7e6b0c0f373c0b4de3c4094bac1a1d9d2630786e3059e5cf69e9ee726369"
+      "Sha256": "beff21384e71753e0f1d398f73bc5dd5c224d51544f256bfb58368abc331ece0"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna notifica di nuova app installata (WindowsExplorer.admx NoNewAppAlert = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacao de novo aplicativo instalado (WindowsExplorer.admx NoNewAppAlert = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificacion de nueva aplicacion instalada (WindowsExplorer.admx NoNewAppAlert = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Benachrichtigung ueber neu installierte Apps (WindowsExplorer.admx NoNewAppAlert = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notification de nouvelle application installee (WindowsExplorer.admx NoNewAppAlert = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna cronologia dei documenti recenti (StartMenu.admx NoRecentDocsHistory = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem historico de documentos recentes (StartMenu.admx NoRecentDocsHistory = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin historial de documentos recientes (StartMenu.admx NoRecentDocsHistory = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Verlauf zuletzt geoeffneter Dokumente (StartMenu.admx NoRecentDocsHistory = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d historique des documents recents (StartMenu.admx NoRecentDocsHistory = 1). UNDO remet votre ancienne valeur."
   }
 }
