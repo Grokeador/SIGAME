@@ -3006,6 +3006,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'PcLocationOff'
+        Name        = 'Location off (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off location (DisableLocation = 1) for the whole PC. Microsoft documents in Sensors.admx that with this policy enabled the location feature is turned off and all programs on this computer are prevented from using location information from it; when it is disabled or not configured, no program is prevented from using location information. Note: apps that need your location (maps, weather by position, Find my device) stop getting it. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Sensors.admx (Windows PolicyDefinitions), DisableLocation_2 / DisableLocation (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Location off'
+        OffText     = 'Location as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors'; Name = 'DisableLocation'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

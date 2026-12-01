@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.71",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Windows Error Reporting log entries (ErrorReporting.admx LoggingDisabled = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.72",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Location off (Sensors.admx DisableLocation = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "abe0c28ac2e62f1dbf4d18fa09015c9eaa193f21e90d7c54344290534798ba92"
+      "Sha256": "ff8f6a963cdd056f71f805cfaa155b59b56c46bfdd1588cca749407cf600fcef"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "7ac85ca3a18b8b6b6bfd883e2c320c2b44f90c85bfea9b2eebccb4a917dbdc78"
+      "Sha256": "4443ba8350cba80682aeb8a81b8159d30092c783e5ecff85ce070003e0d10aaa"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "39d1841fed12522430b5cdaceee378c08e1d4c5b7b6a8cf549f204dbc5056d6c"
+      "Sha256": "d6bad1424f36c3400b12d1c595057864792b1a560d4f6945f95bcb2aef6438d7"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "9ffa09164fed6fecd06193167f72898eecc7af1e49522be40f53806136483a3b"
+      "Sha256": "edeeb6b4253e340581d31ada4410fbe61dffd0c09b6f54f74ed57df0c45d5386"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna voce di Segnalazione errori nel registro eventi (ErrorReporting.admx LoggingDisabled = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem entradas do Relatorio de Erros no log de eventos (ErrorReporting.admx LoggingDisabled = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin entradas de Informe de errores en el registro de eventos (ErrorReporting.admx LoggingDisabled = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Fehlerberichterstattung-Eintraege im Ereignisprotokoll (ErrorReporting.admx LoggingDisabled = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d entrees Rapport d erreurs dans le journal des evenements (ErrorReporting.admx LoggingDisabled = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Posizione spenta (Sensors.admx DisableLocation = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Local desligado (Sensors.admx DisableLocation = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Ubicacion apagada (Sensors.admx DisableLocation = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Standort aus (Sensors.admx DisableLocation = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Localisation coupee (Sensors.admx DisableLocation = 1). UNDO remet votre ancienne valeur."
   }
 }
