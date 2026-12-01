@@ -2704,6 +2704,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WebWizardDownloadOff'
+        Name        = 'No provider download for web wizards (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Internet download for Web publishing and online ordering wizards (NoWebServices = 1) for the whole PC. Microsoft documents in ICM.admx that these wizards let users pick service companies such as online storage and photo printing, that by default Windows shows providers downloaded from a Windows website plus providers in the registry, and that with this policy enabled Windows does not download providers and only the service providers cached in the local registry are shown. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ICM.admx (Windows PolicyDefinitions), ShellPreventWPWDownload NoWebServices (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Web wizard providers not downloaded'
+        OffText     = 'Web wizard providers as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoWebServices'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
