@@ -80,6 +80,7 @@ $script:SITweakText = @{
         SearchBoxHistoryOff = @('Niente cronologia nella ricerca di Esplora file (policy)', 'Attiva (1) per il tuo utente la policy Microsoft Turn off display of recent search entries in the File Explorer search box. Microsoft documenta che Esplora file non mostra piu i suggerimenti mentre scrivi nella casella di ricerca e non salva le ricerche nel registro. Microsoft la elenca per Pro, Enterprise ed Education (non Home). UNDO rimette il tuo valore.')
         BackgroundAppsPolicyOff = @('App di Windows bloccate in background (policy)', 'Imposta su Force Deny (2) per tutto il PC la policy Microsoft Let Windows apps run in the background. Microsoft documenta 2 come il valore piu restrittivo e avvisa che puo fermare le notifiche di messaggi, email e segreteria nelle app di Windows. Microsoft la elenca per Pro, Enterprise ed Education (non Home). Il tweak App in background cambia solo l impostazione del tuo utente; questo e la policy documentata del dispositivo. UNDO rimette il tuo valore.')
         CloudSearchOff = @('Ricerca di Windows senza fonti cloud (policy)', 'Imposta su 0 (non consentito) per tutto il PC la policy Microsoft Allow Cloud Search. Microsoft documenta che questa policy decide se la ricerca puo cercare in fonti cloud come OneDrive e SharePoint. Microsoft la elenca per Pro, Enterprise ed Education (non Home). UNDO rimette il tuo valore.')
+        IndexerBatteryPause = @('Indicizzazione in pausa a batteria (policy)', 'Attiva (1) per tutto il PC il Criterio di gruppo Microsoft Prevent indexing when running on battery power to conserve energy. Microsoft documenta in Search.admx che, se attivo, l indicizzatore va in pausa ogni volta che il computer funziona a batteria; il predefinito e disattivato. Per portatili. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -158,6 +159,7 @@ $script:SITweakText = @{
         SearchBoxHistoryOff = @('Sem historico na busca do Explorador de Arquivos (politica)', 'Ativa (1) para o seu usuario a politica da Microsoft Turn off display of recent search entries in the File Explorer search box. A Microsoft documenta que o Explorador de Arquivos deixa de mostrar sugestoes enquanto voce digita na caixa de busca e nao guarda as buscas no registro. A Microsoft a lista para Pro, Enterprise e Education (nao Home). UNDO devolve o seu valor.')
         BackgroundAppsPolicyOff = @('Apps do Windows bloqueados em segundo plano (politica)', 'Define como Force Deny (2) para todo o PC a politica da Microsoft Let Windows apps run in the background. A Microsoft documenta 2 como o valor mais restritivo e avisa que pode parar notificacoes de mensagens, email e correio de voz nos apps do Windows. A Microsoft a lista para Pro, Enterprise e Education (nao Home). O tweak Apps em segundo plano muda so a configuracao do seu usuario; este e a politica documentada do dispositivo. UNDO devolve o seu valor.')
         CloudSearchOff = @('Busca do Windows sem fontes na nuvem (politica)', 'Define como 0 (nao permitido) para todo o PC a politica da Microsoft Allow Cloud Search. A Microsoft documenta que esta politica decide se a busca pode procurar em fontes na nuvem como OneDrive e SharePoint. A Microsoft a lista para Pro, Enterprise e Education (nao Home). UNDO devolve o seu valor.')
+        IndexerBatteryPause = @('Indexacao pausada na bateria (politica)', 'Ativa (1) para todo o PC a Politica de Grupo da Microsoft Prevent indexing when running on battery power to conserve energy. A Microsoft documenta no Search.admx que, se habilitada, o indexador pausa sempre que o computador estiver usando bateria; o padrao e desabilitado. Para notebooks. UNDO devolve o seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -236,6 +238,7 @@ $script:SITweakText = @{
         SearchBoxHistoryOff = @('Sin historial en la busqueda del Explorador de archivos (directiva)', 'Activa (1) para tu usuario la directiva de Microsoft Turn off display of recent search entries in the File Explorer search box. Microsoft documenta que el Explorador de archivos deja de mostrar sugerencias mientras escribes en el cuadro de busqueda y no guarda las busquedas en el registro. Microsoft la indica para Pro, Enterprise y Education (no Home). UNDO devuelve tu valor.')
         BackgroundAppsPolicyOff = @('Apps de Windows bloqueadas en segundo plano (directiva)', 'Pone en Force Deny (2) para todo el PC la directiva de Microsoft Let Windows apps run in the background. Microsoft documenta 2 como el valor mas restrictivo y avisa que puede detener las notificaciones de mensajes, correo y buzon de voz en las apps de Windows. Microsoft la indica para Pro, Enterprise y Education (no Home). El tweak Apps en segundo plano solo cambia el ajuste de tu usuario; este es la directiva documentada del dispositivo. UNDO devuelve tu valor.')
         CloudSearchOff = @('Busqueda de Windows sin fuentes en la nube (directiva)', 'Pone en 0 (no permitido) para todo el PC la directiva de Microsoft Allow Cloud Search. Microsoft documenta que esta directiva decide si la busqueda puede buscar en fuentes en la nube como OneDrive y SharePoint. Microsoft la indica para Pro, Enterprise y Education (no Home). UNDO devuelve tu valor.')
+        IndexerBatteryPause = @('Indexacion en pausa con bateria (directiva)', 'Activa (1) para todo el PC la directiva de grupo de Microsoft Prevent indexing when running on battery power to conserve energy. Microsoft documenta en Search.admx que, si esta activa, el indexador se pausa siempre que el equipo funciona con bateria; el valor predeterminado es deshabilitado. Para portatiles. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -314,6 +317,7 @@ $script:SITweakText = @{
         SearchBoxHistoryOff = @('Kein Suchverlauf im Datei-Explorer (Richtlinie)', 'Aktiviert (1) fuer deinen Benutzer die Microsoft-Richtlinie Turn off display of recent search entries in the File Explorer search box. Microsoft dokumentiert: Der Datei-Explorer zeigt beim Tippen im Suchfeld keine Vorschlaege mehr und speichert Sucheintraege nicht in der Registry. Microsoft fuehrt sie fuer Pro, Enterprise und Education (nicht Home). UNDO stellt deinen alten Wert wieder her.')
         BackgroundAppsPolicyOff = @('Windows-Apps im Hintergrund blockiert (Richtlinie)', 'Setzt die Microsoft-Richtlinie Let Windows apps run in the background fuer den ganzen PC auf Force Deny (2). Microsoft dokumentiert 2 als strengsten Wert und warnt, dass dann Benachrichtigungen fuer SMS, E-Mail und Voicemail in Windows-Apps ausbleiben koennen. Microsoft fuehrt sie fuer Pro, Enterprise und Education (nicht Home). Der Tweak Hintergrund-Apps aendert nur deine Benutzereinstellung; dieser ist die dokumentierte Geraeterichtlinie. UNDO stellt deinen alten Wert wieder her.')
         CloudSearchOff = @('Windows-Suche ohne Cloud-Quellen (Richtlinie)', 'Setzt die Microsoft-Richtlinie Allow Cloud Search fuer den ganzen PC auf 0 (nicht erlaubt). Microsoft dokumentiert: Diese Richtlinie legt fest, ob die Suche Cloud-Quellen wie OneDrive und SharePoint durchsuchen darf. Microsoft fuehrt sie fuer Pro, Enterprise und Education (nicht Home). UNDO stellt deinen alten Wert wieder her.')
+        IndexerBatteryPause = @('Indizierung pausiert im Akkubetrieb (Richtlinie)', 'Aktiviert (1) fuer den ganzen PC die Microsoft-Gruppenrichtlinie Prevent indexing when running on battery power to conserve energy. Microsoft dokumentiert in Search.admx: Ist sie aktiv, pausiert der Indexer, sobald der Computer im Akkubetrieb laeuft; Standard ist deaktiviert. Fuer Laptops. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -392,6 +396,7 @@ $script:SITweakText = @{
         SearchBoxHistoryOff = @('Pas d historique de recherche dans l Explorateur (strategie)', 'Active (1) pour votre utilisateur la strategie Microsoft Turn off display of recent search entries in the File Explorer search box. Microsoft documente que l Explorateur de fichiers n affiche plus de suggestions pendant la saisie dans la zone de recherche et n enregistre plus les recherches dans le registre. Microsoft la liste pour Pro, Enterprise et Education (pas Home). UNDO remet votre ancienne valeur.')
         BackgroundAppsPolicyOff = @('Apps Windows bloquees en arriere-plan (strategie)', 'Met sur Force Deny (2) pour tout le PC la strategie Microsoft Let Windows apps run in the background. Microsoft documente 2 comme la valeur la plus restrictive et avertit que cela peut arreter les notifications de SMS, e-mail et messagerie vocale dans les apps Windows. Microsoft la liste pour Pro, Enterprise et Education (pas Home). Le tweak Apps en arriere-plan change seulement le reglage de votre utilisateur ; celui-ci est la strategie documentee de l appareil. UNDO remet votre ancienne valeur.')
         CloudSearchOff = @('Recherche Windows sans sources cloud (strategie)', 'Met sur 0 (non autorise) pour tout le PC la strategie Microsoft Allow Cloud Search. Microsoft documente que cette strategie decide si la recherche peut chercher dans des sources cloud comme OneDrive et SharePoint. Microsoft la liste pour Pro, Enterprise et Education (pas Home). UNDO remet votre ancienne valeur.')
+        IndexerBatteryPause = @('Indexation en pause sur batterie (strategie)', 'Active (1) pour tout le PC la strategie de groupe Microsoft Prevent indexing when running on battery power to conserve energy. Microsoft documente dans Search.admx que, si elle est active, l indexeur se met en pause des que l ordinateur fonctionne sur batterie ; par defaut elle est desactivee. Pour portables. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -473,6 +478,7 @@ $script:SITweakStateText = @{
         SearchBoxHistoryOff = @('La ricerca di Esplora file non salva cronologia', 'La ricerca di Esplora file salva cronologia')
         BackgroundAppsPolicyOff = @('App di Windows bloccate in background', 'App di Windows possono girare in background')
         CloudSearchOff = @('La ricerca non usa fonti cloud', 'La ricerca puo usare fonti cloud')
+        IndexerBatteryPause = @('Indicizzazione in pausa a batteria', 'Indicizzazione attiva a batteria')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -550,6 +556,7 @@ $script:SITweakStateText = @{
         SearchBoxHistoryOff = @('A busca do Explorador nao guarda historico', 'A busca do Explorador guarda historico')
         BackgroundAppsPolicyOff = @('Apps do Windows bloqueados em segundo plano', 'Apps do Windows podem rodar em segundo plano')
         CloudSearchOff = @('A busca nao usa fontes na nuvem', 'A busca pode usar fontes na nuvem')
+        IndexerBatteryPause = @('Indexacao pausada na bateria', 'Indexacao ativa na bateria')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -627,6 +634,7 @@ $script:SITweakStateText = @{
         SearchBoxHistoryOff = @('La busqueda del Explorador no guarda historial', 'La busqueda del Explorador guarda historial')
         BackgroundAppsPolicyOff = @('Apps de Windows bloqueadas en segundo plano', 'Apps de Windows pueden ejecutarse en segundo plano')
         CloudSearchOff = @('La busqueda no usa fuentes en la nube', 'La busqueda puede usar fuentes en la nube')
+        IndexerBatteryPause = @('Indexacion en pausa con bateria', 'Indexacion activa con bateria')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -704,6 +712,7 @@ $script:SITweakStateText = @{
         SearchBoxHistoryOff = @('Explorer-Suche speichert keinen Verlauf', 'Explorer-Suche speichert den Verlauf')
         BackgroundAppsPolicyOff = @('Windows-Apps im Hintergrund blockiert', 'Windows-Apps duerfen im Hintergrund laufen')
         CloudSearchOff = @('Suche nutzt keine Cloud-Quellen', 'Suche darf Cloud-Quellen nutzen')
+        IndexerBatteryPause = @('Indizierung pausiert im Akkubetrieb', 'Indizierung laeuft im Akkubetrieb')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -781,6 +790,7 @@ $script:SITweakStateText = @{
         SearchBoxHistoryOff = @('La recherche de l Explorateur ne garde pas d historique', 'La recherche de l Explorateur garde l historique')
         BackgroundAppsPolicyOff = @('Apps Windows bloquees en arriere-plan', 'Apps Windows autorisees en arriere-plan')
         CloudSearchOff = @('La recherche n utilise pas le cloud', 'La recherche peut utiliser le cloud')
+        IndexerBatteryPause = @('Indexation en pause sur batterie', 'Indexation active sur batterie')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

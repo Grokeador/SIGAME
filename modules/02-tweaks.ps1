@@ -2494,6 +2494,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'IndexerBatteryPause'
+        Name        = 'Search indexer pauses on battery (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent indexing when running on battery power to conserve energy to enabled (1) for the whole PC. Microsoft documents in Search.admx that when it is enabled, the indexer pauses whenever the computer runs on battery power; the default is disabled. For laptops. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Search.admx (Windows PolicyDefinitions), PreventIndexOnBattery'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Indexer pauses on battery'
+        OffText     = 'Indexer runs on battery'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'PreventIndexOnBattery'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

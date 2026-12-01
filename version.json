@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.37",
-  "Notes": "New tweak with a documented Microsoft policy: No cloud sources in Windows search (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO puts your old value back.",
+  "Version": "2026.11.28.38",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Search indexer pauses on battery (Search.admx PreventIndexOnBattery = 1, laptops). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "c7186655a762fd319f35de8b73a30cc4f6ac8c3b7111d92681d3a7108cd40ca9"
+      "Sha256": "c8e98c7221288e70d62dc4cf31e51fdc7c9a1dcdf54e093765270f792aefddd2"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "6e320e76eddef1add38e3b3d3aeec65d92315236fce9727a828a160ef22c67cb"
+      "Sha256": "e89796f024beb8b25caaa04b7c3754a4d69290e89a5de1e4645d9dd74161e0c3"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "b5694d97593fa28e6d3f97d1ed314d633587d40dfa96a1743878cf49ccb4a381"
+      "Sha256": "d0f39acb9f70cf005072ac812b14444584ecd4ebc88d54d8d08f293ca7be9b5b"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "5a36e5556b1cb292c1f8c148882272a5a46c4139b0475b347caa0cabd0693bbd"
+      "Sha256": "214e779de02535887942620b26b784f2e943c6029b9c1f3d75273c342aff3921"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Ricerca di Windows senza fonti cloud (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Busca do Windows sem fontes na nuvem (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Busqueda de Windows sin fuentes en la nube (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows-Suche ohne Cloud-Quellen (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Recherche Windows sans sources cloud (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Indicizzazione in pausa a batteria (Search.admx PreventIndexOnBattery = 1, laptops). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Indexacao pausada na bateria (Search.admx PreventIndexOnBattery = 1, laptops). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Indexacion en pausa con bateria (Search.admx PreventIndexOnBattery = 1, laptops). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Indizierung pausiert im Akkubetrieb (Search.admx PreventIndexOnBattery = 1, laptops). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Indexation en pause sur batterie (Search.admx PreventIndexOnBattery = 1, laptops). UNDO remet votre ancienne valeur."
   }
 }
