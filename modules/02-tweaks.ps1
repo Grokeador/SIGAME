@@ -3232,6 +3232,22 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'PasswordSyncOff'
+        Name        = 'No password sync (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not sync passwords to Enabled (DisableCredentialsSettingSync = 2) for the whole PC, with the option Allow users to turn passwords syncing on left unchecked (DisableCredentialsSettingSyncUserOverride = 1). Microsoft documents in SettingSync.admx that it prevents the passwords group from syncing to and from this PC, and that this turns off and disables the passwords group on the sync your settings page in PC settings. UNDO puts your old values back.'
+        Source      = 'Microsoft: Group Policy SettingSync.admx (Windows PolicyDefinitions), DisableCredentialsSettingSync (Enabled = 2, user override off = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Password sync off'
+        OffText     = 'Password sync as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableCredentialsSettingSync'; Type = 'DWord'; Value = 2 }
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableCredentialsSettingSyncUserOverride'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

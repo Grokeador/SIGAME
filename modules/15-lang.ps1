@@ -393,6 +393,7 @@ $script:SITweakText['ja'] = @{
     SpiAnimationsOff = @("ウィンドウとコントロールのアニメーションなし (ポリシー)", "Microsoft のグループ ポリシー「一般的なコントロールとウィンドウのアニメーションをオフにする」(TurnOffSPIAnimations = 1) をユーザーに設定します。Microsoft の Explorer.admx の説明: このポリシーはコンピューターのユーザーが直接使える設定と同様であり、アニメーションを無効にすると、一部の視覚障碍のあるユーザーの使いやすさが向上し、一部のシナリオではパフォーマンスとバッテリー寿命も向上します。UNDO で元の値に戻します。")
     BgMotionAppsOff = @("バックグラウンド アプリはユーザーの動きを読み取れない (ポリシー)", "Microsoft のグループ ポリシー「バックグラウンドで実行中の Windows アプリにユーザーの動きへのアクセスを許可する」を PC 全体で「強制的に拒否」(LetAppsAccessBackgroundSpatialPerception = 2) に設定します。Microsoft の AppPrivacy.admx の説明: このポリシーは、Windows アプリがバックグラウンドで実行中に、ユーザーの頭や手の動き、モーション コントローラー、その他の追跡可能なオブジェクトにアクセスできるかどうかを指定します。UNDO で元の値に戻します。")
     MeteredSyncOff = @("従量制課金接続で設定を同期しない (ポリシー)", "Microsoft のグループ ポリシー「従量制課金接続で同期しない」(DisableSyncOnPaidNetwork = 1) を PC 全体に設定します。Microsoft の SettingSync.admx の説明: 従量制課金のインターネット接続では、この PC との同期を行いません。これにより、PC 設定の「設定の同期」ページの「従量制課金接続で設定を同期する」がオフになり、無効になります。UNDO で元の値に戻します。")
+    PasswordSyncOff = @("パスワードを同期しない (ポリシー)", "Microsoft のグループ ポリシー「パスワードを同期しない」を PC 全体で有効 (DisableCredentialsSettingSync = 2) にし、「ユーザーがパスワードの同期をオンにできるようにする」はオフ (DisableCredentialsSettingSyncUserOverride = 1) にします。Microsoft の SettingSync.admx の説明: 「パスワード」グループがこの PC との間で同期されないようにします。これにより、PC 設定の「設定の同期」ページの「パスワード」グループがオフになり、無効になります。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -519,6 +520,7 @@ $script:SITweakStateText['ja'] = @{
     SpiAnimationsOff = @("ウィンドウとコントロールのアニメーションはオフ", "アニメーションは以前のまま")
     BgMotionAppsOff = @("バックグラウンド アプリは動きにアクセス不可", "バックグラウンドでの動きへのアクセスは以前のまま")
     MeteredSyncOff = @("従量制課金接続では同期しない", "従量制課金接続での同期は以前のまま")
+    PasswordSyncOff = @("パスワードの同期はオフ", "パスワードの同期は以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -911,6 +913,7 @@ $script:SITweakText['ko'] = @{
     SpiAnimationsOff = @("창 및 컨트롤 애니메이션 없음 (정책)", "Microsoft 그룹 정책 '일반 컨트롤 및 창 애니메이션 끄기'(TurnOffSPIAnimations = 1)를 사용자에게 설정합니다. Microsoft Explorer.admx 설명: 이 정책은 컴퓨터 사용자가 직접 사용할 수 있는 설정과 비슷하며, 애니메이션을 끄면 일부 시각 장애가 있는 사용자의 사용 편의성이 높아지고 일부 시나리오에서 성능과 배터리 수명도 향상될 수 있습니다. UNDO로 원래 값을 되돌립니다.")
     BgMotionAppsOff = @("백그라운드 앱이 사용자 움직임을 읽지 못함 (정책)", "Microsoft 그룹 정책 '백그라운드에서 실행 중인 Windows 앱이 사용자 움직임에 액세스하도록 허용'을 PC 전체에 '강제 거부'(LetAppsAccessBackgroundSpatialPerception = 2)로 설정합니다. Microsoft AppPrivacy.admx 설명: 이 정책은 Windows 앱이 백그라운드에서 실행되는 동안 사용자의 머리와 손 움직임, 모션 컨트롤러 및 기타 추적 가능한 개체에 액세스할 수 있는지 여부를 지정합니다. UNDO로 원래 값을 되돌립니다.")
     MeteredSyncOff = @("데이터 통신 연결에서 설정 동기화 안 함 (정책)", "Microsoft 그룹 정책 '데이터 통신 연결에서 동기화 안 함'(DisableSyncOnPaidNetwork = 1)을 PC 전체에 설정합니다. Microsoft SettingSync.admx 설명: 데이터 통신 인터넷 연결에서는 이 PC와의 동기화를 막으며, PC 설정의 '설정 동기화' 페이지에서 '데이터 통신 연결에서 설정 동기화'를 끄고 사용할 수 없게 합니다. UNDO로 원래 값을 되돌립니다.")
+    PasswordSyncOff = @("암호 동기화 안 함 (정책)", "Microsoft 그룹 정책 '암호 동기화 안 함'을 PC 전체에 사용(DisableCredentialsSettingSync = 2)으로 설정하고, '사용자가 암호 동기화를 켤 수 있도록 허용' 옵션은 선택하지 않습니다(DisableCredentialsSettingSyncUserOverride = 1). Microsoft SettingSync.admx 설명: '암호' 그룹이 이 PC와 동기화되지 않도록 하며, PC 설정의 '설정 동기화' 페이지에서 '암호' 그룹을 끄고 사용할 수 없게 합니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -1037,6 +1040,7 @@ $script:SITweakStateText['ko'] = @{
     SpiAnimationsOff = @("창 및 컨트롤 애니메이션 꺼짐", "애니메이션 이전 상태")
     BgMotionAppsOff = @("백그라운드 앱 움직임 액세스 차단", "백그라운드 움직임 액세스 이전 상태")
     MeteredSyncOff = @("데이터 통신 연결에서 동기화 안 함", "데이터 통신 동기화 이전 상태")
+    PasswordSyncOff = @("암호 동기화 꺼짐", "암호 동기화 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1429,6 +1433,7 @@ $script:SITweakText['zh-Hans'] = @{
     SpiAnimationsOff = @("无窗口和控件动画（策略）", "为你的用户设置 Microsoft 组策略「关闭常用控件和窗口动画」(TurnOffSPIAnimations = 1)。Microsoft 在 Explorer.admx 中说明：此策略类似于计算机用户可直接使用的设置；禁用动画可以提高某些视觉障碍用户的可用性，并在某些情况下提高性能和电池使用时间。UNDO 会恢复你原来的值。")
     BgMotionAppsOff = @("后台应用无法读取你的动作（策略）", "为整台电脑将 Microsoft 组策略「允许 Windows 应用在后台运行时访问用户动作」设为「强制拒绝」(LetAppsAccessBackgroundSpatialPerception = 2)。Microsoft 在 AppPrivacy.admx 中说明：此策略指定 Windows 应用在后台运行时是否可以访问用户的头部和手部动作、运动控制器以及其他可跟踪对象。UNDO 会恢复你原来的值。")
     MeteredSyncOff = @("按流量计费的连接上不同步设置（策略）", "为整台电脑设置 Microsoft 组策略「不在按流量计费的连接上同步」(DisableSyncOnPaidNetwork = 1)。Microsoft 在 SettingSync.admx 中说明：在按流量计费的 Internet 连接上，阻止与此电脑之间的同步；这会关闭并禁用电脑设置中「同步你的设置」页面上的「在按流量计费的连接上同步你的设置」。UNDO 会恢复你原来的值。")
+    PasswordSyncOff = @("不同步密码（策略）", "为整台电脑将 Microsoft 组策略「不同步密码」设为已启用 (DisableCredentialsSettingSync = 2)，并且不勾选「允许用户打开密码同步」(DisableCredentialsSettingSyncUserOverride = 1)。Microsoft 在 SettingSync.admx 中说明：阻止「密码」组与此电脑之间的同步；这会关闭并禁用电脑设置中「同步你的设置」页面上的「密码」组。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1555,6 +1560,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     SpiAnimationsOff = @("窗口和控件动画已关闭", "动画保持原样")
     BgMotionAppsOff = @("后台应用无法访问动作", "后台动作访问保持原样")
     MeteredSyncOff = @("按流量计费的连接上不同步", "按流量计费的同步保持原样")
+    PasswordSyncOff = @("密码同步已关闭", "密码同步保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1947,6 +1953,7 @@ $script:SITweakText['ru'] = @{
     SpiAnimationsOff = @("Без анимации окон и элементов управления (политика)", "Задает для вашего пользователя групповую политику Microsoft «Отключить анимацию общих элементов управления и окон» (TurnOffSPIAnimations = 1). Microsoft документирует в Explorer.admx: эта политика аналогична параметрам, напрямую доступным пользователям компьютера, а отключение анимации может повысить удобство для пользователей с некоторыми нарушениями зрения, а также в некоторых сценариях улучшить производительность и время работы от батареи. UNDO возвращает ваше прежнее значение.")
     BgMotionAppsOff = @("Фоновые приложения не считывают ваши движения (политика)", "Задает для всего ПК групповую политику Microsoft «Разрешить приложениям Windows доступ к движениям пользователя при работе в фоновом режиме» в значение «Принудительно запретить» (LetAppsAccessBackgroundSpatialPerception = 2). Microsoft документирует в AppPrivacy.admx: эта политика определяет, могут ли приложения Windows получать доступ к движениям головы и рук пользователя, контроллерам движения и другим отслеживаемым объектам, пока приложения работают в фоновом режиме. UNDO возвращает ваше прежнее значение.")
     MeteredSyncOff = @("Без синхронизации параметров в лимитных подключениях (политика)", "Задает для всего ПК групповую политику Microsoft «Не синхронизировать в лимитных подключениях» (DisableSyncOnPaidNetwork = 1). Microsoft документирует в SettingSync.admx: она запрещает синхронизацию с этим ПК и на него при лимитных подключениях к Интернету, а также выключает и блокирует параметр «Синхронизировать параметры в лимитных подключениях» на странице синхронизации параметров в параметрах ПК. UNDO возвращает ваше прежнее значение.")
+    PasswordSyncOff = @("Без синхронизации паролей (политика)", "Задает для всего ПК групповую политику Microsoft «Не синхронизировать пароли» в значение «Включено» (DisableCredentialsSettingSync = 2), не отмечая параметр, позволяющий пользователям включить синхронизацию паролей (DisableCredentialsSettingSyncUserOverride = 1). Microsoft документирует в SettingSync.admx: она запрещает синхронизацию группы «Пароли» с этим ПК и на него, а также выключает и блокирует группу «Пароли» на странице синхронизации параметров в параметрах ПК. UNDO возвращает ваши прежние значения.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -2073,6 +2080,7 @@ $script:SITweakStateText['ru'] = @{
     SpiAnimationsOff = @("Анимация окон и элементов управления выключена", "Анимация как раньше")
     BgMotionAppsOff = @("Фоновым приложениям запрещен доступ к движениям", "Доступ к движениям в фоне как раньше")
     MeteredSyncOff = @("Нет синхронизации в лимитных подключениях", "Синхронизация в лимитных подключениях как раньше")
+    PasswordSyncOff = @("Синхронизация паролей выключена", "Синхронизация паролей как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2465,6 +2473,7 @@ $script:SITweakText['hi'] = @{
     SpiAnimationsOff = @("विंडो और नियंत्रण एनिमेशन नहीं (नीति)", "आपके उपयोगकर्ता के लिए Microsoft की समूह नीति 'सामान्य नियंत्रण और विंडो एनिमेशन बंद करें' (TurnOffSPIAnimations = 1) सेट करता है। Microsoft Explorer.admx में बताता है: यह नीति कंप्यूटर के उपयोगकर्ताओं को सीधे उपलब्ध सेटिंग्स जैसी है, और एनिमेशन बंद करने से कुछ दृष्टि अक्षमताओं वाले उपयोगकर्ताओं के लिए उपयोगिता बढ़ सकती है तथा कुछ स्थितियों में प्रदर्शन और बैटरी जीवन बेहतर हो सकता है। UNDO आपका पुराना मान वापस लाता है।")
     BgMotionAppsOff = @("बैकग्राउंड ऐप आपकी गतिविधियाँ नहीं पढ़ते (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'बैकग्राउंड में चलते समय Windows ऐप्स को उपयोगकर्ता की गतिविधियों तक पहुँचने दें' को 'जबरन अस्वीकार' (LetAppsAccessBackgroundSpatialPerception = 2) पर सेट करता है। Microsoft AppPrivacy.admx में बताता है: यह नीति तय करती है कि Windows ऐप्स बैकग्राउंड में चलते समय उपयोगकर्ता के सिर और हाथों की गतिविधि, मोशन कंट्रोलर और अन्य ट्रैक करने योग्य वस्तुओं तक पहुँच सकते हैं या नहीं। UNDO आपका पुराना मान वापस लाता है।")
     MeteredSyncOff = @("मीटर्ड कनेक्शन पर सेटिंग्स सिंक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'मीटर्ड कनेक्शन पर सिंक न करें' (DisableSyncOnPaidNetwork = 1) सेट करता है। Microsoft SettingSync.admx में बताता है: यह मीटर्ड इंटरनेट कनेक्शन पर इस PC से और इस PC पर सिंक को रोकती है, और PC सेटिंग्स के 'अपनी सेटिंग्स सिंक करें' पेज पर 'मीटर्ड कनेक्शन पर अपनी सेटिंग्स सिंक करें' को बंद और अक्षम कर देती है। UNDO आपका पुराना मान वापस लाता है।")
+    PasswordSyncOff = @("पासवर्ड सिंक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'पासवर्ड सिंक न करें' को सक्षम (DisableCredentialsSettingSync = 2) करता है, और 'उपयोगकर्ताओं को पासवर्ड सिंक चालू करने दें' विकल्प को अचयनित (DisableCredentialsSettingSyncUserOverride = 1) रखता है। Microsoft SettingSync.admx में बताता है: यह 'पासवर्ड' समूह को इस PC से और इस PC पर सिंक होने से रोकती है, और PC सेटिंग्स के 'अपनी सेटिंग्स सिंक करें' पेज पर 'पासवर्ड' समूह को बंद और अक्षम कर देती है। UNDO आपके पुराने मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2591,6 +2600,7 @@ $script:SITweakStateText['hi'] = @{
     SpiAnimationsOff = @("विंडो और नियंत्रण एनिमेशन बंद", "एनिमेशन पहले जैसे")
     BgMotionAppsOff = @("बैकग्राउंड ऐप गतिविधि तक पहुँच बंद", "बैकग्राउंड गतिविधि पहुँच पहले जैसी")
     MeteredSyncOff = @("मीटर्ड कनेक्शन पर सिंक नहीं", "मीटर्ड सिंक पहले जैसा")
+    PasswordSyncOff = @("पासवर्ड सिंक बंद", "पासवर्ड सिंक पहले जैसा")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

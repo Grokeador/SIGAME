@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.86",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No settings sync on metered connections (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.87",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No password sync (SettingSync.admx DisableCredentialsSettingSync = 2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "7378ca95250c1ec3cc86d11e2ac479bfa8ee07a5da18ddfcd5c01b57194f4ac5"
+      "Sha256": "49ab7ae5456b7ed652a2bb12906beea975ddd50e40e6278807faad9dccd31193"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "3e5daadb7f88aa5c2ed0b49620175eeb7acb388711cb54fac88382c76275d8b7"
+      "Sha256": "22cb4df900ca6ab890d58bca702eb2b38c6f44347d4c0f13159a947a328fb968"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "37ec9d8d6f0a59a9972b6efe3ec87d64570189786f36d340e9656ece0f22b1e6"
+      "Sha256": "6e11d351b95b87507279cd614136e800d5d501d9bf8a1a333a26c0dc04be5541"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "258baf0d937a975655089aae8693330acdd9c873baf56d94e874a92936349c4c"
+      "Sha256": "beb2ba0acee93b8e7b648a4745bc72cd4798d61a1970076ddbcebaa7208e3328"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione impostazioni su connessioni a consumo (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de configuracoes em conexoes limitadas (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de configuracion en conexiones de uso medido (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Einstellungssynchronisierung bei getakteten Verbindungen (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation des parametres sur connexions limitees (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione password (SettingSync.admx DisableCredentialsSettingSync = 2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de senhas (SettingSync.admx DisableCredentialsSettingSync = 2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de contrasenas (SettingSync.admx DisableCredentialsSettingSync = 2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Kennwortsynchronisierung (SettingSync.admx DisableCredentialsSettingSync = 2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation des mots de passe (SettingSync.admx DisableCredentialsSettingSync = 2). UNDO remet votre ancienne valeur."
   }
 }
