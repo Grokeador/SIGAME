@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.45",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Application Telemetry off (AppCompat.admx AITEnable = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.46",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Steps Recorder off (AppCompat.admx DisableUAR = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "6fbb8f432a0621ae2a5d0e5af44aee78c4a6784abc232d4fe1a6f39c0e7cc6a8"
+      "Sha256": "c2e79930ebd745be96a2ef22cf0f29a65e009db3d9d0894587c27651973e26e5"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "a83aa9a8e31f4555a2c9ca29ec087b3681aacc822292a49610f1f33019acc71d"
+      "Sha256": "e11419f863a78eb3d0b28909d87a46714a2ac7789703a53360a8718d30006b31"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "72d593137384a554c9f02755d3ca88916d287c805f85159b5ab98c5f3da70875"
+      "Sha256": "cb8826a6eefe0caf051ff5e30ce6193b34e7b27dcc1c12f3e14017edd8dc76ce"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "d0f5aa9777ae46afd6f5b6b642740747bd5f07b06a1f3bc6f80b7c1a42872b56"
+      "Sha256": "42310dc5f382395c50406a2eaa3eb8825137ab5eac23170ab7084a2c389f37f2"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Telemetria applicazioni spenta (AppCompat.admx AITEnable = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Telemetria de Aplicativos desligada (AppCompat.admx AITEnable = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Telemetria de aplicaciones apagada (AppCompat.admx AITEnable = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Anwendungstelemetrie aus (AppCompat.admx AITEnable = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Telemetrie des applications desactivee (AppCompat.admx AITEnable = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Registratore azioni utente spento (AppCompat.admx DisableUAR = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Gravador de Passos desligado (AppCompat.admx DisableUAR = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Grabacion de acciones de usuario apagada (AppCompat.admx DisableUAR = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Schrittaufzeichnung aus (AppCompat.admx DisableUAR = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Enregistreur d actions utilisateur desactive (AppCompat.admx DisableUAR = 1). UNDO remet votre ancienne valeur."
   }
 }

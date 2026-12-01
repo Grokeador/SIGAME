@@ -2614,6 +2614,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'StepsRecorderOff'
+        Name        = 'Steps Recorder off (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Steps Recorder (DisableUAR = 1) for the whole PC. Microsoft documents in AppCompat.admx that Steps Recorder keeps a record of the steps the user takes, including keyboard input, mouse input, user interface data and screenshots, data that feedback systems such as Windows Error Reporting can use; when this policy is enabled, Steps Recorder is disabled. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AppCompat.admx (Windows PolicyDefinitions), AppCompatTurnOffUserActionRecord'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Steps Recorder off'
+        OffText     = 'Steps Recorder on'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Name = 'DisableUAR'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
