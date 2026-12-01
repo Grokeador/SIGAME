@@ -3296,6 +3296,22 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'PersonalizeSyncOff'
+        Name        = 'No personalization sync (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not sync personalize to Enabled (DisablePersonalizationSettingSync = 2) for the whole PC, with the option Allow users to turn personalization syncing on left unchecked (DisablePersonalizationSettingSyncUserOverride = 1). Microsoft documents in SettingSync.admx that it prevents the personalize group from syncing to and from this PC, and that this turns off and disables the personalize group on the sync your settings page in PC settings. UNDO puts your old values back.'
+        Source      = 'Microsoft: Group Policy SettingSync.admx (Windows PolicyDefinitions), DisablePersonalizationSettingSync (Enabled = 2, user override off = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Personalization sync off'
+        OffText     = 'Personalization sync as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisablePersonalizationSettingSync'; Type = 'DWord'; Value = 2 }
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisablePersonalizationSettingSyncUserOverride'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

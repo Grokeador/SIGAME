@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.90",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No desktop personalization sync (SettingSync.admx DisableDesktopThemeSettingSync = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.91",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No personalization sync (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "e5a7e4302071ae4baeddd1722837390320892b6e67673c3d65c9c99cf7c97131"
+      "Sha256": "9456839596fc62422f2ad7744026d5feea3e3c71af888f51fff16d5a521a79e1"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "96f128c9651c9e871af566ed6470b558895b6ab035a34e15e7e5db60939ba959"
+      "Sha256": "2279a3c1c4d69c219b36c83b379db702b969b141e12bcd0fc59c53c3f810074f"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "03c3b560b7b41ea696f0dd91a3393872b950b5538fe46f2ea6ab40bb9bc3f605"
+      "Sha256": "2c3b61e1adfde2de1117ca072ba9e9122c455b602b23ac9271e1677122370b73"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "01c7eb9e1fe8ab371e784817cf527c69fa806befed91039a0b721fab265df571"
+      "Sha256": "8cbf8785ba119591f0078f8747050d0c29e7a073ed92fb9aab61c928bffd10a0"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione personalizzazione del desktop (SettingSync.admx DisableDesktopThemeSettingSync = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de personalizacao da area de trabalho (SettingSync.admx DisableDesktopThemeSettingSync = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de personalizacion del escritorio (SettingSync.admx DisableDesktopThemeSettingSync = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Synchronisierung der Desktopanpassung (SettingSync.admx DisableDesktopThemeSettingSync = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation de la personnalisation du bureau (SettingSync.admx DisableDesktopThemeSettingSync = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione personalizzazione (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de personalizacao (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de personalizacion (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Synchronisierung der Anpassung (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation de la personnalisation (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO remet votre ancienne valeur."
   }
 }
