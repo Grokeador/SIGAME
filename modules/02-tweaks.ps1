@@ -2599,6 +2599,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AppTelemetryOff'
+        Name        = 'Application Telemetry off (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Application Telemetry (AITEnable = 0) for the whole PC. Microsoft documents in AppCompat.admx that Application Telemetry is a mechanism that tracks anonymous usage of specific Windows system components by applications, and that this policy stops the collection of that usage data. It applies to newly launched apps; Microsoft says to restart the PC to stop it for all apps. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AppCompat.admx (Windows PolicyDefinitions), AppCompatTurnOffApplicationImpactTelemetry'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Application Telemetry off'
+        OffText     = 'Application Telemetry on'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Name = 'AITEnable'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

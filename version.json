@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.44",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No network use for notifications (WPN.admx NoCloudApplicationNotification = 1, Store app push notifications stop). UNDO puts your old value back.",
+  "Version": "2026.11.28.45",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Application Telemetry off (AppCompat.admx AITEnable = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "a7846a1d00fd1ac18efdeef6823e1c6721e64f41bdaebba965d195e42cc1ceeb"
+      "Sha256": "6fbb8f432a0621ae2a5d0e5af44aee78c4a6784abc232d4fe1a6f39c0e7cc6a8"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "febf236ef133dc9d4cb695370095c81c0b5388de13d443a879c01a1c934565c1"
+      "Sha256": "a83aa9a8e31f4555a2c9ca29ec087b3681aacc822292a49610f1f33019acc71d"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "8935c1107a1500989f9c343692f5875c59859cfde5b18a825470157549295355"
+      "Sha256": "72d593137384a554c9f02755d3ca88916d287c805f85159b5ab98c5f3da70875"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "6eb6b524936c74b8919994ed0fea8b3b3142a35d20f2f79c6503ceaa93f868ae"
+      "Sha256": "d0f5aa9777ae46afd6f5b6b642740747bd5f07b06a1f3bc6f80b7c1a42872b56"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun uso della rete per le notifiche (WPN.admx NoCloudApplicationNotification = 1, si fermano le notifiche push delle app Store). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem uso da rede para notificacoes (WPN.admx NoCloudApplicationNotification = 1, param as notificacoes push dos apps da Store). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin uso de la red para notificaciones (WPN.admx NoCloudApplicationNotification = 1, se detienen las notificaciones push de las apps de la Store). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Netzwerknutzung fuer Benachrichtigungen (WPN.admx NoCloudApplicationNotification = 1, Push-Benachrichtigungen von Store-Apps hoeren auf). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de reseau pour les notifications (WPN.admx NoCloudApplicationNotification = 1, les notifications push des applications du Store s arretent). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Telemetria applicazioni spenta (AppCompat.admx AITEnable = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Telemetria de Aplicativos desligada (AppCompat.admx AITEnable = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Telemetria de aplicaciones apagada (AppCompat.admx AITEnable = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Anwendungstelemetrie aus (AppCompat.admx AITEnable = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Telemetrie des applications desactivee (AppCompat.admx AITEnable = 0). UNDO remet votre ancienne valeur."
   }
 }
