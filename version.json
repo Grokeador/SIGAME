@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.81",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No AutoPlay for phones and cameras (AutoPlay.admx NoAutoplayfornonVolume = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.82",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Store app pinned on the taskbar (Taskbar.admx NoPinningStoreToTaskbar = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "ebbfb7182eaece250d7da47760844ac747c2aad6dd8625415a2c41493fa92b1a"
+      "Sha256": "da8ca6c48f1b040de836cc81877a73b3b9b7bf8866c59924414f9ef1523d5788"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "29afed901e8e7660c37121d4ca42854af689a277e9744247aa4b11fcd199eb72"
+      "Sha256": "569c27267c4ed07d7fa6718518021cf727e2ba96a4e14ee892dee807ed2ba503"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "dd1a6187b79d3322324605fd60fe91559e4b5e36c37e7159090f5574bcc6a1d4"
+      "Sha256": "434bf5b693b5ac8e891ba5ba9b633935a2a8281b1b2fd1527e52582b15d54209"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "8ba7e1a0e9d4180aea3be65f8e3d8fe06473300c339e43dcd57df8c69e18b1c8"
+      "Sha256": "117726172e0df24b34f91a9170dfe84c0795b00258048468b8df40f8d031c1dd"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente AutoPlay per telefoni e fotocamere (AutoPlay.admx NoAutoplayfornonVolume = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Reproducao Automatica para telefones e cameras (AutoPlay.admx NoAutoplayfornonVolume = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Reproduccion automatica para telefonos y camaras (AutoPlay.admx NoAutoplayfornonVolume = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine automatische Wiedergabe fuer Handys und Kameras (AutoPlay.admx NoAutoplayfornonVolume = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d Execution automatique pour telephones et appareils photo (AutoPlay.admx NoAutoplayfornonVolume = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Store non fissato sulla barra delle applicazioni (Taskbar.admx NoPinningStoreToTaskbar = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Store nao fixado na barra de tarefas (Taskbar.admx NoPinningStoreToTaskbar = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Store no anclada en la barra de tareas (Taskbar.admx NoPinningStoreToTaskbar = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Store nicht an der Taskleiste angeheftet (Taskbar.admx NoPinningStoreToTaskbar = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Store non epingle a la barre des taches (Taskbar.admx NoPinningStoreToTaskbar = 1). UNDO remet votre ancienne valeur."
   }
 }

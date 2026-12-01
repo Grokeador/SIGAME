@@ -3157,6 +3157,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'StorePinOff'
+        Name        = 'No Store app pinned on the taskbar (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not allow pinning Store app to the Taskbar (NoPinningStoreToTaskbar = 1) for your user. Microsoft documents in Taskbar.admx that with this policy enabled users cannot pin the Store app to the taskbar, and if the Store app is already pinned it is removed from the taskbar at the next sign-in; when it is disabled or not configured, users can pin the Store app to the taskbar. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Taskbar.admx (Windows PolicyDefinitions), NoPinningStoreToTaskbar (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Store not pinned on the taskbar'
+        OffText     = 'Store pinning as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'NoPinningStoreToTaskbar'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
