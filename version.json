@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.62",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Most used list in Start (StartMenu.admx ShowOrHideMostUsedApps = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.63",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No new app installed notification (WindowsExplorer.admx NoNewAppAlert = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "78059484970ac543cc21a153fc4b3e57eeef65eb02b5f2c9ea6ad12bccc21a77"
+      "Sha256": "59530203a2946e5662503128627dd7c6355dae90cec05799f0d2577d3af9e58c"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "012bcf0ba60738ebe5d06865ae7fe999dd996a79b64766734fb04e37953063ab"
+      "Sha256": "3fc0ab4fe2f5eaf914b6aba3096b18a568d2740064994d802a9f720b948e9eda"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "a99759ea5a8c377d2c35aed47795924028ea29f0aca4ddf6b81ef86943cf9c9f"
+      "Sha256": "a6c3b7d1a5d680d5408a00e93bc5b2a0f4d15ed3ef1eb5acdedba5e7af721996"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "25b65ed9bc27c576b21b9f080577b16fe7bb1221be9680a00251c5ece8fe2d1d"
+      "Sha256": "98cc7e6b0c0f373c0b4de3c4094bac1a1d9d2630786e3059e5cf69e9ee726369"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna lista Piu usate in Start (StartMenu.admx ShowOrHideMostUsedApps = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem lista Mais usados no Iniciar (StartMenu.admx ShowOrHideMostUsedApps = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin lista Mas usadas en Inicio (StartMenu.admx ShowOrHideMostUsedApps = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Liste Meistverwendet im Start (StartMenu.admx ShowOrHideMostUsedApps = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de liste Les plus utilisees dans Demarrer (StartMenu.admx ShowOrHideMostUsedApps = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna notifica di nuova app installata (WindowsExplorer.admx NoNewAppAlert = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacao de novo aplicativo instalado (WindowsExplorer.admx NoNewAppAlert = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificacion de nueva aplicacion instalada (WindowsExplorer.admx NoNewAppAlert = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Benachrichtigung ueber neu installierte Apps (WindowsExplorer.admx NoNewAppAlert = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notification de nouvelle application installee (WindowsExplorer.admx NoNewAppAlert = 1). UNDO remet votre ancienne valeur."
   }
 }

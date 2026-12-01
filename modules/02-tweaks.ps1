@@ -2870,6 +2870,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'NewAppAlertOff'
+        Name        = 'No new app installed notification (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not show the new application installed notification (NoNewAppAlert = 1) for the whole PC. Microsoft documents in WindowsExplorer.admx that this policy removes the notification about new app associations for file types (for example *.txt) or protocols (for example http:), and that with it enabled no notification is shown when a newly installed app can handle the file type or protocol that was opened. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsExplorer.admx (Windows PolicyDefinitions), NoNewAppAlert (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'New app notification off'
+        OffText     = 'New app notification as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'NoNewAppAlert'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
