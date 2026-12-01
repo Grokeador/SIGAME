@@ -69,6 +69,9 @@ function Write-Block([string[]]$Lines) {
         if ($line -match "^\s*($Keys)\s*=" -or $line -match '^# SI (LITE|ULTRA|ULTRAWIDE) by SI NEWS') { continue }
         $line
     }
+    $kept = @($kept); $i = 0
+    while ($i -lt $kept.Count -and $kept[$i] -eq '') { $i++ }   # the blank line after our block: APPLY again must not add one more
+    $kept = @($kept | Select-Object -Skip $i)
     [IO.File]::WriteAllText($Ini, (($Lines + @('') + @($kept)) -join "`r`n") + "`r`n", $Utf8)
 }
 if ($Undo) {

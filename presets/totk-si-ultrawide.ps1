@@ -70,6 +70,9 @@ function Write-Block([string[]]$Lines) {
         if ($line -match "^\s*($Keys)\s*=" -or $line -match '^# SI ULTRA(WIDE)? by SI NEWS') { continue }
         $line
     }
+    $kept = @($kept); $i = 0
+    while ($i -lt $kept.Count -and $kept[$i] -eq '') { $i++ }   # the blank line after our block: APPLY again must not add one more
+    $kept = @($kept | Select-Object -Skip $i)
     [IO.File]::WriteAllText($Ini, (($Lines + @('') + @($kept)) -join "`r`n") + "`r`n", $Utf8)
 }
 
@@ -136,7 +139,7 @@ if ($Wide) {
     $Dir = Join-Path $Root "romfs-patches-$Res"
     if (Test-Path -LiteralPath (Join-Path $Dir 'manifest.tsv')) { $Hud = 'ready' }
     else {
-        $state = try { Get-Content -LiteralPath (Join-Path $Root 'totk-install.json') -Raw | ConvertFrom-Json } catch { $null }
+        $state = try { [IO.File]::ReadAllText((Join-Path $Root 'totk-install.json')) | ConvertFrom-Json } catch { $null }   # missing file = caught, no red error
         $ver = if ($state -and $state.version) { [string]$state.version } else { '1.2.1' }
         $tag = 'v' + ($ver -replace '\D', '')
         $setup = if ($env:SIGAME_TOTK_SETUP) { $env:SIGAME_TOTK_SETUP } else {

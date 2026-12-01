@@ -26,7 +26,7 @@ $Manifests = if ($env:SIGAME_EPIC_MANIFESTS) { $env:SIGAME_EPIC_MANIFESTS } else
 
 function Get-FnVersion {
     foreach ($f in (Get-ChildItem -LiteralPath $Manifests -Filter '*.item' -ErrorAction SilentlyContinue)) {
-        try { $m = Get-Content -LiteralPath $f.FullName -Raw | ConvertFrom-Json } catch { continue }
+        try { $m = [IO.File]::ReadAllText($f.FullName) | ConvertFrom-Json } catch { continue }   # Epic writes UTF-8 without BOM: Get-Content (5.1) reads ANSI
         if ($m.AppName -eq 'Fortnite' -or $m.DisplayName -eq 'Fortnite') { return [string]$m.AppVersionString }
     }
     return ''

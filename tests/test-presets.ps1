@@ -1057,6 +1057,81 @@ $r = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @('-Undo')
 Check 'cp second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_CP_DIR, Env:\SIGAME_TEST_GPU, Env:\SIGAME_TEST_HZ
 
+# --- TotK recomp SI LITE (totk.ini: our keys first, the player's lines kept; tier from every GPU; RAM <= 8 GB = heap_lazy) ---
+$tk = Join-Path $tmp 'totk'; $null = New-Item -ItemType Directory -Path $tk
+$env:SIGAME_TOTK_ROOT = $tk; $env:SIGAME_TEST_W = '1920'; $env:SIGAME_TEST_H = '1080'; $env:SIGAME_TEST_HZ = '60'
+$env:SIGAME_TEST_GPU = 'Intel(R) UHD Graphics 620'; $env:SIGAME_TEST_RAMGB = '8'
+$r = Invoke-PresetArgs 'totk-si-lite.ps1' @()
+Check 'totk lite no exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $tk 'totk.exe'), '')
+$f = Join-Path $tk 'totk.ini'
+[IO.File]::WriteAllText($f, "[Graphics]`r`nfps_limit = 120`r`nmy_key = 5`r`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'totk-si-lite.ps1' @()
+Check 'totk lite apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'totk lite iGPU: FSR performance' ($t -match "(?m)^dlss = performance\r$") $true
+Check 'totk lite iGPU: scene 50 %' ($t -match "(?m)^render_scale = 50\r$") $true
+Check 'totk lite iGPU: 30 fps' ($t -match "(?m)^fps_limit = 30\r$") $true
+Check 'totk lite one fps_limit line' ([regex]::Matches($t, '(?m)^fps_limit').Count) 1
+Check 'totk lite 8 GB: heap_lazy' ($t -match "(?m)^heap_lazy = 1\r$") $true
+Check 'totk lite iGPU: replay_async' ($t -match "(?m)^replay_async = 1\r$") $true
+Check 'totk lite own line kept' ($t -match "(?m)^my_key = 5\r$") $true
+Check 'totk lite section kept' ($t -match "(?m)^\[Graphics\]\r$") $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'totk-si-lite.ps1' @()
+Check 'totk lite apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'totk-si-lite.ps1' @('-Undo')
+Check 'totk lite undo exit' $r.Code 0
+Check 'totk lite undo gives the same bytes' (Get-Hash $f) $h0
+Check 'totk lite undo removes the backups' ((Test-Path -LiteralPath "$f.sigame.bak") -or (Test-Path -LiteralPath "$f.sigame-lite")) $false
+Remove-Item -LiteralPath $f
+$env:SIGAME_TEST_GPU = 'Intel(R) UHD Graphics;NVIDIA GeForce RTX 3060'; $env:SIGAME_TEST_RAMGB = '16'
+$env:SIGAME_TEST_W = '2560'; $env:SIGAME_TEST_H = '1440'; $env:SIGAME_TEST_HZ = '144'
+$null = Invoke-PresetArgs 'totk-si-lite.ps1' @()
+$t = [IO.File]::ReadAllText($f)
+Check 'totk lite laptop RTX: FSR quality' ($t -match "(?m)^dlss = quality\r$") $true
+Check 'totk lite 1440p monitor: 1080p output' ($t -match "(?m)^output_res = 1920x1080\r$") $true
+Check 'totk lite RTX: 60 fps' ($t -match "(?m)^fps_limit = 60\r$") $true
+Check 'totk lite 16 GB: no heap_lazy' ($t -match 'heap_lazy') $false
+Check 'totk lite RTX: no replay_async' ($t -match 'replay_async') $false
+$r = Invoke-PresetArgs 'totk-si-lite.ps1' @('-Undo')
+Check 'totk lite undo removes the created ini' (Test-Path -LiteralPath $f) $false
+$env:SIGAME_TEST_W = '1366'; $env:SIGAME_TEST_H = '768'
+$null = Invoke-PresetArgs 'totk-si-lite.ps1' @()
+Check 'totk lite 768p monitor: 720p output' ([IO.File]::ReadAllText($f) -match "(?m)^output_res = 1280x720\r$") $true
+$null = Invoke-PresetArgs 'totk-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_TOTK_ROOT, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ, Env:\SIGAME_TEST_GPU, Env:\SIGAME_TEST_RAMGB
+
+# --- TotK SI ULTRA + SI ULTRAWIDE (one shared backup: undoing one puts the other back, APPLY again changes nothing) ---
+$tu = Join-Path $tmp 'totku'; $null = New-Item -ItemType Directory -Path $tu
+[IO.File]::WriteAllText((Join-Path $tu 'totk.exe'), '')
+$env:SIGAME_TOTK_ROOT = $tu; $env:SIGAME_TOTK_SETUP = (Join-Path $tmp 'no-setup'); $env:SIGAME_TEST_GPU = 'NVIDIA GeForce RTX 4070'
+$env:SIGAME_TEST_CPU = '8'; $env:SIGAME_TEST_W = '2560'; $env:SIGAME_TEST_H = '1440'; $env:SIGAME_TEST_HZ = '144'
+$f = Join-Path $tu 'totk.ini'
+[IO.File]::WriteAllText($f, "[Graphics]`r`nmy_key = 5`r`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'totk-si-ultra.ps1' @()
+Check 'totk ultra apply exit' $r.Code 0
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'totk-si-ultra.ps1' @()
+Check 'totk ultra apply again changes nothing' (Get-Hash $f) $h1
+$env:SIGAME_TEST_W = '3440'
+$r = Invoke-PresetArgs 'totk-si-ultrawide.ps1' @()
+Check 'totk ultrawide apply exit' $r.Code 0
+$h2 = Get-Hash $f
+$null = Invoke-PresetArgs 'totk-si-ultrawide.ps1' @()
+Check 'totk ultrawide apply again changes nothing' (Get-Hash $f) $h2
+Check 'totk ultrawide own line kept' ([IO.File]::ReadAllText($f) -match "(?m)^my_key = 5\r$") $true
+$env:SIGAME_TEST_W = '2560'
+$r = Invoke-PresetArgs 'totk-si-ultrawide.ps1' @('-Undo')
+Check 'totk ultrawide undo exit' $r.Code 0
+Check 'totk ultrawide undo puts SI ULTRA back' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'totk-si-ultra.ps1' @('-Undo')
+Check 'totk ultra undo gives the same bytes' (Get-Hash $f) $h0
+Check 'totk ultra undo removes the backups' (@(Get-ChildItem -LiteralPath $tu -File | Where-Object { $_.Name -match 'sigame' }).Count) 0
+Remove-Item Env:\SIGAME_TOTK_ROOT, Env:\SIGAME_TOTK_SETUP, Env:\SIGAME_TEST_GPU, Env:\SIGAME_TEST_CPU, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
