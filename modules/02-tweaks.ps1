@@ -2629,6 +2629,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'CeipOff'
+        Name        = 'Customer Experience Improvement Program off (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Windows Customer Experience Improvement Program (CEIPEnable = 0) for the whole PC. Microsoft documents in ICM.admx that the program collects information about the hardware configuration and how the software and services are used to find trends and usage patterns, and that with this policy enabled all users are opted out. Microsoft also documents in AppCompat.admx that when the program is off, Application Telemetry is off too. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ICM.admx (Windows PolicyDefinitions), CEIPEnable'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'CEIP off for all users'
+        OffText     = 'CEIP as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\SQMClient\Windows'; Name = 'CEIPEnable'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
