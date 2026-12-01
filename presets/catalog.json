@@ -1046,6 +1046,26 @@
         "de": "Behebt den Story-Mode-Charakter-Verschwinden-Bug in TMNT 2003 PS2 und konfiguriert PCSX2 fuer 4K 60 FPS Widescreen: aktiviert Cheats, Widescreen, 16x AF, Texture Replacement, erzeugt NTSC-U/PAL-.pnach-Dateien und die Stage-Safe-Anleitung. Erst Backup, RUECKGAENGIG stellt alles wieder her.",
         "fr": "Corrige le bug de disparition des personnages en Mode Histoire sur TMNT 2003 PS2 et configure PCSX2 en 4K 60 FPS 16:9 : active Cheats, Widescreen, AF 16x, Texture Replacement, genere les fichiers .pnach NTSC-U/PAL et le guide Stage-Safe. Sauvegarde d abord, ANNULER restaure tout."
       }
+    },
+    {
+      "Id": "terraria-si-lite",
+      "Game": "Terraria (PC)",
+      "Title": "SI LITE",
+      "Match": "(?i)terraria",
+      "DetectPath": "%USERPROFILE%\\Documents\\My Games\\Terraria",
+      "Script": "terraria-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://terraria.wiki.gg/wiki/Config.json_settings",
+      "Video": "",
+      "Summary": {
+        "en": "For low-end PCs: writes 4 keys of Terraria's own config.json, as the official Terraria Wiki documents them: screen filters below High priority are not rendered (FilterPriorityThreshold High), at most 4 filters at once (FilterLimit 4), waterfalls drawn up to 500 pixels high (WaterfallDrawLimit 500), and idle throttle when the window is inactive. Every other line of your file stays; UNDO puts your exact file back.",
+        "it": "Per PC deboli: scrive 4 chiavi del config.json di Terraria, come le documenta la Terraria Wiki ufficiale: i filtri a schermo sotto la priorità High non vengono disegnati (FilterPriorityThreshold High), al massimo 4 filtri insieme (FilterLimit 4), cascate disegnate fino a 500 pixel di altezza (WaterfallDrawLimit 500) e rallentamento quando la finestra non è attiva. Tutte le altre righe del file restano; UNDO rimette il tuo file identico.",
+        "pt-BR": "Para PCs fracos: grava 4 chaves do config.json do Terraria, como a Terraria Wiki oficial documenta: filtros de tela abaixo da prioridade High não são desenhados (FilterPriorityThreshold High), no máximo 4 filtros ao mesmo tempo (FilterLimit 4), cachoeiras desenhadas até 500 pixels de altura (WaterfallDrawLimit 500) e menos atualizações com a janela inativa. Todas as outras linhas do arquivo ficam; UNDO devolve seu arquivo idêntico.",
+        "es": "Para PCs modestos: escribe 4 claves del config.json de Terraria, como las documenta la Terraria Wiki oficial: los filtros de pantalla por debajo de la prioridad High no se dibujan (FilterPriorityThreshold High), como máximo 4 filtros a la vez (FilterLimit 4), cascadas dibujadas hasta 500 píxeles de alto (WaterfallDrawLimit 500) y menos actualizaciones con la ventana inactiva. Todas las demás líneas del archivo se quedan; UNDO devuelve tu archivo idéntico.",
+        "de": "Für schwache PCs: schreibt 4 Schlüssel in Terrarias eigene config.json, wie das offizielle Terraria Wiki sie dokumentiert: Bildschirmfilter unter Priorität High werden nicht gerendert (FilterPriorityThreshold High), höchstens 4 Filter gleichzeitig (FilterLimit 4), Wasserfälle bis 500 Pixel Höhe (WaterfallDrawLimit 500) und Drosselung bei inaktivem Fenster. Alle anderen Zeilen deiner Datei bleiben; UNDO stellt deine Datei exakt wieder her.",
+        "fr": "Pour les PC modestes : écrit 4 clés du config.json de Terraria, comme les documente le Terraria Wiki officiel : les filtres d'écran sous la priorité High ne sont pas rendus (FilterPriorityThreshold High), 4 filtres au plus en même temps (FilterLimit 4), cascades dessinées jusqu'à 500 pixels de haut (WaterfallDrawLimit 500) et ralentissement quand la fenêtre est inactive. Toutes les autres lignes du fichier restent ; UNDO remet votre fichier à l'identique."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
