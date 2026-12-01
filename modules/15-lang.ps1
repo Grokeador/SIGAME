@@ -343,6 +343,7 @@ $script:SITweakText['ja'] = @{
     WidgetsPolicyOff = @("PC 全体でウィジェットをオフ (ポリシー)", "Microsoft のポリシー Allow widgets を PC 全体で 0 (許可しない) にします。Microsoft の説明: タスクバー上のコンテンツを含む、ウィジェット機能全体に適用されます。Microsoft の対象は Pro、Enterprise、Education (Home は対象外)、Windows 11 です。Widgets の調整はあなたのユーザーのボタンを隠すだけで、こちらはデバイスの公式ポリシーです。UNDO で元の値に戻します。")
     SearchBoxHistoryOff = @("エクスプローラーの検索履歴なし (ポリシー)", "Microsoft のポリシー Turn off display of recent search entries in the File Explorer search box をあなたのユーザーで有効 (1) にします。Microsoft の説明: エクスプローラーは検索ボックスへの入力中に候補を表示せず、検索ボックスの入力をレジストリに保存しません。Microsoft の対象は Pro、Enterprise、Education です (Home は対象外)。UNDO で元の値に戻します。")
     BackgroundAppsPolicyOff = @("Windows アプリのバックグラウンド実行を禁止 (ポリシー)", "Microsoft のポリシー Let Windows apps run in the background を PC 全体で Force Deny (2) にします。Microsoft は 2 を最も制限の強い値とし、Windows アプリのテキスト、メール、ボイスメールの通知が止まる場合があると警告しています。Microsoft の対象は Pro、Enterprise、Education です (Home は対象外)。バックグラウンドアプリの調整はあなたのユーザー設定だけを変え、こちらはデバイスの公式ポリシーです。UNDO で元の値に戻します。")
+    CloudSearchOff = @("Windows 検索でクラウドを使わない (ポリシー)", "Microsoft のポリシー Allow Cloud Search を PC 全体で 0 (許可しない) にします。Microsoft の説明: このポリシーは、検索が OneDrive や SharePoint などのクラウドソースを検索できるかどうかを決めます。Microsoft の対象は Pro、Enterprise、Education です (Home は対象外)。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -419,6 +420,7 @@ $script:SITweakStateText['ja'] = @{
     WidgetsPolicyOff = @("ウィジェットは許可されていない", "ウィジェットは許可されている")
     SearchBoxHistoryOff = @("エクスプローラーの検索は履歴を残さない", "エクスプローラーの検索は履歴を残す")
     BackgroundAppsPolicyOff = @("Windows アプリはバックグラウンドで禁止", "Windows アプリはバックグラウンドで実行できる")
+    CloudSearchOff = @("検索はクラウドを使わない", "検索はクラウドを使える")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -761,6 +763,7 @@ $script:SITweakText['ko'] = @{
     WidgetsPolicyOff = @("PC 전체 위젯 끄기 (정책)", "Microsoft 정책 Allow widgets를 PC 전체에 0(허용 안 함)으로 설정합니다. Microsoft 설명: 작업 표시줄의 콘텐츠를 포함한 위젯 기능 전체에 적용됩니다. Microsoft는 Pro, Enterprise, Education(Home 제외), Windows 11용으로 안내합니다. Widgets 조정은 내 사용자의 버튼만 숨기고, 이것은 문서화된 장치 정책입니다. UNDO로 원래 값을 되돌립니다.")
     SearchBoxHistoryOff = @("파일 탐색기 검색 기록 없음 (정책)", "Microsoft 정책 Turn off display of recent search entries in the File Explorer search box를 내 사용자에 사용(1)으로 설정합니다. Microsoft 설명: 파일 탐색기가 검색 상자에 입력하는 동안 추천을 표시하지 않고 검색 상자 입력을 레지스트리에 저장하지 않습니다. Microsoft는 Pro, Enterprise, Education용으로 안내합니다(Home 제외). UNDO로 원래 값을 되돌립니다.")
     BackgroundAppsPolicyOff = @("Windows 앱 백그라운드 실행 차단 (정책)", "Microsoft 정책 Let Windows apps run in the background를 PC 전체에 Force Deny(2)로 설정합니다. Microsoft는 2를 가장 제한적인 값으로 설명하며, Windows 앱의 문자, 이메일, 음성 메일 알림이 멈출 수 있다고 경고합니다. Microsoft는 Pro, Enterprise, Education용으로 안내합니다(Home 제외). 백그라운드 앱 조정은 내 사용자 설정만 바꾸고, 이것은 문서화된 장치 정책입니다. UNDO로 원래 값을 되돌립니다.")
+    CloudSearchOff = @("Windows 검색에서 클라우드 원본 사용 안 함 (정책)", "Microsoft 정책 Allow Cloud Search를 PC 전체에 0(허용 안 함)으로 설정합니다. Microsoft 설명: 이 정책은 검색이 OneDrive, SharePoint 같은 클라우드 원본을 검색할 수 있는지 정합니다. Microsoft는 Pro, Enterprise, Education용으로 안내합니다(Home 제외). UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -837,6 +840,7 @@ $script:SITweakStateText['ko'] = @{
     WidgetsPolicyOff = @("위젯이 허용되지 않음", "위젯이 허용됨")
     SearchBoxHistoryOff = @("탐색기 검색이 기록을 남기지 않음", "탐색기 검색이 기록을 남김")
     BackgroundAppsPolicyOff = @("Windows 앱 백그라운드 차단됨", "Windows 앱이 백그라운드에서 실행 가능")
+    CloudSearchOff = @("검색이 클라우드를 사용하지 않음", "검색이 클라우드를 사용할 수 있음")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1179,6 +1183,7 @@ $script:SITweakText['zh-Hans'] = @{
     WidgetsPolicyOff = @("整台电脑关闭小组件（策略）", "为整台电脑将 Microsoft 策略 Allow widgets 设为 0（不允许）。Microsoft 说明：它适用于整个小组件体验，包括任务栏上的内容。Microsoft 列出的适用范围为 Pro、Enterprise、Education（不含 Home），Windows 11。Widgets 调整只为你的用户隐藏按钮；这一项是文档化的设备策略。UNDO 会恢复你原来的值。")
     SearchBoxHistoryOff = @("文件资源管理器搜索不保留历史（策略）", "为你的用户将 Microsoft 策略 Turn off display of recent search entries in the File Explorer search box 设为已启用 (1)。Microsoft 说明：文件资源管理器在你于搜索框输入时不再显示建议，也不会把搜索框中的内容保存到注册表。Microsoft 列出的适用版本为 Pro、Enterprise、Education（不含 Home）。UNDO 会恢复你原来的值。")
     BackgroundAppsPolicyOff = @("禁止 Windows 应用在后台运行（策略）", "为整台电脑将 Microsoft 策略 Let Windows apps run in the background 设为 Force Deny (2)。Microsoft 将 2 说明为最严格的值，并警告这可能使 Windows 应用的短信、电子邮件和语音邮件通知停止。Microsoft 列出的适用版本为 Pro、Enterprise、Education（不含 Home）。后台应用调整只改变你的用户设置；这一项是文档化的设备策略。UNDO 会恢复你原来的值。")
+    CloudSearchOff = @("Windows 搜索不使用云端来源（策略）", "为整台电脑将 Microsoft 策略 Allow Cloud Search 设为 0（不允许）。Microsoft 说明：此策略决定搜索能否搜索 OneDrive 和 SharePoint 等云端来源。Microsoft 列出的适用版本为 Pro、Enterprise、Education（不含 Home）。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1255,6 +1260,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     WidgetsPolicyOff = @("不允许小组件", "允许小组件")
     SearchBoxHistoryOff = @("资源管理器搜索不保留历史", "资源管理器搜索保留历史")
     BackgroundAppsPolicyOff = @("Windows 应用禁止后台运行", "Windows 应用可以后台运行")
+    CloudSearchOff = @("搜索不使用云端来源", "搜索可以使用云端来源")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1597,6 +1603,7 @@ $script:SITweakText['ru'] = @{
     WidgetsPolicyOff = @("Виджеты выключены для всего ПК (политика)", "Ставит 0 (не разрешено) для всего ПК в политике Microsoft Allow widgets. Microsoft документирует: она действует на все виджеты, включая содержимое на панели задач. Microsoft указывает её для Pro, Enterprise и Education (не Home) в Windows 11. Твик Widgets только скрывает кнопку для вашего пользователя; этот — документированная политика устройства. UNDO возвращает ваше прежнее значение.")
     SearchBoxHistoryOff = @("Без истории поиска в Проводнике (политика)", "Включает (1) для вашего пользователя политику Microsoft Turn off display of recent search entries in the File Explorer search box. Microsoft документирует: Проводник не показывает подсказки при вводе в поле поиска и не сохраняет запросы в реестре. Microsoft указывает её для Pro, Enterprise и Education (не Home). UNDO возвращает ваше прежнее значение.")
     BackgroundAppsPolicyOff = @("Приложения Windows не работают в фоне (политика)", "Ставит Force Deny (2) для всего ПК в политике Microsoft Let Windows apps run in the background. Microsoft называет 2 самым строгим значением и предупреждает, что могут перестать приходить уведомления о сообщениях, почте и голосовой почте в приложениях Windows. Microsoft указывает её для Pro, Enterprise и Education (не Home). Твик Фоновые приложения меняет только настройку вашего пользователя; этот — документированная политика устройства. UNDO возвращает ваше прежнее значение.")
+    CloudSearchOff = @("Поиск Windows без облачных источников (политика)", "Ставит 0 (не разрешено) для всего ПК в политике Microsoft Allow Cloud Search. Microsoft документирует: эта политика определяет, может ли поиск искать в облачных источниках, таких как OneDrive и SharePoint. Microsoft указывает её для Pro, Enterprise и Education (не Home). UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1673,6 +1680,7 @@ $script:SITweakStateText['ru'] = @{
     WidgetsPolicyOff = @("Виджеты не разрешены", "Виджеты разрешены")
     SearchBoxHistoryOff = @("Поиск в Проводнике не хранит историю", "Поиск в Проводнике хранит историю")
     BackgroundAppsPolicyOff = @("Приложения Windows заблокированы в фоне", "Приложения Windows могут работать в фоне")
+    CloudSearchOff = @("Поиск не использует облако", "Поиск может использовать облако")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2015,6 +2023,7 @@ $script:SITweakText['hi'] = @{
     WidgetsPolicyOff = @("पूरे PC के लिए विजेट बंद (नीति)", "पूरे PC के लिए Microsoft की नीति Allow widgets को 0 (अनुमति नहीं) करता है। Microsoft बताता है: यह टास्कबार की सामग्री सहित पूरे विजेट अनुभव पर लागू होती है। Microsoft इसे Pro, Enterprise और Education (Home नहीं) के लिए, Windows 11 पर बताता है। Widgets ट्वीक केवल आपके यूज़र के लिए बटन छिपाता है; यह दस्तावेज़ित डिवाइस नीति है। UNDO आपका पुराना मान वापस लाता है।")
     SearchBoxHistoryOff = @("फ़ाइल एक्सप्लोरर खोज इतिहास नहीं (नीति)", "आपके यूज़र के लिए Microsoft की नीति Turn off display of recent search entries in the File Explorer search box को सक्षम (1) करता है। Microsoft बताता है: फ़ाइल एक्सप्लोरर सर्च बॉक्स में टाइप करते समय सुझाव नहीं दिखाता और सर्च बॉक्स की प्रविष्टियाँ रजिस्ट्री में सेव नहीं करता। Microsoft इसे Pro, Enterprise और Education के लिए बताता है (Home नहीं)। UNDO आपका पुराना मान वापस लाता है।")
     BackgroundAppsPolicyOff = @("Windows ऐप्स बैकग्राउंड में बंद (नीति)", "पूरे PC के लिए Microsoft की नीति Let Windows apps run in the background को Force Deny (2) करता है। Microsoft 2 को सबसे सख़्त मान बताता है और चेतावनी देता है कि Windows ऐप्स में मैसेज, ईमेल और वॉइसमेल की सूचनाएँ रुक सकती हैं। Microsoft इसे Pro, Enterprise और Education के लिए बताता है (Home नहीं)। बैकग्राउंड ऐप्स ट्वीक केवल आपके यूज़र की सेटिंग बदलता है; यह दस्तावेज़ित डिवाइस नीति है। UNDO आपका पुराना मान वापस लाता है।")
+    CloudSearchOff = @("Windows खोज में क्लाउड स्रोत नहीं (नीति)", "पूरे PC के लिए Microsoft की नीति Allow Cloud Search को 0 (अनुमति नहीं) करता है। Microsoft बताता है: यह नीति तय करती है कि खोज OneDrive और SharePoint जैसे क्लाउड स्रोतों में खोज सकती है या नहीं। Microsoft इसे Pro, Enterprise और Education के लिए बताता है (Home नहीं)। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2091,6 +2100,7 @@ $script:SITweakStateText['hi'] = @{
     WidgetsPolicyOff = @("विजेट की अनुमति नहीं", "विजेट की अनुमति है")
     SearchBoxHistoryOff = @("एक्सप्लोरर खोज इतिहास नहीं रखती", "एक्सप्लोरर खोज इतिहास रखती है")
     BackgroundAppsPolicyOff = @("Windows ऐप्स बैकग्राउंड में बंद", "Windows ऐप्स बैकग्राउंड में चल सकते हैं")
+    CloudSearchOff = @("खोज क्लाउड स्रोतों का उपयोग नहीं करती", "खोज क्लाउड स्रोतों का उपयोग कर सकती है")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

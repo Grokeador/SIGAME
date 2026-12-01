@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.36",
-  "Notes": "New tweak with a documented Microsoft policy: Windows apps cannot run in background (AppPrivacy LetAppsRunInBackground = 2, Pro/Enterprise/Education). UNDO puts your old value back.",
+  "Version": "2026.11.28.37",
+  "Notes": "New tweak with a documented Microsoft policy: No cloud sources in Windows search (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "58589cf5147c691f29a56cdd0846cf618d81207516994b0dea33b1d8f51a0bf4"
+      "Sha256": "c7186655a762fd319f35de8b73a30cc4f6ac8c3b7111d92681d3a7108cd40ca9"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "9006d181f3330aee3747190ed314a40d75cf219f4431294d72a212c88d797846"
+      "Sha256": "6e320e76eddef1add38e3b3d3aeec65d92315236fce9727a828a160ef22c67cb"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "302c02cfe9f0de1fd1a32025801373bce1b8383b6f2588f9eeceaf201feafcd0"
+      "Sha256": "b5694d97593fa28e6d3f97d1ed314d633587d40dfa96a1743878cf49ccb4a381"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "1b39e7ea687663fd2a663e259d886f439e7dcf4fa088518c273b2cb806264c9b"
+      "Sha256": "5a36e5556b1cb292c1f8c148882272a5a46c4139b0475b347caa0cabd0693bbd"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: App di Windows bloccate in background (AppPrivacy LetAppsRunInBackground = 2, Pro/Enterprise/Education). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Apps do Windows bloqueados em segundo plano (AppPrivacy LetAppsRunInBackground = 2, Pro/Enterprise/Education). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Apps de Windows bloqueadas en segundo plano (AppPrivacy LetAppsRunInBackground = 2, Pro/Enterprise/Education). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows-Apps im Hintergrund blockiert (AppPrivacy LetAppsRunInBackground = 2, Pro/Enterprise/Education). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Apps Windows bloquees en arriere-plan (AppPrivacy LetAppsRunInBackground = 2, Pro/Enterprise/Education). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Ricerca di Windows senza fonti cloud (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Busca do Windows sem fontes na nuvem (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Busqueda de Windows sin fuentes en la nube (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows-Suche ohne Cloud-Quellen (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Recherche Windows sans sources cloud (Windows Search AllowCloudSearch = 0, Pro/Enterprise/Education). UNDO remet votre ancienne valeur."
   }
 }

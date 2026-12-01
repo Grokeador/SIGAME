@@ -2479,6 +2479,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'CloudSearchOff'
+        Name        = 'No cloud sources in Windows search (policy)'
+        Description = 'Sets the Microsoft policy Allow Cloud Search to 0 (not allowed) for the whole PC. Microsoft documents that this policy controls whether search can search cloud sources like OneDrive and SharePoint. Microsoft lists it for Pro, Enterprise and Education (not Home). UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Search Policy CSP + Search.admx, AllowCloudSearch'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Search does not use cloud sources'
+        OffText     = 'Search can use cloud sources'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'AllowCloudSearch'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
