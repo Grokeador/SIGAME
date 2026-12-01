@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.48",
-  "Notes": "New tweak with a documented Microsoft Group Policy: AutoPlay off on all drives (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO puts your old value back.",
+  "Version": "2026.11.28.49",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Never run AutoRun commands (AutoPlay.admx NoAutorun = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "cf2d45a8fa9248fbcd27d1dcac7b78e0f1e9928b3c60054d136f3adb24ce5753"
+      "Sha256": "bacb13fc042e59af5aafc2d9fc3ca5089cd1ea3b3f23da85c91dea0ac846c063"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "42a27b3f35e31c22ddb1d9b807ce0427476e2b8068cf30d1fecb17964f25aada"
+      "Sha256": "ac7bd452a126cfe02b2f06e636dc9e9f73103400bc82ed15394cf4c4a8fb1486"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "658a44daa504cee1fd2e38df7e4157853aa08672032cce3d7b15fcf0cd0a6458"
+      "Sha256": "4023eef846b5c8e6de806aa76440902d374ab777c37373698ab871dbbf54f1af"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "503f4b77cf4575662c3f76bc63b8448aba3a8fc680d3bb824d02d043de571276"
+      "Sha256": "1edc39f67ad69dea4489aab86cd4cb16328ad994d98ce4a51a93f41336d6a7c2"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Riproduzione automatica spenta su tutte le unita (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Reproducao Automatica desligada em todas as unidades (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Reproduccion automatica apagada en todas las unidades (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Automatische Wiedergabe auf allen Laufwerken aus (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Execution automatique desactivee sur tous les lecteurs (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Mai eseguire i comandi AutoRun (AutoPlay.admx NoAutorun = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Nunca executar comandos de AutoRun (AutoPlay.admx NoAutorun = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Nunca ejecutar comandos AutoRun (AutoPlay.admx NoAutorun = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: AutoRun-Befehle nie ausfuehren (AutoPlay.admx NoAutorun = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Ne jamais executer les commandes AutoRun (AutoPlay.admx NoAutorun = 1). UNDO remet votre ancienne valeur."
   }
 }

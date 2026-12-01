@@ -2659,6 +2659,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AutorunCommandsOff'
+        Name        = 'Never run AutoRun commands (policy)'
+        Description = 'Sets the Microsoft Group Policy Set the default behavior for AutoRun to Do not execute any autorun commands (NoAutorun = 1) for the whole PC. Microsoft documents in AutoPlay.admx that AutoRun commands are usually stored in autorun.inf files and start setup programs or other routines, that running them without the user knowing is a security problem, and that since Windows Vista the default is to ask the user; with this choice, autorun commands are turned off completely. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AutoPlay.admx (Windows PolicyDefinitions), NoAutorun (Do not execute any autorun commands = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'AutoRun commands never run'
+        OffText     = 'AutoRun commands as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoAutorun'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
