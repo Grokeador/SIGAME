@@ -3082,6 +3082,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AppDiagnosticInfoOff'
+        Name        = 'Apps cannot read diagnostic info of other apps (policy)'
+        Description = 'Sets the Microsoft Group Policy Let Windows apps access diagnostic information about other apps to Force Deny (LetAppsGetDiagnosticInfo = 2) for the whole PC. Microsoft documents in AppPrivacy.admx that this policy says whether Windows apps can get diagnostic information about other Windows apps, including the user name; with Force Deny, Windows apps cannot get it and the user cannot change it in Settings > Privacy; disabled or not configured, the user decides in Settings > Privacy. Apps already open take the change after you restart them or the PC. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AppPrivacy.admx (Windows PolicyDefinitions), LetAppsGetDiagnosticInfo (Force Deny = 2)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Apps blocked from other apps diagnostic info'
+        OffText     = 'App diagnostic info access as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Name = 'LetAppsGetDiagnosticInfo'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
