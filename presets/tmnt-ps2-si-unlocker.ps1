@@ -66,7 +66,8 @@ $PnachFiles = @(
 
 if ($Undo) {
     if (Test-Path -LiteralPath $IniBak) {
-        Copy-Item -LiteralPath $IniBak -Destination $IniPath -Force
+        if ((Get-Item -LiteralPath $IniBak).Length -eq 0) { Remove-Item -LiteralPath $IniPath -Force -ErrorAction SilentlyContinue }
+        else { Copy-Item -LiteralPath $IniBak -Destination $IniPath -Force }
         Remove-Item -LiteralPath $IniBak -Force
         Write-Output '[OK]   PCSX2.ini restored from backup.'
     } else {

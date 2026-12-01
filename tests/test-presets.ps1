@@ -534,6 +534,76 @@ $r = Invoke-PresetArgs 'silksong-si-coop.ps1' @('-Undo')
 Check 'silksong second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_SILKSONG_ROOT
 
+# --- RE Requiem SI ULTRA (REFramework re2_fw_config.txt: FOV 90 on 16:9, ultrawide fix on 21:9) ---
+$re = Join-Path $tmp 're9'; $null = New-Item -ItemType Directory -Path $re
+$env:SIGAME_RE9_ROOT = $re; $env:SIGAME_TEST_W = '1920'; $env:SIGAME_TEST_H = '1080'
+[IO.File]::WriteAllText((Join-Path $re 're9.exe'), '')
+$r = Invoke-PresetArgs 're9-si-ultra.ps1' @()
+Check 're9 no REFramework exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $re 'dinput8.dll'), '')
+$f = Join-Path $re 're2_fw_config.txt'
+[IO.File]::WriteAllText($f, "Camera_Enabled=false`nFrameworkStuff=1`nCamera_GlobalFOV=70.000000`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 're9-si-ultra.ps1' @()
+Check 're9 apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 're9 key set in place' ($t -match "(?m)^Camera_Enabled=true$") $true
+Check 're9 FOV 90 on 16:9' ($t -match "(?m)^Camera_GlobalFOV=90\.000000$") $true
+Check 're9 missing key added' ($t -match "(?m)^Camera_DisableVignette=true$") $true
+Check 're9 16:9: no ultrawide fix' ($t -match 'UltrawideFix') $false
+Check 're9 own line kept' ($t -match "(?m)^FrameworkStuff=1$") $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 're9-si-ultra.ps1' @()
+Check 're9 apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 're9-si-ultra.ps1' @('-Undo')
+Check 're9 undo exit' $r.Code 0
+Check 're9 undo gives the same bytes' (Get-Hash $f) $h0
+Check 're9 undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+Remove-Item -LiteralPath $f
+$env:SIGAME_TEST_W = '3440'; $env:SIGAME_TEST_H = '1440'
+$r = Invoke-PresetArgs 're9-si-ultra.ps1' @()
+Check 're9 create exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 're9 21:9: ultrawide fix' ($t -match "(?m)^Graphics_UltrawideFix=true$") $true
+Check 're9 21:9: global FOV off' ($t -match "(?m)^Camera_GlobalFOVEnabled=false$") $true
+$r = Invoke-PresetArgs 're9-si-ultra.ps1' @('-Undo')
+Check 're9 undo removes the created file' (Test-Path -LiteralPath $f) $false
+Check 're9 undo of a created file removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$r = Invoke-PresetArgs 're9-si-ultra.ps1' @('-Undo')
+Check 're9 second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_RE9_ROOT, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H
+
+# --- TMNT 2003 PS2 SI UNLOCKER (PCSX2 inis\PCSX2.ini + two .pnach files + a guide folder) ---
+$pc = Join-Path $tmp 'pcsx2'; $null = New-Item -ItemType Directory -Path (Join-Path $pc 'inis')
+$env:SIGAME_PCSX2_ROOT = $pc; $env:SIGAME_TEST_H = '1080'
+$f = Join-Path $pc 'inis\PCSX2.ini'
+[IO.File]::WriteAllText($f, "[EmuCore]`nEnableCheats = false`n`n[EmuCore/GS]`nupscale_multiplier = 1`n[UI]`nTheme = Dark`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'tmnt-ps2-si-unlocker.ps1' @()
+Check 'tmnt apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'tmnt cheats on in place' ($t -match "(?m)^EnableCheats = true$") $true
+Check 'tmnt one EnableCheats line' ([regex]::Matches($t, 'EnableCheats').Count) 1
+Check 'tmnt 3x for 1080 lines' ($t -match "(?m)^upscale_multiplier = 3$") $true
+Check 'tmnt keys stay in their section' ($t -match "(?s)\[EmuCore/GS\].*anisotropy = 16.*\[UI\]") $true
+Check 'tmnt own line kept' ($t -match "(?m)^Theme = Dark$") $true
+Check 'tmnt pnach written' (Test-Path -LiteralPath (Join-Path $pc 'cheats\B5F61433.sigame-tmnt.pnach')) $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'tmnt-ps2-si-unlocker.ps1' @()
+Check 'tmnt apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'tmnt-ps2-si-unlocker.ps1' @('-Undo')
+Check 'tmnt undo exit' $r.Code 0
+Check 'tmnt undo gives the same bytes' (Get-Hash $f) $h0
+Check 'tmnt undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+Check 'tmnt undo removes the pnach' (Test-Path -LiteralPath (Join-Path $pc 'cheats\B5F61433.sigame-tmnt.pnach')) $false
+Check 'tmnt undo removes the guide' (Test-Path -LiteralPath (Join-Path $pc 'cheats\SIGAME_TMNT_2003')) $false
+Remove-Item -LiteralPath $f
+$null = Invoke-PresetArgs 'tmnt-ps2-si-unlocker.ps1' @()
+Check 'tmnt created ini' (Test-Path -LiteralPath $f) $true
+$r = Invoke-PresetArgs 'tmnt-ps2-si-unlocker.ps1' @('-Undo')
+Check 'tmnt undo removes the created ini' (Test-Path -LiteralPath $f) $false
+Remove-Item Env:\SIGAME_PCSX2_ROOT, Env:\SIGAME_TEST_H
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

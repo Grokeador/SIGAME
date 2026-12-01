@@ -8,7 +8,8 @@
 #   Camera_GlobalFOVEnabled = true, Camera_GlobalFOV = 90 on 16:9-16:10 screens (key range 0..180, REFramework default 81)
 #   21:9 and wider: Graphics_UltrawideFix + UltrawideCustomFOV + UltrawideFixVerticalFOV_V2 + UltrawideConstrainUI = true
 #   (HUD stays inside 16:9), Graphics_UltrawideFOVMultiplier_V2 = 1.0 (key range 0.01..3.0); no global FOV there.
-# REFramework not installed = nothing is written. Backup first (<file>.sigame.bak); -Undo puts it back.
+# REFramework not installed = nothing is written. Backup first (<file>.sigame.bak, empty when you had no file); -Undo puts
+# it back, or removes the file this created.
 param(
     [switch]$Undo
 )
@@ -56,7 +57,8 @@ if (-not (Test-Path -LiteralPath $Cfg) -and $Exe) {
 
 if ($Undo) {
     if (-not (Test-Path -LiteralPath "$Cfg.sigame.bak")) { Write-Output '[FAIL] No .sigame.bak backup to restore.'; exit 3 }
-    Copy-Item -LiteralPath "$Cfg.sigame.bak" -Destination $Cfg -Force
+    if ((Get-Item -LiteralPath "$Cfg.sigame.bak").Length -eq 0) { Remove-Item -LiteralPath $Cfg -Force -ErrorAction SilentlyContinue }
+    else { Copy-Item -LiteralPath "$Cfg.sigame.bak" -Destination $Cfg -Force }
     Remove-Item -LiteralPath "$Cfg.sigame.bak" -Force
     Write-Output '[OK]   REFramework config restored from the backup.'
     exit 0
@@ -92,7 +94,7 @@ if (Test-Path -LiteralPath $Cfg) {
     $lines = [System.Collections.Generic.List[string]]::new([string[]][IO.File]::ReadAllLines($Cfg))
 } else {
     $lines = [System.Collections.Generic.List[string]]::new()
-    Set-Content -LiteralPath "$Cfg.sigame.bak" -Value '' -Encoding ascii
+    [IO.File]::WriteAllText("$Cfg.sigame.bak", '')
 }
 foreach ($k in $Set.Keys) {
     $v = $Set[$k][0]
