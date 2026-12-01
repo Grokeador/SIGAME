@@ -2900,6 +2900,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'CrossDeviceOff'
+        Name        = 'No cross-device experiences (policy)'
+        Description = 'Sets the Microsoft Group Policy Continue experiences on this device to Disabled (EnableCdp = 0) for the whole PC. Microsoft documents in GroupPolicy.admx that with this policy disabled the Windows device cannot be discovered by other devices and cannot take part in cross-device experiences, and that changes to this policy take effect after a restart. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy GroupPolicy.admx (Windows PolicyDefinitions), EnableCDP (Disabled = 0)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Cross-device experiences off'
+        OffText     = 'Cross-device experiences as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableCdp'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

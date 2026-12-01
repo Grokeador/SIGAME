@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.64",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No recent documents history (StartMenu.admx NoRecentDocsHistory = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.65",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No cross-device experiences (GroupPolicy.admx EnableCdp = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "36d5d703a11bd5ed0c401670ed9fcb38e339544e26e349f982e93b4d78d4bc1b"
+      "Sha256": "2d3f9d10a5498fec0dcbf95706e4cdcc213529242c341214cc090c2dad116273"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "cbad8ce75a20255f4a73af1a6e0d17429de0f2c0f69d46db3e38fb346f9bc54d"
+      "Sha256": "cabcd01a2e3a43bb52f2fd59737d02449f09755ce4d13d0330a74d7967bb66c8"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "0027556317df703434a141241885b1ff61620ad2e900b7e9e86aad635144d2fc"
+      "Sha256": "ceb4a84fc2b4a1f5d9a5d908e9babe159ce4e8b4d10b8c60fa56e0fea74d43f7"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "beff21384e71753e0f1d398f73bc5dd5c224d51544f256bfb58368abc331ece0"
+      "Sha256": "3bd8076c53ba5e4b1902ee22b2c77df2f94af4d0ad610dc9d89fda3f1f29808e"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna cronologia dei documenti recenti (StartMenu.admx NoRecentDocsHistory = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem historico de documentos recentes (StartMenu.admx NoRecentDocsHistory = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin historial de documentos recientes (StartMenu.admx NoRecentDocsHistory = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Verlauf zuletzt geoeffneter Dokumente (StartMenu.admx NoRecentDocsHistory = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d historique des documents recents (StartMenu.admx NoRecentDocsHistory = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna esperienza tra dispositivi (GroupPolicy.admx EnableCdp = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem experiencias entre dispositivos (GroupPolicy.admx EnableCdp = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin experiencias entre dispositivos (GroupPolicy.admx EnableCdp = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine geraeteuebergreifenden Erfahrungen (GroupPolicy.admx EnableCdp = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d experiences entre appareils (GroupPolicy.admx EnableCdp = 0). UNDO remet votre ancienne valeur."
   }
 }
