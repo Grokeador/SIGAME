@@ -1132,6 +1132,49 @@ Check 'totk ultra undo gives the same bytes' (Get-Hash $f) $h0
 Check 'totk ultra undo removes the backups' (@(Get-ChildItem -LiteralPath $tu -File | Where-Object { $_.Name -match 'sigame' }).Count) 0
 Remove-Item Env:\SIGAME_TOTK_ROOT, Env:\SIGAME_TOTK_SETUP, Env:\SIGAME_TEST_GPU, Env:\SIGAME_TEST_CPU, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
 
+# --- SI OPTI (OptiScaler from a local folder: the game's own dll kept as .sigame.bak, ini per GPU maker, UNDO = folder as before) ---
+$os = Join-Path $tmp 'opti-src'; $null = New-Item -ItemType Directory -Path (Join-Path $os 'D3D12_Optiscaler')
+[IO.File]::WriteAllText((Join-Path $os 'OptiScaler.dll'), 'opti')
+[IO.File]::WriteAllText((Join-Path $os 'D3D12_Optiscaler\D3D12Core.dll'), 'core')
+[IO.File]::WriteAllText((Join-Path $os 'setup_windows.bat'), 'rem')
+[IO.File]::WriteAllText((Join-Path $os 'OptiScaler.ini'), "[Upscalers]`r`nDx12Upscaler=auto`r`nDx11Upscaler=auto`r`nVulkanUpscaler=auto`r`n[FSR]`r`nFsr4Update=auto`r`nFsrAgilitySDKUpgrade=false`r`n[Spoofing]`r`nDxgi=auto`r`n")
+$og = Join-Path $tmp 'opti-game'; $null = New-Item -ItemType Directory -Path $og
+$oe = Join-Path $og 'Game.exe'; [IO.File]::WriteAllText($oe, '')
+$od = Join-Path $og 'dxgi.dll'; [IO.File]::WriteAllText($od, 'mine')
+$oa = @('-GameKey', 'Test', '-GameExe', $oe, '-SourceDir', $os, '-MockWin10', '-Set', 'Dxgi=false;nvidia:Fsr4Update=false')
+$r = Invoke-PresetArgs 'si-opti.ps1' ($oa + @('-MockGpu', 'AMD Radeon RX 9070 XT'))
+Check 'opti apply exit' $r.Code 0
+Check 'opti dll installed as dxgi.dll' ([IO.File]::ReadAllText($od)) 'opti'
+Check 'opti game dll kept as backup' ([IO.File]::ReadAllText("$od.sigame.bak")) 'mine'
+Check 'opti setup script not copied' (Test-Path -LiteralPath (Join-Path $og 'setup_windows.bat')) $false
+$oi = Join-Path $og 'OptiScaler.ini'; $t = [IO.File]::ReadAllText($oi)
+Check 'opti RX 9070: FSR4 upscaler' ($t -match "(?m)^Dx12Upscaler=fsr31\r$") $true
+Check 'opti RX 9070 on Windows 10: Agility SDK' ($t -match "(?m)^FsrAgilitySDKUpgrade=true\r$") $true
+Check 'opti game key set' ($t -match "(?m)^Dxgi=false\r$") $true
+Check 'opti nvidia-only key skipped on AMD' ($t -match "(?m)^Fsr4Update=true\r$") $true
+$h1 = Get-Hash $oi
+$r = Invoke-PresetArgs 'si-opti.ps1' ($oa + @('-MockGpu', 'AMD Radeon RX 9070 XT'))
+Check 'opti apply again exit' $r.Code 0
+Check 'opti apply again: ini same' (Get-Hash $oi) $h1
+Check 'opti apply again: backup still the game dll' ([IO.File]::ReadAllText("$od.sigame.bak")) 'mine'
+$r = Invoke-PresetArgs 'si-opti.ps1' @('-Undo', '-GameKey', 'Test', '-GameExe', $oe)
+Check 'opti undo exit' $r.Code 0
+Check 'opti undo puts the game dll back' ([IO.File]::ReadAllText($od)) 'mine'
+Check 'opti undo leaves the folder as before' ((@(Get-ChildItem -LiteralPath $og -Recurse -Force | ForEach-Object { $_.Name }) | Sort-Object) -join ',') 'dxgi.dll,Game.exe'
+$r = Invoke-PresetArgs 'si-opti.ps1' @('-Undo', '-GameKey', 'Test', '-GameExe', $oe)
+Check 'opti second undo exit' $r.Code 3
+$r = Invoke-PresetArgs 'si-opti.ps1' ($oa + @('-MockGpu', 'NVIDIA GeForce RTX 3060'))
+$t = [IO.File]::ReadAllText($oi)
+Check 'opti RTX: upscaler left to the game' ($t -match "(?m)^Dx12Upscaler=auto\r$") $true
+Check 'opti RTX: nvidia-only key set' ($t -match "(?m)^Fsr4Update=false\r$") $true
+$null = Invoke-PresetArgs 'si-opti.ps1' @('-Undo', '-GameKey', 'Test', '-GameExe', $oe)
+$r = Invoke-PresetArgs 'si-opti.ps1' @('-GameKey', 'Test', '-GameExe', $oe, '-SourceDir', $os, '-Dll', 'evil.dll')
+Check 'opti unknown dll name exit' $r.Code 8
+$null = New-Item -ItemType Directory -Path (Join-Path $og 'EasyAntiCheat')
+$r = Invoke-PresetArgs 'si-opti.ps1' ($oa + @('-MockGpu', 'NVIDIA GeForce RTX 3060'))
+Check 'opti anti-cheat exit' $r.Code 7
+Check 'opti anti-cheat: nothing installed' ([IO.File]::ReadAllText($od)) 'mine'
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
