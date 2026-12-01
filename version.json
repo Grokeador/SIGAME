@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.83",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No balloon notifications (Taskbar.admx TaskbarNoNotification = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.84",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No window and control animations (Explorer.admx TurnOffSPIAnimations = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "e8d1ff52d34e1ae4c5912dc293e80cbd9ac386c9164c868b5b09aa79d7c70579"
+      "Sha256": "b0303e7001bf824521f360fbd7cedbdd983d2636a2cce9cbfcb24314c88f3ca5"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "2baa8f3a8b2e8f118d61798c55e251e0cefeba656e9c92c264486adb259b0fe4"
+      "Sha256": "1f91b0ae053f4f65ceb4e757a2847f8060b0c575f1ad5aa48ea314e92d71176a"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "bc806a77c41959cab389be22ef268183f3b50119207af8e847c33029ceb65940"
+      "Sha256": "73ab0bad5cef494bce7e377cb97c0c59649126a3e65581b92bb7812fd0ddab3e"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "c3a68155773d070160c37ea39ec0eae29acb8a73a42be3ea4ebea3213f686408"
+      "Sha256": "c82fa7ee902a9a7d71d0cf139fd87ea0e04cee76586198d262018b07fd634795"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente notifiche a fumetto (Taskbar.admx TaskbarNoNotification = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes de balao (Taskbar.admx TaskbarNoNotification = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones de globo (Taskbar.admx TaskbarNoNotification = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Sprechblasenbenachrichtigungen (Taskbar.admx TaskbarNoNotification = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications par bulles (Taskbar.admx TaskbarNoNotification = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente animazioni di finestre e controlli (Explorer.admx TurnOffSPIAnimations = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem animacoes de janelas e controles (Explorer.admx TurnOffSPIAnimations = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin animaciones de ventanas y controles (Explorer.admx TurnOffSPIAnimations = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Fenster- und Steuerelementanimationen (Explorer.admx TurnOffSPIAnimations = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d animations des fenetres et controles (Explorer.admx TurnOffSPIAnimations = 1). UNDO remet votre ancienne valeur."
   }
 }

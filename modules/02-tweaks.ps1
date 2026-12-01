@@ -3187,6 +3187,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'SpiAnimationsOff'
+        Name        = 'No window and control animations (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off common control and window animations (TurnOffSPIAnimations = 1) for your user. Microsoft documents in Explorer.admx that this policy is similar to settings directly available to computer users, and that disabling animations can improve usability for users with some visual disabilities and improve performance and battery life in some scenarios. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Explorer.admx (Windows PolicyDefinitions), TurnOffSPIAnimations (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Window and control animations off'
+        OffText     = 'Animations as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'TurnOffSPIAnimations'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
