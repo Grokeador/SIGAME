@@ -2825,6 +2825,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'EventViewerLinksOff'
+        Name        = 'No Events.asp links in Event Viewer (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Event Viewer Events.asp links (MicrosoftEventVwrDisableLinks = 1) for the whole PC. Microsoft documents in ICM.admx that Event Viewer normally turns HTTP(S) URLs into hyperlinks and adds a More Information link to events created by Microsoft components, a link that sends information about the event to Microsoft, and that with this policy the event description hyperlinks are not activated and the More Information text is not shown. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ICM.admx (Windows PolicyDefinitions), EventViewer_DisableLinks (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Event Viewer links off'
+        OffText     = 'Event Viewer links as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\EventViewer'; Name = 'MicrosoftEventVwrDisableLinks'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

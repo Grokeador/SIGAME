@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.59",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No print driver downloads over HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.60",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Events.asp links in Event Viewer (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "0e0bae99c698b523a2d1f6b12c44a4b34bf4776bc195c601d3c0201f5ed76b4b"
+      "Sha256": "423361d3b99ec9b42e93f8223199dd2a3db5df4ac581cb7d9e04a4d45f497410"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "d545957f83c89adf031bfc8553908b3907ffcfb94ede7e816cdfe0c83d80d196"
+      "Sha256": "77b8eb2c100b7f4817f608a3dd156d41ac075c429987e1cfe39e710c5c40110e"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "fe026f573844542d1b38c23f515038d7bf7401d64cba8a214af7336d1d1c694a"
+      "Sha256": "d30b2a8f8cba82e8a34b904d5103531cabe1b8dfc66032e632193f08de86b71e"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "be485ee12d6d42af374dae10228057e42efe5a697b1644cf64c8bc33f71763c5"
+      "Sha256": "bc1136a7b76147de7735e21630bcee15198f27d17559683d475dff8e9f333d16"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun download di driver di stampa via HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem download de drivers de impressao via HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin descarga de controladores de impresion por HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Download von Druckertreibern ueber HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de telechargement de pilotes d impression via HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun link Events.asp nel Visualizzatore eventi (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem links Events.asp no Visualizador de Eventos (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin vinculos Events.asp en el Visor de eventos (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Events.asp-Links in der Ereignisanzeige (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de liens Events.asp dans l Observateur d evenements (ICM.admx MicrosoftEventVwrDisableLinks = 1). UNDO remet votre ancienne valeur."
   }
 }
