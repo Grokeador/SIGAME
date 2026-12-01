@@ -2509,6 +2509,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'NoAutoRebootLoggedOn'
+        Name        = 'No automatic update restart while signed in (policy)'
+        Description = 'Sets the Microsoft Group Policy NoAutoRebootWithLoggedOnUsers to enabled (1) for the whole PC. Microsoft documents in WindowsUpdate.admx that, when it is enabled, Automatic Updates does not restart the computer automatically during a scheduled installation while a user is signed in, and tells the user to restart instead. Microsoft says it applies only when Automatic Updates is set to schedule installations (Configure Automatic Updates); otherwise it has no effect. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsUpdate.admx (Windows PolicyDefinitions), NoAutoRebootWithLoggedOnUsers'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No auto restart while signed in'
+        OffText     = 'Updates may restart while signed in'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'; Name = 'NoAutoRebootWithLoggedOnUsers'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
