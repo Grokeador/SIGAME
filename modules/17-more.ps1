@@ -593,7 +593,7 @@ function Get-SISaveBackups {
     $out = @()
     foreach ($m in @(Get-ChildItem -LiteralPath $root -Recurse -Filter 'map.json' -File -ErrorAction SilentlyContinue)) {
         try {
-            $j = Get-Content -LiteralPath $m.FullName -Raw | ConvertFrom-Json
+            $j = [IO.File]::ReadAllText($m.FullName) | ConvertFrom-Json   # written UTF-8: save paths with accents must come back intact
             $out += [pscustomobject]@{ Folder = $m.DirectoryName; Game = [string]$j.Game; Id = [string]$j.Id; Date = [datetime]$j.Date; MB = $j.MB; Items = @($j.Items) }
         } catch { }
     }

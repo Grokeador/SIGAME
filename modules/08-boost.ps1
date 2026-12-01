@@ -716,7 +716,7 @@ function Get-SISteamGames {
         $vdf = Join-Path $root 'steamapps\libraryfolders.vdf'
         if (Test-Path -LiteralPath $vdf) {
             try {
-                $text = Get-Content -LiteralPath $vdf -Raw -ErrorAction Stop
+                $text = [IO.File]::ReadAllText($vdf)   # UTF-8: Get-Content (5.1) reads ANSI and misses library paths with accents
                 $found = [regex]::Matches([string]$text, '"path"\s*"([^"]+)"')
                 foreach ($match in $found) {
                     $path = $match.Groups[1].Value
@@ -737,7 +737,7 @@ function Get-SISteamGames {
             } catch { }
             foreach ($file in $files) {
                 $acf = ''
-                try { $acf = [string](Get-Content -LiteralPath $file.FullName -Raw -ErrorAction Stop) } catch { continue }
+                try { $acf = [IO.File]::ReadAllText($file.FullName) } catch { continue }
                 if (-not $acf) { continue }
 
                 $name = ''
@@ -804,7 +804,7 @@ function Get-SIEpicGames {
 
     foreach ($file in $files) {
         $raw = ''
-        try { $raw = [string](Get-Content -LiteralPath $file.FullName -Raw -ErrorAction Stop) } catch { continue }
+        try { $raw = [IO.File]::ReadAllText($file.FullName) } catch { continue }
         $raw = $raw.TrimStart([char]0xFEFF)
         if (-not $raw) { continue }
 

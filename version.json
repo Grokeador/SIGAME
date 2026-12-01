@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.30",
-  "Notes": "Two new tweaks with documented Microsoft policies: No Cortana voice on the lock screen (AllowCortanaAboveLock = 0), People Bar off (HidePeopleBar = 1). UNDO puts your old values back.",
+  "Version": "2026.11.28.31",
+  "Notes": "Fix: Steam and Epic games installed in a folder with accented letters are found again, and save backups now restore to user folders with accented letters. Windows PowerShell 5.1 read those UTF-8 files as ANSI. 9 game presets updated the same way.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -40,7 +40,7 @@
     },
     {
       "Path": "modules/08-boost.ps1",
-      "Sha256": "9847b89ff16a90c0ed8d31ec1b98fa6bd56334c2d4fc86f1dbb5a0b44b166df4"
+      "Sha256": "1232ff473f13b0d065e3bf015b70e325d91f338bcc3cd8fb22d406cf74bcfc7d"
     },
     {
       "Path": "modules/09-autoboost.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "fb6fab9b685c393fd1f95b6ee943ebd4f339de5c5bfe6b27d59a645fc8109dad"
+      "Sha256": "a2882209368240590c47c7e6abc3af736e56e48c9b52dec87ac30b52d4c32177"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -76,14 +76,14 @@
     },
     {
       "Path": "modules/17-more.ps1",
-      "Sha256": "8867feaf468331212c44a5f1c8bf1dfb069872dbd7952a1818f634de2a05b308"
+      "Sha256": "03b07e8aaf91b49cb5e9d52094055d4fb23ae514dc6eb762bb258a58565d65de"
     }
   ],
   "NotesLang": {
-    "it": "Due nuovi tweak con policy Microsoft documentate: Niente voce di Cortana sulla schermata di blocco (AllowCortanaAboveLock = 0), People Bar disattivata (HidePeopleBar = 1). UNDO rimette i tuoi valori.",
-    "pt-BR": "Dois novos tweaks com politicas documentadas da Microsoft: Sem voz da Cortana na tela de bloqueio (AllowCortanaAboveLock = 0), Barra Pessoas desligada (HidePeopleBar = 1). UNDO devolve seus valores.",
-    "es": "Dos nuevos tweaks con directivas documentadas de Microsoft: Sin voz de Cortana en la pantalla de bloqueo (AllowCortanaAboveLock = 0), Barra Contactos desactivada (HidePeopleBar = 1). UNDO devuelve tus valores.",
-    "de": "Zwei neue Tweaks mit dokumentierten Microsoft-Richtlinien: Keine Cortana-Sprachsteuerung auf dem Sperrbildschirm (AllowCortanaAboveLock = 0), Kontaktleiste aus (HidePeopleBar = 1). UNDO stellt deine Werte wieder her.",
-    "fr": "Deux nouveaux tweaks avec des strategies Microsoft documentees : Pas de voix Cortana sur l ecran de verrouillage (AllowCortanaAboveLock = 0), Barre Contacts desactivee (HidePeopleBar = 1). UNDO remet vos valeurs."
+    "it": "Correzione: i giochi Steam ed Epic installati in una cartella con lettere accentate vengono di nuovo trovati, e i backup dei salvataggi tornano nelle cartelle utente con lettere accentate. Windows PowerShell 5.1 leggeva quei file UTF-8 come ANSI. 9 preset dei giochi aggiornati allo stesso modo.",
+    "pt-BR": "Correcao: jogos Steam e Epic instalados em uma pasta com letras acentuadas voltam a ser encontrados, e os backups de saves voltam para pastas de usuario com letras acentuadas. O Windows PowerShell 5.1 lia esses arquivos UTF-8 como ANSI. 9 presets de jogos atualizados do mesmo jeito.",
+    "es": "Correccion: los juegos de Steam y Epic instalados en una carpeta con letras acentuadas se encuentran de nuevo, y las copias de partidas vuelven a carpetas de usuario con letras acentuadas. Windows PowerShell 5.1 leia esos archivos UTF-8 como ANSI. 9 presets de juegos actualizados igual.",
+    "de": "Fix: Steam- und Epic-Spiele in einem Ordner mit Umlauten oder Akzenten werden wieder gefunden, und Spielstand-Backups kehren in Benutzerordner mit Akzenten zurueck. Windows PowerShell 5.1 las diese UTF-8-Dateien als ANSI. 9 Spiel-Presets ebenso aktualisiert.",
+    "fr": "Correctif : les jeux Steam et Epic installes dans un dossier avec des lettres accentuees sont de nouveau trouves, et les sauvegardes reviennent dans les dossiers utilisateur avec accents. Windows PowerShell 5.1 lisait ces fichiers UTF-8 en ANSI. 9 presets de jeux mis a jour de la meme facon."
   }
 }
