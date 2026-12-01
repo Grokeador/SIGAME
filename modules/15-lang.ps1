@@ -398,6 +398,7 @@ $script:SITweakText['ja'] = @{
     AppSettingsSyncOff = @("アプリの設定を同期しない (ポリシー)", "Microsoft のグループ ポリシー「アプリの設定を同期しない」を PC 全体で有効 (DisableApplicationSettingSync = 2) にし、「ユーザーがアプリの設定の同期をオンにできるようにする」はオフ (DisableApplicationSettingSyncUserOverride = 1) にします。Microsoft の SettingSync.admx の説明: 「アプリの設定」グループがこの PC との間で同期されないようにします。これにより、PC 設定の「設定の同期」ページの「アプリの設定」がオフになり、無効になります。UNDO で元の値に戻します。")
     ThemeSyncOff = @("デスクトップの個人用設定を同期しない (ポリシー)", "Microsoft のグループ ポリシー「デスクトップの個人用設定を同期しない」を PC 全体で有効 (DisableDesktopThemeSettingSync = 2) にし、「ユーザーがデスクトップの個人用設定の同期をオンにできるようにする」はオフ (DisableDesktopThemeSettingSyncUserOverride = 1) にします。Microsoft の SettingSync.admx の説明: 「デスクトップの個人用設定」グループがこの PC との間で同期されないようにします。これにより、PC 設定の「設定の同期」ページの「デスクトップの個人用設定」がオフになり、無効になります。UNDO で元の値に戻します。")
     PersonalizeSyncOff = @("個人用設定を同期しない (ポリシー)", "Microsoft のグループ ポリシー「個人用設定を同期しない」を PC 全体で有効 (DisablePersonalizationSettingSync = 2) にし、「ユーザーが個人用設定の同期をオンにできるようにする」はオフ (DisablePersonalizationSettingSyncUserOverride = 1) にします。Microsoft の SettingSync.admx の説明: 「個人用設定」グループがこの PC との間で同期されないようにします。これにより、PC 設定の「設定の同期」ページの「個人用設定」がオフになり、無効になります。UNDO で元の値に戻します。")
+    RestartNotifOff = @("更新プログラムの自動再起動通知なし (ポリシー)", "Microsoft のグループ ポリシー「更新プログラムのインストールの自動再起動通知をオフにする」(SetAutoRestartNotificationDisable = 1) を PC 全体に設定します。Microsoft の WindowsUpdate.admx の説明: このポリシーは、更新プログラムのインストールに関する自動再起動通知 (リマインダー通知と警告通知を含む) をユーザーが受け取るかどうかを制御し、有効にするとすべての自動再起動通知が無効になります。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -529,6 +530,7 @@ $script:SITweakStateText['ja'] = @{
     AppSettingsSyncOff = @("アプリの設定の同期はオフ", "アプリの設定の同期は以前のまま")
     ThemeSyncOff = @("デスクトップの個人用設定の同期はオフ", "デスクトップの個人用設定の同期は以前のまま")
     PersonalizeSyncOff = @("個人用設定の同期はオフ", "個人用設定の同期は以前のまま")
+    RestartNotifOff = @("自動再起動通知はオフ", "自動再起動通知は以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -926,6 +928,7 @@ $script:SITweakText['ko'] = @{
     AppSettingsSyncOff = @("앱 설정 동기화 안 함 (정책)", "Microsoft 그룹 정책 '앱 설정 동기화 안 함'을 PC 전체에 사용(DisableApplicationSettingSync = 2)으로 설정하고, '사용자가 앱 설정 동기화를 켤 수 있도록 허용' 옵션은 선택하지 않습니다(DisableApplicationSettingSyncUserOverride = 1). Microsoft SettingSync.admx 설명: '앱 설정' 그룹이 이 PC와 동기화되지 않도록 하며, PC 설정의 '설정 동기화' 페이지에서 '앱 설정'을 끄고 사용할 수 없게 합니다. UNDO로 원래 값을 되돌립니다.")
     ThemeSyncOff = @("바탕 화면 개인 설정 동기화 안 함 (정책)", "Microsoft 그룹 정책 '바탕 화면 개인 설정 동기화 안 함'을 PC 전체에 사용(DisableDesktopThemeSettingSync = 2)으로 설정하고, '사용자가 바탕 화면 개인 설정 동기화를 켤 수 있도록 허용' 옵션은 선택하지 않습니다(DisableDesktopThemeSettingSyncUserOverride = 1). Microsoft SettingSync.admx 설명: '바탕 화면 개인 설정' 그룹이 이 PC와 동기화되지 않도록 하며, PC 설정의 '설정 동기화' 페이지에서 '바탕 화면 개인 설정'을 끄고 사용할 수 없게 합니다. UNDO로 원래 값을 되돌립니다.")
     PersonalizeSyncOff = @("개인 설정 동기화 안 함 (정책)", "Microsoft 그룹 정책 '개인 설정 동기화 안 함'을 PC 전체에 사용(DisablePersonalizationSettingSync = 2)으로 설정하고, '사용자가 개인 설정 동기화를 켤 수 있도록 허용' 옵션은 선택하지 않습니다(DisablePersonalizationSettingSyncUserOverride = 1). Microsoft SettingSync.admx 설명: '개인 설정' 그룹이 이 PC와 동기화되지 않도록 하며, PC 설정의 '설정 동기화' 페이지에서 '개인 설정'을 끄고 사용할 수 없게 합니다. UNDO로 원래 값을 되돌립니다.")
+    RestartNotifOff = @("업데이트 자동 다시 시작 알림 없음 (정책)", "Microsoft 그룹 정책 '업데이트 설치에 대한 자동 다시 시작 알림 끄기'(SetAutoRestartNotificationDisable = 1)를 PC 전체에 설정합니다. Microsoft WindowsUpdate.admx 설명: 이 정책은 사용자가 업데이트 설치에 대한 자동 다시 시작 알림(미리 알림 및 경고 알림 포함)을 받을지 여부를 제어하며, 사용하면 모든 자동 다시 시작 알림이 비활성화됩니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -1057,6 +1060,7 @@ $script:SITweakStateText['ko'] = @{
     AppSettingsSyncOff = @("앱 설정 동기화 꺼짐", "앱 설정 동기화 이전 상태")
     ThemeSyncOff = @("바탕 화면 개인 설정 동기화 꺼짐", "바탕 화면 개인 설정 동기화 이전 상태")
     PersonalizeSyncOff = @("개인 설정 동기화 꺼짐", "개인 설정 동기화 이전 상태")
+    RestartNotifOff = @("자동 다시 시작 알림 꺼짐", "자동 다시 시작 알림 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1454,6 +1458,7 @@ $script:SITweakText['zh-Hans'] = @{
     AppSettingsSyncOff = @("不同步应用设置（策略）", "为整台电脑将 Microsoft 组策略「不同步应用设置」设为已启用 (DisableApplicationSettingSync = 2)，并且不勾选「允许用户打开应用设置同步」(DisableApplicationSettingSyncUserOverride = 1)。Microsoft 在 SettingSync.admx 中说明：阻止「应用设置」组与此电脑之间的同步；这会关闭并禁用电脑设置中「同步你的设置」页面上的「应用设置」。UNDO 会恢复你原来的值。")
     ThemeSyncOff = @("不同步桌面个性化（策略）", "为整台电脑将 Microsoft 组策略「不同步桌面个性化」设为已启用 (DisableDesktopThemeSettingSync = 2)，并且不勾选「允许用户打开桌面个性化同步」(DisableDesktopThemeSettingSyncUserOverride = 1)。Microsoft 在 SettingSync.admx 中说明：阻止「桌面个性化」组与此电脑之间的同步；这会关闭并禁用电脑设置中「同步你的设置」页面上的「桌面个性化」。UNDO 会恢复你原来的值。")
     PersonalizeSyncOff = @("不同步个性化（策略）", "为整台电脑将 Microsoft 组策略「不同步个性化」设为已启用 (DisablePersonalizationSettingSync = 2)，并且不勾选「允许用户打开个性化同步」(DisablePersonalizationSettingSyncUserOverride = 1)。Microsoft 在 SettingSync.admx 中说明：阻止「个性化」组与此电脑之间的同步；这会关闭并禁用电脑设置中「同步你的设置」页面上的「个性化」。UNDO 会恢复你原来的值。")
+    RestartNotifOff = @("不显示更新自动重启通知（策略）", "为整台电脑设置 Microsoft 组策略「关闭更新安装的自动重启通知」(SetAutoRestartNotificationDisable = 1)。Microsoft 在 WindowsUpdate.admx 中说明：此策略控制用户是否接收更新安装的自动重启通知（包括提醒通知和警告通知），启用后会禁用所有自动重启通知。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1585,6 +1590,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     AppSettingsSyncOff = @("应用设置同步已关闭", "应用设置同步保持原样")
     ThemeSyncOff = @("桌面个性化同步已关闭", "桌面个性化同步保持原样")
     PersonalizeSyncOff = @("个性化同步已关闭", "个性化同步保持原样")
+    RestartNotifOff = @("自动重启通知已关闭", "自动重启通知保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1982,6 +1988,7 @@ $script:SITweakText['ru'] = @{
     AppSettingsSyncOff = @("Без синхронизации параметров приложений (политика)", "Задает для всего ПК групповую политику Microsoft «Не синхронизировать параметры приложений» в значение «Включено» (DisableApplicationSettingSync = 2), не отмечая параметр, позволяющий пользователям включить синхронизацию параметров приложений (DisableApplicationSettingSyncUserOverride = 1). Microsoft документирует в SettingSync.admx: она запрещает синхронизацию группы «Параметры приложений» с этим ПК и на него, а также выключает и блокирует «Параметры приложений» на странице синхронизации параметров в параметрах ПК. UNDO возвращает ваши прежние значения.")
     ThemeSyncOff = @("Без синхронизации персонализации рабочего стола (политика)", "Задает для всего ПК групповую политику Microsoft «Не синхронизировать персонализация рабочего стола» в значение «Включено» (DisableDesktopThemeSettingSync = 2), не отмечая параметр, позволяющий пользователям включить синхронизацию персонализации рабочего стола (DisableDesktopThemeSettingSyncUserOverride = 1). Microsoft документирует в SettingSync.admx: она запрещает синхронизацию группы «Персонализация рабочего стола» с этим ПК и на него, а также выключает и блокирует «Персонализация рабочего стола» на странице синхронизации параметров в параметрах ПК. UNDO возвращает ваши прежние значения.")
     PersonalizeSyncOff = @("Без синхронизации персонализации (политика)", "Задает для всего ПК групповую политику Microsoft «Не синхронизировать персонализация» в значение «Включено» (DisablePersonalizationSettingSync = 2), не отмечая параметр, позволяющий пользователям включить синхронизацию персонализации (DisablePersonalizationSettingSyncUserOverride = 1). Microsoft документирует в SettingSync.admx: она запрещает синхронизацию группы «Персонализация» с этим ПК и на него, а также выключает и блокирует «Персонализация» на странице синхронизации параметров в параметрах ПК. UNDO возвращает ваши прежние значения.")
+    RestartNotifOff = @("Без уведомлений об автоматическом перезапуске для обновлений (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить уведомления об автоматическом перезапуске для установки обновлений» (SetAutoRestartNotificationDisable = 1). Microsoft документирует в WindowsUpdate.admx: эта политика определяет, получают ли пользователи уведомления об автоматическом перезапуске для установки обновлений, включая напоминания и предупреждения, а ее включение отключает все уведомления об автоматическом перезапуске. UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -2113,6 +2120,7 @@ $script:SITweakStateText['ru'] = @{
     AppSettingsSyncOff = @("Синхронизация параметров приложений выключена", "Синхронизация параметров приложений как раньше")
     ThemeSyncOff = @("Синхронизация персонализации рабочего стола выключена", "Синхронизация персонализации рабочего стола как раньше")
     PersonalizeSyncOff = @("Синхронизация персонализации выключена", "Синхронизация персонализации как раньше")
+    RestartNotifOff = @("Уведомления об автоматическом перезапуске выключены", "Уведомления о перезапуске как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2510,6 +2518,7 @@ $script:SITweakText['hi'] = @{
     AppSettingsSyncOff = @("ऐप सेटिंग्स सिंक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'ऐप सेटिंग्स सिंक न करें' को सक्षम (DisableApplicationSettingSync = 2) करता है, और 'उपयोगकर्ताओं को ऐप सेटिंग्स सिंक चालू करने दें' विकल्प को अचयनित (DisableApplicationSettingSyncUserOverride = 1) रखता है। Microsoft SettingSync.admx में बताता है: यह 'ऐप सेटिंग्स' समूह को इस PC से और इस PC पर सिंक होने से रोकती है, और PC सेटिंग्स के 'अपनी सेटिंग्स सिंक करें' पेज पर 'ऐप सेटिंग्स' को बंद और अक्षम कर देती है। UNDO आपके पुराने मान वापस लाता है।")
     ThemeSyncOff = @("डेस्कटॉप वैयक्तिकरण सिंक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'डेस्कटॉप वैयक्तिकरण सिंक न करें' को सक्षम (DisableDesktopThemeSettingSync = 2) करता है, और 'उपयोगकर्ताओं को डेस्कटॉप वैयक्तिकरण सिंक चालू करने दें' विकल्प को अचयनित (DisableDesktopThemeSettingSyncUserOverride = 1) रखता है। Microsoft SettingSync.admx में बताता है: यह 'डेस्कटॉप वैयक्तिकरण' समूह को इस PC से और इस PC पर सिंक होने से रोकती है, और PC सेटिंग्स के 'अपनी सेटिंग्स सिंक करें' पेज पर 'डेस्कटॉप वैयक्तिकरण' को बंद और अक्षम कर देती है। UNDO आपके पुराने मान वापस लाता है।")
     PersonalizeSyncOff = @("वैयक्तिकरण सिंक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'वैयक्तिकरण सिंक न करें' को सक्षम (DisablePersonalizationSettingSync = 2) करता है, और 'उपयोगकर्ताओं को वैयक्तिकरण सिंक चालू करने दें' विकल्प को अचयनित (DisablePersonalizationSettingSyncUserOverride = 1) रखता है। Microsoft SettingSync.admx में बताता है: यह 'वैयक्तिकरण' समूह को इस PC से और इस PC पर सिंक होने से रोकती है, और PC सेटिंग्स के 'अपनी सेटिंग्स सिंक करें' पेज पर 'वैयक्तिकरण' को बंद और अक्षम कर देती है। UNDO आपके पुराने मान वापस लाता है।")
+    RestartNotifOff = @("अपडेट के लिए स्वचालित पुनरारंभ सूचनाएँ नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'अपडेट इंस्टॉलेशन के लिए स्वचालित पुनरारंभ सूचनाएँ बंद करें' (SetAutoRestartNotificationDisable = 1) सेट करता है। Microsoft WindowsUpdate.admx में बताता है: यह नीति नियंत्रित करती है कि उपयोगकर्ताओं को अपडेट इंस्टॉलेशन के लिए स्वचालित पुनरारंभ सूचनाएँ (रिमाइंडर और चेतावनी सूचनाओं सहित) मिलें या नहीं, और इसे सक्षम करने से सभी स्वचालित पुनरारंभ सूचनाएँ अक्षम हो जाती हैं। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2641,6 +2650,7 @@ $script:SITweakStateText['hi'] = @{
     AppSettingsSyncOff = @("ऐप सेटिंग्स सिंक बंद", "ऐप सेटिंग्स सिंक पहले जैसा")
     ThemeSyncOff = @("डेस्कटॉप वैयक्तिकरण सिंक बंद", "डेस्कटॉप वैयक्तिकरण सिंक पहले जैसा")
     PersonalizeSyncOff = @("वैयक्तिकरण सिंक बंद", "वैयक्तिकरण सिंक पहले जैसा")
+    RestartNotifOff = @("स्वचालित पुनरारंभ सूचनाएँ बंद", "पुनरारंभ सूचनाएँ पहले जैसी")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

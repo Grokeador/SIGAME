@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.91",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No personalization sync (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.92",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No auto-restart notifications for updates (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "9456839596fc62422f2ad7744026d5feea3e3c71af888f51fff16d5a521a79e1"
+      "Sha256": "d7fc720247d690e4eac27130c03790522ed82d954d39e5d8e79098db9e1c544f"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "2279a3c1c4d69c219b36c83b379db702b969b141e12bcd0fc59c53c3f810074f"
+      "Sha256": "5aab0b1a857ee577412c872dfc77ca729dd96494eb72331fee827d37d0403b00"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "2c3b61e1adfde2de1117ca072ba9e9122c455b602b23ac9271e1677122370b73"
+      "Sha256": "6d3e0ab480b9642c62fd55f185473dac206a93b2b13039a65fa4994b16c9d730"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "8cbf8785ba119591f0078f8747050d0c29e7a073ed92fb9aab61c928bffd10a0"
+      "Sha256": "23f5a76eebe2b967bca61fcd488570e312b8a84b794cd64c765501ddb6dd4a49"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione personalizzazione (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de personalizacao (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de personalizacion (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Synchronisierung der Anpassung (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation de la personnalisation (SettingSync.admx DisablePersonalizationSettingSync = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente notifiche di riavvio automatico per gli aggiornamenti (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes de reinicio automatico de atualizacoes (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones de reinicio automatico de actualizaciones (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Benachrichtigungen zum automatischen Neustart fuer Updates (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications de redemarrage automatique des mises a jour (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO remet votre ancienne valeur."
   }
 }

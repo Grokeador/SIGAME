@@ -3312,6 +3312,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'RestartNotifOff'
+        Name        = 'No auto-restart notifications for updates (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off auto-restart notifications for update installations (SetAutoRestartNotificationDisable = 1) for the whole PC. Microsoft documents in WindowsUpdate.admx that this policy controls whether users receive auto-restart notifications for update installations, including reminder and warning notifications, and that enabling it disables all auto-restart notifications. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsUpdate.admx (Windows PolicyDefinitions), AutoRestartNotificationDisable (SetAutoRestartNotificationDisable, Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Auto-restart notifications off'
+        OffText     = 'Auto-restart notifications as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Name = 'SetAutoRestartNotificationDisable'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
