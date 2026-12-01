@@ -20,6 +20,19 @@ function Invoke-PresetArgs {
 }
 function Get-Hash { param([string]$Path) (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
 
+# Every UNDO that copies a .sigame.bak back must also remove it: a backup left behind is kept by the next APPLY,
+# and the UNDO after that puts back an outdated file (15 presets had this, fixed 01/12/2026).
+foreach ($p in Get-ChildItem -LiteralPath (Join-Path $repo 'presets') -Filter '*.ps1') {
+    $L = [IO.File]::ReadAllLines($p.FullName)
+    for ($i = 0; $i -lt $L.Count; $i++) {
+        $m = [regex]::Match($L[$i], 'Copy-Item -LiteralPath (\S*[Bb]ak\S*) -Destination')
+        if (-not $m.Success) { continue }
+        $src = [regex]::Escape($m.Groups[1].Value)
+        $win = ($L[$i..([math]::Min($L.Count - 1, $i + 3))]) -join "`n"
+        if ($win -notmatch ('Remove-Item -LiteralPath ' + $src) -and $win -notmatch ('Move-Item')) { Fail "$($p.Name):$($i + 1) UNDO keeps its backup" }
+    }
+}
+
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("sigame-test-" + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $tmp
 
