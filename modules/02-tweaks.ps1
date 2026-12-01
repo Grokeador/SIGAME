@@ -3217,6 +3217,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'MeteredSyncOff'
+        Name        = 'No settings sync on metered connections (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not sync on metered connections (DisableSyncOnPaidNetwork = 1) for the whole PC. Microsoft documents in SettingSync.admx that it prevents syncing to and from this PC when on metered Internet connections, and that this turns off and disables sync your settings on metered connections on the sync your settings page in PC settings. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy SettingSync.admx (Windows PolicyDefinitions), DisableSyncOnPaidNetwork (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No sync on metered connections'
+        OffText     = 'Metered sync as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableSyncOnPaidNetwork'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

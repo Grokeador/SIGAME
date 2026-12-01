@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.85",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Background apps cannot read your movements (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.86",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No settings sync on metered connections (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "d963a237401b688fb616af028b252f44c1218bc3b04cc719bab409f0440b2145"
+      "Sha256": "7378ca95250c1ec3cc86d11e2ac479bfa8ee07a5da18ddfcd5c01b57194f4ac5"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "4b7bb4e30cae6ca4f25638009c95819afcbc831fb721452aba179221e1939d37"
+      "Sha256": "3e5daadb7f88aa5c2ed0b49620175eeb7acb388711cb54fac88382c76275d8b7"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "276ec716761fffcdd8dde2e72ffb0badf325850428e0b5d77bf5b92989f5cd2e"
+      "Sha256": "37ec9d8d6f0a59a9972b6efe3ec87d64570189786f36d340e9656ece0f22b1e6"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "693972ebffa16679bec147a279045fab31b72c35f2e480349fa3e02aea7e537b"
+      "Sha256": "258baf0d937a975655089aae8693330acdd9c873baf56d94e874a92936349c4c"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Le app in background non leggono i tuoi movimenti (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Apps em segundo plano nao leem seus movimentos (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Las apps en segundo plano no leen tus movimientos (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Hintergrund-Apps lesen deine Bewegungen nicht (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Les applis en arriere-plan ne lisent pas vos mouvements (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione impostazioni su connessioni a consumo (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de configuracoes em conexoes limitadas (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de configuracion en conexiones de uso medido (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Einstellungssynchronisierung bei getakteten Verbindungen (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation des parametres sur connexions limitees (SettingSync.admx DisableSyncOnPaidNetwork = 1). UNDO remet votre ancienne valeur."
   }
 }
