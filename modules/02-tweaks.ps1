@@ -2539,6 +2539,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'SettingsOnlineTipsOff'
+        Name        = 'No online tips in Settings (policy)'
+        Description = 'Sets the Microsoft Group Policy Allow Online Tips (AllowOnlineTips) to disabled (0) for the whole PC. Microsoft documents in ControlPanel.admx that when it is disabled, the Settings app does not contact Microsoft content services to get tips and help content. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ControlPanel.admx (Windows PolicyDefinitions), AllowOnlineTips'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Settings gets no online tips'
+        OffText     = 'Settings can get online tips'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'AllowOnlineTips'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

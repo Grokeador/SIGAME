@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.40",
-  "Notes": "New tweak with a documented Microsoft policy: No account notifications in Start (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO puts your old value back.",
+  "Version": "2026.11.28.41",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No online tips in Settings (ControlPanel.admx AllowOnlineTips = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "69cd5feb029d1c9d4d711be205c3229c99ed4d0266e8dbe885d0127f7650d66c"
+      "Sha256": "8e834eb50437072ffcc2ed59fab73857e3ae3d3c0d6d711e45365515f1451ad7"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "81bc24812f1a8cb622bc1c836447fa4f5dc4328e2734a1530bc25aeafe484b94"
+      "Sha256": "f38ffffa4145478ccd20ace7a41a403b73c26b1110dd5ea72655eb522edb8c5b"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "3fc2bcc6a3c65a320c7aded91235eea8737f285395704d56af8510d1c059768d"
+      "Sha256": "dd0bae62c95840caacb4822307ab10d7be9152ea6a647a7c5a5060d41409f85d"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "3c8c596d364f4fa6a31e11e7f4068853afbe312114be54b55efb798b9b565bcb"
+      "Sha256": "11563bdaa557a170961ae55542f6ed51b46dbcc8371f6498cf785424989352a0"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna notifica dell account in Start (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes da conta no Iniciar (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones de la cuenta en Inicio (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Kontobenachrichtigungen im Start (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications du compte dans Demarrer (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun suggerimento online in Impostazioni (ControlPanel.admx AllowOnlineTips = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem dicas online nas Configuracoes (ControlPanel.admx AllowOnlineTips = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin consejos en linea en Configuracion (ControlPanel.admx AllowOnlineTips = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Online-Tipps in den Einstellungen (ControlPanel.admx AllowOnlineTips = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de conseils en ligne dans Parametres (ControlPanel.admx AllowOnlineTips = 0). UNDO remet votre ancienne valeur."
   }
 }
