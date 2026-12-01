@@ -844,6 +844,42 @@ $r = Invoke-PresetArgs 'mhw-si-ultra.ps1' @('-Undo')
 Check 'mhw second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_MHW_CFG, Env:\SIGAME_TEST_CPU, Env:\SIGAME_TEST_VRAM_MB
 
+# --- BotW Savage Wind SI ULTRA (savagewind.ini, scale by screen height; SIGAME_BOTW_NO_ENV keeps the user env untouched) ---
+$bw = Join-Path $tmp 'botw'; $null = New-Item -ItemType Directory -Path $bw
+$env:SIGAME_BOTW_ROOT = $bw; $env:SIGAME_BOTW_NO_ENV = '1'; $env:SIGAME_TEST_W = '3840'; $env:SIGAME_TEST_H = '2160'; $env:SIGAME_TEST_HZ = '100'
+$r = Invoke-PresetArgs 'botw-si-ultra.ps1' @()
+Check 'botw no exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $bw 'savagewind.exe'), '')
+$f = Join-Path $bw 'savagewind.ini'
+[IO.File]::WriteAllText($f, "fullscreen = 0`r`n# frame_rate = 30`r`nmy_key = 7`r`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'botw-si-ultra.ps1' @()
+Check 'botw apply exit' $r.Code 0
+Check 'botw 2160 lines: scale 4' ($r.Out -match 'SAVAGEWIND_SCALE = 4') $true
+$t = [IO.File]::ReadAllText($f)
+Check 'botw window from the monitor' ($t -match "(?m)^window_size = 3840x2160\r$") $true
+Check 'botw 100 Hz -> 90 FPS step' ($t -match "(?m)^frame_rate = 90\r$") $true
+Check 'botw one fullscreen line' ([regex]::Matches($t, '(?m)^fullscreen').Count) 1
+Check 'botw commented key replaced' ($t -match '# frame_rate') $false
+Check 'botw own line kept' ($t -match "(?m)^my_key = 7\r$") $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'botw-si-ultra.ps1' @()
+Check 'botw apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'botw-si-ultra.ps1' @('-Undo')
+Check 'botw undo exit' $r.Code 0
+Check 'botw undo gives the same bytes' (Get-Hash $f) $h0
+Check 'botw undo removes both backups' ((Test-Path -LiteralPath "$f.sigame.bak") -or (Test-Path -LiteralPath (Join-Path $bw 'savagewind.scale.sigame.bak'))) $false
+Remove-Item -LiteralPath $f
+$env:SIGAME_TEST_H = '1080'; $env:SIGAME_TEST_HZ = '50'
+$r = Invoke-PresetArgs 'botw-si-ultra.ps1' @()
+Check 'botw 1080 lines: scale 2' ($r.Out -match 'SAVAGEWIND_SCALE = 2') $true
+Check 'botw 50 Hz: 60 FPS floor' ([IO.File]::ReadAllText($f) -match "(?m)^frame_rate = 60\r$") $true
+$r = Invoke-PresetArgs 'botw-si-ultra.ps1' @('-Undo')
+Check 'botw undo removes the created ini' (Test-Path -LiteralPath $f) $false
+$r = Invoke-PresetArgs 'botw-si-ultra.ps1' @('-Undo')
+Check 'botw second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_BOTW_ROOT, Env:\SIGAME_BOTW_NO_ENV, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
