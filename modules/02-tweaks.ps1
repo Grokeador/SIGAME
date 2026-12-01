@@ -3264,6 +3264,22 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AppSettingsSyncOff'
+        Name        = 'No app settings sync (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not sync app settings to Enabled (DisableApplicationSettingSync = 2) for the whole PC, with the option Allow users to turn app settings syncing on left unchecked (DisableApplicationSettingSyncUserOverride = 1). Microsoft documents in SettingSync.admx that it prevents the app settings group from syncing to and from this PC, and that this turns off and disables the app settings group on the sync your settings page in PC settings. UNDO puts your old values back.'
+        Source      = 'Microsoft: Group Policy SettingSync.admx (Windows PolicyDefinitions), DisableApplicationSettingSync (Enabled = 2, user override off = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'App settings sync off'
+        OffText     = 'App settings sync as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableApplicationSettingSync'; Type = 'DWord'; Value = 2 }
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableApplicationSettingSyncUserOverride'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

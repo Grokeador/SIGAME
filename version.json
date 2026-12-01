@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.88",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No other Windows settings sync (SettingSync.admx DisableWindowsSettingSync = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.89",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No app settings sync (SettingSync.admx DisableApplicationSettingSync = 2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "ff6c0946dffbe08ba1fd9fe9152098ffc277e3ad5b445fc2caac43efb17fa84f"
+      "Sha256": "e38dc6f9d6436649a67baf7baab373d69da509d99935c68f521feb6120accbb4"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "e1274680b2c5ca384a6928d7b100110a2d190376fce1353ee0b2fb6b6b694a3c"
+      "Sha256": "96d9e754be7b2e668561d94357f84ab802641adbfb45be0d5e32a37f151235aa"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "7a22247db1420bc86355d90b547203ebc8eeacd1b26dd1b17e2b67f0b6c6302f"
+      "Sha256": "340d23e299e7cac7b1e6261ee48e33a62d9d07fb19c8bbc1381342b774b17880"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "e08c36b84537dc51a1682998a765375f86ab4fd9e8a826d872ec98257a01519e"
+      "Sha256": "c0a9833516ad7fac26f5ca3f70bf40d70f43d80d761ae4f020224191e582332e"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione altre impostazioni di Windows (SettingSync.admx DisableWindowsSettingSync = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de outras configuracoes do Windows (SettingSync.admx DisableWindowsSettingSync = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de otras configuraciones de Windows (SettingSync.admx DisableWindowsSettingSync = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Synchronisierung anderer Windows-Einstellungen (SettingSync.admx DisableWindowsSettingSync = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation des autres parametres Windows (SettingSync.admx DisableWindowsSettingSync = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione impostazioni delle app (SettingSync.admx DisableApplicationSettingSync = 2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de configuracoes de aplicativos (SettingSync.admx DisableApplicationSettingSync = 2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de configuracion de aplicaciones (SettingSync.admx DisableApplicationSettingSync = 2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Synchronisierung von App-Einstellungen (SettingSync.admx DisableApplicationSettingSync = 2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation des parametres des applications (SettingSync.admx DisableApplicationSettingSync = 2). UNDO remet votre ancienne valeur."
   }
 }
