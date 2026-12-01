@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.77",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Apps cannot read diagnostic info of other apps (AppPrivacy.admx LetAppsGetDiagnosticInfo = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.78",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Apps cannot access your notifications (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "9be816010f022423065986b6fea94e1101dc14506cfb658a585a04ccdb85600e"
+      "Sha256": "4144ce95340bfa418c26fbbe26996573d58f2089087a7cbd5a300fb14815e197"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "c98a36bfc8105414809f4e407dcbf1665565b24530431d1058034f8981525ad3"
+      "Sha256": "f2a0a86830292df5c1cc1011153944da954e44bf64eec170018b546c13ea0786"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "3ee4a4cb91e58115dd4ceacb069bae673fce542189bcd711e36ccc9970decb2e"
+      "Sha256": "8eb6b1dd0581eed2ec1d148ebd8bbc1b2af08a26b17a2f713e69d463a4dcf791"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "3ad350c494fcc757885f6a6802fde70ee4c702b1e0abed6e9aa8894f41e21e7a"
+      "Sha256": "ad4cea7b31fedab67a93c1542adb267104dd2c32e8a2a08decd902d4ca247a9e"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Le app non leggono la diagnostica delle altre app (AppPrivacy.admx LetAppsGetDiagnosticInfo = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Apps nao leem o diagnostico de outros apps (AppPrivacy.admx LetAppsGetDiagnosticInfo = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Las apps no leen el diagnostico de otras apps (AppPrivacy.admx LetAppsGetDiagnosticInfo = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Apps lesen keine Diagnosedaten anderer Apps (AppPrivacy.admx LetAppsGetDiagnosticInfo = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Les apps ne lisent pas le diagnostic des autres apps (AppPrivacy.admx LetAppsGetDiagnosticInfo = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Le app non accedono alle tue notifiche (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Apps nao acessam suas notificacoes (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Las apps no acceden a tus notificaciones (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Apps greifen nicht auf deine Benachrichtigungen zu (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Les apps n accedent pas a vos notifications (AppPrivacy.admx LetAppsAccessNotifications = 2). UNDO remet votre ancienne valeur."
   }
 }

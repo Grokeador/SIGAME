@@ -3097,6 +3097,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AppNotificationAccessOff'
+        Name        = 'Apps cannot access your notifications (policy)'
+        Description = 'Sets the Microsoft Group Policy Let Windows apps access notifications to Force Deny (LetAppsAccessNotifications = 2) for the whole PC. Microsoft documents in AppPrivacy.admx that this policy says whether Windows apps can access notifications; with Force Deny, Windows apps cannot access notifications and the user cannot change it in Settings > Privacy; disabled or not configured, the user decides in Settings > Privacy. Apps already open take the change after you restart them or the PC. Apps that read your notifications lose that access. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AppPrivacy.admx (Windows PolicyDefinitions), LetAppsAccessNotifications (Force Deny = 2)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Apps blocked from your notifications'
+        OffText     = 'App access to notifications as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Name = 'LetAppsAccessNotifications'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
