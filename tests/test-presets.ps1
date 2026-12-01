@@ -669,6 +669,82 @@ $r = Invoke-PresetArgs 'mk64-si-ultra.ps1' @('-Undo')
 Check 'mk64 second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_MK64_DIR, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
 
+# --- Assetto Corsa Competizione SI ULTRA (Engine.ini [ConsoleVariables], only cheaper values, .sigame.none marker) ---
+$ac = Join-Path $tmp 'acc'
+$env:SIGAME_ACC_CFG = $ac
+$r = Invoke-PresetArgs 'acc-si-ultra.ps1' @()
+Check 'acc no config folder exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path $ac
+$f = Join-Path $ac 'Engine.ini'
+[IO.File]::WriteAllText($f, "[Core.System]`r`nPaths=x`r`n`r`n[ConsoleVariables]`r`nr.MotionBlurQuality=4`r`nr.BloomQuality=1`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'acc-si-ultra.ps1' @()
+Check 'acc apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'acc motion blur 4 -> 0' ($t -match "(?m)^r\.MotionBlurQuality=0\r$") $true
+Check 'acc cheaper bloom 1 kept' ($t -match "(?m)^r\.BloomQuality=1\r$") $true
+Check 'acc missing key under [ConsoleVariables]' ($t -match "(?s)\[ConsoleVariables\]\r\n[^\[]*r\.SSR\.Quality=0") $true
+Check 'acc own line kept' ($t -match "(?m)^Paths=x\r$") $true
+Check 'acc BOM kept' ([IO.File]::ReadAllBytes($f)[0]) 0xEF
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'acc-si-ultra.ps1' @()
+Check 'acc apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'acc-si-ultra.ps1' @('-Undo')
+Check 'acc undo exit' $r.Code 0
+Check 'acc undo gives the same bytes' (Get-Hash $f) $h0
+Check 'acc undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $true
+$r = Invoke-PresetArgs 'acc-si-ultra.ps1' @()
+Check 'acc read-only exit' $r.Code 5
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false
+Remove-Item -LiteralPath $f
+$null = Invoke-PresetArgs 'acc-si-ultra.ps1' @()
+Check 'acc created file has the section' ([IO.File]::ReadAllText($f) -match "^\[ConsoleVariables\]\r\nr\.MotionBlurQuality=0") $true
+$r = Invoke-PresetArgs 'acc-si-ultra.ps1' @('-Undo')
+Check 'acc undo removes the created file' (Test-Path -LiteralPath $f) $false
+Check 'acc undo removes the marker' (Test-Path -LiteralPath "$f.sigame.none") $false
+$r = Invoke-PresetArgs 'acc-si-ultra.ps1' @('-Undo')
+Check 'acc second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_ACC_CFG
+
+# --- VRChat SI ULTRA (config.json: particle limiter, cache by free space, never smaller than yours) ---
+$vr = Join-Path $tmp 'vrc'
+$env:SIGAME_VRC_CFG = $vr; $env:SIGAME_TEST_FREE_GB = '300'
+$r = Invoke-PresetArgs 'vrc-si-ultra.ps1' @()
+Check 'vrc no folder exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path $vr
+$f = Join-Path $vr 'config.json'
+[IO.File]::WriteAllText($f, '{ broken')
+$r = Invoke-PresetArgs 'vrc-si-ultra.ps1' @()
+Check 'vrc bad JSON exit' $r.Code 5
+Check 'vrc bad JSON: no backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+[IO.File]::WriteAllText($f, '{"cache_size": 200, "betas": ["x"], "mine": 1}')
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'vrc-si-ultra.ps1' @()
+Check 'vrc apply exit' $r.Code 0
+$j = [IO.File]::ReadAllText($f) | ConvertFrom-Json
+Check 'vrc bigger cache of yours kept' $j.cache_size 200
+Check 'vrc your beta kept' ($j.betas -contains 'x') $true
+Check 'vrc limiter beta added' ($j.betas -contains 'particle_system_limiter') $true
+Check 'vrc own key kept' $j.mine 1
+Check 'vrc camera 8K' $j.camera_res_width 7680
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'vrc-si-ultra.ps1' @()
+Check 'vrc apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'vrc-si-ultra.ps1' @('-Undo')
+Check 'vrc undo exit' $r.Code 0
+Check 'vrc undo gives the same bytes' (Get-Hash $f) $h0
+Check 'vrc undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+Remove-Item -LiteralPath $f
+$env:SIGAME_TEST_FREE_GB = '50'
+$null = Invoke-PresetArgs 'vrc-si-ultra.ps1' @()
+Check 'vrc created: 30 GB cache on a full drive' (([IO.File]::ReadAllText($f) | ConvertFrom-Json).cache_size) 30
+$r = Invoke-PresetArgs 'vrc-si-ultra.ps1' @('-Undo')
+Check 'vrc undo removes the created file' (Test-Path -LiteralPath $f) $false
+$r = Invoke-PresetArgs 'vrc-si-ultra.ps1' @('-Undo')
+Check 'vrc second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_VRC_CFG, Env:\SIGAME_TEST_FREE_GB
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
