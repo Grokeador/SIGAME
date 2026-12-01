@@ -340,6 +340,7 @@ $script:SITweakText['ja'] = @{
     PeopleBarOff = @("People バーをオフ", "Microsoft のポリシー Remove the People Bar from the taskbar をあなたのユーザーで有効 (1) にします。Microsoft の説明: タスクバーから People アイコンが削除され、タスクバー設定の対応するスイッチもなくなり、ユーザーは連絡先をタスクバーにピン留めできません。UNDO で元の値に戻ります。")
     DriverUpdatesOff = @("ドライバーを Windows Update から除外 (ポリシー)", "Microsoft のポリシー Do not include drivers with Windows Updates を PC 全体で有効 (1) にします。Microsoft の説明: 有効にすると、Windows の品質更新プログラムにドライバーが含まれません。Microsoft の対象は Pro、Enterprise、Education です (Home は対象外)。グラフィックドライバーをメーカーから自分で入れる場合に便利です。UNDO で元の値に戻します。")
     RecallSnapshotsOff = @("Recall のスナップショットなし (ポリシー)", "Microsoft のポリシー Turn off saving snapshots for use with Recall を PC 全体で 1 にします。Microsoft の説明: 1 にすると Recall 用のスナップショットは保存されません。Microsoft の対象は Pro、Enterprise、Education (Home は対象外)、KB5055627 以降の Windows 11 24H2 です。Windows AI / Recall の調整は AI の設定を隠すもので、こちらはデバイスの公式ポリシーです。UNDO で元の値に戻します。")
+    WidgetsPolicyOff = @("PC 全体でウィジェットをオフ (ポリシー)", "Microsoft のポリシー Allow widgets を PC 全体で 0 (許可しない) にします。Microsoft の説明: タスクバー上のコンテンツを含む、ウィジェット機能全体に適用されます。Microsoft の対象は Pro、Enterprise、Education (Home は対象外)、Windows 11 です。Widgets の調整はあなたのユーザーのボタンを隠すだけで、こちらはデバイスの公式ポリシーです。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -413,6 +414,7 @@ $script:SITweakStateText['ja'] = @{
     PeopleBarOff = @("People バーは非表示", "People バーは表示できる")
     DriverUpdatesOff = @("Windows Update はドライバーを入れない", "Windows Update はドライバーを入れられる")
     RecallSnapshotsOff = @("Recall はスナップショットを保存しない", "Recall はスナップショットを保存できる")
+    WidgetsPolicyOff = @("ウィジェットは許可されていない", "ウィジェットは許可されている")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -752,6 +754,7 @@ $script:SITweakText['ko'] = @{
     PeopleBarOff = @("People 표시줄 끔", "Microsoft 정책 Remove the People Bar from the taskbar를 현재 사용자에 사용(1)으로 설정합니다. Microsoft 설명: 작업 표시줄에서 사람 아이콘이 제거되고 작업 표시줄 설정의 해당 토글도 사라지며 사용자가 사람을 작업 표시줄에 고정할 수 없습니다. UNDO로 이전 값을 되돌립니다.")
     DriverUpdatesOff = @("Windows Update에서 드라이버 제외 (정책)", "Microsoft 정책 Do not include drivers with Windows Updates를 PC 전체에 사용(1)으로 설정합니다. Microsoft 설명: 사용하면 Windows 품질 업데이트에 드라이버가 포함되지 않습니다. Microsoft는 Pro, Enterprise, Education용으로 안내합니다(Home 제외). 그래픽 드라이버를 제조사에서 직접 설치할 때 유용합니다. UNDO로 원래 값을 되돌립니다.")
     RecallSnapshotsOff = @("Recall 스냅숏 없음 (정책)", "Microsoft 정책 Turn off saving snapshots for use with Recall를 PC 전체에 1로 설정합니다. Microsoft 설명: 1이면 Recall용 스냅숏이 저장되지 않습니다. Microsoft는 Pro, Enterprise, Education(Home 제외), KB5055627 이후의 Windows 11 24H2용으로 안내합니다. Windows AI / Recall 조정은 AI 설정을 숨기고, 이것은 문서화된 장치 정책입니다. UNDO로 원래 값을 되돌립니다.")
+    WidgetsPolicyOff = @("PC 전체 위젯 끄기 (정책)", "Microsoft 정책 Allow widgets를 PC 전체에 0(허용 안 함)으로 설정합니다. Microsoft 설명: 작업 표시줄의 콘텐츠를 포함한 위젯 기능 전체에 적용됩니다. Microsoft는 Pro, Enterprise, Education(Home 제외), Windows 11용으로 안내합니다. Widgets 조정은 내 사용자의 버튼만 숨기고, 이것은 문서화된 장치 정책입니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -825,6 +828,7 @@ $script:SITweakStateText['ko'] = @{
     PeopleBarOff = @("People 표시줄 숨김", "People 표시줄 표시 가능")
     DriverUpdatesOff = @("Windows Update가 드라이버를 설치하지 않음", "Windows Update가 드라이버를 설치할 수 있음")
     RecallSnapshotsOff = @("Recall이 스냅숏을 저장하지 않음", "Recall이 스냅숏을 저장할 수 있음")
+    WidgetsPolicyOff = @("위젯이 허용되지 않음", "위젯이 허용됨")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1164,6 +1168,7 @@ $script:SITweakText['zh-Hans'] = @{
     PeopleBarOff = @("关闭人脉栏", "为你的用户将 Microsoft 策略 Remove the People Bar from the taskbar 设为已启用 (1)。Microsoft 说明：任务栏上的人脉图标被移除，任务栏设置中的对应开关也被移除，用户无法将联系人固定到任务栏。UNDO 恢复你原来的值。")
     DriverUpdatesOff = @("从 Windows 更新中排除驱动程序（策略）", "为整台电脑将 Microsoft 策略 Do not include drivers with Windows Updates 设为已启用 (1)。Microsoft 说明：启用后，Windows 质量更新不包含驱动程序。Microsoft 列出的适用版本为 Pro、Enterprise、Education（不含 Home）。适合自己从厂商安装显卡驱动的情况。UNDO 会恢复你原来的值。")
     RecallSnapshotsOff = @("不保存 Recall 快照（策略）", "为整台电脑将 Microsoft 策略 Turn off saving snapshots for use with Recall 设为 1。Microsoft 说明：设为 1 时不保存 Recall 快照。Microsoft 列出的适用范围为 Pro、Enterprise、Education（不含 Home），Windows 11 24H2 且安装 KB5055627 及更高版本。Windows AI / Recall 调整用于隐藏 AI 设置；这一项是文档化的设备策略。UNDO 会恢复你原来的值。")
+    WidgetsPolicyOff = @("整台电脑关闭小组件（策略）", "为整台电脑将 Microsoft 策略 Allow widgets 设为 0（不允许）。Microsoft 说明：它适用于整个小组件体验，包括任务栏上的内容。Microsoft 列出的适用范围为 Pro、Enterprise、Education（不含 Home），Windows 11。Widgets 调整只为你的用户隐藏按钮；这一项是文档化的设备策略。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1237,6 +1242,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     PeopleBarOff = @("人脉栏已隐藏", "人脉栏可以显示")
     DriverUpdatesOff = @("Windows 更新不安装驱动程序", "Windows 更新可以安装驱动程序")
     RecallSnapshotsOff = @("Recall 不保存快照", "Recall 可以保存快照")
+    WidgetsPolicyOff = @("不允许小组件", "允许小组件")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1576,6 +1582,7 @@ $script:SITweakText['ru'] = @{
     PeopleBarOff = @("Панель «Люди» выключена", "Включает (1) для вашего пользователя политику Microsoft Remove the People Bar from the taskbar. Microsoft указывает: значок «Люди» убирается с панели задач, соответствующий переключатель в параметрах панели задач исчезает, и закреплять контакты на панели нельзя. UNDO возвращает прежнее значение.")
     DriverUpdatesOff = @("Без драйверов из Центра обновления (политика)", "Включает (1) для всего ПК политику Microsoft Do not include drivers with Windows Updates. Microsoft документирует: при включении драйверы не входят в исправления качества Windows. Microsoft указывает её для Pro, Enterprise и Education (не Home). Полезно, если вы сами ставите видеодрайвер с сайта производителя. UNDO возвращает ваше прежнее значение.")
     RecallSnapshotsOff = @("Без снимков Recall (политика)", "Ставит 1 для всего ПК в политике Microsoft Turn off saving snapshots for use with Recall. Microsoft документирует: при 1 снимки для Recall не сохраняются. Microsoft указывает её для Pro, Enterprise и Education (не Home) в Windows 11 24H2 с KB5055627 и новее. Твик Windows AI / Recall скрывает настройки ИИ; этот — документированная политика устройства. UNDO возвращает ваше прежнее значение.")
+    WidgetsPolicyOff = @("Виджеты выключены для всего ПК (политика)", "Ставит 0 (не разрешено) для всего ПК в политике Microsoft Allow widgets. Microsoft документирует: она действует на все виджеты, включая содержимое на панели задач. Microsoft указывает её для Pro, Enterprise и Education (не Home) в Windows 11. Твик Widgets только скрывает кнопку для вашего пользователя; этот — документированная политика устройства. UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1649,6 +1656,7 @@ $script:SITweakStateText['ru'] = @{
     PeopleBarOff = @("Панель «Люди» скрыта", "Панель «Люди» может показываться")
     DriverUpdatesOff = @("Центр обновления не ставит драйверы", "Центр обновления может ставить драйверы")
     RecallSnapshotsOff = @("Recall не сохраняет снимки", "Recall может сохранять снимки")
+    WidgetsPolicyOff = @("Виджеты не разрешены", "Виджеты разрешены")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -1988,6 +1996,7 @@ $script:SITweakText['hi'] = @{
     PeopleBarOff = @("पीपल बार बंद", "आपके उपयोगकर्ता के लिए Microsoft की नीति Remove the People Bar from the taskbar को सक्षम (1) करता है। Microsoft बताता है: टास्कबार से पीपल आइकन हट जाता है, टास्कबार सेटिंग्स का संबंधित टॉगल हट जाता है और उपयोगकर्ता लोगों को टास्कबार पर पिन नहीं कर सकते। UNDO आपका पुराना मान वापस लाता है।")
     DriverUpdatesOff = @("Windows Update से ड्राइवर बाहर (नीति)", "पूरे PC के लिए Microsoft की नीति Do not include drivers with Windows Updates को सक्षम (1) करता है। Microsoft बताता है: सक्षम होने पर Windows की गुणवत्ता अपडेट में ड्राइवर शामिल नहीं होते। Microsoft इसे Pro, Enterprise और Education के लिए बताता है (Home नहीं)। उपयोगी है अगर आप ग्राफ़िक्स ड्राइवर खुद निर्माता से इंस्टॉल करते हैं। UNDO आपका पुराना मान वापस लाता है।")
     RecallSnapshotsOff = @("Recall स्नैपशॉट नहीं (नीति)", "पूरे PC के लिए Microsoft की नीति Turn off saving snapshots for use with Recall को 1 करता है। Microsoft बताता है: 1 होने पर Recall के लिए स्नैपशॉट सेव नहीं होते। Microsoft इसे Pro, Enterprise और Education (Home नहीं) के लिए, KB5055627 वाले Windows 11 24H2 और बाद के लिए बताता है। Windows AI / Recall ट्वीक AI सेटिंग छिपाता है; यह दस्तावेज़ित डिवाइस नीति है। UNDO आपका पुराना मान वापस लाता है।")
+    WidgetsPolicyOff = @("पूरे PC के लिए विजेट बंद (नीति)", "पूरे PC के लिए Microsoft की नीति Allow widgets को 0 (अनुमति नहीं) करता है। Microsoft बताता है: यह टास्कबार की सामग्री सहित पूरे विजेट अनुभव पर लागू होती है। Microsoft इसे Pro, Enterprise और Education (Home नहीं) के लिए, Windows 11 पर बताता है। Widgets ट्वीक केवल आपके यूज़र के लिए बटन छिपाता है; यह दस्तावेज़ित डिवाइस नीति है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2061,6 +2070,7 @@ $script:SITweakStateText['hi'] = @{
     PeopleBarOff = @("पीपल बार छिपा है", "पीपल बार दिख सकता है")
     DriverUpdatesOff = @("Windows Update ड्राइवर इंस्टॉल नहीं करता", "Windows Update ड्राइवर इंस्टॉल कर सकता है")
     RecallSnapshotsOff = @("Recall स्नैपशॉट सेव नहीं करता", "Recall स्नैपशॉट सेव कर सकता है")
+    WidgetsPolicyOff = @("विजेट की अनुमति नहीं", "विजेट की अनुमति है")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

@@ -2434,6 +2434,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WidgetsPolicyOff'
+        Name        = 'Widgets off for the whole PC (policy)'
+        Description = 'Sets the Microsoft policy Allow widgets to 0 (not allowed) for the whole PC. Microsoft documents that it applies to the entire widgets experience, including the content on the taskbar. Microsoft lists it for Pro, Enterprise and Education (not Home) on Windows 11. The Widgets tweak only hides the taskbar button for your user; this one is the documented device policy. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com NewsAndInterests Policy CSP, AllowNewsAndInterests'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Widgets are not allowed'
+        OffText     = 'Widgets are allowed'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Dsh'; Name = 'AllowNewsAndInterests'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
