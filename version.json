@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.49",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Never run AutoRun commands (AutoPlay.admx NoAutorun = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.50",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Handwriting samples never shared (ShapeCollector.admx PreventHandwritingDataSharing = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "bacb13fc042e59af5aafc2d9fc3ca5089cd1ea3b3f23da85c91dea0ac846c063"
+      "Sha256": "7339eb4c9b51bd70182c21c60da6af61140988d753f1ee43140d78d5e6c1b1b7"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "ac7bd452a126cfe02b2f06e636dc9e9f73103400bc82ed15394cf4c4a8fb1486"
+      "Sha256": "cb4b0cbe6e169b9707e62860be241514d200fb0fb0df85a6ecb616aa32398aec"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "4023eef846b5c8e6de806aa76440902d374ab777c37373698ab871dbbf54f1af"
+      "Sha256": "3c7078f5504965111e8c2cf4d09302b7a0896b7dbd5624e868a95bb8cc25eaa3"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "1edc39f67ad69dea4489aab86cd4cb16328ad994d98ce4a51a93f41336d6a7c2"
+      "Sha256": "6fc35ca78bb4bd0c70ab8b5fa930849270938fefc46d7e8a80f6e0ab7587ba22"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Mai eseguire i comandi AutoRun (AutoPlay.admx NoAutorun = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Nunca executar comandos de AutoRun (AutoPlay.admx NoAutorun = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Nunca ejecutar comandos AutoRun (AutoPlay.admx NoAutorun = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: AutoRun-Befehle nie ausfuehren (AutoPlay.admx NoAutorun = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Ne jamais executer les commandes AutoRun (AutoPlay.admx NoAutorun = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Campioni di scrittura a mano mai condivisi (ShapeCollector.admx PreventHandwritingDataSharing = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Amostras de manuscrito nunca compartilhadas (ShapeCollector.admx PreventHandwritingDataSharing = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Muestras de escritura a mano nunca compartidas (ShapeCollector.admx PreventHandwritingDataSharing = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Handschriftproben nie geteilt (ShapeCollector.admx PreventHandwritingDataSharing = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Echantillons d ecriture manuscrite jamais partages (ShapeCollector.admx PreventHandwritingDataSharing = 1). UNDO remet votre ancienne valeur."
   }
 }

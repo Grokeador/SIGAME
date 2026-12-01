@@ -2674,6 +2674,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'HandwritingSharingOff'
+        Name        = 'Handwriting samples never shared (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off handwriting personalization data sharing (PreventHandwritingDataSharing = 1) for the whole PC. Microsoft documents in ShapeCollector.admx that the handwriting recognition personalization tool lets Tablet PC users adapt recognition to their own writing style by providing handwriting samples, that the tool can optionally share those samples with Microsoft and sends reports to Microsoft over a secure connection, and that with this policy enabled users cannot choose to share their samples with Microsoft. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ShapeCollector.admx (Windows PolicyDefinitions), PreventHandwritingDataSharing (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Handwriting samples never shared'
+        OffText     = 'Handwriting sharing as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\TabletPC'; Name = 'PreventHandwritingDataSharing'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
