@@ -2945,6 +2945,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ProgramCompatAssistantOff'
+        Name        = 'No Program Compatibility Assistant (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Program Compatibility Assistant (DisablePCA = 1) for the whole PC. Microsoft documents in AppCompat.admx that the PCA monitors the apps you run and offers recommended fixes when it detects a possible compatibility problem; with this policy enabled the PCA is turned off and you no longer get those fixes for known compatibility problems. Microsoft writes that turning it off can be useful for administrators who need better performance and already know the compatibility problems of their apps. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AppCompat.admx (Windows PolicyDefinitions), AppCompatTurnOffProgramCompatibilityAssistant_2 (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Program Compatibility Assistant off'
+        OffText     = 'Program Compatibility Assistant as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Name = 'DisablePCA'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

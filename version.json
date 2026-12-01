@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.67",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Inventory Collector (AppCompat.admx DisableInventory = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.68",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Program Compatibility Assistant (AppCompat.admx DisablePCA = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "6deceac0203d6adb4d2231e0866d654554b54a7c6fc0355e7df48953ff010176"
+      "Sha256": "45ea2682d47e30cbddd221f43c8ef4cd3b7145ea720300ba8c935761f4156dd2"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "3fde90eeff3c6a8d67c1a2eb31f21e9a32ec49c348727b73ee81d94ca08773a0"
+      "Sha256": "9786ffb9b5cb191ff2fcff8bf27907407788c6fb92f46a7af8babd144178b12a"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "71a7ddb70823eb502cecf6f4552dd484c28a830f89b7366d6a293975b60f982f"
+      "Sha256": "d4806364e61f819bbd6a28c635984348c3ec86825d99b7feedc26862a1194b95"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "a35ff73b3174d2c50faa2a657a35b34cabe49728abfa80e1782e1462c48392da"
+      "Sha256": "6032e017b94bd75c239a4b8a1c324b27861a986d695c71769659c5db703a196a"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun Agente di inventario (AppCompat.admx DisableInventory = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Coletor de Inventario (AppCompat.admx DisableInventory = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Recopilador de inventario (AppCompat.admx DisableInventory = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Inventarsammler (AppCompat.admx DisableInventory = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de collecteur d inventaire (AppCompat.admx DisableInventory = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun Assistente compatibilita programmi (AppCompat.admx DisablePCA = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Auxiliar de Compatibilidade de Programa (AppCompat.admx DisablePCA = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Asistente para la compatibilidad de programas (AppCompat.admx DisablePCA = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Programmkompatibilitaets-Assistent (AppCompat.admx DisablePCA = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d Assistant Compatibilite des programmes (AppCompat.admx DisablePCA = 1). UNDO remet votre ancienne valeur."
   }
 }
