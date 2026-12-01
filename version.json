@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.39",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No automatic update restart while signed in (WindowsUpdate.admx NoAutoRebootWithLoggedOnUsers = 1, scheduled installs only). UNDO puts your old value back.",
+  "Version": "2026.11.28.40",
+  "Notes": "New tweak with a documented Microsoft policy: No account notifications in Start (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "3c0a48e849cdda5c454c5e4955437ec15de4c6da8be64a05f83ee66fc742ef9e"
+      "Sha256": "69cd5feb029d1c9d4d711be205c3229c99ed4d0266e8dbe885d0127f7650d66c"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "a872d4585d62c763d93e154c57ab450520947941e61e68691b51c415234ffde6"
+      "Sha256": "81bc24812f1a8cb622bc1c836447fa4f5dc4328e2734a1530bc25aeafe484b94"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "2f3610b8d2e91c48dba1a32cdc061d9c5d8ac0b68508db450206645545a277ce"
+      "Sha256": "3fc2bcc6a3c65a320c7aded91235eea8737f285395704d56af8510d1c059768d"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "f7d0dbc7bc04461a237300f8dc955e0de8ae4d92bf04f6016ee1cde7dca298cf"
+      "Sha256": "3c8c596d364f4fa6a31e11e7f4068853afbe312114be54b55efb798b9b565bcb"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun riavvio automatico degli update con utente connesso (WindowsUpdate.admx NoAutoRebootWithLoggedOnUsers = 1, solo installazioni pianificate). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem reinicio automatico de updates com usuario conectado (WindowsUpdate.admx NoAutoRebootWithLoggedOnUsers = 1, so instalacoes agendadas). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin reinicio automatico de updates con usuario conectado (WindowsUpdate.admx NoAutoRebootWithLoggedOnUsers = 1, solo instalaciones programadas). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein automatischer Update-Neustart bei angemeldetem Benutzer (WindowsUpdate.admx NoAutoRebootWithLoggedOnUsers = 1, nur geplante Installationen). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de redemarrage auto des mises a jour si un utilisateur est connecte (WindowsUpdate.admx NoAutoRebootWithLoggedOnUsers = 1, installations planifiees seulement). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna notifica dell account in Start (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes da conta no Iniciar (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones de la cuenta en Inicio (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Kontobenachrichtigungen im Start (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications du compte dans Demarrer (Notifications CSP DisableAccountNotifications = 1, Windows 11 24H2+). UNDO remet votre ancienne valeur."
   }
 }

@@ -2524,6 +2524,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AccountNotifStartOff'
+        Name        = 'No account notifications in Start (policy)'
+        Description = 'Sets the Microsoft policy Turn off account notifications in Start (DisableAccountNotifications) to 1 for your user. Microsoft documents that when it is enabled, Windows does not send account related notifications to the user tile in Start, for Microsoft accounts and local users. Microsoft lists it for Windows 11 24H2 and later, Pro, Enterprise and Education (not Home). UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Notifications Policy CSP, DisableAccountNotifications (AccountNotifications.admx)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No account notifications in Start'
+        OffText     = 'Account notifications in Start'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\AccountNotifications'; Name = 'DisableAccountNotifications'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

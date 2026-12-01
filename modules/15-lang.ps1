@@ -346,6 +346,7 @@ $script:SITweakText['ja'] = @{
     CloudSearchOff = @("Windows 検索でクラウドを使わない (ポリシー)", "Microsoft のポリシー Allow Cloud Search を PC 全体で 0 (許可しない) にします。Microsoft の説明: このポリシーは、検索が OneDrive や SharePoint などのクラウドソースを検索できるかどうかを決めます。Microsoft の対象は Pro、Enterprise、Education です (Home は対象外)。UNDO で元の値に戻します。")
     IndexerBatteryPause = @("バッテリー時はインデックス作成を停止 (ポリシー)", "Microsoft のグループ ポリシー Prevent indexing when running on battery power to conserve energy を PC 全体で有効 (1) にします。Microsoft の Search.admx の説明: 有効にすると、コンピューターがバッテリーで動作しているときはインデクサーが一時停止します。既定は無効です。ノート PC 向け。UNDO で元の値に戻します。")
     NoAutoRebootLoggedOn = @("サインイン中は更新で自動再起動しない (ポリシー)", "Microsoft のグループ ポリシー NoAutoRebootWithLoggedOnUsers を PC 全体で有効 (1) にします。Microsoft の WindowsUpdate.admx の説明: 有効にすると、ユーザーがサインインしている間は、自動更新がスケジュールされたインストール中にコンピューターを自動的に再起動せず、代わりにユーザーに再起動を通知します。Microsoft によると、自動更新がインストールをスケジュールする設定 (Configure Automatic Updates) の場合にのみ適用され、それ以外では効果がありません。UNDO で元の値に戻します。")
+    AccountNotifStartOff = @("スタートのアカウント通知をオフ (ポリシー)", "Microsoft のポリシー Turn off account notifications in Start (DisableAccountNotifications) をあなたのユーザーで 1 にします。Microsoft の説明: 有効にすると、Windows は Microsoft アカウントとローカル ユーザーについて、スタートのユーザー タイルにアカウント関連の通知を送りません。Microsoft の対象は Windows 11 24H2 以降の Pro、Enterprise、Education です (Home は対象外)。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -425,6 +426,7 @@ $script:SITweakStateText['ja'] = @{
     CloudSearchOff = @("検索はクラウドを使わない", "検索はクラウドを使える")
     IndexerBatteryPause = @("バッテリー時はインデックス停止", "バッテリー時もインデックス作成")
     NoAutoRebootLoggedOn = @("サインイン中は自動再起動しない", "サインイン中も更新で再起動する場合あり")
+    AccountNotifStartOff = @("スタートにアカウント通知なし", "スタートにアカウント通知あり")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -770,6 +772,7 @@ $script:SITweakText['ko'] = @{
     CloudSearchOff = @("Windows 검색에서 클라우드 원본 사용 안 함 (정책)", "Microsoft 정책 Allow Cloud Search를 PC 전체에 0(허용 안 함)으로 설정합니다. Microsoft 설명: 이 정책은 검색이 OneDrive, SharePoint 같은 클라우드 원본을 검색할 수 있는지 정합니다. Microsoft는 Pro, Enterprise, Education용으로 안내합니다(Home 제외). UNDO로 원래 값을 되돌립니다.")
     IndexerBatteryPause = @("배터리 사용 시 인덱싱 일시 중지 (정책)", "Microsoft 그룹 정책 Prevent indexing when running on battery power to conserve energy를 PC 전체에 사용(1)으로 설정합니다. Microsoft Search.admx 설명: 사용하면 컴퓨터가 배터리로 작동할 때마다 인덱서가 일시 중지됩니다. 기본값은 사용 안 함입니다. 노트북용. UNDO로 원래 값을 되돌립니다.")
     NoAutoRebootLoggedOn = @("로그인 중 업데이트 자동 다시 시작 안 함 (정책)", "Microsoft 그룹 정책 NoAutoRebootWithLoggedOnUsers를 PC 전체에 사용(1)으로 설정합니다. Microsoft WindowsUpdate.admx 설명: 사용하면 사용자가 로그인해 있는 동안 자동 업데이트가 예약된 설치 중에 컴퓨터를 자동으로 다시 시작하지 않고, 대신 사용자에게 다시 시작하라고 알립니다. Microsoft에 따르면 자동 업데이트가 설치를 예약하도록 설정된 경우(Configure Automatic Updates)에만 적용되며, 그렇지 않으면 효과가 없습니다. UNDO로 원래 값을 되돌립니다.")
+    AccountNotifStartOff = @("시작 메뉴 계정 알림 끄기 (정책)", "Microsoft 정책 Turn off account notifications in Start(DisableAccountNotifications)를 내 사용자에 대해 1로 설정합니다. Microsoft 설명: 사용하면 Windows는 Microsoft 계정과 로컬 사용자에 대해 시작 메뉴의 사용자 타일에 계정 관련 알림을 보내지 않습니다. Microsoft는 Windows 11 24H2 이상의 Pro, Enterprise, Education용으로 안내합니다(Home 제외). UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -849,6 +852,7 @@ $script:SITweakStateText['ko'] = @{
     CloudSearchOff = @("검색이 클라우드를 사용하지 않음", "검색이 클라우드를 사용할 수 있음")
     IndexerBatteryPause = @("배터리 사용 시 인덱싱 중지", "배터리 사용 시에도 인덱싱")
     NoAutoRebootLoggedOn = @("로그인 중 자동 다시 시작 안 함", "로그인 중에도 업데이트가 다시 시작할 수 있음")
+    AccountNotifStartOff = @("시작 메뉴 계정 알림 없음", "시작 메뉴 계정 알림 있음")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1194,6 +1198,7 @@ $script:SITweakText['zh-Hans'] = @{
     CloudSearchOff = @("Windows 搜索不使用云端来源（策略）", "为整台电脑将 Microsoft 策略 Allow Cloud Search 设为 0（不允许）。Microsoft 说明：此策略决定搜索能否搜索 OneDrive 和 SharePoint 等云端来源。Microsoft 列出的适用版本为 Pro、Enterprise、Education（不含 Home）。UNDO 会恢复你原来的值。")
     IndexerBatteryPause = @("使用电池时暂停索引（策略）", "为整台电脑将 Microsoft 组策略 Prevent indexing when running on battery power to conserve energy 设为已启用 (1)。Microsoft 在 Search.admx 中说明：启用后，只要电脑使用电池供电，索引器就会暂停；默认为禁用。适用于笔记本电脑。UNDO 会恢复你原来的值。")
     NoAutoRebootLoggedOn = @("用户登录时更新不自动重启（策略）", "为整台电脑将 Microsoft 组策略 NoAutoRebootWithLoggedOnUsers 设为已启用 (1)。Microsoft 在 WindowsUpdate.admx 中说明：启用后，只要有用户登录，自动更新在计划安装期间不会自动重启电脑，而是通知用户重启。Microsoft 表示它仅在自动更新设为计划安装 (Configure Automatic Updates) 时适用，否则无效。UNDO 会恢复你原来的值。")
+    AccountNotifStartOff = @("关闭「开始」中的帐户通知（策略）", "为你的用户将 Microsoft 策略 Turn off account notifications in Start (DisableAccountNotifications) 设为 1。Microsoft 说明：启用后，Windows 不会向「开始」中的用户磁贴发送与帐户相关的通知，适用于 Microsoft 帐户和本地用户。Microsoft 列出的适用版本为 Windows 11 24H2 及更高版本的 Pro、Enterprise、Education（不含 Home）。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1273,6 +1278,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     CloudSearchOff = @("搜索不使用云端来源", "搜索可以使用云端来源")
     IndexerBatteryPause = @("使用电池时暂停索引", "使用电池时继续索引")
     NoAutoRebootLoggedOn = @("用户登录时不自动重启", "用户登录时更新可能重启")
+    AccountNotifStartOff = @("「开始」中无帐户通知", "「开始」中有帐户通知")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1618,6 +1624,7 @@ $script:SITweakText['ru'] = @{
     CloudSearchOff = @("Поиск Windows без облачных источников (политика)", "Ставит 0 (не разрешено) для всего ПК в политике Microsoft Allow Cloud Search. Microsoft документирует: эта политика определяет, может ли поиск искать в облачных источниках, таких как OneDrive и SharePoint. Microsoft указывает её для Pro, Enterprise и Education (не Home). UNDO возвращает ваше прежнее значение.")
     IndexerBatteryPause = @("Индексация на паузе от батареи (политика)", "Включает (1) для всего ПК групповую политику Microsoft Prevent indexing when running on battery power to conserve energy. Microsoft документирует в Search.admx: при включении индексатор приостанавливается, когда компьютер работает от батареи; по умолчанию выключено. Для ноутбуков. UNDO возвращает ваше прежнее значение.")
     NoAutoRebootLoggedOn = @("Без автоперезагрузки обновлений при входе пользователя (политика)", "Включает (1) для всего ПК групповую политику Microsoft NoAutoRebootWithLoggedOnUsers. Microsoft документирует в WindowsUpdate.admx: при включении автоматическое обновление не перезагружает компьютер само во время запланированной установки, если пользователь вошёл в систему, а предлагает пользователю перезагрузиться. По словам Microsoft, политика действует, только если автоматическое обновление настроено на установку по расписанию (Configure Automatic Updates); иначе она ни на что не влияет. UNDO возвращает ваше прежнее значение.")
+    AccountNotifStartOff = @("Без уведомлений учётной записи в Пуске (политика)", "Ставит 1 для вашего пользователя в политике Microsoft Turn off account notifications in Start (DisableAccountNotifications). Microsoft документирует: при включении Windows не отправляет уведомления, связанные с учётной записью, на плитку пользователя в меню Пуск — для учётных записей Microsoft и локальных пользователей. Microsoft указывает её для Windows 11 24H2 и новее, Pro, Enterprise и Education (не Home). UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1697,6 +1704,7 @@ $script:SITweakStateText['ru'] = @{
     CloudSearchOff = @("Поиск не использует облако", "Поиск может использовать облако")
     IndexerBatteryPause = @("Индексация на паузе от батареи", "Индексация идёт от батареи")
     NoAutoRebootLoggedOn = @("Без автоперезагрузки при входе", "Обновления могут перезагрузить при входе")
+    AccountNotifStartOff = @("Нет уведомлений учётной записи в Пуске", "Уведомления учётной записи в Пуске")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2042,6 +2050,7 @@ $script:SITweakText['hi'] = @{
     CloudSearchOff = @("Windows खोज में क्लाउड स्रोत नहीं (नीति)", "पूरे PC के लिए Microsoft की नीति Allow Cloud Search को 0 (अनुमति नहीं) करता है। Microsoft बताता है: यह नीति तय करती है कि खोज OneDrive और SharePoint जैसे क्लाउड स्रोतों में खोज सकती है या नहीं। Microsoft इसे Pro, Enterprise और Education के लिए बताता है (Home नहीं)। UNDO आपका पुराना मान वापस लाता है।")
     IndexerBatteryPause = @("बैटरी पर इंडेक्सिंग रुकी (नीति)", "पूरे PC के लिए Microsoft की समूह नीति Prevent indexing when running on battery power to conserve energy को सक्षम (1) करता है। Microsoft Search.admx में बताता है: सक्षम होने पर कंप्यूटर बैटरी पर चलते समय इंडेक्सर रुक जाता है; डिफ़ॉल्ट अक्षम है। लैपटॉप के लिए। UNDO आपका पुराना मान वापस लाता है।")
     NoAutoRebootLoggedOn = @("साइन-इन रहते अपडेट से स्वतः रीस्टार्ट नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति NoAutoRebootWithLoggedOnUsers को सक्षम (1) करता है। Microsoft WindowsUpdate.admx में बताता है: सक्षम होने पर, जब तक कोई उपयोगकर्ता साइन-इन है, स्वचालित अपडेट निर्धारित इंस्टॉलेशन के दौरान कंप्यूटर को अपने-आप रीस्टार्ट नहीं करता, बल्कि उपयोगकर्ता को रीस्टार्ट करने के लिए सूचित करता है। Microsoft के अनुसार यह तभी लागू होती है जब स्वचालित अपडेट इंस्टॉलेशन शेड्यूल करने पर सेट हो (Configure Automatic Updates); वरना इसका कोई असर नहीं। UNDO आपका पुराना मान वापस लाता है।")
+    AccountNotifStartOff = @("Start में अकाउंट सूचनाएँ बंद (नीति)", "आपके यूज़र के लिए Microsoft की नीति Turn off account notifications in Start (DisableAccountNotifications) को 1 करता है। Microsoft बताता है: सक्षम होने पर Windows, Microsoft अकाउंट और लोकल यूज़र्स के लिए, Start में यूज़र टाइल पर अकाउंट से जुड़ी सूचनाएँ नहीं भेजता। Microsoft इसे Windows 11 24H2 और बाद के Pro, Enterprise और Education के लिए बताता है (Home नहीं)। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2121,6 +2130,7 @@ $script:SITweakStateText['hi'] = @{
     CloudSearchOff = @("खोज क्लाउड स्रोतों का उपयोग नहीं करती", "खोज क्लाउड स्रोतों का उपयोग कर सकती है")
     IndexerBatteryPause = @("बैटरी पर इंडेक्सिंग रुकी", "बैटरी पर इंडेक्सिंग चालू")
     NoAutoRebootLoggedOn = @("साइन-इन रहते स्वतः रीस्टार्ट नहीं", "साइन-इन रहते भी अपडेट रीस्टार्ट कर सकते हैं")
+    AccountNotifStartOff = @("Start में अकाउंट सूचनाएँ नहीं", "Start में अकाउंट सूचनाएँ")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
