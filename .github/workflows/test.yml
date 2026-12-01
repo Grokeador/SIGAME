@@ -42,6 +42,9 @@ jobs:
       - name: Preset catalog (ids, scripts, Match regex, game cards get the right preset)
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-catalog.ps1
+      - name: File presets on sample files (apply, apply again, byte-identical undo, bad files stop)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-presets.ps1
       - name: PSScriptAnalyzer (errors only)
         shell: powershell
         continue-on-error: true
