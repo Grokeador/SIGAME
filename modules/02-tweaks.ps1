@@ -2404,6 +2404,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'DriverUpdatesOff'
+        Name        = 'No drivers from Windows Update (policy)'
+        Description = 'Sets the Microsoft policy Do not include drivers with Windows Updates to enabled (1) for the whole PC. Microsoft documents that when it is enabled, drivers are not included with Windows quality updates. Microsoft lists it for Pro, Enterprise and Education (not Home). Useful when you install your graphics driver yourself from the maker. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Update Policy CSP, ExcludeWUDriversInQualityUpdate'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Windows Update does not install drivers'
+        OffText     = 'Windows Update can install drivers'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Name = 'ExcludeWUDriversInQualityUpdate'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
