@@ -77,6 +77,7 @@ $script:SITweakText = @{
         DriverUpdatesOff = @('Driver esclusi da Windows Update (policy)', 'Imposta su attivata (1) per tutto il PC la policy Microsoft Do not include drivers with Windows Updates. Microsoft documenta che con la policy attiva i driver non sono inclusi negli aggiornamenti qualitativi di Windows. Microsoft la elenca per Pro, Enterprise ed Education (non Home). Utile se installi tu il driver della scheda video dal produttore. UNDO rimette il tuo valore.')
         RecallSnapshotsOff = @('Niente snapshot di Recall (policy)', 'Imposta su 1 per tutto il PC la policy Microsoft Turn off saving snapshots for use with Recall. Microsoft documenta che con 1 gli snapshot per Recall non vengono salvati. Microsoft la elenca per Pro, Enterprise ed Education (non Home) su Windows 11 24H2 con KB5055627 e successivi. Il tweak Windows AI / Recall nasconde le impostazioni AI; questo e la policy documentata del dispositivo. UNDO rimette il tuo valore.')
         WidgetsPolicyOff = @('Widget disattivati per tutto il PC (policy)', 'Imposta su 0 (non consentito) per tutto il PC la policy Microsoft Allow widgets. Microsoft documenta che vale per tutta l esperienza dei widget, compreso il contenuto sulla barra delle applicazioni. Microsoft la elenca per Pro, Enterprise ed Education (non Home) su Windows 11. Il tweak Widgets nasconde solo il pulsante per il tuo utente; questo e la policy documentata del dispositivo. UNDO rimette il tuo valore.')
+        SearchBoxHistoryOff = @('Niente cronologia nella ricerca di Esplora file (policy)', 'Attiva (1) per il tuo utente la policy Microsoft Turn off display of recent search entries in the File Explorer search box. Microsoft documenta che Esplora file non mostra piu i suggerimenti mentre scrivi nella casella di ricerca e non salva le ricerche nel registro. Microsoft la elenca per Pro, Enterprise ed Education (non Home). UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -152,6 +153,7 @@ $script:SITweakText = @{
         DriverUpdatesOff = @('Drivers fora do Windows Update (politica)', 'Define como habilitada (1) para todo o PC a politica da Microsoft Do not include drivers with Windows Updates. A Microsoft documenta que com a politica ativa os drivers nao sao incluidos nas atualizacoes de qualidade do Windows. A Microsoft a lista para Pro, Enterprise e Education (nao Home). Util se voce instala o driver da placa de video direto do fabricante. UNDO devolve o seu valor.')
         RecallSnapshotsOff = @('Sem snapshots do Recall (politica)', 'Define como 1 para todo o PC a politica da Microsoft Turn off saving snapshots for use with Recall. A Microsoft documenta que com 1 os snapshots do Recall nao sao salvos. A Microsoft a lista para Pro, Enterprise e Education (nao Home) no Windows 11 24H2 com KB5055627 ou posterior. O tweak Windows AI / Recall oculta as configuracoes de IA; este e a politica documentada do dispositivo. UNDO devolve o seu valor.')
         WidgetsPolicyOff = @('Widgets desativados no PC todo (politica)', 'Define como 0 (nao permitido) para todo o PC a politica da Microsoft Allow widgets. A Microsoft documenta que ela vale para toda a experiencia de widgets, incluindo o conteudo na barra de tarefas. A Microsoft a lista para Pro, Enterprise e Education (nao Home) no Windows 11. O tweak Widgets so esconde o botao para o seu usuario; este e a politica documentada do dispositivo. UNDO devolve o seu valor.')
+        SearchBoxHistoryOff = @('Sem historico na busca do Explorador de Arquivos (politica)', 'Ativa (1) para o seu usuario a politica da Microsoft Turn off display of recent search entries in the File Explorer search box. A Microsoft documenta que o Explorador de Arquivos deixa de mostrar sugestoes enquanto voce digita na caixa de busca e nao guarda as buscas no registro. A Microsoft a lista para Pro, Enterprise e Education (nao Home). UNDO devolve o seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -227,6 +229,7 @@ $script:SITweakText = @{
         DriverUpdatesOff = @('Drivers fuera de Windows Update (directiva)', 'Pone en habilitada (1) para todo el PC la directiva de Microsoft Do not include drivers with Windows Updates. Microsoft documenta que con la directiva activa los drivers no se incluyen en las actualizaciones de calidad de Windows. Microsoft la indica para Pro, Enterprise y Education (no Home). Util si instalas tu mismo el driver de la grafica del fabricante. UNDO devuelve tu valor.')
         RecallSnapshotsOff = @('Sin instantaneas de Recall (directiva)', 'Pone en 1 para todo el PC la directiva de Microsoft Turn off saving snapshots for use with Recall. Microsoft documenta que con 1 no se guardan instantaneas para Recall. Microsoft la indica para Pro, Enterprise y Education (no Home) en Windows 11 24H2 con KB5055627 o posterior. El tweak Windows AI / Recall oculta los ajustes de IA; este es la directiva documentada del dispositivo. UNDO devuelve tu valor.')
         WidgetsPolicyOff = @('Widgets desactivados en todo el PC (directiva)', 'Pone en 0 (no permitido) para todo el PC la directiva de Microsoft Allow widgets. Microsoft documenta que se aplica a toda la experiencia de widgets, incluido el contenido de la barra de tareas. Microsoft la indica para Pro, Enterprise y Education (no Home) en Windows 11. El tweak Widgets solo oculta el boton para tu usuario; este es la directiva documentada del dispositivo. UNDO devuelve tu valor.')
+        SearchBoxHistoryOff = @('Sin historial en la busqueda del Explorador de archivos (directiva)', 'Activa (1) para tu usuario la directiva de Microsoft Turn off display of recent search entries in the File Explorer search box. Microsoft documenta que el Explorador de archivos deja de mostrar sugerencias mientras escribes en el cuadro de busqueda y no guarda las busquedas en el registro. Microsoft la indica para Pro, Enterprise y Education (no Home). UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -302,6 +305,7 @@ $script:SITweakText = @{
         DriverUpdatesOff = @('Keine Treiber ueber Windows Update (Richtlinie)', 'Setzt die Microsoft-Richtlinie Do not include drivers with Windows Updates fuer den ganzen PC auf aktiviert (1). Microsoft dokumentiert: Ist sie aktiv, sind Treiber nicht in den Qualitaetsupdates von Windows enthalten. Microsoft fuehrt sie fuer Pro, Enterprise und Education (nicht Home). Nuetzlich, wenn du den Grafiktreiber selbst vom Hersteller installierst. UNDO stellt deinen alten Wert wieder her.')
         RecallSnapshotsOff = @('Keine Recall-Snapshots (Richtlinie)', 'Setzt die Microsoft-Richtlinie Turn off saving snapshots for use with Recall fuer den ganzen PC auf 1. Microsoft dokumentiert: Mit 1 werden keine Snapshots fuer Recall gespeichert. Microsoft fuehrt sie fuer Pro, Enterprise und Education (nicht Home) ab Windows 11 24H2 mit KB5055627. Der Tweak Windows AI / Recall blendet die KI-Einstellungen aus; dieser ist die dokumentierte Geraeterichtlinie. UNDO stellt deinen alten Wert wieder her.')
         WidgetsPolicyOff = @('Widgets fuer den ganzen PC aus (Richtlinie)', 'Setzt die Microsoft-Richtlinie Allow widgets fuer den ganzen PC auf 0 (nicht erlaubt). Microsoft dokumentiert: Sie gilt fuer die gesamte Widget-Funktion, auch fuer den Inhalt auf der Taskleiste. Microsoft fuehrt sie fuer Pro, Enterprise und Education (nicht Home) unter Windows 11. Der Tweak Widgets blendet nur die Schaltflaeche fuer deinen Benutzer aus; dieser ist die dokumentierte Geraeterichtlinie. UNDO stellt deinen alten Wert wieder her.')
+        SearchBoxHistoryOff = @('Kein Suchverlauf im Datei-Explorer (Richtlinie)', 'Aktiviert (1) fuer deinen Benutzer die Microsoft-Richtlinie Turn off display of recent search entries in the File Explorer search box. Microsoft dokumentiert: Der Datei-Explorer zeigt beim Tippen im Suchfeld keine Vorschlaege mehr und speichert Sucheintraege nicht in der Registry. Microsoft fuehrt sie fuer Pro, Enterprise und Education (nicht Home). UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -377,6 +381,7 @@ $script:SITweakText = @{
         DriverUpdatesOff = @('Pilotes exclus de Windows Update (strategie)', 'Met sur active (1) pour tout le PC la strategie Microsoft Do not include drivers with Windows Updates. Microsoft documente que si elle est active, les pilotes ne sont pas inclus dans les mises a jour qualite de Windows. Microsoft la liste pour Pro, Enterprise et Education (pas Home). Utile si vous installez vous-meme le pilote graphique du fabricant. UNDO remet votre ancienne valeur.')
         RecallSnapshotsOff = @('Pas de captures Recall (strategie)', 'Met sur 1 pour tout le PC la strategie Microsoft Turn off saving snapshots for use with Recall. Microsoft documente qu avec 1 les captures pour Recall ne sont pas enregistrees. Microsoft la liste pour Pro, Enterprise et Education (pas Home) sur Windows 11 24H2 avec KB5055627 et suivants. Le tweak Windows AI / Recall masque les parametres IA ; celui-ci est la strategie documentee de l appareil. UNDO remet votre ancienne valeur.')
         WidgetsPolicyOff = @('Widgets coupes pour tout le PC (strategie)', 'Met sur 0 (non autorise) pour tout le PC la strategie Microsoft Allow widgets. Microsoft documente qu elle couvre toute l experience des widgets, y compris le contenu de la barre des taches. Microsoft la liste pour Pro, Enterprise et Education (pas Home) sur Windows 11. Le tweak Widgets masque seulement le bouton pour votre utilisateur ; celui-ci est la strategie documentee de l appareil. UNDO remet votre ancienne valeur.')
+        SearchBoxHistoryOff = @('Pas d historique de recherche dans l Explorateur (strategie)', 'Active (1) pour votre utilisateur la strategie Microsoft Turn off display of recent search entries in the File Explorer search box. Microsoft documente que l Explorateur de fichiers n affiche plus de suggestions pendant la saisie dans la zone de recherche et n enregistre plus les recherches dans le registre. Microsoft la liste pour Pro, Enterprise et Education (pas Home). UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -455,6 +460,7 @@ $script:SITweakStateText = @{
         DriverUpdatesOff = @('Windows Update non installa driver', 'Windows Update puo installare driver')
         RecallSnapshotsOff = @('Recall non salva snapshot', 'Recall puo salvare snapshot')
         WidgetsPolicyOff = @('Widget non consentiti', 'Widget consentiti')
+        SearchBoxHistoryOff = @('La ricerca di Esplora file non salva cronologia', 'La ricerca di Esplora file salva cronologia')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -529,6 +535,7 @@ $script:SITweakStateText = @{
         DriverUpdatesOff = @('Windows Update nao instala drivers', 'Windows Update pode instalar drivers')
         RecallSnapshotsOff = @('Recall nao salva snapshots', 'Recall pode salvar snapshots')
         WidgetsPolicyOff = @('Widgets nao permitidos', 'Widgets permitidos')
+        SearchBoxHistoryOff = @('A busca do Explorador nao guarda historico', 'A busca do Explorador guarda historico')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -603,6 +610,7 @@ $script:SITweakStateText = @{
         DriverUpdatesOff = @('Windows Update no instala drivers', 'Windows Update puede instalar drivers')
         RecallSnapshotsOff = @('Recall no guarda instantaneas', 'Recall puede guardar instantaneas')
         WidgetsPolicyOff = @('Widgets no permitidos', 'Widgets permitidos')
+        SearchBoxHistoryOff = @('La busqueda del Explorador no guarda historial', 'La busqueda del Explorador guarda historial')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -677,6 +685,7 @@ $script:SITweakStateText = @{
         DriverUpdatesOff = @('Windows Update installiert keine Treiber', 'Windows Update kann Treiber installieren')
         RecallSnapshotsOff = @('Recall speichert keine Snapshots', 'Recall kann Snapshots speichern')
         WidgetsPolicyOff = @('Widgets nicht erlaubt', 'Widgets erlaubt')
+        SearchBoxHistoryOff = @('Explorer-Suche speichert keinen Verlauf', 'Explorer-Suche speichert den Verlauf')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -751,6 +760,7 @@ $script:SITweakStateText = @{
         DriverUpdatesOff = @('Windows Update n installe pas de pilotes', 'Windows Update peut installer des pilotes')
         RecallSnapshotsOff = @('Recall n enregistre pas de captures', 'Recall peut enregistrer des captures')
         WidgetsPolicyOff = @('Widgets non autorises', 'Widgets autorises')
+        SearchBoxHistoryOff = @('La recherche de l Explorateur ne garde pas d historique', 'La recherche de l Explorateur garde l historique')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }

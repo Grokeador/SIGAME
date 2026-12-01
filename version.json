@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.34",
-  "Notes": "New tweak with a documented Microsoft policy: Widgets off for the whole PC (NewsAndInterests AllowNewsAndInterests = 0, Pro/Enterprise/Education, Windows 11). UNDO puts your old value back.",
+  "Version": "2026.11.28.35",
+  "Notes": "New tweak with a documented Microsoft policy: No File Explorer search history (Explorer DisableSearchBoxSuggestions = 1, Pro/Enterprise/Education). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "aabe53f9fd9ccc6e450f2c26c911d1a13906bfa016b492dd3bea72949322f420"
+      "Sha256": "65a446495e28d121dabd0e8f36f16dca691da88516ebfdb8cc3066c970c5a60c"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "d938c71522553a0a4ab9a60a38585090e2a7e57e3ae5063badcc6f3711578de4"
+      "Sha256": "bb6cc0d40f410776a7033e892614dd3ed6bf84461698c82a22ba928d895bf32f"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "8b6bd5eecbebf6816c8023c76bc41239ff499475646f103db4e1c179d3f71af5"
+      "Sha256": "33155cbbd523648d3e0aefa9f22458c32c8cdc20cbdde9abe0f33e1c5fafe366"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "de911516b1cd49b20312c8d9533fc7c89c09c4dd1a0f07548484fe45734893fd"
+      "Sha256": "82f447c7d0c39dd6a5b459a3f3a0a7a4dc74da8d2367385bd6e77d22120a6618"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Widget disattivati per tutto il PC (NewsAndInterests AllowNewsAndInterests = 0, Pro/Enterprise/Education, Windows 11). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Widgets desativados no PC todo (NewsAndInterests AllowNewsAndInterests = 0, Pro/Enterprise/Education, Windows 11). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Widgets desactivados en todo el PC (NewsAndInterests AllowNewsAndInterests = 0, Pro/Enterprise/Education, Windows 11). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Widgets fuer den ganzen PC aus (NewsAndInterests AllowNewsAndInterests = 0, Pro/Enterprise/Education, Windows 11). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Widgets coupes pour tout le PC (NewsAndInterests AllowNewsAndInterests = 0, Pro/Enterprise/Education, Windows 11). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente cronologia nella ricerca di Esplora file (Explorer DisableSearchBoxSuggestions = 1, Pro/Enterprise/Education). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem historico na busca do Explorador (Explorer DisableSearchBoxSuggestions = 1, Pro/Enterprise/Education). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin historial en la busqueda del Explorador (Explorer DisableSearchBoxSuggestions = 1, Pro/Enterprise/Education). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Suchverlauf im Datei-Explorer (Explorer DisableSearchBoxSuggestions = 1, Pro/Enterprise/Education). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d historique de recherche dans l Explorateur (Explorer DisableSearchBoxSuggestions = 1, Pro/Enterprise/Education). UNDO remet votre ancienne valeur."
   }
 }

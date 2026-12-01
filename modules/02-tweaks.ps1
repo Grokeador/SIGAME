@@ -2449,6 +2449,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'SearchBoxHistoryOff'
+        Name        = 'No File Explorer search history (policy)'
+        Description = 'Sets the Microsoft policy Turn off display of recent search entries in the File Explorer search box to enabled (1) for your user. Microsoft documents that File Explorer then does not show suggestion pop-ups as you type in the search box and does not store search box entries in the registry. Microsoft lists it for Pro, Enterprise and Education (not Home). UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com ADMX_WindowsExplorer Policy CSP + WindowsExplorer.admx, DisableSearchBoxSuggestions'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Explorer search keeps no history'
+        OffText     = 'Explorer search keeps history'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'DisableSearchBoxSuggestions'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
