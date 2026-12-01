@@ -379,6 +379,7 @@ $script:SITweakText['ja'] = @{
     OneSettingsOff = @("OneSettings のダウンロードを使わない (ポリシー)", "Microsoft のグループ ポリシー「OneSettings のダウンロードを無効にする」(DisableOneSettingsDownloads = 1) を PC 全体に設定します。Microsoft の DataCollection.admx の説明: このポリシーを有効にすると、Windows は OneSettings サービスへの接続を試みません。無効または未構成の場合、Windows は構成設定をダウンロードするため定期的に OneSettings サービスに接続します。UNDO で元の値に戻します。")
     WerLoggingOff = @("Windows エラー報告をイベント ログに記録しない (ポリシー)", "Microsoft のグループ ポリシー「ログを無効にする」(LoggingDisabled = 1) を PC 全体に設定します。Microsoft の ErrorReporting.admx の説明: このポリシーを有効にすると、Windows エラー報告のイベントはシステム イベント ログに記録されません。無効または未構成の場合、Windows エラー報告のイベントとエラーは、他の Windows プログラムと同様にシステム イベント ログに記録されます。注意: WER のクラッシュ記録はイベント ビューアーに表示されなくなります。UNDO で元の値に戻します。")
     PcLocationOff = @("位置情報をオフ (ポリシー)", "Microsoft のグループ ポリシー「位置情報をオフにする」(DisableLocation = 1) を PC 全体に設定します。Microsoft の Sensors.admx の説明: このポリシーを有効にすると位置情報機能がオフになり、この PC のすべてのプログラムはその位置情報を使用できなくなります。無効または未構成の場合、どのプログラムも位置情報の使用を妨げられません。注意: 位置情報を使うアプリ (地図、現在地の天気、デバイスの検索) は位置情報を取得できなくなります。UNDO で元の値に戻します。")
+    HelpFeedbackOff = @("ヘルプのフィードバック プログラムを使わない (ポリシー)", "Microsoft のグループ ポリシー 2 つをユーザーに設定します:「ヘルプ エクスペリエンス向上プログラムをオフにする」(NoImplicitFeedback = 1) と「ヘルプの評価をオフにする」(NoExplicitFeedback = 1)。Microsoft の HelpAndSupport.admx の説明: ヘルプ エクスペリエンス向上プログラムは、Microsoft が Windows ヘルプを改善できるよう、ユーザーのヘルプの使い方に関する情報を収集します。ポリシーを有効にするとユーザーは参加できません。評価をオフにすると、ヘルプの内容に評価コントロールは追加されません。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -491,6 +492,7 @@ $script:SITweakStateText['ja'] = @{
     OneSettingsOff = @("OneSettings のダウンロードはオフ", "OneSettings のダウンロードは以前のまま")
     WerLoggingOff = @("WER のイベント ログ記録はオフ", "WER のイベント ログ記録は以前のまま")
     PcLocationOff = @("位置情報はオフ", "位置情報は以前のまま")
+    HelpFeedbackOff = @("ヘルプのフィードバックはオフ", "ヘルプのフィードバックは以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -869,6 +871,7 @@ $script:SITweakText['ko'] = @{
     OneSettingsOff = @("OneSettings 다운로드 사용 안 함 (정책)", "Microsoft 그룹 정책 'OneSettings 다운로드 사용 안 함'(DisableOneSettingsDownloads = 1)을 PC 전체에 설정합니다. Microsoft DataCollection.admx 설명: 이 정책을 사용하면 Windows는 OneSettings 서비스에 연결하지 않으며, 사용 안 함 또는 구성되지 않음이면 Windows는 구성 설정을 다운로드하기 위해 주기적으로 OneSettings 서비스에 연결합니다. UNDO로 원래 값을 되돌립니다.")
     WerLoggingOff = @("Windows 오류 보고 이벤트 로그 기록 안 함 (정책)", "Microsoft 그룹 정책 '로깅 사용 안 함'(LoggingDisabled = 1)을 PC 전체에 설정합니다. Microsoft ErrorReporting.admx 설명: 이 정책을 사용하면 Windows 오류 보고 이벤트가 시스템 이벤트 로그에 기록되지 않으며, 사용 안 함 또는 구성되지 않음이면 Windows 오류 보고 이벤트와 오류가 다른 Windows 프로그램처럼 시스템 이벤트 로그에 기록됩니다. 참고: WER 충돌 기록이 이벤트 뷰어에 더 이상 표시되지 않습니다. UNDO로 원래 값을 되돌립니다.")
     PcLocationOff = @("위치 끄기 (정책)", "Microsoft 그룹 정책 '위치 끄기'(DisableLocation = 1)를 PC 전체에 설정합니다. Microsoft Sensors.admx 설명: 이 정책을 사용하면 위치 기능이 꺼지고 이 컴퓨터의 모든 프로그램이 위치 정보를 사용할 수 없으며, 사용 안 함 또는 구성되지 않음이면 어떤 프로그램도 위치 정보 사용이 차단되지 않습니다. 참고: 위치를 사용하는 앱(지도, 현재 위치 날씨, 내 장치 찾기)은 위치를 더 이상 받지 못합니다. UNDO로 원래 값을 되돌립니다.")
+    HelpFeedbackOff = @("도움말 피드백 프로그램 사용 안 함 (정책)", "Microsoft 그룹 정책 두 개를 사용자에게 설정합니다: '도움말 향상 프로그램 끄기'(NoImplicitFeedback = 1)와 '도움말 등급 끄기'(NoExplicitFeedback = 1). Microsoft HelpAndSupport.admx 설명: 도움말 향상 프로그램은 Microsoft가 Windows 도움말을 개선할 수 있도록 고객이 도움말을 사용하는 방식에 대한 정보를 수집하며, 정책을 사용하면 사용자가 참여할 수 없습니다. 등급을 끄면 도움말 콘텐츠에 등급 컨트롤이 추가되지 않습니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -981,6 +984,7 @@ $script:SITweakStateText['ko'] = @{
     OneSettingsOff = @("OneSettings 다운로드 꺼짐", "OneSettings 다운로드 이전 상태")
     WerLoggingOff = @("WER 이벤트 로그 기록 꺼짐", "WER 이벤트 로그 기록 이전 상태")
     PcLocationOff = @("위치 꺼짐", "위치 이전 상태")
+    HelpFeedbackOff = @("도움말 피드백 꺼짐", "도움말 피드백 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1359,6 +1363,7 @@ $script:SITweakText['zh-Hans'] = @{
     OneSettingsOff = @("不下载 OneSettings（策略）", "为整台电脑设置 Microsoft 组策略「禁用 OneSettings 下载」(DisableOneSettingsDownloads = 1)。Microsoft 在 DataCollection.admx 中说明：启用此策略后，Windows 不会尝试连接 OneSettings 服务；禁用或未配置时，Windows 会定期连接 OneSettings 服务以下载配置设置。UNDO 会恢复你原来的值。")
     WerLoggingOff = @("不在事件日志中记录 Windows 错误报告（策略）", "为整台电脑设置 Microsoft 组策略「禁用日志记录」(LoggingDisabled = 1)。Microsoft 在 ErrorReporting.admx 中说明：启用此策略后，Windows 错误报告事件不会记录到系统事件日志中；禁用或未配置时，Windows 错误报告的事件和错误会像其他 Windows 程序一样记录到系统事件日志中。注意：WER 崩溃记录将不再显示在事件查看器中。UNDO 会恢复你原来的值。")
     PcLocationOff = @("关闭位置（策略）", "为整台电脑设置 Microsoft 组策略「关闭位置」(DisableLocation = 1)。Microsoft 在 Sensors.admx 中说明：启用此策略后，位置功能被关闭，此电脑上的所有程序都无法使用其位置信息；禁用或未配置时，不会阻止任何程序使用位置信息。注意：需要你位置的应用（地图、按位置的天气、查找我的设备）将无法再获取位置。UNDO 会恢复你原来的值。")
+    HelpFeedbackOff = @("不使用帮助反馈计划（策略）", "为你的用户设置两项 Microsoft 组策略：「关闭帮助体验改善计划」(NoImplicitFeedback = 1) 和「关闭帮助评分」(NoExplicitFeedback = 1)。Microsoft 在 HelpAndSupport.admx 中说明：帮助体验改善计划会收集客户如何使用 Windows 帮助的信息，以便 Microsoft 改进帮助；启用此策略后用户无法参与。关闭评分后，帮助内容中不会添加评分控件。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1471,6 +1476,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     OneSettingsOff = @("OneSettings 下载已关闭", "OneSettings 下载保持原样")
     WerLoggingOff = @("WER 事件日志记录已关闭", "WER 事件日志记录保持原样")
     PcLocationOff = @("位置已关闭", "位置保持原样")
+    HelpFeedbackOff = @("帮助反馈已关闭", "帮助反馈保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1849,6 +1855,7 @@ $script:SITweakText['ru'] = @{
     OneSettingsOff = @("Без загрузок OneSettings (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить загрузки OneSettings» (DisableOneSettingsDownloads = 1). Microsoft документирует в DataCollection.admx: при включенной политике Windows не пытается подключиться к службе OneSettings; если она отключена или не настроена, Windows периодически подключается к службе OneSettings для загрузки параметров конфигурации. UNDO возвращает ваше прежнее значение.")
     WerLoggingOff = @("Без записей отчетов об ошибках в журнале событий (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить ведение журнала» (LoggingDisabled = 1). Microsoft документирует в ErrorReporting.admx: при включенной политике события отчетов об ошибках Windows не записываются в системный журнал событий; если она отключена или не настроена, события и ошибки отчетов об ошибках Windows записываются в системный журнал событий, как у других программ Windows. Примечание: записи о сбоях WER больше не видны в просмотре событий. UNDO возвращает ваше прежнее значение.")
     PcLocationOff = @("Расположение выключено (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить расположение» (DisableLocation = 1). Microsoft документирует в Sensors.admx: при включенной политике функция расположения выключается, и всем программам на этом компьютере запрещено использовать ее данные о расположении; если политика отключена или не настроена, ни одной программе это не запрещено. Примечание: приложения, которым нужно ваше расположение (карты, погода по месту, поиск устройства), больше его не получают. UNDO возвращает ваше прежнее значение.")
+    HelpFeedbackOff = @("Без программ отзывов справки (политика)", "Задает для вашего пользователя две групповые политики Microsoft: «Отключить программу улучшения справки» (NoImplicitFeedback = 1) и «Отключить оценки справки» (NoExplicitFeedback = 1). Microsoft документирует в HelpAndSupport.admx: программа улучшения справки собирает сведения о том, как клиенты используют справку Windows, чтобы Microsoft могла ее улучшить, и при включенной политике пользователи не могут в ней участвовать; при отключенных оценках элементы оценки не добавляются в содержимое справки. UNDO возвращает ваши прежние значения.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1961,6 +1968,7 @@ $script:SITweakStateText['ru'] = @{
     OneSettingsOff = @("Загрузки OneSettings выключены", "Загрузки OneSettings как раньше")
     WerLoggingOff = @("Записи WER в журнале событий выключены", "Записи WER в журнале событий как раньше")
     PcLocationOff = @("Расположение выключено", "Расположение как раньше")
+    HelpFeedbackOff = @("Отзывы справки выключены", "Отзывы справки как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2339,6 +2347,7 @@ $script:SITweakText['hi'] = @{
     OneSettingsOff = @("OneSettings डाउनलोड नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'OneSettings डाउनलोड अक्षम करें' (DisableOneSettingsDownloads = 1) सेट करता है। Microsoft DataCollection.admx में बताता है: नीति सक्षम होने पर Windows OneSettings सेवा से जुड़ने की कोशिश नहीं करता; अक्षम या कॉन्फ़िगर न होने पर Windows कॉन्फ़िगरेशन सेटिंग डाउनलोड करने के लिए समय-समय पर OneSettings सेवा से जुड़ता है। UNDO आपका पुराना मान वापस लाता है।")
     WerLoggingOff = @("Windows त्रुटि रिपोर्टिंग की इवेंट लॉग प्रविष्टियाँ नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'लॉगिंग अक्षम करें' (LoggingDisabled = 1) सेट करता है। Microsoft ErrorReporting.admx में बताता है: नीति सक्षम होने पर Windows त्रुटि रिपोर्टिंग की घटनाएँ सिस्टम इवेंट लॉग में दर्ज नहीं होतीं; अक्षम या कॉन्फ़िगर न होने पर Windows त्रुटि रिपोर्टिंग की घटनाएँ और त्रुटियाँ अन्य Windows प्रोग्रामों की तरह सिस्टम इवेंट लॉग में दर्ज होती हैं। नोट: WER क्रैश प्रविष्टियाँ फिर इवेंट व्यूअर में नहीं दिखतीं। UNDO आपका पुराना मान वापस लाता है।")
     PcLocationOff = @("स्थान बंद (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'स्थान बंद करें' (DisableLocation = 1) सेट करता है। Microsoft Sensors.admx में बताता है: नीति सक्षम होने पर स्थान सुविधा बंद हो जाती है और इस कंप्यूटर के सभी प्रोग्राम इसकी स्थान जानकारी का उपयोग नहीं कर सकते; अक्षम या कॉन्फ़िगर न होने पर किसी प्रोग्राम को नहीं रोका जाता। नोट: आपका स्थान उपयोग करने वाले ऐप (मैप, स्थान के अनुसार मौसम, मेरा डिवाइस ढूंढें) अब इसे नहीं पाते। UNDO आपका पुराना मान वापस लाता है।")
+    HelpFeedbackOff = @("सहायता फ़ीडबैक कार्यक्रम नहीं (नीति)", "आपके उपयोगकर्ता के लिए Microsoft की दो समूह नीतियाँ सेट करता है: 'सहायता अनुभव सुधार कार्यक्रम बंद करें' (NoImplicitFeedback = 1) और 'सहायता रेटिंग बंद करें' (NoExplicitFeedback = 1)। Microsoft HelpAndSupport.admx में बताता है: सहायता अनुभव सुधार कार्यक्रम यह जानकारी इकट्ठा करता है कि ग्राहक Windows सहायता का उपयोग कैसे करते हैं ताकि Microsoft उसे बेहतर बना सके, और नीति सक्षम होने पर उपयोगकर्ता इसमें भाग नहीं ले सकते; रेटिंग बंद होने पर सहायता सामग्री में रेटिंग नियंत्रण नहीं जोड़े जाते। UNDO आपके पुराने मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2451,6 +2460,7 @@ $script:SITweakStateText['hi'] = @{
     OneSettingsOff = @("OneSettings डाउनलोड बंद", "OneSettings डाउनलोड पहले जैसे")
     WerLoggingOff = @("WER इवेंट लॉग प्रविष्टियाँ बंद", "WER इवेंट लॉग प्रविष्टियाँ पहले जैसी")
     PcLocationOff = @("स्थान बंद", "स्थान पहले जैसा")
+    HelpFeedbackOff = @("सहायता फ़ीडबैक बंद", "सहायता फ़ीडबैक पहले जैसा")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

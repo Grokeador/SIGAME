@@ -3021,6 +3021,22 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'HelpFeedbackOff'
+        Name        = 'No Help feedback programs (policy)'
+        Description = 'Sets two Microsoft Group Policies for your user: Turn off Help Experience Improvement Program (NoImplicitFeedback = 1) and Turn off Help Ratings (NoExplicitFeedback = 1). Microsoft documents in HelpAndSupport.admx that the Help Experience Improvement Program collects information about how customers use Windows Help so Microsoft can improve it, and with the policy enabled users cannot participate; with Help Ratings turned off, ratings controls are not added to Help content. UNDO puts your old values back.'
+        Source      = 'Microsoft: Group Policy HelpAndSupport.admx (Windows PolicyDefinitions), HPImplicitFeedback / NoImplicitFeedback (Enabled = 1) and HPExplicitFeedback / NoExplicitFeedback (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Help feedback programs off'
+        OffText     = 'Help feedback programs as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Assistance\Client\1.0'; Name = 'NoImplicitFeedback'; Type = 'DWord'; Value = 1 }
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Assistance\Client\1.0'; Name = 'NoExplicitFeedback'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

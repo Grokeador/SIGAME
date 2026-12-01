@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.72",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Location off (Sensors.admx DisableLocation = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.73",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Help feedback programs (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "ff8f6a963cdd056f71f805cfaa155b59b56c46bfdd1588cca749407cf600fcef"
+      "Sha256": "acc521915d5e0f89eda4a631d54c264a6905f5e034f3fed63d83715e99a941c0"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "4443ba8350cba80682aeb8a81b8159d30092c783e5ecff85ce070003e0d10aaa"
+      "Sha256": "e62dadaef8381e428c32ae4cf7dd54f488095b8245b907ede2fb67bfc5868a50"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "d6bad1424f36c3400b12d1c595057864792b1a560d4f6945f95bcb2aef6438d7"
+      "Sha256": "f0b8b84e4480c96297fb68a9e8d102221296ff01a701158e2a2811d9304ad39e"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "edeeb6b4253e340581d31ada4410fbe61dffd0c09b6f54f74ed57df0c45d5386"
+      "Sha256": "aaaa812b6151cfae75bbbb4eb3e0f06bb2ac61c0abc1ac2ab9c6e4a333d162c1"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Posizione spenta (Sensors.admx DisableLocation = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Local desligado (Sensors.admx DisableLocation = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Ubicacion apagada (Sensors.admx DisableLocation = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Standort aus (Sensors.admx DisableLocation = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Localisation coupee (Sensors.admx DisableLocation = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun programma di feedback della Guida (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem programas de feedback da Ajuda (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin programas de comentarios de la Ayuda (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Feedbackprogramme der Hilfe (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de programmes de commentaires de l Aide (HelpAndSupport.admx NoImplicitFeedback = 1). UNDO remet votre ancienne valeur."
   }
 }
