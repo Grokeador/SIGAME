@@ -74,10 +74,11 @@ $Keys = @(
 
 if (-not (Test-Path -LiteralPath "$Ltx.sigame.bak")) { Copy-Item -LiteralPath $Ltx -Destination "$Ltx.sigame.bak" }
 $t = [IO.File]::ReadAllText($Ltx)
+$Nl = if ($t -match "`r`n" -or $t -notmatch "`n") { "`r`n" } else { "`n" }
 foreach ($k in $Keys) {
-    $rx = '(?m)^(\s*' + [regex]::Escape($k[0]) + ')\s+.*$'
+    $rx = '(?m)^([ \t]*' + [regex]::Escape($k[0]) + ')[ \t]+[^\r\n]*'
     if ([regex]::IsMatch($t, $rx)) { $t = [regex]::Replace($t, $rx, { param($m) $m.Groups[1].Value + ' ' + $k[1] }) }
-    else { $t = $t.TrimEnd() + "`r`n$($k[0]) $($k[1])`r`n" }
+    else { $t = $t.TrimEnd() + "$Nl$($k[0]) $($k[1])$Nl" }
     Write-Output ('[SET]  {0,-34} {1,-8} {2}' -f $k[0], $k[1], $k[2])
 }
 [IO.File]::WriteAllText($Ltx, $t)

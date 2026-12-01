@@ -745,6 +745,65 @@ $r = Invoke-PresetArgs 'vrc-si-ultra.ps1' @('-Undo')
 Check 'vrc second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_VRC_CFG, Env:\SIGAME_TEST_FREE_GB
 
+# --- S.T.A.L.K.E.R. Anomaly/GAMMA SI TACTICAL (appdata\user.ltx, line endings kept) ---
+$an = Join-Path $tmp 'anomaly'; $null = New-Item -ItemType Directory -Path (Join-Path $an 'appdata')
+$env:SIGAME_ANOMALY_DIR = $an
+$f = Join-Path $an 'appdata\user.ltx'
+$r = Invoke-PresetArgs 'stalker-si-tactical.ps1' @()
+Check 'stalker no user.ltx exit' $r.Code 5
+[IO.File]::WriteAllText($f, "hud_crosshair on`r`ng_firepos off`r`ng_firepos_zoom off`r`nrs_vis_distance 1.`r`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'stalker-si-tactical.ps1' @()
+Check 'stalker apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'stalker key set in place' ($t -match "(?m)^hud_crosshair off\r$") $true
+Check 'stalker g_firepos does not eat g_firepos_zoom' ($t -match "(?m)^g_firepos_zoom on\r$") $true
+Check 'stalker own line kept' ($t -match "(?m)^rs_vis_distance 1\.\r$") $true
+Check 'stalker missing key added' ($t -match "(?m)^ai_search_inertia_time 120000\r$") $true
+Check 'stalker no bare LF' ([regex]::Matches($t, "(?<!\r)\n").Count) 0
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'stalker-si-tactical.ps1' @()
+Check 'stalker apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'stalker-si-tactical.ps1' @('-Undo')
+Check 'stalker undo exit' $r.Code 0
+Check 'stalker undo gives the same bytes' (Get-Hash $f) $h0
+Check 'stalker undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+[IO.File]::WriteAllText($f, "hud_crosshair on`nmouse_sens 0.12`n")
+$null = Invoke-PresetArgs 'stalker-si-tactical.ps1' @()
+Check 'stalker LF file stays LF' ([IO.File]::ReadAllText($f).Contains("`r")) $false
+$r = Invoke-PresetArgs 'stalker-si-tactical.ps1' @('-Undo')
+$r = Invoke-PresetArgs 'stalker-si-tactical.ps1' @('-Undo')
+Check 'stalker second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_ANOMALY_DIR
+
+# --- Minecraft RealWorldMC SI REAL WORLD (three json files per instance, created ones removed by UNDO) ---
+$mc = Join-Path $tmp 'mc'; $null = New-Item -ItemType Directory -Path $mc
+$env:SIGAME_MC_DIR = $mc
+$r = Invoke-PresetArgs 'minecraft-si-realworld.ps1' @()
+Check 'minecraft no mod exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $mc 'mods'), (Join-Path $mc 'config')
+[IO.File]::WriteAllText((Join-Path $mc 'mods\realworldmc-1.0.jar'), '')
+$rf = Join-Path $mc 'config\realworldmc-render.json'; $mf = Join-Path $mc 'config\realworldmc.json'; $sf = Join-Path $mc 'realworldmc-service\config.json'
+[IO.File]::WriteAllText($rf, '{"render": {"far": 8000, "mine": 3}, "other": true}')
+$h0 = Get-Hash $rf
+$r = Invoke-PresetArgs 'minecraft-si-realworld.ps1' @()
+Check 'minecraft apply exit' $r.Code 0
+$j = [IO.File]::ReadAllText($rf) | ConvertFrom-Json
+Check 'minecraft far 24000' $j.render.far 24000
+Check 'minecraft own render key kept' $j.render.mine 3
+Check 'minecraft own top key kept' $j.other $true
+Check 'minecraft hidden far plane' (([IO.File]::ReadAllText($mf) | ConvertFrom-Json).mapRenderDistance) 24000
+Check 'minecraft service falloff' (([IO.File]::ReadAllText($sf) | ConvertFrom-Json).render.falloff) 1200
+$h1 = Get-Hash $rf
+$null = Invoke-PresetArgs 'minecraft-si-realworld.ps1' @()
+Check 'minecraft apply again changes nothing' (Get-Hash $rf) $h1
+$r = Invoke-PresetArgs 'minecraft-si-realworld.ps1' @('-Undo')
+Check 'minecraft undo exit' $r.Code 0
+Check 'minecraft undo gives the same bytes' (Get-Hash $rf) $h0
+Check 'minecraft undo removes the created files' ((Test-Path -LiteralPath $mf) -or (Test-Path -LiteralPath $sf)) $false
+Check 'minecraft undo removes the backups' (@(Get-ChildItem -LiteralPath $mc -Recurse -Filter '*.sigame.bak').Count) 0
+Remove-Item Env:\SIGAME_MC_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

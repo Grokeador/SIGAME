@@ -9,7 +9,7 @@
       "Match": "(?i)anomaly|gamma|stalker",
       "DetectPath": "C:\\Anomaly",
       "Script": "stalker-si-tactical.ps1",
-      "Version": 2,
+      "Version": 3,
       "Undo": true,
       "Source": "https://github.com/themrdemonized/xray-monolith/releases/tag/2026.10.11",
       "Video": "https://youtu.be/nyZDp8ucjZo",
