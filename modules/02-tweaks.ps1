@@ -2855,6 +2855,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'StartMostUsedOff'
+        Name        = 'No Most used list in Start (policy)'
+        Description = 'Sets the Microsoft Group Policy Show or hide Most used list from Start menu to Hide (ShowOrHideMostUsedApps = 2) for the whole PC. Microsoft documents in StartMenu.admx that Hide forces the Most used list of Start to be hidden, whatever the user settings, and the user cannot turn it back on in the Settings app. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy StartMenu.admx (Windows PolicyDefinitions), ShowOrHideMostUsedApps (Enabled, Hide = 2)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Most used list hidden'
+        OffText     = 'Most used list as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'ShowOrHideMostUsedApps'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
