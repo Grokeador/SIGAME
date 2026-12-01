@@ -2795,6 +2795,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'HttpPrintingOff'
+        Name        = 'No printing over HTTP (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off printing over HTTP (DisableHTTPPrinting = 1) for the whole PC. Microsoft documents in ICM.admx that printing over HTTP lets a client print to printers on the intranet and the Internet, that this policy only affects the client side, and that with it enabled the client cannot print to Internet printers over HTTP. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ICM.admx (Windows PolicyDefinitions), DisableHTTPPrinting_2 (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Printing over HTTP off'
+        OffText     = 'Printing over HTTP as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Name = 'DisableHTTPPrinting'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.57",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Store lookup in the Open With dialog (ICM.admx NoUseStoreOpenWith = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.58",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No printing over HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "7d76140027088ea2b652c9bbf4d3b0cf61e0d798a21aa994480f942b93d88494"
+      "Sha256": "541dfcc79e8048d1284d824f66b65b547b71888120aab6fbeb9f78216bf5ed0c"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "0476bb3f6c19f4856eb36bf6f03b484b38d8808687a4df5f908f171a73d1e9cc"
+      "Sha256": "4ac272f89505a10c81ca3c5c7e76d7529c1dd4d6feff518ad71beef44c96351a"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "f623bd066faa3b38bbad91707618ffaf164659f10eab9e713e1cd5b837253cb7"
+      "Sha256": "9e4c5f0b86672b8e52e9e44479d7539c54504dc926e6b13cd73c8554be960f76"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "3c86f4de7fde49d52d92a3f73c011e13db94b8c9f6babe46cf6aacfc9c2c972d"
+      "Sha256": "f6aec738b65c5aa41092db33ae58a86f70ff72fd96a10c6b87d22e9f1465ac13"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna ricerca nello Store in Apri con (ICM.admx NoUseStoreOpenWith = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem busca na Store em Abrir Com (ICM.admx NoUseStoreOpenWith = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin busqueda en la Store en Abrir con (ICM.admx NoUseStoreOpenWith = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Store-Suche im Dialog Oeffnen mit (ICM.admx NoUseStoreOpenWith = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de recherche dans le Store dans Ouvrir avec (ICM.admx NoUseStoreOpenWith = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna stampa via HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem impressao via HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin impresion por HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Drucken ueber HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d impression via HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO remet votre ancienne valeur."
   }
 }
