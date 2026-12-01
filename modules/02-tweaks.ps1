@@ -2735,6 +2735,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'LockScreenCameraOff'
+        Name        = 'No camera on the lock screen (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent enabling lock screen camera (NoLockScreenCamera = 1) for the whole PC. Microsoft documents in ControlPanelDisplay.admx that by default users can enable invoking an available camera on the lock screen, and that with this policy enabled the lock screen camera toggle in PC settings is disabled and the camera cannot be invoked on the lock screen. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ControlPanelDisplay.admx (Windows PolicyDefinitions), CPL_Personalization_NoLockScreenCamera (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Lock screen camera off'
+        OffText     = 'Lock screen camera as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization'; Name = 'NoLockScreenCamera'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
