@@ -3052,6 +3052,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'NewHardwareBalloonsOff'
+        Name        = 'No Found New Hardware balloons (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Found New Hardware balloons during device installation (DisableBalloonTips = 1) for the whole PC. Microsoft documents in DeviceSetup.admx that with this policy enabled Found New Hardware balloons do not appear while a device is being installed; when it is disabled or not configured, they appear while a device is being installed, unless the driver for the device suppresses them. Devices still install as before. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy DeviceSetup.admx (Windows PolicyDefinitions), DeviceInstall_BalloonTips / DisableBalloonTips (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Found New Hardware balloons off'
+        OffText     = 'Found New Hardware balloons as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Settings'; Name = 'DisableBalloonTips'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

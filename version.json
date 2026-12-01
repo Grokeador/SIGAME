@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.74",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No feature advertisement balloons (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.75",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Found New Hardware balloons (DeviceSetup.admx DisableBalloonTips = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "8e17e0371ef62526e0006d2029a047321b5d5b97ac31d01270e9c7e673011003"
+      "Sha256": "c51e1a917a4d22369ff937cb824668bb55fdac93c6fa09ecb1afaabed8019cc1"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "986dd8c15094bfcd4bbb1bb5d9a992fb71d3674705f4b0a8ba904cdb53ed93b6"
+      "Sha256": "c94e0d1c212a1094529e830aae849132a9dee9db58066e94ce6d1051f346f03c"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "57331d2298927afa5b1c5e907cdbad1a801049f45d860bb05ccbb84a0c8512e3"
+      "Sha256": "3829adf113f7df060db2cea372bbd2207bbbc729ebc05a2b698206ef2e1feae2"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "38c509fb7fd990cc3d425eddf1509acbae3f0be2bcc462c8acfe9847cb41ce8b"
+      "Sha256": "a9e734fe21b1db86534de54c9b06eb130df6c330b407186e1406bfd0d58ff753"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun fumetto pubblicitario delle funzioni (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem baloes de publicidade de recursos (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin globos de publicidad de funciones (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Werbe-Sprechblasen fuer Funktionen (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de bulles de publicite des fonctionnalites (Taskbar.admx NoBalloonFeatureAdvertisements = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun fumetto Trovato nuovo hardware (DeviceSetup.admx DisableBalloonTips = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem baloes Novo Hardware Encontrado (DeviceSetup.admx DisableBalloonTips = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin globos Nuevo hardware encontrado (DeviceSetup.admx DisableBalloonTips = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Sprechblasen Neue Hardware gefunden (DeviceSetup.admx DisableBalloonTips = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de bulles Nouveau materiel detecte (DeviceSetup.admx DisableBalloonTips = 1). UNDO remet votre ancienne valeur."
   }
 }
