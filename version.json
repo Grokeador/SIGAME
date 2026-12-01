@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.32",
-  "Notes": "New tweak with a documented Microsoft policy: No drivers from Windows Update (ExcludeWUDriversInQualityUpdate = 1, Pro/Enterprise/Education). UNDO puts your old value back.",
+  "Version": "2026.11.28.33",
+  "Notes": "New tweak with a documented Microsoft policy: No Recall snapshots (WindowsAI DisableAIDataAnalysis = 1, Pro/Enterprise/Education, Windows 11 24H2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "06299385465b6c91b469e59b1ec000c5c8883d4edc854da46a2a3829251e233b"
+      "Sha256": "496aa81c3ce6dbdfda3963c07e45458a5a39f1fd85567e09f3086f39f2ea3dd2"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "d0f82993f2387d450e1df740fa12501cb6d28c4212c795ed4383a9a919006ace"
+      "Sha256": "20869d20fd9293c5f308df08ac0d6b7231b5971c841ba4815ab7c1b81606d586"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "88cac792622cc4ddb854b85e7418a90246efa41b063054376f14b4de7c1bc03b"
+      "Sha256": "a705ff8ba202af7dad25338d0ba22b178a1cd7a3be0e754edd0829572d1842c3"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "5c29ec2cb5a435f226a368878d9b28f195bc1d8b2b55ef0a948e20e34b61cc75"
+      "Sha256": "7b6d2abb9a2a0e80c51638a74ba469cc05f57b25427cf0068ab8f6cb62a24fa6"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Driver esclusi da Windows Update (ExcludeWUDriversInQualityUpdate = 1, Pro/Enterprise/Education). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Drivers fora do Windows Update (ExcludeWUDriversInQualityUpdate = 1, Pro/Enterprise/Education). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Drivers fuera de Windows Update (ExcludeWUDriversInQualityUpdate = 1, Pro/Enterprise/Education). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Treiber ueber Windows Update (ExcludeWUDriversInQualityUpdate = 1, Pro/Enterprise/Education). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pilotes exclus de Windows Update (ExcludeWUDriversInQualityUpdate = 1, Pro/Enterprise/Education). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente snapshot di Recall (WindowsAI DisableAIDataAnalysis = 1, Pro/Enterprise/Education, Windows 11 24H2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem snapshots do Recall (WindowsAI DisableAIDataAnalysis = 1, Pro/Enterprise/Education, Windows 11 24H2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin instantaneas de Recall (WindowsAI DisableAIDataAnalysis = 1, Pro/Enterprise/Education, Windows 11 24H2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Recall-Snapshots (WindowsAI DisableAIDataAnalysis = 1, Pro/Enterprise/Education, Windows 11 24H2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de captures Recall (WindowsAI DisableAIDataAnalysis = 1, Pro/Enterprise/Education, Windows 11 24H2). UNDO remet votre ancienne valeur."
   }
 }

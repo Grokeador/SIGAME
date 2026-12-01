@@ -2419,6 +2419,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'RecallSnapshotsOff'
+        Name        = 'No Recall snapshots (policy)'
+        Description = 'Sets the Microsoft policy Turn off saving snapshots for use with Recall to 1 for the whole PC. Microsoft documents that with 1 snapshots for Recall are not saved. Microsoft lists it for Pro, Enterprise and Education (not Home) on Windows 11 24H2 with KB5055627 and later. The Windows AI / Recall tweak hides the AI settings; this one is the documented device policy. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com WindowsAI Policy CSP, DisableAIDataAnalysis'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Recall does not save snapshots'
+        OffText     = 'Recall can save snapshots'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsAI'; Name = 'DisableAIDataAnalysis'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
