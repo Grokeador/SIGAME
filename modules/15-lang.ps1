@@ -348,6 +348,7 @@ $script:SITweakText['ja'] = @{
     NoAutoRebootLoggedOn = @("サインイン中は更新で自動再起動しない (ポリシー)", "Microsoft のグループ ポリシー NoAutoRebootWithLoggedOnUsers を PC 全体で有効 (1) にします。Microsoft の WindowsUpdate.admx の説明: 有効にすると、ユーザーがサインインしている間は、自動更新がスケジュールされたインストール中にコンピューターを自動的に再起動せず、代わりにユーザーに再起動を通知します。Microsoft によると、自動更新がインストールをスケジュールする設定 (Configure Automatic Updates) の場合にのみ適用され、それ以外では効果がありません。UNDO で元の値に戻します。")
     AccountNotifStartOff = @("スタートのアカウント通知をオフ (ポリシー)", "Microsoft のポリシー Turn off account notifications in Start (DisableAccountNotifications) をあなたのユーザーで 1 にします。Microsoft の説明: 有効にすると、Windows は Microsoft アカウントとローカル ユーザーについて、スタートのユーザー タイルにアカウント関連の通知を送りません。Microsoft の対象は Windows 11 24H2 以降の Pro、Enterprise、Education です (Home は対象外)。UNDO で元の値に戻します。")
     SettingsOnlineTipsOff = @("設定アプリのオンライン ヒントをオフ (ポリシー)", "Microsoft のグループ ポリシー Allow Online Tips (AllowOnlineTips) を PC 全体で無効 (0) にします。Microsoft の ControlPanel.admx の説明: 無効にすると、設定アプリはヒントとヘルプのコンテンツを取得するために Microsoft のコンテンツ サービスに接続しません。UNDO で元の値に戻します。")
+    NewsFeedsPolicyOff = @("タスクバーのニュースと関心事項をオフ (Windows 10 ポリシー)", "Microsoft のグループ ポリシー EnableFeeds (タスクバーのニュースと関心事項) を PC 全体で無効 (0) にします。Microsoft の Feeds.admx の説明: このポリシーは、デバイスでニュースと関心事項を許可するかどうかを決めます。これは Windows 10 のタスクバーのフィードで、Windows 11 はウィジェットのポリシー調整が対応します。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -429,6 +430,7 @@ $script:SITweakStateText['ja'] = @{
     NoAutoRebootLoggedOn = @("サインイン中は自動再起動しない", "サインイン中も更新で再起動する場合あり")
     AccountNotifStartOff = @("スタートにアカウント通知なし", "スタートにアカウント通知あり")
     SettingsOnlineTipsOff = @("設定アプリのオンライン ヒントなし", "設定アプリはオンライン ヒントを取得できる")
+    NewsFeedsPolicyOff = @("ニュースと関心事項を許可しない", "ニュースと関心事項を許可")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -776,6 +778,7 @@ $script:SITweakText['ko'] = @{
     NoAutoRebootLoggedOn = @("로그인 중 업데이트 자동 다시 시작 안 함 (정책)", "Microsoft 그룹 정책 NoAutoRebootWithLoggedOnUsers를 PC 전체에 사용(1)으로 설정합니다. Microsoft WindowsUpdate.admx 설명: 사용하면 사용자가 로그인해 있는 동안 자동 업데이트가 예약된 설치 중에 컴퓨터를 자동으로 다시 시작하지 않고, 대신 사용자에게 다시 시작하라고 알립니다. Microsoft에 따르면 자동 업데이트가 설치를 예약하도록 설정된 경우(Configure Automatic Updates)에만 적용되며, 그렇지 않으면 효과가 없습니다. UNDO로 원래 값을 되돌립니다.")
     AccountNotifStartOff = @("시작 메뉴 계정 알림 끄기 (정책)", "Microsoft 정책 Turn off account notifications in Start(DisableAccountNotifications)를 내 사용자에 대해 1로 설정합니다. Microsoft 설명: 사용하면 Windows는 Microsoft 계정과 로컬 사용자에 대해 시작 메뉴의 사용자 타일에 계정 관련 알림을 보내지 않습니다. Microsoft는 Windows 11 24H2 이상의 Pro, Enterprise, Education용으로 안내합니다(Home 제외). UNDO로 원래 값을 되돌립니다.")
     SettingsOnlineTipsOff = @("설정 앱 온라인 팁 끄기 (정책)", "Microsoft 그룹 정책 Allow Online Tips(AllowOnlineTips)를 PC 전체에 사용 안 함(0)으로 설정합니다. Microsoft ControlPanel.admx 설명: 사용 안 함으로 설정하면 설정 앱이 팁과 도움말 콘텐츠를 가져오기 위해 Microsoft 콘텐츠 서비스에 연결하지 않습니다. UNDO로 원래 값을 되돌립니다.")
+    NewsFeedsPolicyOff = @("작업 표시줄 뉴스 및 관심사 끄기 (Windows 10 정책)", "Microsoft 그룹 정책 EnableFeeds(작업 표시줄의 뉴스 및 관심사)를 PC 전체에 사용 안 함(0)으로 설정합니다. Microsoft Feeds.admx 설명: 이 정책은 장치에서 뉴스 및 관심사를 허용할지 정합니다. Windows 10 작업 표시줄 피드이며, Windows 11은 위젯 정책 조정이 담당합니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -857,6 +860,7 @@ $script:SITweakStateText['ko'] = @{
     NoAutoRebootLoggedOn = @("로그인 중 자동 다시 시작 안 함", "로그인 중에도 업데이트가 다시 시작할 수 있음")
     AccountNotifStartOff = @("시작 메뉴 계정 알림 없음", "시작 메뉴 계정 알림 있음")
     SettingsOnlineTipsOff = @("설정 앱 온라인 팁 없음", "설정 앱이 온라인 팁을 가져올 수 있음")
+    NewsFeedsPolicyOff = @("뉴스 및 관심사 허용 안 함", "뉴스 및 관심사 허용")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1204,6 +1208,7 @@ $script:SITweakText['zh-Hans'] = @{
     NoAutoRebootLoggedOn = @("用户登录时更新不自动重启（策略）", "为整台电脑将 Microsoft 组策略 NoAutoRebootWithLoggedOnUsers 设为已启用 (1)。Microsoft 在 WindowsUpdate.admx 中说明：启用后，只要有用户登录，自动更新在计划安装期间不会自动重启电脑，而是通知用户重启。Microsoft 表示它仅在自动更新设为计划安装 (Configure Automatic Updates) 时适用，否则无效。UNDO 会恢复你原来的值。")
     AccountNotifStartOff = @("关闭「开始」中的帐户通知（策略）", "为你的用户将 Microsoft 策略 Turn off account notifications in Start (DisableAccountNotifications) 设为 1。Microsoft 说明：启用后，Windows 不会向「开始」中的用户磁贴发送与帐户相关的通知，适用于 Microsoft 帐户和本地用户。Microsoft 列出的适用版本为 Windows 11 24H2 及更高版本的 Pro、Enterprise、Education（不含 Home）。UNDO 会恢复你原来的值。")
     SettingsOnlineTipsOff = @("设置中不获取联机提示（策略）", "为整台电脑将 Microsoft 组策略 Allow Online Tips (AllowOnlineTips) 设为已禁用 (0)。Microsoft 在 ControlPanel.admx 中说明：禁用后，设置应用不会联系 Microsoft 内容服务来获取提示和帮助内容。UNDO 会恢复你原来的值。")
+    NewsFeedsPolicyOff = @("关闭任务栏上的资讯和兴趣（Windows 10 策略）", "为整台电脑将 Microsoft 组策略 EnableFeeds（任务栏上的资讯和兴趣）设为已禁用 (0)。Microsoft 在 Feeds.admx 中说明：此策略决定设备上是否允许资讯和兴趣。这是 Windows 10 任务栏的资讯源；Windows 11 由小组件策略调整负责。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1285,6 +1290,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     NoAutoRebootLoggedOn = @("用户登录时不自动重启", "用户登录时更新可能重启")
     AccountNotifStartOff = @("「开始」中无帐户通知", "「开始」中有帐户通知")
     SettingsOnlineTipsOff = @("设置中无联机提示", "设置可以获取联机提示")
+    NewsFeedsPolicyOff = @("不允许资讯和兴趣", "允许资讯和兴趣")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1632,6 +1638,7 @@ $script:SITweakText['ru'] = @{
     NoAutoRebootLoggedOn = @("Без автоперезагрузки обновлений при входе пользователя (политика)", "Включает (1) для всего ПК групповую политику Microsoft NoAutoRebootWithLoggedOnUsers. Microsoft документирует в WindowsUpdate.admx: при включении автоматическое обновление не перезагружает компьютер само во время запланированной установки, если пользователь вошёл в систему, а предлагает пользователю перезагрузиться. По словам Microsoft, политика действует, только если автоматическое обновление настроено на установку по расписанию (Configure Automatic Updates); иначе она ни на что не влияет. UNDO возвращает ваше прежнее значение.")
     AccountNotifStartOff = @("Без уведомлений учётной записи в Пуске (политика)", "Ставит 1 для вашего пользователя в политике Microsoft Turn off account notifications in Start (DisableAccountNotifications). Microsoft документирует: при включении Windows не отправляет уведомления, связанные с учётной записью, на плитку пользователя в меню Пуск — для учётных записей Microsoft и локальных пользователей. Microsoft указывает её для Windows 11 24H2 и новее, Pro, Enterprise и Education (не Home). UNDO возвращает ваше прежнее значение.")
     SettingsOnlineTipsOff = @("Без онлайн-советов в Параметрах (политика)", "Ставит выключено (0) для всего ПК в групповой политике Microsoft Allow Online Tips (AllowOnlineTips). Microsoft документирует в ControlPanel.admx: при выключении приложение Параметры не обращается к службам контента Microsoft за советами и справкой. UNDO возвращает ваше прежнее значение.")
+    NewsFeedsPolicyOff = @("Новости и интересы на панели выключены (политика Windows 10)", "Ставит выключено (0) для всего ПК в групповой политике Microsoft EnableFeeds (новости и интересы на панели задач). Microsoft документирует в Feeds.admx: эта политика определяет, разрешены ли новости и интересы на устройстве. Это лента панели задач Windows 10; для Windows 11 есть твик политики виджетов. UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -1713,6 +1720,7 @@ $script:SITweakStateText['ru'] = @{
     NoAutoRebootLoggedOn = @("Без автоперезагрузки при входе", "Обновления могут перезагрузить при входе")
     AccountNotifStartOff = @("Нет уведомлений учётной записи в Пуске", "Уведомления учётной записи в Пуске")
     SettingsOnlineTipsOff = @("Параметры без онлайн-советов", "Параметры могут получать онлайн-советы")
+    NewsFeedsPolicyOff = @("Новости и интересы запрещены", "Новости и интересы разрешены")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2060,6 +2068,7 @@ $script:SITweakText['hi'] = @{
     NoAutoRebootLoggedOn = @("साइन-इन रहते अपडेट से स्वतः रीस्टार्ट नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति NoAutoRebootWithLoggedOnUsers को सक्षम (1) करता है। Microsoft WindowsUpdate.admx में बताता है: सक्षम होने पर, जब तक कोई उपयोगकर्ता साइन-इन है, स्वचालित अपडेट निर्धारित इंस्टॉलेशन के दौरान कंप्यूटर को अपने-आप रीस्टार्ट नहीं करता, बल्कि उपयोगकर्ता को रीस्टार्ट करने के लिए सूचित करता है। Microsoft के अनुसार यह तभी लागू होती है जब स्वचालित अपडेट इंस्टॉलेशन शेड्यूल करने पर सेट हो (Configure Automatic Updates); वरना इसका कोई असर नहीं। UNDO आपका पुराना मान वापस लाता है।")
     AccountNotifStartOff = @("Start में अकाउंट सूचनाएँ बंद (नीति)", "आपके यूज़र के लिए Microsoft की नीति Turn off account notifications in Start (DisableAccountNotifications) को 1 करता है। Microsoft बताता है: सक्षम होने पर Windows, Microsoft अकाउंट और लोकल यूज़र्स के लिए, Start में यूज़र टाइल पर अकाउंट से जुड़ी सूचनाएँ नहीं भेजता। Microsoft इसे Windows 11 24H2 और बाद के Pro, Enterprise और Education के लिए बताता है (Home नहीं)। UNDO आपका पुराना मान वापस लाता है।")
     SettingsOnlineTipsOff = @("सेटिंग्स में ऑनलाइन टिप्स बंद (नीति)", "पूरे PC के लिए Microsoft की समूह नीति Allow Online Tips (AllowOnlineTips) को अक्षम (0) करता है। Microsoft ControlPanel.admx में बताता है: अक्षम होने पर सेटिंग्स ऐप टिप्स और सहायता सामग्री लाने के लिए Microsoft की सामग्री सेवाओं से संपर्क नहीं करता। UNDO आपका पुराना मान वापस लाता है।")
+    NewsFeedsPolicyOff = @("टास्कबार पर समाचार और रुचियाँ बंद (Windows 10 नीति)", "पूरे PC के लिए Microsoft की समूह नीति EnableFeeds (टास्कबार पर समाचार और रुचियाँ) को अक्षम (0) करता है। Microsoft Feeds.admx में बताता है: यह नीति तय करती है कि डिवाइस पर समाचार और रुचियाँ अनुमत हैं या नहीं। यह Windows 10 टास्कबार फ़ीड है; Windows 11 के लिए विजेट्स नीति ट्वीक है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2141,6 +2150,7 @@ $script:SITweakStateText['hi'] = @{
     NoAutoRebootLoggedOn = @("साइन-इन रहते स्वतः रीस्टार्ट नहीं", "साइन-इन रहते भी अपडेट रीस्टार्ट कर सकते हैं")
     AccountNotifStartOff = @("Start में अकाउंट सूचनाएँ नहीं", "Start में अकाउंट सूचनाएँ")
     SettingsOnlineTipsOff = @("सेटिंग्स में ऑनलाइन टिप्स नहीं", "सेटिंग्स ऑनलाइन टिप्स ला सकती है")
+    NewsFeedsPolicyOff = @("समाचार और रुचियाँ अनुमत नहीं", "समाचार और रुचियाँ अनुमत")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

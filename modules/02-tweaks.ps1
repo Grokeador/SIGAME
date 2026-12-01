@@ -2554,6 +2554,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'NewsFeedsPolicyOff'
+        Name        = 'News and interests off on the taskbar (Windows 10 policy)'
+        Description = 'Sets the Microsoft Group Policy EnableFeeds (news and interests on the taskbar) to disabled (0) for the whole PC. Microsoft documents in Feeds.admx that this policy decides whether news and interests are allowed on the device. This is the Windows 10 taskbar feed; the Widgets policy tweak covers Windows 11. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Feeds.admx (Windows PolicyDefinitions), EnableFeeds'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'News and interests not allowed'
+        OffText     = 'News and interests allowed'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds'; Name = 'EnableFeeds'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

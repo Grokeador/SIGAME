@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.41",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No online tips in Settings (ControlPanel.admx AllowOnlineTips = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.42",
+  "Notes": "New tweak with a documented Microsoft Group Policy: News and interests off on the Windows 10 taskbar (Feeds.admx EnableFeeds = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "8e834eb50437072ffcc2ed59fab73857e3ae3d3c0d6d711e45365515f1451ad7"
+      "Sha256": "e6f1cddb94fbb8e6760e99a3d288cc28300d6159c8045350b5a852e2837d6868"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "f38ffffa4145478ccd20ace7a41a403b73c26b1110dd5ea72655eb522edb8c5b"
+      "Sha256": "d68bd537f83084a44c72226af0522dcd79ea4fe907791054f8958e75a5b2189c"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "dd0bae62c95840caacb4822307ab10d7be9152ea6a647a7c5a5060d41409f85d"
+      "Sha256": "a8792d267b5caf18f90e422501a367f118ee9239f60b508bf1a9edb95a242f40"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "11563bdaa557a170961ae55542f6ed51b46dbcc8371f6498cf785424989352a0"
+      "Sha256": "5199560198171b8410924b974c7bd1f92b02969b4af61771e6a47318ad096632"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun suggerimento online in Impostazioni (ControlPanel.admx AllowOnlineTips = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem dicas online nas Configuracoes (ControlPanel.admx AllowOnlineTips = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin consejos en linea en Configuracion (ControlPanel.admx AllowOnlineTips = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Online-Tipps in den Einstellungen (ControlPanel.admx AllowOnlineTips = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de conseils en ligne dans Parametres (ControlPanel.admx AllowOnlineTips = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Notizie e interessi spenti sulla barra di Windows 10 (Feeds.admx EnableFeeds = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Noticias e interesses desligados na barra do Windows 10 (Feeds.admx EnableFeeds = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Noticias e intereses apagados en la barra de Windows 10 (Feeds.admx EnableFeeds = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Neuigkeiten und interessante Themen aus in der Windows 10 Taskleiste (Feeds.admx EnableFeeds = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Actualites et centres d interet desactives dans la barre de Windows 10 (Feeds.admx EnableFeeds = 0). UNDO remet votre ancienne valeur."
   }
 }
