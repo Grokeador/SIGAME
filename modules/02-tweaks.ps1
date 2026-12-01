@@ -3142,6 +3142,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'MtpAutoplayOff'
+        Name        = 'No AutoPlay for phones and cameras (policy)'
+        Description = 'Sets the Microsoft Group Policy Disallow Autoplay for non-volume devices (NoAutoplayfornonVolume = 1) for the whole PC. Microsoft documents in AutoPlay.admx that with this policy enabled AutoPlay is not allowed for MTP devices like cameras or phones; when it is disabled or not configured, AutoPlay is enabled for non-volume devices. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AutoPlay.admx (Windows PolicyDefinitions), NoAutoplayfornonVolume (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'AutoPlay off for phones and cameras'
+        OffText     = 'AutoPlay for phones and cameras as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'NoAutoplayfornonVolume'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
