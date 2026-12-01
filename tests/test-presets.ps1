@@ -342,6 +342,32 @@ $r = Invoke-PresetArgs 'cod4-si-ultra.ps1' @()
 Check 'cod4 no profile exit' $r.Code 2
 Remove-Item Env:\SIGAME_COD4_ROOT, Env:\SIGAME_TEST_HZ, Env:\SIGAME_TEST_VRAM_GB
 
+# --- MW4 SI FPS (s.1.0.cod26.txt: only keys already there, only values the line's own comment allows) ---
+$mw = Join-Path $tmp 'mw4'; $null = New-Item -ItemType Directory -Path $mw
+$f = Join-Path $mw 's.1.0.cod26.txt'
+$cod = "// Call of Duty settings`r`nGraphicsQuality@0;1;2 = Ultra // one of Minimum, Low, Normal, High, Ultra, Custom`r`n" +
+    "CorpseLimit@0;3;4 = 20 // 4 to 100`r`nShowBrass@0;5;6 = true`r`nMyOwnKey@0;7;8 = 1 // 0 to 9`r`n"
+[IO.File]::WriteAllText($f, $cod, (New-Object System.Text.UTF8Encoding($false)))
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'mw4-si-fps.ps1' @('-PlayersPath', $mw)
+Check 'mw4 apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'mw4 allowed value set, comment kept' ($t -match "(?m)^GraphicsQuality@0;1;2 = Minimum // one of Minimum, Low, Normal, High, Ultra, Custom`r$") $true
+Check 'mw4 value outside the allowed range skipped' ($t -match "(?m)^CorpseLimit@0;3;4 = 20 // 4 to 100`r$") $true
+Check 'mw4 line without comment set' ($t -match "(?m)^ShowBrass@0;5;6 = false`r$") $true
+Check 'mw4 own line kept' ($t -match "(?m)^MyOwnKey@0;7;8 = 1 // 0 to 9`r$") $true
+Check 'mw4 missing keys never added' ($t -match 'RendererWorkerCount') $false
+Check 'mw4 no bare LF' ([regex]::Matches($t, "(?<!`r)`n").Count) 0
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'mw4-si-fps.ps1' @('-PlayersPath', $mw)
+Check 'mw4 apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'mw4-si-fps.ps1' @('-PlayersPath', $mw, '-Undo')
+Check 'mw4 undo exit' $r.Code 0
+Check 'mw4 undo gives the same bytes' (Get-Hash $f) $h0
+Check 'mw4 undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$r = Invoke-PresetArgs 'mw4-si-fps.ps1' @('-PlayersPath', (Join-Path $tmp 'no-mw4'))
+Check 'mw4 missing file exit' $r.Code 2
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
