@@ -2960,6 +2960,22 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'SettingSyncOff'
+        Name        = 'No settings sync (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not sync to Enabled (DisableSettingSync = 2) for the whole PC, with the option Allow users to turn syncing on left unchecked (DisableSettingSyncUserOverride = 1). Microsoft documents in SettingSync.admx that this prevents syncing to and from this PC: sync your settings is turned off and disabled, and none of the sync your settings groups are synced on the PC. UNDO puts your old values back.'
+        Source      = 'Microsoft: Group Policy SettingSync.admx (Windows PolicyDefinitions), DisableSettingSync (Enabled = 2, user override off = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Settings sync off'
+        OffText     = 'Settings sync as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableSettingSync'; Type = 'DWord'; Value = 2 }
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableSettingSyncUserOverride'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

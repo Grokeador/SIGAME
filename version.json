@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.68",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Program Compatibility Assistant (AppCompat.admx DisablePCA = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.69",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No settings sync (SettingSync.admx DisableSettingSync = 2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "45ea2682d47e30cbddd221f43c8ef4cd3b7145ea720300ba8c935761f4156dd2"
+      "Sha256": "be855bed887c30884feab1ca04b365596e3a556cb9c6878d333a78f99a3d51a9"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "9786ffb9b5cb191ff2fcff8bf27907407788c6fb92f46a7af8babd144178b12a"
+      "Sha256": "b8434bd68978578ff84fbba71c83db890999ac407bcd32730fe699956aa55e26"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "d4806364e61f819bbd6a28c635984348c3ec86825d99b7feedc26862a1194b95"
+      "Sha256": "8e2b487e01874e80c438a20b996ffb957b263b68c2e324a62393bea9f3f437bc"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "6032e017b94bd75c239a4b8a1c324b27861a986d695c71769659c5db703a196a"
+      "Sha256": "7214191323eebec234a5226cbcd87dc02f4adfaafa35225e13540a8516c689c5"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessun Assistente compatibilita programmi (AppCompat.admx DisablePCA = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Auxiliar de Compatibilidade de Programa (AppCompat.admx DisablePCA = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Asistente para la compatibilidad de programas (AppCompat.admx DisablePCA = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Programmkompatibilitaets-Assistent (AppCompat.admx DisablePCA = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d Assistant Compatibilite des programmes (AppCompat.admx DisablePCA = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna sincronizzazione impostazioni (SettingSync.admx DisableSettingSync = 2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de configuracoes (SettingSync.admx DisableSettingSync = 2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de configuracion (SettingSync.admx DisableSettingSync = 2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Synchronisierung der Einstellungen (SettingSync.admx DisableSettingSync = 2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation des parametres (SettingSync.admx DisableSettingSync = 2). UNDO remet votre ancienne valeur."
   }
 }
