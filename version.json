@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.42",
-  "Notes": "New tweak with a documented Microsoft Group Policy: News and interests off on the Windows 10 taskbar (Feeds.admx EnableFeeds = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.43",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No toast notifications on the lock screen (WPN.admx NoToastApplicationNotificationOnLockScreen = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "e6f1cddb94fbb8e6760e99a3d288cc28300d6159c8045350b5a852e2837d6868"
+      "Sha256": "3fe3cbf2e5bb63be9b3a9c8b60a9c4209a70a08d2b3f9957bc61e3eb8543c443"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "d68bd537f83084a44c72226af0522dcd79ea4fe907791054f8958e75a5b2189c"
+      "Sha256": "8fcffce9bce3ac2b1ded4bd5cc6531ef6ae12846ad1ba5319673261054474b61"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "a8792d267b5caf18f90e422501a367f118ee9239f60b508bf1a9edb95a242f40"
+      "Sha256": "39bb8802c5007800b9d508425a86daa5f7e8821ad3d06c192b32a8d4da409a90"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "5199560198171b8410924b974c7bd1f92b02969b4af61771e6a47318ad096632"
+      "Sha256": "bb35e6a8c36bd406d681da2c9c139b83e4d7043575b7d26000e0513edad1b40d"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Notizie e interessi spenti sulla barra di Windows 10 (Feeds.admx EnableFeeds = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Noticias e interesses desligados na barra do Windows 10 (Feeds.admx EnableFeeds = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Noticias e intereses apagados en la barra de Windows 10 (Feeds.admx EnableFeeds = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Neuigkeiten und interessante Themen aus in der Windows 10 Taskleiste (Feeds.admx EnableFeeds = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Actualites et centres d interet desactives dans la barre de Windows 10 (Feeds.admx EnableFeeds = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna notifica popup nella schermata di blocco (WPN.admx NoToastApplicationNotificationOnLockScreen = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes de aviso na tela de bloqueio (WPN.admx NoToastApplicationNotificationOnLockScreen = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones emergentes en la pantalla de bloqueo (WPN.admx NoToastApplicationNotificationOnLockScreen = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Popup-Benachrichtigungen auf dem Sperrbildschirm (WPN.admx NoToastApplicationNotificationOnLockScreen = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications toast sur l ecran de verrouillage (WPN.admx NoToastApplicationNotificationOnLockScreen = 1). UNDO remet votre ancienne valeur."
   }
 }

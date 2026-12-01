@@ -2569,6 +2569,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'LockScreenToastsOff'
+        Name        = 'No toast notifications on the lock screen (policy)'
+        Description = 'Sets the Microsoft Group Policy NoToastApplicationNotificationOnLockScreen to enabled (1) for your user. Microsoft documents in WPN.admx that when it is enabled, applications cannot raise toast notifications on the lock screen, and that no restart of the computer or services is needed. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WPN.admx (Windows PolicyDefinitions), NoToastApplicationNotificationOnLockScreen'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No toasts on the lock screen'
+        OffText     = 'Toasts allowed on the lock screen'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Name = 'NoToastApplicationNotificationOnLockScreen'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

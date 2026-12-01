@@ -85,6 +85,7 @@ $script:SITweakText = @{
         AccountNotifStartOff = @('Nessuna notifica dell account in Start (policy)', 'Imposta su 1 per il tuo utente la policy Microsoft Turn off account notifications in Start (DisableAccountNotifications). Microsoft documenta che, se attiva, Windows non invia notifiche relative all account al riquadro utente in Start, per account Microsoft e utenti locali. Microsoft la elenca per Windows 11 24H2 e successivi, Pro, Enterprise ed Education (non Home). UNDO rimette il tuo valore.')
         SettingsOnlineTipsOff = @('Nessun suggerimento online in Impostazioni (policy)', 'Imposta su disattivato (0) per tutto il PC il Criterio di gruppo Microsoft Allow Online Tips (AllowOnlineTips). Microsoft documenta in ControlPanel.admx che, se disattivato, l app Impostazioni non contatta i servizi di contenuto Microsoft per scaricare suggerimenti e guida. UNDO rimette il tuo valore.')
         NewsFeedsPolicyOff = @('Notizie e interessi spenti sulla barra (policy Windows 10)', 'Imposta su disattivato (0) per tutto il PC il Criterio di gruppo Microsoft EnableFeeds (notizie e interessi sulla barra delle applicazioni). Microsoft documenta in Feeds.admx che questa policy decide se notizie e interessi sono consentiti sul dispositivo. E il feed della barra di Windows 10; il tweak policy Widget copre Windows 11. UNDO rimette il tuo valore.')
+        LockScreenToastsOff = @('Nessuna notifica popup nella schermata di blocco (policy)', 'Attiva (1) per il tuo utente il Criterio di gruppo Microsoft NoToastApplicationNotificationOnLockScreen. Microsoft documenta in WPN.admx che, se attivo, le app non possono mostrare notifiche popup nella schermata di blocco, e che non serve riavviare il computer o i servizi. UNDO rimette il tuo valore.')
         EdgeBackgroundOff = @('Edge non resta in background', 'Imposta su disattivato le policy di Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. Microsoft documenta che queste policy fanno partire i processi di Edge all accesso a Windows e li tengono attivi dopo la chiusura dell ultima finestra; disattivato spegne avvio ottimizzato e modalita in background. Finche la policy e impostata, i due interruttori nelle impostazioni di Edge la seguono. UNDO rimette i tuoi valori.')
     }
     'pt-BR' = @{
@@ -168,6 +169,7 @@ $script:SITweakText = @{
         AccountNotifStartOff = @('Sem notificacoes da conta no Iniciar (politica)', 'Define como 1 para o seu usuario a politica da Microsoft Turn off account notifications in Start (DisableAccountNotifications). A Microsoft documenta que, se habilitada, o Windows nao envia notificacoes relacionadas a conta para o bloco do usuario no Iniciar, para contas Microsoft e usuarios locais. A Microsoft a lista para Windows 11 24H2 e posteriores, Pro, Enterprise e Education (nao Home). UNDO devolve o seu valor.')
         SettingsOnlineTipsOff = @('Sem dicas online nas Configuracoes (politica)', 'Define como desabilitada (0) para todo o PC a Politica de Grupo da Microsoft Allow Online Tips (AllowOnlineTips). A Microsoft documenta no ControlPanel.admx que, se desabilitada, o app Configuracoes nao contata os servicos de conteudo da Microsoft para buscar dicas e ajuda. UNDO devolve o seu valor.')
         NewsFeedsPolicyOff = @('Noticias e interesses desligados na barra (politica Windows 10)', 'Define como desabilitada (0) para todo o PC a Politica de Grupo da Microsoft EnableFeeds (noticias e interesses na barra de tarefas). A Microsoft documenta no Feeds.admx que esta politica decide se noticias e interesses sao permitidos no dispositivo. E o feed da barra do Windows 10; o tweak de politica de Widgets cobre o Windows 11. UNDO devolve o seu valor.')
+        LockScreenToastsOff = @('Sem notificacoes de aviso na tela de bloqueio (politica)', 'Ativa (1) para o seu usuario a Politica de Grupo da Microsoft NoToastApplicationNotificationOnLockScreen. A Microsoft documenta no WPN.admx que, se habilitada, os aplicativos nao podem lancar notificacoes de aviso na tela de bloqueio, e que nao e preciso reiniciar o computador ou servicos. UNDO devolve o seu valor.')
         EdgeBackgroundOff = @('Edge nao fica em segundo plano', 'Define como desativadas as politicas do Microsoft Edge StartupBoostEnabled e BackgroundModeEnabled. A Microsoft documenta que essas politicas fazem os processos do Edge iniciarem no login do Windows e continuarem rodando depois que a ultima janela e fechada; desativado desliga o aumento de inicializacao e o modo em segundo plano. Enquanto a politica estiver definida, as duas chaves nas configuracoes do Edge a seguem. UNDO devolve seus valores.')
     }
     'es' = @{
@@ -251,6 +253,7 @@ $script:SITweakText = @{
         AccountNotifStartOff = @('Sin notificaciones de la cuenta en Inicio (directiva)', 'Pone en 1 para tu usuario la directiva de Microsoft Turn off account notifications in Start (DisableAccountNotifications). Microsoft documenta que, si esta activa, Windows no envia notificaciones relacionadas con la cuenta al icono de usuario en Inicio, para cuentas Microsoft y usuarios locales. Microsoft la indica para Windows 11 24H2 y posteriores, Pro, Enterprise y Education (no Home). UNDO devuelve tu valor.')
         SettingsOnlineTipsOff = @('Sin consejos en linea en Configuracion (directiva)', 'Pone en deshabilitada (0) para todo el PC la directiva de grupo de Microsoft Allow Online Tips (AllowOnlineTips). Microsoft documenta en ControlPanel.admx que, si esta deshabilitada, la app Configuracion no contacta los servicios de contenido de Microsoft para obtener consejos y ayuda. UNDO devuelve tu valor.')
         NewsFeedsPolicyOff = @('Noticias e intereses apagados en la barra (directiva Windows 10)', 'Pone en deshabilitada (0) para todo el PC la directiva de grupo de Microsoft EnableFeeds (noticias e intereses en la barra de tareas). Microsoft documenta en Feeds.admx que esta directiva decide si se permiten noticias e intereses en el dispositivo. Es el feed de la barra de Windows 10; el tweak de directiva de Widgets cubre Windows 11. UNDO devuelve tu valor.')
+        LockScreenToastsOff = @('Sin notificaciones emergentes en la pantalla de bloqueo (directiva)', 'Activa (1) para tu usuario la directiva de grupo de Microsoft NoToastApplicationNotificationOnLockScreen. Microsoft documenta en WPN.admx que, si esta activa, las apps no pueden mostrar notificaciones emergentes en la pantalla de bloqueo, y que no hace falta reiniciar el equipo ni servicios. UNDO devuelve tu valor.')
         EdgeBackgroundOff = @('Edge no se queda en segundo plano', 'Pone en deshabilitado las directivas de Microsoft Edge StartupBoostEnabled y BackgroundModeEnabled. Microsoft documenta que estas directivas hacen que los procesos de Edge arranquen al iniciar sesion en Windows y sigan activos tras cerrar la ultima ventana; deshabilitado apaga el aumento de inicio y el modo en segundo plano. Mientras la directiva este puesta, los dos interruptores de la configuracion de Edge la siguen. UNDO devuelve tus valores.')
     }
     'de' = @{
@@ -334,6 +337,7 @@ $script:SITweakText = @{
         AccountNotifStartOff = @('Keine Kontobenachrichtigungen im Start (Richtlinie)', 'Setzt die Microsoft-Richtlinie Turn off account notifications in Start (DisableAccountNotifications) fuer deinen Benutzer auf 1. Microsoft dokumentiert: Ist sie aktiv, sendet Windows keine kontobezogenen Benachrichtigungen an die Benutzerkachel im Start, fuer Microsoft-Konten und lokale Benutzer. Microsoft fuehrt sie fuer Windows 11 24H2 und neuer, Pro, Enterprise und Education (nicht Home). UNDO stellt deinen alten Wert wieder her.')
         SettingsOnlineTipsOff = @('Keine Online-Tipps in den Einstellungen (Richtlinie)', 'Setzt die Microsoft-Gruppenrichtlinie Allow Online Tips (AllowOnlineTips) fuer den ganzen PC auf deaktiviert (0). Microsoft dokumentiert in ControlPanel.admx: Ist sie deaktiviert, kontaktiert die Einstellungen-App die Microsoft-Inhaltsdienste nicht, um Tipps und Hilfe abzurufen. UNDO stellt deinen alten Wert wieder her.')
         NewsFeedsPolicyOff = @('Neuigkeiten und interessante Themen aus (Windows 10 Richtlinie)', 'Setzt die Microsoft-Gruppenrichtlinie EnableFeeds (Neuigkeiten und interessante Themen auf der Taskleiste) fuer den ganzen PC auf deaktiviert (0). Microsoft dokumentiert in Feeds.admx, dass diese Richtlinie festlegt, ob Neuigkeiten und interessante Themen auf dem Geraet erlaubt sind. Das ist der Taskleisten-Feed von Windows 10; der Widgets-Richtlinien-Tweak deckt Windows 11 ab. UNDO stellt deinen alten Wert wieder her.')
+        LockScreenToastsOff = @('Keine Popup-Benachrichtigungen auf dem Sperrbildschirm (Richtlinie)', 'Aktiviert (1) fuer deinen Benutzer die Microsoft-Gruppenrichtlinie NoToastApplicationNotificationOnLockScreen. Microsoft dokumentiert in WPN.admx: Ist sie aktiv, koennen Apps keine Popup-Benachrichtigungen auf dem Sperrbildschirm anzeigen; ein Neustart von Computer oder Diensten ist nicht noetig. UNDO stellt deinen alten Wert wieder her.')
         EdgeBackgroundOff = @('Edge laeuft nicht im Hintergrund', 'Setzt die Microsoft-Edge-Richtlinien StartupBoostEnabled und BackgroundModeEnabled auf deaktiviert. Microsoft dokumentiert, dass diese Richtlinien Edge-Prozesse bei der Windows-Anmeldung starten und nach dem Schliessen des letzten Fensters weiterlaufen lassen; deaktiviert schaltet Startverstaerkung und Hintergrundmodus aus. Solange die Richtlinie gesetzt ist, folgen ihr die beiden Schalter in den Edge-Einstellungen. UNDO stellt deine alten Werte wieder her.')
     }
     'fr' = @{
@@ -417,6 +421,7 @@ $script:SITweakText = @{
         AccountNotifStartOff = @('Pas de notifications du compte dans Demarrer (strategie)', 'Met sur 1 pour votre utilisateur la strategie Microsoft Turn off account notifications in Start (DisableAccountNotifications). Microsoft documente que, si elle est active, Windows n envoie pas de notifications liees au compte a la vignette utilisateur dans Demarrer, pour les comptes Microsoft et les utilisateurs locaux. Microsoft la liste pour Windows 11 24H2 et versions ulterieures, Pro, Enterprise et Education (pas Home). UNDO remet votre ancienne valeur.')
         SettingsOnlineTipsOff = @('Pas de conseils en ligne dans Parametres (strategie)', 'Met sur desactive (0) pour tout le PC la strategie de groupe Microsoft Allow Online Tips (AllowOnlineTips). Microsoft documente dans ControlPanel.admx que, si elle est desactivee, l application Parametres ne contacte pas les services de contenu Microsoft pour obtenir des conseils et de l aide. UNDO remet votre ancienne valeur.')
         NewsFeedsPolicyOff = @('Actualites et centres d interet desactives (strategie Windows 10)', 'Met sur desactive (0) pour tout le PC la strategie de groupe Microsoft EnableFeeds (actualites et centres d interet dans la barre des taches). Microsoft documente dans Feeds.admx que cette strategie decide si les actualites et centres d interet sont autorises sur l appareil. C est le flux de la barre de Windows 10 ; le tweak de strategie Widgets couvre Windows 11. UNDO remet votre ancienne valeur.')
+        LockScreenToastsOff = @('Pas de notifications toast sur l ecran de verrouillage (strategie)', 'Active (1) pour votre utilisateur la strategie de groupe Microsoft NoToastApplicationNotificationOnLockScreen. Microsoft documente dans WPN.admx que, si elle est active, les applications ne peuvent pas afficher de notifications toast sur l ecran de verrouillage, et qu aucun redemarrage de l ordinateur ou des services n est necessaire. UNDO remet votre ancienne valeur.')
         EdgeBackgroundOff = @('Edge ne tourne pas en arriere-plan', 'Met sur desactive les strategies Microsoft Edge StartupBoostEnabled et BackgroundModeEnabled. Microsoft documente que ces strategies lancent les processus Edge a l ouverture de session Windows et les gardent actifs apres la fermeture de la derniere fenetre ; desactive coupe le boost de demarrage et le mode arriere-plan. Tant que la strategie est definie, les deux interrupteurs des parametres d Edge la suivent. UNDO remet vos anciennes valeurs.')
     }
 }
@@ -503,6 +508,7 @@ $script:SITweakStateText = @{
         AccountNotifStartOff = @('Nessuna notifica dell account in Start', 'Notifiche dell account in Start')
         SettingsOnlineTipsOff = @('Impostazioni senza suggerimenti online', 'Impostazioni puo scaricare suggerimenti online')
         NewsFeedsPolicyOff = @('Notizie e interessi non consentiti', 'Notizie e interessi consentiti')
+        LockScreenToastsOff = @('Nessun popup nella schermata di blocco', 'Popup consentiti nella schermata di blocco')
         EdgeBackgroundOff = @('Edge non parte all accesso e non resta in background', 'Edge puo partire all accesso e restare in background')
     }
     'pt-BR' = @{
@@ -585,6 +591,7 @@ $script:SITweakStateText = @{
         AccountNotifStartOff = @('Sem notificacoes da conta no Iniciar', 'Notificacoes da conta no Iniciar')
         SettingsOnlineTipsOff = @('Configuracoes sem dicas online', 'Configuracoes pode buscar dicas online')
         NewsFeedsPolicyOff = @('Noticias e interesses nao permitidos', 'Noticias e interesses permitidos')
+        LockScreenToastsOff = @('Sem avisos na tela de bloqueio', 'Avisos permitidos na tela de bloqueio')
         EdgeBackgroundOff = @('Edge nao inicia no login nem fica em segundo plano', 'Edge pode iniciar no login e ficar em segundo plano')
     }
     'es' = @{
@@ -667,6 +674,7 @@ $script:SITweakStateText = @{
         AccountNotifStartOff = @('Sin notificaciones de la cuenta en Inicio', 'Notificaciones de la cuenta en Inicio')
         SettingsOnlineTipsOff = @('Configuracion sin consejos en linea', 'Configuracion puede obtener consejos en linea')
         NewsFeedsPolicyOff = @('Noticias e intereses no permitidos', 'Noticias e intereses permitidos')
+        LockScreenToastsOff = @('Sin avisos en la pantalla de bloqueo', 'Avisos permitidos en la pantalla de bloqueo')
         EdgeBackgroundOff = @('Edge no arranca al iniciar sesion ni se queda en segundo plano', 'Edge puede arrancar al iniciar sesion y quedarse en segundo plano')
     }
     'de' = @{
@@ -749,6 +757,7 @@ $script:SITweakStateText = @{
         AccountNotifStartOff = @('Keine Kontobenachrichtigungen im Start', 'Kontobenachrichtigungen im Start')
         SettingsOnlineTipsOff = @('Einstellungen ohne Online-Tipps', 'Einstellungen darf Online-Tipps abrufen')
         NewsFeedsPolicyOff = @('Neuigkeiten und Themen nicht erlaubt', 'Neuigkeiten und Themen erlaubt')
+        LockScreenToastsOff = @('Keine Popups auf dem Sperrbildschirm', 'Popups auf dem Sperrbildschirm erlaubt')
         EdgeBackgroundOff = @('Edge startet nicht bei der Anmeldung und laeuft nicht im Hintergrund', 'Edge kann bei der Anmeldung starten und im Hintergrund laufen')
     }
     'fr' = @{
@@ -831,6 +840,7 @@ $script:SITweakStateText = @{
         AccountNotifStartOff = @('Pas de notifications du compte dans Demarrer', 'Notifications du compte dans Demarrer')
         SettingsOnlineTipsOff = @('Parametres sans conseils en ligne', 'Parametres peut obtenir des conseils en ligne')
         NewsFeedsPolicyOff = @('Actualites et centres d interet interdits', 'Actualites et centres d interet autorises')
+        LockScreenToastsOff = @('Pas de toasts sur l ecran de verrouillage', 'Toasts autorises sur l ecran de verrouillage')
         EdgeBackgroundOff = @('Edge ne demarre pas a l ouverture de session et ne reste pas en arriere-plan', 'Edge peut demarrer a l ouverture de session et rester en arriere-plan')
     }
 }
