@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.92",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No auto-restart notifications for updates (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.93",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No app usage tracking (EdgeUI.admx DisableMFUTracking = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "d7fc720247d690e4eac27130c03790522ed82d954d39e5d8e79098db9e1c544f"
+      "Sha256": "478bd053a8d91190beb6fb3878ed22f27e485a0758a9bdb067b161a591fd9c85"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "5aab0b1a857ee577412c872dfc77ca729dd96494eb72331fee827d37d0403b00"
+      "Sha256": "ccfcf757967d9080fb770876ba4e20ffbd33f1624709afe58032293782e6624e"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "6d3e0ab480b9642c62fd55f185473dac206a93b2b13039a65fa4994b16c9d730"
+      "Sha256": "3aa1282683179380eb85101b3d3ee34865bf2f36d5f4a5e8f5713e3a3f352b07"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "23f5a76eebe2b967bca61fcd488570e312b8a84b794cd64c765501ddb6dd4a49"
+      "Sha256": "996ea1afdcd058a269ecf0b815a2eebd83f66363f845c68ec9bffe2bc8a27ea9"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente notifiche di riavvio automatico per gli aggiornamenti (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes de reinicio automatico de atualizacoes (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones de reinicio automatico de actualizaciones (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Benachrichtigungen zum automatischen Neustart fuer Updates (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications de redemarrage automatique des mises a jour (WindowsUpdate.admx SetAutoRestartNotificationDisable = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente rilevamento dell uso delle app (EdgeUI.admx DisableMFUTracking = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem rastreamento de uso de aplicativos (EdgeUI.admx DisableMFUTracking = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin seguimiento del uso de aplicaciones (EdgeUI.admx DisableMFUTracking = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Nachverfolgung der App-Nutzung (EdgeUI.admx DisableMFUTracking = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de suivi de l utilisation des applications (EdgeUI.admx DisableMFUTracking = 1). UNDO remet votre ancienne valeur."
   }
 }

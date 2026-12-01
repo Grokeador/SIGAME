@@ -3327,6 +3327,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AppUsageTrackOff'
+        Name        = 'No app usage tracking (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off tracking of app usage (DisableMFUTracking = 1) for your user. Microsoft documents in EdgeUI.admx that this policy prevents Windows from keeping track of the apps that are used and searched most frequently; if you enable it, apps are sorted alphabetically in search results, the Search and Share panes and the drop-down app list in the Picker. If you disable it or do not configure it, Windows keeps track of the most used apps and they appear at the top. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy EdgeUI.admx (Windows PolicyDefinitions), DisableMFUTracking (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'App usage tracking off'
+        OffText     = 'App usage tracking as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\EdgeUI'; Name = 'DisableMFUTracking'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
