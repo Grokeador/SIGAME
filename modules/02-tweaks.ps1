@@ -3280,6 +3280,22 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ThemeSyncOff'
+        Name        = 'No desktop personalization sync (policy)'
+        Description = 'Sets the Microsoft Group Policy Do not sync desktop personalization to Enabled (DisableDesktopThemeSettingSync = 2) for the whole PC, with the option Allow users to turn desktop personalization syncing on left unchecked (DisableDesktopThemeSettingSyncUserOverride = 1). Microsoft documents in SettingSync.admx that it prevents the desktop personalization group from syncing to and from this PC, and that this turns off and disables the desktop personalization group on the sync your settings page in PC settings. UNDO puts your old values back.'
+        Source      = 'Microsoft: Group Policy SettingSync.admx (Windows PolicyDefinitions), DisableDesktopThemeSettingSync (Enabled = 2, user override off = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Desktop personalization sync off'
+        OffText     = 'Desktop personalization sync as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableDesktopThemeSettingSync'; Type = 'DWord'; Value = 2 }
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync'; Name = 'DisableDesktopThemeSettingSyncUserOverride'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
