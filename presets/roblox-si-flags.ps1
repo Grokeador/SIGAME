@@ -52,7 +52,7 @@ foreach ($ver in $Vers) {
     $J = [ordered]@{}
     if (Test-Path -LiteralPath $Cfg) {
         try {
-            $o = Get-Content -LiteralPath $Cfg -Raw | ConvertFrom-Json
+            $o = [IO.File]::ReadAllText($Cfg) | ConvertFrom-Json
             if ($o) { foreach ($p in $o.PSObject.Properties) { $J[$p.Name] = $p.Value } }
         } catch { Write-Output "[FAIL] $($ver.Name): your ClientAppSettings.json is not valid JSON, nothing changed."; $Code = 5; continue }
         if (-not ((Test-Path -LiteralPath $Bak) -or (Test-Path -LiteralPath $Non))) { Copy-Item -LiteralPath $Cfg -Destination $Bak }

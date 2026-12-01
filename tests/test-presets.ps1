@@ -32,6 +32,11 @@ foreach ($p in Get-ChildItem -LiteralPath (Join-Path $repo 'presets') -Filter '*
         if ($win -notmatch ('Remove-Item -LiteralPath ' + $src) -and $win -notmatch ('Move-Item')) { Fail "$($p.Name):$($i + 1) UNDO keeps its backup" }
     }
 }
+# Steam writes libraryfolders.vdf / appmanifest .acf in UTF-8 without BOM: Get-Content in Windows PowerShell 5.1 reads
+# them as ANSI and a library path with accents (D:\Jogos\Ação) is never found (4 presets fixed 01/12/2026).
+foreach ($p in Get-ChildItem -LiteralPath (Join-Path $repo 'presets') -Filter '*.ps1') {
+    if ([IO.File]::ReadAllText($p.FullName) -match 'Get-Content[^|\r\n]*\$(vdf|acf)\b') { Fail "$($p.Name) reads a Steam file with Get-Content (ANSI): use [IO.File]::ReadAllText" }
+}
 # An empty backup = there was no file before: UNDO must delete the file, not copy 0 bytes back (8 presets fixed 01/12/2026).
 foreach ($p in Get-ChildItem -LiteralPath (Join-Path $repo 'presets') -Filter '*.ps1') {
     $t = [IO.File]::ReadAllText($p.FullName)

@@ -55,12 +55,12 @@ function Get-SteamGameRoot([string]$appId) {
     $libs = @($steam -replace '/', '\')
     $vdf = Join-Path $steam 'steamapps\libraryfolders.vdf'
     if (Test-Path -LiteralPath $vdf) {
-        foreach ($m in [regex]::Matches((Get-Content -LiteralPath $vdf -Raw), '"path"\s+"([^"]+)"')) { $libs += ($m.Groups[1].Value -replace '\\\\', '\') }
+        foreach ($m in [regex]::Matches([IO.File]::ReadAllText($vdf), '"path"\s+"([^"]+)"')) { $libs += ($m.Groups[1].Value -replace '\\\\', '\') }
     }
     foreach ($lib in ($libs | Select-Object -Unique)) {
         $acf = Join-Path $lib "steamapps\appmanifest_$appId.acf"
         if (-not (Test-Path -LiteralPath $acf)) { continue }
-        $m = [regex]::Match((Get-Content -LiteralPath $acf -Raw), '"installdir"\s+"([^"]+)"')
+        $m = [regex]::Match([IO.File]::ReadAllText($acf), '"installdir"\s+"([^"]+)"')
         if ($m.Success) { $p = Join-Path $lib "steamapps\common\$($m.Groups[1].Value)"; if (Test-Path -LiteralPath $p) { return $p } }
     }
     return $null
@@ -244,7 +244,7 @@ Out-Line "[SET]  $($added.Count) OptiScaler files in $(Split-Path -Leaf $target)
 
 # --- OptiScaler.ini for this GPU and this game ---
 $ini = Join-Path $target 'OptiScaler.ini'
-$lines = [System.Collections.Generic.List[string]]::new([string[]](Get-Content -LiteralPath $ini))
+$lines = [System.Collections.Generic.List[string]]::new([IO.File]::ReadAllLines($ini))
 function Set-Ini([string]$key, [string]$value, [string]$why) {
     for ($i = 0; $i -lt $lines.Count; $i++) {
         if ($lines[$i] -match "^$([regex]::Escape($key))\s*=") { $lines[$i] = "$key=$value"; Out-Line "[SET]  $key=$value ($why)"; return }
