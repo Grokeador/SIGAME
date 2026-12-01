@@ -3067,6 +3067,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'TelemetryNoticeOff'
+        Name        = 'No telemetry change notifications (policy)'
+        Description = 'Sets the Microsoft Group Policy Configure telemetry opt-in change notifications to Disable telemetry change notifications (DisableTelemetryOptInChangeNotification = 1) for the whole PC. Microsoft documents in DataCollection.admx that this policy controls whether a device shows notifications about telemetry levels to people on first logon or when changes occur in Settings; set to Disable, the telemetry level notifications stop appearing; set to Enable or not configured, they are shown on first logon and when changes occur in Settings. It changes only the notifications, not the telemetry level. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy DataCollection.admx (Windows PolicyDefinitions), ConfigureTelemetryOptInChangeNotification / DisableTelemetryOptInChangeNotification (Disable telemetry change notifications = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Telemetry change notifications off'
+        OffText     = 'Telemetry change notifications as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'DisableTelemetryOptInChangeNotification'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
