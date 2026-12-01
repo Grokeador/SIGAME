@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.66",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Clear sign-in background (Logon.admx DisableAcrylicBackgroundOnLogon = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.67",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Inventory Collector (AppCompat.admx DisableInventory = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "2c85a0cf643e7b5d993ce7f3dda750ffd14dc734b0b40cac3ae6bc741158d41a"
+      "Sha256": "6deceac0203d6adb4d2231e0866d654554b54a7c6fc0355e7df48953ff010176"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "c28ad5fe79939bb4727ae81e89244a976c2eb703a1ab31cbceb17961493e9a8f"
+      "Sha256": "3fde90eeff3c6a8d67c1a2eb31f21e9a32ec49c348727b73ee81d94ca08773a0"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "f9f66113587c1ffb1d2a6dc00585cc553cf285d20d8440fc7b4358efdd84a258"
+      "Sha256": "71a7ddb70823eb502cecf6f4552dd484c28a830f89b7366d6a293975b60f982f"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "710a9553d8a5b259146fc0015b4a65004bdd3027e14df851df7a45106c3c1893"
+      "Sha256": "a35ff73b3174d2c50faa2a657a35b34cabe49728abfa80e1782e1462c48392da"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Sfondo di accesso nitido (Logon.admx DisableAcrylicBackgroundOnLogon = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Tela de fundo de logon clara (Logon.admx DisableAcrylicBackgroundOnLogon = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Fondo de inicio de sesion nitido (Logon.admx DisableAcrylicBackgroundOnLogon = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Klarer Anmeldehintergrund (Logon.admx DisableAcrylicBackgroundOnLogon = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Arriere-plan de connexion net (Logon.admx DisableAcrylicBackgroundOnLogon = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun Agente di inventario (AppCompat.admx DisableInventory = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Coletor de Inventario (AppCompat.admx DisableInventory = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Recopilador de inventario (AppCompat.admx DisableInventory = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Inventarsammler (AppCompat.admx DisableInventory = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de collecteur d inventaire (AppCompat.admx DisableInventory = 1). UNDO remet votre ancienne valeur."
   }
 }

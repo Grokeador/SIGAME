@@ -2930,6 +2930,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'InventoryCollectorOff'
+        Name        = 'No Inventory Collector (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Inventory Collector (DisableInventory = 1) for the whole PC. Microsoft documents in AppCompat.admx that the Inventory Collector inventories apps, files, devices and drivers on the system and sends the information to Microsoft to help diagnose compatibility problems; with this policy enabled it is turned off, no data is sent, and installation data collection through the Program Compatibility Assistant is also off. Microsoft notes the policy has no effect if the Customer Experience Improvement Program is already turned off. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AppCompat.admx (Windows PolicyDefinitions), AppCompatTurnOffProgramInventory (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Inventory Collector off'
+        OffText     = 'Inventory Collector as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Name = 'DisableInventory'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
