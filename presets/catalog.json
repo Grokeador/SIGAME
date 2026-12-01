@@ -1066,6 +1066,26 @@
         "de": "Für schwache PCs: schreibt 4 Schlüssel in Terrarias eigene config.json, wie das offizielle Terraria Wiki sie dokumentiert: Bildschirmfilter unter Priorität High werden nicht gerendert (FilterPriorityThreshold High), höchstens 4 Filter gleichzeitig (FilterLimit 4), Wasserfälle bis 500 Pixel Höhe (WaterfallDrawLimit 500) und Drosselung bei inaktivem Fenster. Alle anderen Zeilen deiner Datei bleiben; UNDO stellt deine Datei exakt wieder her.",
         "fr": "Pour les PC modestes : écrit 4 clés du config.json de Terraria, comme les documente le Terraria Wiki officiel : les filtres d'écran sous la priorité High ne sont pas rendus (FilterPriorityThreshold High), 4 filtres au plus en même temps (FilterLimit 4), cascades dessinées jusqu'à 500 pixels de haut (WaterfallDrawLimit 500) et ralentissement quand la fenêtre est inactive. Toutes les autres lignes du fichier restent ; UNDO remet votre fichier à l'identique."
       }
+    },
+    {
+      "Id": "cs2-si-lite",
+      "Game": "Cities: Skylines II (PC)",
+      "Title": "SI LITE",
+      "Match": "(?i)cities\\W*skylines\\W*(ii|2)\\b|cities2\\.exe",
+      "DetectPath": "%USERPROFILE%\\AppData\\LocalLow\\Colossal Order\\Cities Skylines II",
+      "Script": "cs2-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://support.paradoxplaza.com/hc/en-us/articles/14648080779538-Cities-Skylines-2-Our-Guide-to-Optimizing-Performance",
+      "Video": "",
+      "Summary": {
+        "en": "Turns off the settings Paradox's own helpdesk guide tells players to change for performance: Depth of Field and Volumetrics (\"this lowers the quality of the volumetric clouds\"), plus Motion Blur, which the same guide says can make low FPS feel worse. Only those three keys of the game's Settings.coc change; resolution and everything else stay yours. UNDO puts your exact file back.",
+        "it": "Disattiva le impostazioni che la guida ufficiale del supporto Paradox consiglia di cambiare per le prestazioni: Depth of Field e Volumetrics (abbassa la qualità delle nuvole volumetriche), più il Motion Blur, che secondo la stessa guida fa sembrare peggiori gli FPS bassi. Cambiano solo quelle tre chiavi del Settings.coc del gioco; risoluzione e tutto il resto restano tuoi. UNDO rimette il tuo file identico.",
+        "pt-BR": "Desliga as configurações que o guia oficial do suporte da Paradox manda mudar para desempenho: Depth of Field e Volumetrics (reduz a qualidade das nuvens volumétricas), mais o Motion Blur, que o mesmo guia diz piorar a sensação de FPS baixo. Só essas três chaves do Settings.coc do jogo mudam; resolução e todo o resto continuam seus. UNDO devolve seu arquivo idêntico.",
+        "es": "Desactiva los ajustes que la guía oficial del soporte de Paradox indica cambiar para el rendimiento: Depth of Field y Volumetrics (baja la calidad de las nubes volumétricas), más el Motion Blur, que según la misma guía hace que los FPS bajos se sientan peor. Solo cambian esas tres claves del Settings.coc del juego; la resolución y todo lo demás siguen siendo tuyos. UNDO devuelve tu archivo idéntico.",
+        "de": "Schaltet die Einstellungen aus, die Paradox' eigener Support-Leitfaden für die Leistung empfiehlt: Depth of Field und Volumetrics (senkt die Qualität der volumetrischen Wolken), dazu Motion Blur, das laut demselben Leitfaden niedrige FPS schlechter wirken lässt. Nur diese drei Schlüssel in der Settings.coc des Spiels ändern sich; Auflösung und alles andere bleiben deine Wahl. UNDO stellt deine Datei exakt wieder her.",
+        "fr": "Désactive les réglages que le guide officiel du support Paradox conseille de changer pour les performances : Depth of Field et Volumetrics (baisse la qualité des nuages volumétriques), plus le Motion Blur, qui selon le même guide rend les FPS bas plus pénibles. Seules ces trois clés du Settings.coc du jeu changent ; la résolution et tout le reste restent à vous. UNDO remet votre fichier à l'identique."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
