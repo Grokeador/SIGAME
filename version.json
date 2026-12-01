@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.47",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Customer Experience Improvement Program off (ICM.admx CEIPEnable = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.48",
+  "Notes": "New tweak with a documented Microsoft Group Policy: AutoPlay off on all drives (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "5898fb888a3fd4964933e58b4e8ea2ad83a4c73edce170f3dbb0075e67bea374"
+      "Sha256": "cf2d45a8fa9248fbcd27d1dcac7b78e0f1e9928b3c60054d136f3adb24ce5753"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "0d9f5d646796ecfe72c7b8162597a6060db58f1369720ba3921e62d16af888dc"
+      "Sha256": "42a27b3f35e31c22ddb1d9b807ce0427476e2b8068cf30d1fecb17964f25aada"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "e5059703e54aca0d36392ddc4d56681ff8dfc7d93e262eb3e86d29e5f14372f1"
+      "Sha256": "658a44daa504cee1fd2e38df7e4157853aa08672032cce3d7b15fcf0cd0a6458"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "6bb791e6cd187434f2ccc0fc445f3f83cd33ab83ac2c6a1e44eebfe20a73a1bd"
+      "Sha256": "503f4b77cf4575662c3f76bc63b8448aba3a8fc680d3bb824d02d043de571276"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Programma Miglioramento Esperienza spento (ICM.admx CEIPEnable = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Programa de Aperfeicoamento da Experiencia desligado (ICM.admx CEIPEnable = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Programa para la mejora de la experiencia apagado (ICM.admx CEIPEnable = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Programm zur Verbesserung der Benutzerfreundlichkeit aus (ICM.admx CEIPEnable = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Programme d amelioration de l experience desactive (ICM.admx CEIPEnable = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Riproduzione automatica spenta su tutte le unita (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Reproducao Automatica desligada em todas as unidades (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Reproduccion automatica apagada en todas las unidades (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Automatische Wiedergabe auf allen Laufwerken aus (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Execution automatique desactivee sur tous les lecteurs (AutoPlay.admx NoDriveTypeAutoRun = 255). UNDO remet votre ancienne valeur."
   }
 }

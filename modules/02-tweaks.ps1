@@ -2644,6 +2644,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AutoPlayOffAllDrives'
+        Name        = 'AutoPlay off on all drives (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off AutoPlay to All drives (NoDriveTypeAutoRun = 255) for the whole PC. Microsoft documents in AutoPlay.admx that AutoPlay starts reading from a drive as soon as you insert media, so setup files of programs and music or audio media start immediately, and that this policy turns AutoPlay off on removable and CD-ROM drives or on all drives; this tweak uses All drives. It cannot turn AutoPlay on where it is off by default. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AutoPlay.admx (Windows PolicyDefinitions), Autorun (NoDriveTypeAutoRun, All drives = 255)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'AutoPlay off on all drives'
+        OffText     = 'AutoPlay as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoDriveTypeAutoRun'; Type = 'DWord'; Value = 255 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
