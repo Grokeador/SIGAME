@@ -324,17 +324,17 @@
       "Match": "(?i)minecraft(?!.?(for.?)?windows|.?uwp|.?bedrock|.?education|.?dungeons|.?legends)|prism|modrinth",
       "DetectPath": "%APPDATA%\\.minecraft",
       "Script": "minecraft-si-fps.ps1",
-      "Version": 2,
+      "Version": 3,
       "Undo": true,
-      "Source": "https://prismlauncher.org",
+      "Source": "https://minecraft.wiki/w/Options.txt_(Java_Edition)",
       "Video": "",
       "Summary": {
-        "en": "Optimizes Minecraft Java options.txt and writes zero-stutter modern G1GC JVM flags. Backup first, UNDO puts it back.",
-        "it": "Ottimizza options.txt di Minecraft Java e scrive flag JVM G1GC zero-stutter. Backup prima, UNDO lo rimette.",
-        "pt-BR": "Otimiza o options.txt do Minecraft Java e escreve flags JVM G1GC modernas sem travadas. Backup primeiro, DESFAZER volta tudo.",
-        "es": "Optimiza el options.txt de Minecraft Java y escribe flags JVM G1GC modernas sin tirones. Copia de seguridad primero, DESHACER lo devuelve.",
-        "de": "Optimiert die options.txt von Minecraft Java und schreibt moderne G1GC-JVM-Flags ohne Ruckler. Erst Backup, RUECKGAENGIG stellt es wieder her.",
-        "fr": "Optimise l'options.txt de Minecraft Java et ecrit des flags JVM G1GC modernes sans saccades. Sauvegarde d'abord, ANNULER remet tout."
+        "en": "Sets four keys of Minecraft's own options.txt, as documented on the Minecraft Wiki: Max Framerate 260 (top of its 10-260 range), VSync off, entity distance 1.0 (the default) and no pause when you switch windows. Every other byte of the file stays and no BOM is added, so your settings are never reset. Works on .minecraft, Prism instances and Modrinth profiles. Close Minecraft first. Backup first, UNDO puts your exact file back.",
+        "it": "Imposta quattro chiavi dell'options.txt di Minecraft, come documentato sulla Minecraft Wiki: Max Framerate 260 (il massimo del range 10-260), VSync off, distanza entità 1.0 (il default) e nessuna pausa quando cambi finestra. Ogni altro byte del file resta e non viene aggiunto il BOM, quindi le tue impostazioni non si azzerano mai. Funziona su .minecraft, istanze Prism e profili Modrinth. Chiudi prima Minecraft. Backup prima, UNDO rimette il tuo file identico.",
+        "pt-BR": "Define quatro chaves do options.txt do Minecraft, como documentado na Minecraft Wiki: Max Framerate 260 (o topo da faixa 10-260), VSync desligado, distância de entidades 1.0 (o padrão) e sem pausa ao trocar de janela. Todo o resto do arquivo fica igual e nenhum BOM é adicionado, então suas configurações nunca são zeradas. Funciona em .minecraft, instâncias do Prism e perfis do Modrinth. Feche o Minecraft antes. Backup antes, UNDO devolve seu arquivo idêntico.",
+        "es": "Ajusta cuatro claves del options.txt de Minecraft, según la Minecraft Wiki: Max Framerate 260 (el tope del rango 10-260), VSync desactivado, distancia de entidades 1.0 (el valor por defecto) y sin pausa al cambiar de ventana. El resto del archivo queda igual y no se añade BOM, así tus ajustes nunca se reinician. Funciona en .minecraft, instancias de Prism y perfiles de Modrinth. Cierra Minecraft antes. Copia de seguridad primero, UNDO devuelve tu archivo idéntico.",
+        "de": "Setzt vier Schlüssel in Minecrafts eigener options.txt, wie im Minecraft Wiki dokumentiert: Max Framerate 260 (oberes Ende des Bereichs 10-260), VSync aus, Entity-Distanz 1.0 (Standard) und keine Pause beim Fensterwechsel. Alles andere in der Datei bleibt, es wird kein BOM hinzugefügt, deine Einstellungen werden also nie zurückgesetzt. Funktioniert mit .minecraft, Prism-Instanzen und Modrinth-Profilen. Minecraft vorher schließen. Erst Backup, UNDO stellt deine Datei exakt wieder her.",
+        "fr": "Règle quatre clés de l'options.txt de Minecraft, comme documenté sur le Minecraft Wiki : Max Framerate 260 (le haut de la plage 10-260), VSync désactivée, distance des entités 1.0 (la valeur par défaut) et pas de pause quand vous changez de fenêtre. Le reste du fichier ne bouge pas et aucun BOM n'est ajouté, vos réglages ne sont donc jamais réinitialisés. Fonctionne sur .minecraft, les instances Prism et les profils Modrinth. Fermez Minecraft avant. Sauvegarde d'abord, UNDO remet votre fichier à l'identique."
       },
       "Saves": [
         "<winAppData>/.minecraft/saves"

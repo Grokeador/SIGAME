@@ -1,81 +1,80 @@
-# SI FPS / SI ULTRA - Minecraft PC Optimization (Official Launcher, Prism, Modrinth) - by SI NEWS, MIT.
-# Minecraft Java Edition stutters due to Java Garbage Collection spikes and sub-optimal memory allocation.
-# This preset configures:
-# 1. Optimal JVM flags (Modern G1GC pause targets, AlwaysPreTouch, PerfDisableSharedMem, NUMA support).
-# 2. Dynamic Memory allocation: 4GB minimum, 6GB maximum (prevents GC pause spikes on modern versions).
-# 3. options.txt optimization: maxFps 260, renderDistance 16, entityDistanceScaling 1.0, graphicsMode: 1 (fast/fancy balance).
-# Backups are created (.sigame.bak); -Undo puts everything back cleanly.
+# SI FPS - Minecraft Java Edition (official launcher, Prism Launcher, Modrinth App) - by SI NEWS, MIT.
+# Sets four keys of the game's own options.txt, as documented on the Minecraft Wiki page "Options.txt (Java Edition)"
+# (minecraft.wiki/w/Options.txt_(Java_Edition)):
+#   maxFps:260                  "The maximum framerate", range 10-260 (default 120): the top of the range
+#   enableVsync:false           v-sync off (default true)
+#   entityDistanceScaling:1.0   "The maximum distance from the player that entities render", 0.5-5.0, default 1.0
+#   pauseOnLostFocus:false      switching away from the game no longer pauses it (default true)
+# Only keys already in your file change; every other byte stays (no BOM is added: the same wiki page says that if the
+# "version" line cannot be read "the file is replaced with the default settings"). A missing options.txt is never
+# created. Works on .minecraft, every Prism Launcher instance and every Modrinth App profile.
+# Minecraft writes options.txt when it quits, so close it first. Backup first (options.txt.sigame.bak); -Undo puts
+# your exact file back. Version 2 also wrote si_jvm_flags.txt, which no launcher reads: -Undo removes it.
 param(
-    [switch]$Undo
+    [switch]$Undo,
+    [string]$Root = ''        # test only: one folder with options.txt
 )
 
-$mcDirs = @()
-$candidatePaths = @(
-    (Join-Path $env:APPDATA '.minecraft'),
-    (Join-Path $env:APPDATA 'PrismLauncher'),
-    (Join-Path $env:APPDATA 'com.modrinth.theseus')
-)
-foreach ($p in $candidatePaths) {
-    if (Test-Path -LiteralPath $p) { $mcDirs += $p }
+$mc = Get-CimInstance Win32_Process -Filter "Name='javaw.exe' OR Name='java.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -match 'minecraft' }
+if ($mc -and -not $Root) {
+    Write-Output '[FAIL] Minecraft is running: quit it completely first (it rewrites options.txt when it quits), then APPLY.'
+    exit 4
 }
 
-if ($mcDirs.Count -eq 0 -and -not $Undo) {
-    # no Java Edition folder: Minecraft for Windows (Bedrock) has no options.txt or JVM flags, never create a fake .minecraft
-    Write-Output '[FAIL] Minecraft Java Edition not found: start it once with the official launcher, Prism or Modrinth, quit it, then APPLY.'
+$dirs = @()
+if ($Root) { $dirs = @($Root) } else {
+    $dirs += Join-Path $env:APPDATA '.minecraft'
+    foreach ($i in @(Get-ChildItem -LiteralPath (Join-Path $env:APPDATA 'PrismLauncher\instances') -Directory -ErrorAction SilentlyContinue)) {
+        $dirs += Join-Path $i.FullName '.minecraft'
+        $dirs += Join-Path $i.FullName 'minecraft'
+    }
+    foreach ($i in @(Get-ChildItem -LiteralPath (Join-Path $env:APPDATA 'com.modrinth.theseus\profiles') -Directory -ErrorAction SilentlyContinue)) {
+        $dirs += $i.FullName
+    }
+}
+
+if ($Undo) {
+    $n = 0
+    foreach ($d in $dirs) {
+        $opt = Join-Path $d 'options.txt'
+        if (Test-Path -LiteralPath "$opt.sigame.bak") {
+            Move-Item -LiteralPath "$opt.sigame.bak" -Destination $opt -Force
+            Write-Output "[OK]   options.txt restored: $d"; $n++
+        }
+        $jvm = Join-Path $d 'si_jvm_flags.txt'
+        if (Test-Path -LiteralPath "$jvm.sigame.bak") {
+            Remove-Item -LiteralPath $jvm, "$jvm.sigame.bak" -Force -ErrorAction SilentlyContinue
+            Write-Output "[OK]   unused si_jvm_flags.txt from version 2 removed: $d"; $n++
+        }
+    }
+    if (-not $n) { Write-Output '[KEEP] nothing to undo' }
+    exit 0
+}
+
+$files = @($dirs | ForEach-Object { Join-Path $_ 'options.txt' } | Where-Object { Test-Path -LiteralPath $_ })
+if (-not $files) {
+    Write-Output '[FAIL] Minecraft Java Edition options.txt not found: start the game once with the official launcher, Prism or Modrinth, quit it, then APPLY.'
     exit 2
 }
 
-$jvmFlags = '-XX:+UseG1GC -XX:MaxGCPauseMillis=37 -XX:+UnlockExperimentalVMOptions -XX:+AlwaysPreTouch -XX:+PerfDisableSharedMem -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxTenuringThreshold=1 -XX:+UseNUMA'
-
-foreach ($dir in $mcDirs) {
-    if (-not (Test-Path -LiteralPath $dir)) {
-        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$want = [ordered]@{ maxFps = '260'; enableVsync = 'false'; entityDistanceScaling = '1.0'; pauseOnLostFocus = 'false' }
+foreach ($f in $files) {
+    $b = [IO.File]::ReadAllBytes($f)
+    $bom = $b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF
+    $text = (New-Object System.Text.UTF8Encoding($false)).GetString($b, $(if ($bom) { 3 } else { 0 }), $b.Length - $(if ($bom) { 3 } else { 0 }))
+    $new = $text
+    foreach ($k in $want.Keys) {
+        $m = [regex]::Match($new, '(?m)^' + $k + ':([^\r\n]*)')
+        if (-not $m.Success) { Write-Output "[SKIP] ${k}: not in this file"; continue }
+        if ($m.Groups[1].Value -eq $want[$k]) { Write-Output "[KEEP] $k $($want[$k])"; continue }
+        $new = $new.Substring(0, $m.Groups[1].Index) + $want[$k] + $new.Substring($m.Groups[1].Index + $m.Groups[1].Length)
+        Write-Output "[SET]  $k $($m.Groups[1].Value) -> $($want[$k])"
     }
-    $optFile = Join-Path $dir 'options.txt'
-    $jvmFile = Join-Path $dir 'si_jvm_flags.txt'
-    $optBak = "$optFile.sigame.bak"
-    $jvmBak = "$jvmFile.sigame.bak"
-
-    if ($Undo) {
-        if (Test-Path -LiteralPath $optBak) {
-            Copy-Item -LiteralPath $optBak -Destination $optFile -Force
-            Remove-Item -LiteralPath $optBak -Force
-        }
-        if (Test-Path -LiteralPath $jvmBak) {
-            Remove-Item -LiteralPath $jvmFile -Force -ErrorAction SilentlyContinue
-            Remove-Item -LiteralPath $jvmBak -Force -ErrorAction SilentlyContinue
-        }
-        Write-Output "[UNDO] Restored options and cleared JVM settings in $dir"
-    } else {
-        # Backup options.txt
-        if (Test-Path -LiteralPath $optFile) {
-            if (-not (Test-Path -LiteralPath $optBak)) {
-                Copy-Item -LiteralPath $optFile -Destination $optBak -Force
-            }
-            $opts = Get-Content -LiteralPath $optFile -Raw -Encoding utf8
-            # Optimize settings
-            $opts = $opts -replace '(?m)^maxFps:.*$', 'maxFps:260'
-            $opts = $opts -replace '(?m)^enableVsync:.*$', 'enableVsync:false'
-            $opts = $opts -replace '(?m)^entityDistanceScaling:.*$', 'entityDistanceScaling:1.0'
-            $opts = $opts -replace '(?m)^pauseOnLostFocus:.*$', 'pauseOnLostFocus:false'
-            Set-Content -LiteralPath $optFile -Value $opts -Encoding utf8
-        } else {
-            # Fresh options baseline
-            $defaultOpts = @"
-maxFps:260
-enableVsync:false
-entityDistanceScaling:1.0
-renderDistance:16
-pauseOnLostFocus:false
-"@
-            Set-Content -LiteralPath $optFile -Value $defaultOpts -Encoding utf8
-        }
-
-        # Write JVM flags configuration file
-        if (-not (Test-Path -LiteralPath $jvmBak)) {
-            Set-Content -LiteralPath $jvmBak -Value '' -Encoding utf8
-        }
-        Set-Content -LiteralPath $jvmFile -Value $jvmFlags -Encoding utf8
-        Write-Output "[OK] Minecraft preset applied in ${dir}: maxFps 260, G1GC zero-stutter flags."
-    }
+    if ($new -eq $text) { Write-Output "[OK]   already set: $f"; continue }
+    if (-not (Test-Path -LiteralPath "$f.sigame.bak")) { Copy-Item -LiteralPath $f -Destination "$f.sigame.bak" }
+    [IO.File]::WriteAllText($f, $new, (New-Object System.Text.UTF8Encoding($bom)))
+    Write-Output "[OK]   SI FPS applied: $f"
 }
+Write-Output '[OK]   Start Minecraft. Undo = APPLY, Yes.'
+exit 0

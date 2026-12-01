@@ -79,6 +79,24 @@ Check 'terraria broken JSON changes nothing' (Get-Hash $f) $h2
 $r = Invoke-Preset 'terraria-si-lite.ps1' (Join-Path $tmp 'none')
 Check 'terraria missing file exit' $r.Code 2
 
+# --- Minecraft SI FPS (options.txt: no BOM ever added, or the game resets every setting) ---
+$d = Join-Path $tmp 'minecraft'; $null = New-Item -ItemType Directory -Path $d
+$f = Join-Path $d 'options.txt'
+[IO.File]::WriteAllText($f, "version:4189`nmaxFps:120`nenableVsync:true`nrenderDistance:12`npauseOnLostFocus:true`n", (New-Object System.Text.UTF8Encoding($false)))
+$h0 = Get-Hash $f
+$r = Invoke-Preset 'minecraft-si-fps.ps1' $d
+Check 'minecraft apply exit' $r.Code 0
+Check 'minecraft no BOM added' ([IO.File]::ReadAllBytes($f)[0]) ([byte][char]'v')
+$want = "version:4189`nmaxFps:260`nenableVsync:false`nrenderDistance:12`npauseOnLostFocus:false`n"
+Check 'minecraft only the documented keys change' ([IO.File]::ReadAllText($f)) $want
+$r = Invoke-Preset 'minecraft-si-fps.ps1' $d
+Check 'minecraft apply again changes nothing' ([IO.File]::ReadAllText($f)) $want
+$r = Invoke-Preset 'minecraft-si-fps.ps1' $d -Undo
+Check 'minecraft undo gives the same bytes' (Get-Hash $f) $h0
+$r = Invoke-Preset 'minecraft-si-fps.ps1' (Join-Path $tmp 'none')
+Check 'minecraft missing options.txt exit' $r.Code 2
+Check 'minecraft never makes an options.txt' (Test-Path -LiteralPath (Join-Path $tmp 'none\options.txt')) $false
+
 # --- Roblox SI FLAGS (ClientAppSettings.json in every Versions\version-*) ---
 $rb = Join-Path $tmp 'roblox'
 $v1 = Join-Path $rb 'Versions\version-aaa'; $v2 = Join-Path $rb 'Versions\version-bbb'
