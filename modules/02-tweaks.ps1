@@ -2810,6 +2810,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WebPnPDownloadOff'
+        Name        = 'No print driver downloads over HTTP (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off downloading of print drivers over HTTP (DisableWebPnPDownload = 1) for the whole PC. Microsoft documents in ICM.admx that this policy decides whether the client can download print driver packages over HTTP, that it only blocks downloading drivers that are not already installed locally and does not stop printing over HTTP, and that with it enabled print drivers cannot be downloaded over HTTP. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ICM.admx (Windows PolicyDefinitions), DisableWebPnPDownload_2 (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Print driver downloads over HTTP off'
+        OffText     = 'Print driver downloads over HTTP as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Printers'; Name = 'DisableWebPnPDownload'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

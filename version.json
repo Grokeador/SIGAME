@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.58",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No printing over HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.59",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No print driver downloads over HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "541dfcc79e8048d1284d824f66b65b547b71888120aab6fbeb9f78216bf5ed0c"
+      "Sha256": "0e0bae99c698b523a2d1f6b12c44a4b34bf4776bc195c601d3c0201f5ed76b4b"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "4ac272f89505a10c81ca3c5c7e76d7529c1dd4d6feff518ad71beef44c96351a"
+      "Sha256": "d545957f83c89adf031bfc8553908b3907ffcfb94ede7e816cdfe0c83d80d196"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "9e4c5f0b86672b8e52e9e44479d7539c54504dc926e6b13cd73c8554be960f76"
+      "Sha256": "fe026f573844542d1b38c23f515038d7bf7401d64cba8a214af7336d1d1c694a"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "f6aec738b65c5aa41092db33ae58a86f70ff72fd96a10c6b87d22e9f1465ac13"
+      "Sha256": "be485ee12d6d42af374dae10228057e42efe5a697b1644cf64c8bc33f71763c5"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nessuna stampa via HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem impressao via HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin impresion por HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Drucken ueber HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d impression via HTTP (ICM.admx DisableHTTPPrinting = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Nessun download di driver di stampa via HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem download de drivers de impressao via HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin descarga de controladores de impresion por HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Download von Druckertreibern ueber HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de telechargement de pilotes d impression via HTTP (ICM.admx DisableWebPnPDownload = 1). UNDO remet votre ancienne valeur."
   }
 }
