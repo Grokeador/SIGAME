@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.79",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.80",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Apps cannot talk to unpaired devices (AppPrivacy.admx LetAppsSyncWithDevices = 2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "b5fb3456c592d07dc0eaa866f047469429991291a6b6b7070b6981f49d8cc4e7"
+      "Sha256": "1347c11a0e9e36d99e7705f1cf3a052af51ecc550578bf8bf4dc6da41396011e"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "b8acb5cb363c1a5e622066ae9251474312d3e1e0706b91f98f7ed51a4c425121"
+      "Sha256": "45c3d680727e6dc5dba06cdb384c8b7b4c787beb7fd17acdd376e05b7e31df6f"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "7469e12adb3299164bf0c151465728c296a5b6886ee26504df28a4f2b8757166"
+      "Sha256": "f9bf6c84c2f3cc2319531c95cf793c98891c82ab6f41049626a04cdb4687a0cb"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "dcd3ed8ee55d11f413af44258299f0f95ea6856caff85ddd43a418a32c619ed4"
+      "Sha256": "27817bdf914e4e081842d15806b28e271c17a55bbeca025a016057a1443df228"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de Windows Copilot (WindowsCopilot.admx TurnOffWindowsCopilot = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Le app non comunicano con dispositivi non associati (AppPrivacy.admx LetAppsSyncWithDevices = 2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Apps nao se comunicam com dispositivos desemparelhados (AppPrivacy.admx LetAppsSyncWithDevices = 2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Las apps no se comunican con dispositivos no emparejados (AppPrivacy.admx LetAppsSyncWithDevices = 2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Apps kommunizieren nicht mit nicht gekoppelten Geraeten (AppPrivacy.admx LetAppsSyncWithDevices = 2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Les apps ne communiquent pas avec les appareils non couples (AppPrivacy.admx LetAppsSyncWithDevices = 2). UNDO remet votre ancienne valeur."
   }
 }

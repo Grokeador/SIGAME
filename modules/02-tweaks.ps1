@@ -3127,6 +3127,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AppUnpairedDevicesOff'
+        Name        = 'Apps cannot talk to unpaired devices (policy)'
+        Description = 'Sets the Microsoft Group Policy Let Windows apps communicate with unpaired devices to Force Deny (LetAppsSyncWithDevices = 2) for the whole PC. Microsoft documents in AppPrivacy.admx that this policy says whether Windows apps can communicate with unpaired wireless devices; with Force Deny, Windows apps cannot communicate with unpaired wireless devices and the user cannot change it in Settings > Privacy; disabled or not configured, the user decides in Settings > Privacy. Apps already open take the change after you restart them or the PC. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AppPrivacy.admx (Windows PolicyDefinitions), LetAppsSyncWithDevices (Force Deny = 2)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Apps blocked from unpaired devices'
+        OffText     = 'App access to unpaired devices as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Name = 'LetAppsSyncWithDevices'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

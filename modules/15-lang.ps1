@@ -386,6 +386,7 @@ $script:SITweakText['ja'] = @{
     AppDiagnosticInfoOff = @("アプリが他のアプリの診断情報を読めないようにする (ポリシー)", "Microsoft のグループ ポリシー「Windows アプリに他のアプリに関する診断情報へのアクセスを許可する」を「強制的に拒否」(LetAppsGetDiagnosticInfo = 2) にして PC 全体に設定します。Microsoft の AppPrivacy.admx の説明: このポリシーは、Windows アプリがユーザー名を含む他の Windows アプリの診断情報を取得できるかどうかを指定します。強制的に拒否にすると取得できず、ユーザーは [設定] > [プライバシー] で変更できません。無効または未構成の場合はユーザーが [設定] > [プライバシー] で決めます。開いているアプリは、アプリまたは PC を再起動すると変更が反映されます。UNDO で元の値に戻します。")
     AppNotificationAccessOff = @("アプリが通知にアクセスできないようにする (ポリシー)", "Microsoft のグループ ポリシー「Windows アプリに通知へのアクセスを許可する」を「強制的に拒否」(LetAppsAccessNotifications = 2) にして PC 全体に設定します。Microsoft の AppPrivacy.admx の説明: このポリシーは、Windows アプリが通知にアクセスできるかどうかを指定します。強制的に拒否にするとアクセスできず、ユーザーは [設定] > [プライバシー] で変更できません。無効または未構成の場合はユーザーが [設定] > [プライバシー] で決めます。開いているアプリは、アプリまたは PC を再起動すると変更が反映されます。通知を読み取るアプリ はこのアクセスを失います。UNDO で元の値に戻します。")
     CopilotPolicyOff = @("Windows Copilot を使わない (ポリシー)", "Microsoft のグループ ポリシー「Windows Copilot をオフにする」(TurnOffWindowsCopilot = 1) をユーザーに設定します。Microsoft の WindowsCopilot.admx の説明: このポリシーを有効にすると、ユーザーは Copilot を使用できず、Copilot のアイコンもタスク バーに表示されません。無効または未構成の場合、ユーザーは利用可能なときに Copilot を使用できます。UNDO で元の値に戻します。")
+    AppUnpairedDevicesOff = @("アプリがペアリングされていないデバイスと通信しないようにする (ポリシー)", "Microsoft のグループ ポリシー「Windows アプリにペアリングされていないデバイスとの通信を許可する」を「強制的に拒否」(LetAppsSyncWithDevices = 2) にして PC 全体に設定します。Microsoft の AppPrivacy.admx の説明: このポリシーは、Windows アプリがペアリングされていないワイヤレス デバイスと通信できるかどうかを指定します。強制的に拒否にすると通信できず、ユーザーは変更できません。無効または未構成の場合はユーザーが [設定] > [プライバシー] で決めます。開いているアプリは、アプリまたは PC を再起動すると変更が反映されます。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -505,6 +506,7 @@ $script:SITweakStateText['ja'] = @{
     AppDiagnosticInfoOff = @("アプリ間の診断情報はブロック", "アプリ間の診断情報は以前のまま")
     AppNotificationAccessOff = @("アプリの通知アクセスはブロック", "アプリの通知アクセスは以前のまま")
     CopilotPolicyOff = @("Windows Copilot はオフ", "Windows Copilot は以前のまま")
+    AppUnpairedDevicesOff = @("未ペアリング デバイスとの通信はブロック", "未ペアリング デバイスとの通信は以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -890,6 +892,7 @@ $script:SITweakText['ko'] = @{
     AppDiagnosticInfoOff = @("앱이 다른 앱의 진단 정보를 읽지 못함 (정책)", "Microsoft 그룹 정책 'Windows 앱이 다른 앱에 대한 진단 정보에 액세스하도록 허용'을 '강제 거부'(LetAppsGetDiagnosticInfo = 2)로 PC 전체에 설정합니다. Microsoft AppPrivacy.admx 설명: 이 정책은 Windows 앱이 사용자 이름을 포함한 다른 Windows 앱의 진단 정보를 가져올 수 있는지 지정합니다. 강제 거부이면 가져올 수 없고 사용자가 설정 > 개인 정보에서 바꿀 수 없으며, 사용 안 함 또는 구성되지 않음이면 사용자가 설정 > 개인 정보에서 결정합니다. 이미 열린 앱은 앱이나 PC를 다시 시작하면 변경이 적용됩니다. UNDO로 원래 값을 되돌립니다.")
     AppNotificationAccessOff = @("앱이 알림에 액세스하지 못함 (정책)", "Microsoft 그룹 정책 'Windows 앱이 알림에 액세스하도록 허용'을 '강제 거부'(LetAppsAccessNotifications = 2)로 PC 전체에 설정합니다. Microsoft AppPrivacy.admx 설명: 이 정책은 Windows 앱이 알림에 액세스할 수 있는지 지정합니다. 강제 거부이면 액세스할 수 없고 사용자가 설정 > 개인 정보에서 바꿀 수 없으며, 사용 안 함 또는 구성되지 않음이면 사용자가 설정 > 개인 정보에서 결정합니다. 이미 열린 앱은 앱이나 PC를 다시 시작하면 변경이 적용됩니다. 알림을 읽는 앱은 이 액세스를 잃습니다. UNDO로 원래 값을 되돌립니다.")
     CopilotPolicyOff = @("Windows Copilot 사용 안 함 (정책)", "Microsoft 그룹 정책 'Windows Copilot 끄기'(TurnOffWindowsCopilot = 1)를 사용자에게 설정합니다. Microsoft WindowsCopilot.admx 설명: 이 정책을 사용하면 사용자가 Copilot을 사용할 수 없고 Copilot 아이콘도 작업 표시줄에 나타나지 않으며, 사용 안 함 또는 구성되지 않음이면 사용 가능할 때 Copilot을 사용할 수 있습니다. UNDO로 원래 값을 되돌립니다.")
+    AppUnpairedDevicesOff = @("앱이 페어링되지 않은 장치와 통신하지 못함 (정책)", "Microsoft 그룹 정책 'Windows 앱이 페어링되지 않은 장치와 통신하도록 허용'을 '강제 거부'(LetAppsSyncWithDevices = 2)로 PC 전체에 설정합니다. Microsoft AppPrivacy.admx 설명: 이 정책은 Windows 앱이 페어링되지 않은 무선 장치와 통신할 수 있는지 지정합니다. 강제 거부이면 통신할 수 없고 사용자가 바꿀 수 없으며, 사용 안 함 또는 구성되지 않음이면 사용자가 설정 > 개인 정보에서 결정합니다. 이미 열린 앱은 앱이나 PC를 다시 시작하면 변경이 적용됩니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -1009,6 +1012,7 @@ $script:SITweakStateText['ko'] = @{
     AppDiagnosticInfoOff = @("앱 간 진단 정보 차단", "앱 간 진단 정보 이전 상태")
     AppNotificationAccessOff = @("앱 알림 액세스 차단", "앱 알림 액세스 이전 상태")
     CopilotPolicyOff = @("Windows Copilot 꺼짐", "Windows Copilot 이전 상태")
+    AppUnpairedDevicesOff = @("페어링되지 않은 장치 통신 차단", "페어링되지 않은 장치 통신 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1394,6 +1398,7 @@ $script:SITweakText['zh-Hans'] = @{
     AppDiagnosticInfoOff = @("应用不能读取其他应用的诊断信息（策略）", "为整台电脑将 Microsoft 组策略「允许 Windows 应用访问有关其他应用的诊断信息」设为「强制拒绝」(LetAppsGetDiagnosticInfo = 2)。Microsoft 在 AppPrivacy.admx 中说明：此策略指定 Windows 应用能否获取其他 Windows 应用的诊断信息（包括用户名）；设为强制拒绝后应用无法获取，用户也不能在「设置 > 隐私」中更改；禁用或未配置时由用户在「设置 > 隐私」中决定。已打开的应用在重启应用或电脑后生效。UNDO 会恢复你原来的值。")
     AppNotificationAccessOff = @("应用不能访问你的通知（策略）", "为整台电脑将 Microsoft 组策略「允许 Windows 应用访问通知」设为「强制拒绝」(LetAppsAccessNotifications = 2)。Microsoft 在 AppPrivacy.admx 中说明：此策略指定 Windows 应用能否访问通知；设为强制拒绝后应用无法访问，用户也不能在「设置 > 隐私」中更改；禁用或未配置时由用户在「设置 > 隐私」中决定。已打开的应用在重启应用或电脑后生效。读取你通知的应用会失去此访问权限。UNDO 会恢复你原来的值。")
     CopilotPolicyOff = @("不使用 Windows Copilot（策略）", "为你的用户设置 Microsoft 组策略「关闭 Windows Copilot」(TurnOffWindowsCopilot = 1)。Microsoft 在 WindowsCopilot.admx 中说明：启用此策略后，用户无法使用 Copilot，Copilot 图标也不会出现在任务栏上；禁用或未配置时，用户可以在 Copilot 可用时使用它。UNDO 会恢复你原来的值。")
+    AppUnpairedDevicesOff = @("应用不能与未配对设备通信（策略）", "为整台电脑将 Microsoft 组策略「允许 Windows 应用与未配对的设备通信」设为「强制拒绝」(LetAppsSyncWithDevices = 2)。Microsoft 在 AppPrivacy.admx 中说明：此策略指定 Windows 应用能否与未配对的无线设备通信；设为强制拒绝后应用无法通信，用户也不能更改；禁用或未配置时由用户在「设置 > 隐私」中决定。已打开的应用在重启应用或电脑后生效。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1513,6 +1518,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     AppDiagnosticInfoOff = @("应用间诊断信息已阻止", "应用间诊断信息保持原样")
     AppNotificationAccessOff = @("应用通知访问已阻止", "应用通知访问保持原样")
     CopilotPolicyOff = @("Windows Copilot 已关闭", "Windows Copilot 保持原样")
+    AppUnpairedDevicesOff = @("与未配对设备通信已阻止", "与未配对设备通信保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -1898,6 +1904,7 @@ $script:SITweakText['ru'] = @{
     AppDiagnosticInfoOff = @("Приложения не читают диагностику других приложений (политика)", "Задает для всего ПК групповую политику Microsoft «Разрешить приложениям Windows доступ к диагностическим сведениям о других приложениях» в значение «Принудительно запретить» (LetAppsGetDiagnosticInfo = 2). Microsoft документирует в AppPrivacy.admx: политика определяет, могут ли приложения Windows получать диагностические сведения о других приложениях Windows, включая имя пользователя; при значении Принудительно запретить они не могут их получать, и пользователь не может изменить это в Параметры > Конфиденциальность; если политика отключена или не настроена, решает пользователь в Параметры > Конфиденциальность. Уже открытые приложения применяют изменение после перезапуска приложения или ПК. UNDO возвращает ваше прежнее значение.")
     AppNotificationAccessOff = @("Приложения не получают доступ к уведомлениям (политика)", "Задает для всего ПК групповую политику Microsoft «Разрешить приложениям Windows доступ к уведомлениям» в значение «Принудительно запретить» (LetAppsAccessNotifications = 2). Microsoft документирует в AppPrivacy.admx: политика определяет, могут ли приложения Windows получать доступ к уведомлениям; при значении Принудительно запретить они не могут, и пользователь не может изменить это в Параметры > Конфиденциальность; если политика отключена или не настроена, решает пользователь в Параметры > Конфиденциальность. Уже открытые приложения применяют изменение после перезапуска приложения или ПК. Приложения, которые читают ваши уведомления, теряют этот доступ. UNDO возвращает ваше прежнее значение.")
     CopilotPolicyOff = @("Без Windows Copilot (политика)", "Задает для вашего пользователя групповую политику Microsoft «Отключить Windows Copilot» (TurnOffWindowsCopilot = 1). Microsoft документирует в WindowsCopilot.admx: при включенной политике пользователи не могут использовать Copilot, и значок Copilot не появляется на панели задач; если политика отключена или не настроена, пользователи могут использовать Copilot, когда он им доступен. UNDO возвращает ваше прежнее значение.")
+    AppUnpairedDevicesOff = @("Приложения не связываются с несопряженными устройствами (политика)", "Задает для всего ПК групповую политику Microsoft «Разрешить приложениям Windows связываться с несопряженными устройствами» в значение «Принудительно запретить» (LetAppsSyncWithDevices = 2). Microsoft документирует в AppPrivacy.admx: политика определяет, могут ли приложения Windows связываться с несопряженными беспроводными устройствами; при значении Принудительно запретить они не могут, и пользователь не может это изменить; если политика отключена или не настроена, решает пользователь в Параметры > Конфиденциальность. Уже открытые приложения применяют изменение после перезапуска приложения или ПК. UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -2017,6 +2024,7 @@ $script:SITweakStateText['ru'] = @{
     AppDiagnosticInfoOff = @("Диагностика между приложениями запрещена", "Диагностика между приложениями как раньше")
     AppNotificationAccessOff = @("Доступ приложений к уведомлениям запрещен", "Доступ приложений к уведомлениям как раньше")
     CopilotPolicyOff = @("Windows Copilot выключен", "Windows Copilot как раньше")
+    AppUnpairedDevicesOff = @("Связь с несопряженными устройствами запрещена", "Связь с несопряженными устройствами как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2402,6 +2410,7 @@ $script:SITweakText['hi'] = @{
     AppDiagnosticInfoOff = @("ऐप्स दूसरे ऐप्स की डायग्नोस्टिक जानकारी नहीं पढ़ते (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'Windows ऐप्स को दूसरे ऐप्स की डायग्नोस्टिक जानकारी तक पहुँचने दें' को 'ज़बरदस्ती मना करें' (LetAppsGetDiagnosticInfo = 2) पर सेट करता है। Microsoft AppPrivacy.admx में बताता है: यह नीति तय करती है कि Windows ऐप्स दूसरे Windows ऐप्स की डायग्नोस्टिक जानकारी, उपयोगकर्ता नाम सहित, ले सकते हैं या नहीं; ज़बरदस्ती मना करने पर वे इसे नहीं ले सकते और उपयोगकर्ता इसे सेटिंग्स > गोपनीयता में नहीं बदल सकता; अक्षम या कॉन्फ़िगर न होने पर उपयोगकर्ता सेटिंग्स > गोपनीयता में तय करता है। पहले से खुले ऐप्स ऐप या PC को फिर से शुरू करने के बाद बदलाव लेते हैं। UNDO आपका पुराना मान वापस लाता है।")
     AppNotificationAccessOff = @("ऐप्स आपकी सूचनाओं तक नहीं पहुँचते (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'Windows ऐप्स को सूचनाओं तक पहुँचने दें' को 'ज़बरदस्ती मना करें' (LetAppsAccessNotifications = 2) पर सेट करता है। Microsoft AppPrivacy.admx में बताता है: यह नीति तय करती है कि Windows ऐप्स सूचनाओं तक पहुँच सकते हैं या नहीं; ज़बरदस्ती मना करने पर वे नहीं पहुँच सकते और उपयोगकर्ता इसे सेटिंग्स > गोपनीयता में नहीं बदल सकता; अक्षम या कॉन्फ़िगर न होने पर उपयोगकर्ता सेटिंग्स > गोपनीयता में तय करता है। पहले से खुले ऐप्स ऐप या PC को फिर से शुरू करने के बाद बदलाव लेते हैं। आपकी सूचनाएँ पढ़ने वाले ऐप्स यह पहुँच खो देते हैं। UNDO आपका पुराना मान वापस लाता है।")
     CopilotPolicyOff = @("Windows Copilot नहीं (नीति)", "आपके उपयोगकर्ता के लिए Microsoft की समूह नीति 'Windows Copilot बंद करें' (TurnOffWindowsCopilot = 1) सेट करता है। Microsoft WindowsCopilot.admx में बताता है: नीति सक्षम होने पर उपयोगकर्ता Copilot का उपयोग नहीं कर सकते और Copilot आइकन टास्कबार पर नहीं दिखता; अक्षम या कॉन्फ़िगर न होने पर उपयोगकर्ता Copilot उपलब्ध होने पर उसका उपयोग कर सकते हैं। UNDO आपका पुराना मान वापस लाता है।")
+    AppUnpairedDevicesOff = @("ऐप्स बिना पेयर किए डिवाइस से बात नहीं करते (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'Windows ऐप्स को बिना पेयर किए डिवाइस से संवाद करने दें' को 'ज़बरदस्ती मना करें' (LetAppsSyncWithDevices = 2) पर सेट करता है। Microsoft AppPrivacy.admx में बताता है: यह नीति तय करती है कि Windows ऐप्स बिना पेयर किए वायरलेस डिवाइस से संवाद कर सकते हैं या नहीं; ज़बरदस्ती मना करने पर वे नहीं कर सकते और उपयोगकर्ता इसे नहीं बदल सकता; अक्षम या कॉन्फ़िगर न होने पर उपयोगकर्ता सेटिंग्स > गोपनीयता में तय करता है। पहले से खुले ऐप्स ऐप या PC को फिर से शुरू करने के बाद बदलाव लेते हैं। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2521,6 +2530,7 @@ $script:SITweakStateText['hi'] = @{
     AppDiagnosticInfoOff = @("ऐप्स के बीच डायग्नोस्टिक जानकारी बंद", "ऐप्स के बीच डायग्नोस्टिक जानकारी पहले जैसी")
     AppNotificationAccessOff = @("ऐप्स की सूचना पहुँच बंद", "ऐप्स की सूचना पहुँच पहले जैसी")
     CopilotPolicyOff = @("Windows Copilot बंद", "Windows Copilot पहले जैसा")
+    AppUnpairedDevicesOff = @("बिना पेयर डिवाइस से संवाद बंद", "बिना पेयर डिवाइस से संवाद पहले जैसा")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
