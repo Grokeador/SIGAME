@@ -2689,6 +2689,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'HandwritingErrorReportsOff'
+        Name        = 'Handwriting error reports off (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off handwriting recognition error reporting (PreventHandwritingErrorReports = 1) for the whole PC. Microsoft documents in InkWatson.admx that this tool lets users report errors found in the Tablet PC Input Panel, generates error reports and sends them to Microsoft over a secure connection, and that with this policy enabled users cannot start the tool or send error reports to Microsoft. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy InkWatson.admx (Windows PolicyDefinitions), PreventHandwritingErrorReports (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Handwriting error reports off'
+        OffText     = 'Handwriting error reports as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\HandwritingErrorReports'; Name = 'PreventHandwritingErrorReports'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
