@@ -13,6 +13,11 @@ function Invoke-Preset {
     $out = & powershell @a
     return @{ Code = $LASTEXITCODE; Out = ($out -join "`n") }
 }
+function Invoke-PresetArgs {
+    param([string]$Script, [string[]]$More)
+    $out = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo "presets\$Script") @More
+    return @{ Code = $LASTEXITCODE; Out = ($out -join "`n") }
+}
 function Get-Hash { param([string]$Path) (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
 
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("sigame-test-" + [guid]::NewGuid().ToString('N'))
@@ -73,6 +78,64 @@ Check 'terraria broken JSON exit' $r.Code 5
 Check 'terraria broken JSON changes nothing' (Get-Hash $f) $h2
 $r = Invoke-Preset 'terraria-si-lite.ps1' (Join-Path $tmp 'none')
 Check 'terraria missing file exit' $r.Code 2
+
+# --- Roblox SI FLAGS (ClientAppSettings.json in every Versions\version-*) ---
+$rb = Join-Path $tmp 'roblox'
+$v1 = Join-Path $rb 'Versions\version-aaa'; $v2 = Join-Path $rb 'Versions\version-bbb'
+foreach ($v in $v1, $v2) { $null = New-Item -ItemType Directory -Force -Path $v; [IO.File]::WriteAllText((Join-Path $v 'RobloxPlayerBeta.exe'), '') }
+$null = New-Item -ItemType Directory -Force -Path (Join-Path $v1 'ClientSettings')
+$f1 = Join-Path $v1 'ClientSettings\ClientAppSettings.json'
+$f2 = Join-Path $v2 'ClientSettings\ClientAppSettings.json'
+[IO.File]::WriteAllText($f1, '{"FFlagMine": "True", "FIntFRMMaxGrassDistance": "100"}')
+$h0 = Get-Hash $f1
+$r = Invoke-PresetArgs 'roblox-si-flags.ps1' @('-Root', $rb, '-MockGpu', 'NVIDIA GeForce RTX 3060')
+Check 'roblox apply exit' $r.Code 0
+$j = Get-Content -LiteralPath $f1 -Raw | ConvertFrom-Json
+Check 'roblox own flag kept' $j.FFlagMine 'True'
+Check 'roblox grass off' $j.FIntFRMMaxGrassDistance '0'
+Check 'roblox MSAA off' $j.FIntDebugForceMSAASamples '0'
+Check 'roblox NVIDIA keeps textures' ($null -eq $j.DFIntTextureQualityOverride) $true
+Check 'roblox file made where there was none' (Test-Path -LiteralPath $f2) $true
+$r = Invoke-PresetArgs 'roblox-si-flags.ps1' @('-Root', $rb, '-Undo')
+Check 'roblox undo exit' $r.Code 0
+Check 'roblox undo gives the same bytes' (Get-Hash $f1) $h0
+Check 'roblox undo removes the file it made' (Test-Path -LiteralPath $f2) $false
+$r = Invoke-PresetArgs 'roblox-si-flags.ps1' @('-Root', $rb, '-MockGpu', 'Intel(R) UHD Graphics 620')
+$j = Get-Content -LiteralPath $f2 -Raw | ConvertFrom-Json
+Check 'roblox Intel-only lowest textures' $j.DFIntTextureQualityOverride '0'
+$null = Invoke-PresetArgs 'roblox-si-flags.ps1' @('-Root', $rb, '-Undo')
+$r = Invoke-PresetArgs 'roblox-si-flags.ps1' @('-Root', (Join-Path $tmp 'none'), '-MockGpu', 'x')
+Check 'roblox not installed exit' $r.Code 2
+
+# --- SI UE (Unreal Engine.ini) ---
+$ue = Join-Path $tmp 'ue'; $null = New-Item -ItemType Directory -Path $ue
+$f = Join-Path $ue 'Engine.ini'
+$ini = "[Core.System]`r`nPaths=../../../Engine/Content`r`n`r`n[SystemSettings]`r`nr.MotionBlurQuality=4`r`nr.DepthOfFieldQuality=0`r`n"
+[IO.File]::WriteAllText($f, $ini, (New-Object System.Text.UTF8Encoding($false)))
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'si-ue.ps1' @('-CfgDir', $ue)
+Check 'ue apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'ue motion blur set to 0' ($t -match '(?m)^r\.MotionBlurQuality=0\r?$') $true
+Check 'ue one SystemSettings section' ([regex]::Matches($t, '(?m)^\[SystemSettings\]').Count) 1
+Check 'ue other section kept' ($t -match '(?m)^Paths=\.\./\.\./\.\./Engine/Content\r?$') $true
+Check 'ue film grain added' ($t -match '(?m)^r\.FilmGrain=0\r?$') $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'si-ue.ps1' @('-CfgDir', $ue)
+Check 'ue apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'si-ue.ps1' @('-CfgDir', $ue, '-Undo')
+Check 'ue undo exit' $r.Code 0
+Check 'ue undo gives the same bytes' (Get-Hash $f) $h0
+$ue2 = Join-Path $tmp 'ue2'; $null = New-Item -ItemType Directory -Path $ue2
+$null = Invoke-PresetArgs 'si-ue.ps1' @('-CfgDir', $ue2)
+Check 'ue makes Engine.ini when there was none' (Test-Path -LiteralPath (Join-Path $ue2 'Engine.ini')) $true
+$null = Invoke-PresetArgs 'si-ue.ps1' @('-CfgDir', $ue2, '-Undo')
+Check 'ue undo removes the file it made' (Test-Path -LiteralPath (Join-Path $ue2 'Engine.ini')) $false
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $true
+$r = Invoke-PresetArgs 'si-ue.ps1' @('-CfgDir', $ue)
+Check 'ue read-only file exit' $r.Code 5
+Check 'ue read-only file unchanged' (Get-Hash $f) $h0
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false
 
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
