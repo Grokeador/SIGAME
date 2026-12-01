@@ -29,7 +29,7 @@
       "Match": "(?i)cyberpunk",
       "DetectPath": "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\Cyberpunk 2077",
       "Script": "cp2077-si-photoreal.ps1",
-      "Version": 3,
+      "Version": 4,
       "Undo": true,
       "Source": "https://www.nexusmods.com/cyberpunk2077/mods/11622",
       "Video": "https://youtu.be/Br3jJblCHLw",

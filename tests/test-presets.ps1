@@ -999,6 +999,64 @@ $r = Invoke-PresetArgs 'mua-si-ultra.ps1' @('-Undo')
 Check 'mua second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_MUA_ROOT, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H
 
+# --- TF2 SI COMFIG (a vpk with the wrong SHA-256 installs nothing; UNDO with nothing installed = exit 3) ---
+$tf = Join-Path $tmp 'tf2'; $null = New-Item -ItemType Directory -Path (Join-Path $tf 'tf\custom'), (Join-Path $tf 'tf\cfg')
+[IO.File]::WriteAllText((Join-Path $tf 'tf\gameinfo.txt'), '"GameInfo" {}')
+$bad = Join-Path $tmp 'bad.vpk'; [IO.File]::WriteAllText($bad, 'not the official vpk')
+$r = Invoke-PresetArgs 'tf2-si-comfig.ps1' @('-TfDir', $tf, '-Vpk', $bad, '-MockGpu', 'NVIDIA GeForce RTX 3060')
+Check 'tf2 wrong SHA exit' $r.Code 9
+Check 'tf2 wrong SHA: no vpk installed' (Test-Path -LiteralPath (Join-Path $tf 'tf\custom\mastercomfig-base.vpk')) $false
+Check 'tf2 wrong SHA: no install log' (Test-Path -LiteralPath (Join-Path $tf 'tf\custom\mastercomfig-base.vpk.sigame.json')) $false
+Check 'tf2 wrong SHA: cfg untouched' (@(Get-ChildItem -LiteralPath (Join-Path $tf 'tf\cfg') -Recurse).Count) 0
+Check 'tf2 wrong SHA: temp download removed' (Test-Path -LiteralPath (Join-Path $env:TEMP 'sigame-mastercomfig-base.vpk')) $false
+$r = Invoke-PresetArgs 'tf2-si-comfig.ps1' @('-Undo', '-TfDir', $tf)
+Check 'tf2 undo with nothing installed exit' $r.Code 3
+
+# --- Cyberpunk 2077 SI PHOTOREAL (ReShade.ini PresetPath, user.ini path tracing only on RTX x080/x090, created files removed by UNDO) ---
+$cp = Join-Path $tmp 'cp2077'; $cb = Join-Path $cp 'bin\x64'; $null = New-Item -ItemType Directory -Path $cb
+$env:SIGAME_CP_DIR = $cp; $env:SIGAME_TEST_GPU = 'NVIDIA GeForce RTX 4080'; $env:SIGAME_TEST_HZ = '144'
+$rs = Join-Path $cb 'ReShade.ini'; $ui = Join-Path $cp 'engine\config\platform\pc\user.ini'; $pr = Join-Path $cb 'SI-PHOTOREAL.ini'
+[IO.File]::WriteAllText($rs, "[GENERAL]`r`nPresetPath=.\Mine.ini`r`nMyKey=1`r`n")
+$h0 = Get-Hash $rs
+$r = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @()
+Check 'cp apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($rs)
+Check 'cp PresetPath set' ($t -match "(?m)^PresetPath=\.\\SI-PHOTOREAL\.ini\r$") $true
+Check 'cp one PresetPath' ([regex]::Matches($t, '(?m)^PresetPath=').Count) 1
+Check 'cp own ReShade key kept' ($t -match "(?m)^MyKey=1\r$") $true
+Check 'cp preset written' (Test-Path -LiteralPath $pr) $true
+$u = [IO.File]::ReadAllText($ui)
+Check 'cp RTX 4080: 3 rays' ($u -match "(?m)^RayNumber = 3\r$") $true
+Check 'cp RTX 4080: 3 bounces' ($u -match "(?m)^BounceNumber = 3\r$") $true
+$h1 = Get-Hash $rs; $u1 = Get-Hash $ui
+$null = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @()
+Check 'cp apply again: ReShade.ini same' (Get-Hash $rs) $h1
+Check 'cp apply again: user.ini same' (Get-Hash $ui) $u1
+$r = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @('-Undo')
+Check 'cp undo exit' $r.Code 0
+Check 'cp undo gives the same ReShade.ini' (Get-Hash $rs) $h0
+Check 'cp undo removes the created files' ((Test-Path -LiteralPath $ui) -or (Test-Path -LiteralPath $pr)) $false
+Check 'cp undo removes the backups and marker' (@(Get-ChildItem -LiteralPath $cp -Recurse -File | Where-Object { $_.Name -match 'sigame' }).Count) 0
+[IO.File]::WriteAllText($ui, "[Mine]`r`nA = 1`r`n")
+$u0 = Get-Hash $ui
+$env:SIGAME_TEST_GPU = 'NVIDIA GeForce RTX 3060'
+$null = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @()
+Check 'cp RTX 3060: user.ini untouched' (Get-Hash $ui) $u0
+$env:SIGAME_TEST_GPU = 'NVIDIA GeForce RTX 5090'
+$null = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @()
+$u = [IO.File]::ReadAllText($ui)
+Check 'cp own user.ini section kept' ($u -match "(?m)^\[Mine\]\r$") $true
+Check 'cp RTX 5090: 3 rays' ($u -match "(?m)^RayNumber = 3\r$") $true
+$r = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @('-Undo')
+Check 'cp undo gives the same user.ini' (Get-Hash $ui) $u0
+[IO.File]::WriteAllText($rs, "[GENERAL]`r`nMyKey=1`r`n")
+$null = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @()
+Check 'cp PresetPath added under [GENERAL], CRLF kept' ([IO.File]::ReadAllText($rs)) "[GENERAL]`r`nPresetPath=.\SI-PHOTOREAL.ini`r`nMyKey=1`r`n"
+$null = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @('-Undo')
+$r = Invoke-PresetArgs 'cp2077-si-photoreal.ps1' @('-Undo')
+Check 'cp second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_CP_DIR, Env:\SIGAME_TEST_GPU, Env:\SIGAME_TEST_HZ
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

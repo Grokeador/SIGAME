@@ -151,8 +151,8 @@ Write-Output '[SET]  SI-PHOTOREAL.ini (free ReShade preset: CAS 0.65, Curves 0.1
 if (Test-Path -LiteralPath $RsIni) {
     Backup $RsIni
     $r = [IO.File]::ReadAllText($RsIni)
-    if ($r -match '(?m)^PresetPath=') { $r = [regex]::Replace($r, '(?m)^PresetPath=.*$', 'PresetPath=.\SI-PHOTOREAL.ini') }
-    elseif ($r -match '(?m)^\[GENERAL\]') { $r = [regex]::Replace($r, '(?m)^\[GENERAL\]\s*$', "[GENERAL]`r`nPresetPath=.\SI-PHOTOREAL.ini") }
+    if ($r -match '(?m)^PresetPath=') { $r = [regex]::Replace($r, '(?m)^PresetPath=[^\r\n]*', 'PresetPath=.\SI-PHOTOREAL.ini') }
+    elseif ($r -match '(?m)^\[GENERAL\]') { $r = [regex]::Replace($r, '(?m)^\[GENERAL\][ \t]*(?=\r?\n|\z)', "[GENERAL]`r`nPresetPath=.\SI-PHOTOREAL.ini") }
     else { $r = "[GENERAL]`r`nPresetPath=.\SI-PHOTOREAL.ini`r`n" + $r }
     [IO.File]::WriteAllText($RsIni, $r)
     Write-Output '[SET]  ReShade.ini PresetPath=.\SI-PHOTOREAL.ini'
