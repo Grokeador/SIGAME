@@ -3172,6 +3172,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AllBalloonsOff'
+        Name        = 'No balloon notifications (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off all balloon notifications (TaskbarNoNotification = 1) for your user. Microsoft documents in Taskbar.admx that with this policy enabled no notification balloons are shown to the user; when it is disabled or not configured, notification balloons are shown to the user. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Taskbar.admx (Windows PolicyDefinitions), TaskbarNoNotification (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Balloon notifications off'
+        OffText     = 'Balloon notifications as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'TaskbarNoNotification'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
