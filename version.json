@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.84",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No window and control animations (Explorer.admx TurnOffSPIAnimations = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.85",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Background apps cannot read your movements (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "b0303e7001bf824521f360fbd7cedbdd983d2636a2cce9cbfcb24314c88f3ca5"
+      "Sha256": "d963a237401b688fb616af028b252f44c1218bc3b04cc719bab409f0440b2145"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "1f91b0ae053f4f65ceb4e757a2847f8060b0c575f1ad5aa48ea314e92d71176a"
+      "Sha256": "4b7bb4e30cae6ca4f25638009c95819afcbc831fb721452aba179221e1939d37"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "73ab0bad5cef494bce7e377cb97c0c59649126a3e65581b92bb7812fd0ddab3e"
+      "Sha256": "276ec716761fffcdd8dde2e72ffb0badf325850428e0b5d77bf5b92989f5cd2e"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "c82fa7ee902a9a7d71d0cf139fd87ea0e04cee76586198d262018b07fd634795"
+      "Sha256": "693972ebffa16679bec147a279045fab31b72c35f2e480349fa3e02aea7e537b"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente animazioni di finestre e controlli (Explorer.admx TurnOffSPIAnimations = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem animacoes de janelas e controles (Explorer.admx TurnOffSPIAnimations = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin animaciones de ventanas y controles (Explorer.admx TurnOffSPIAnimations = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Fenster- und Steuerelementanimationen (Explorer.admx TurnOffSPIAnimations = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d animations des fenetres et controles (Explorer.admx TurnOffSPIAnimations = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Le app in background non leggono i tuoi movimenti (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Apps em segundo plano nao leem seus movimentos (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Las apps en segundo plano no leen tus movimientos (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Hintergrund-Apps lesen deine Bewegungen nicht (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Les applis en arriere-plan ne lisent pas vos mouvements (AppPrivacy.admx LetAppsAccessBackgroundSpatialPerception = 2). UNDO remet votre ancienne valeur."
   }
 }

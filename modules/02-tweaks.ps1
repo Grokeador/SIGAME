@@ -3202,6 +3202,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'BgMotionAppsOff'
+        Name        = 'Background apps cannot read your movements (policy)'
+        Description = 'Sets the Microsoft Group Policy Let Windows apps access user movements while running in the background to Force Deny (LetAppsAccessBackgroundSpatialPerception = 2) for the whole PC. Microsoft documents in AppPrivacy.admx that this policy says whether Windows apps can access the movement of the user head, hands, motion controllers and other tracked objects while the apps are running in the background. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy AppPrivacy.admx (Windows PolicyDefinitions), LetAppsAccessBackgroundSpatialPerception (Force Deny = 2)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Background apps blocked from your movements'
+        OffText     = 'Background movement access as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Name = 'LetAppsAccessBackgroundSpatialPerception'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
