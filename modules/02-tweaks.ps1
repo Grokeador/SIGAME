@@ -2584,6 +2584,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'CloudNotificationsOff'
+        Name        = 'No network use for notifications (WNS, policy)'
+        Description = 'Sets the Microsoft Group Policy NoCloudApplicationNotification to enabled (1) for the whole PC. Microsoft documents in WPN.admx that it turns off the connection between Windows and the Windows Push Notification Services (WNS): apps and system features cannot receive notifications from the network through WNS or the notification polling APIs, and apps cannot poll their services to update tiles. Notifications that apps running on the PC raise through local API calls still work. Microsoft says no restart is needed. Warning: push notifications of Store apps stop. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WPN.admx (Windows PolicyDefinitions), NoCloudApplicationNotification'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No WNS network notifications'
+        OffText     = 'WNS network notifications on'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications'; Name = 'NoCloudApplicationNotification'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
