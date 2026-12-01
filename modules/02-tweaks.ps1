@@ -2464,6 +2464,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'BackgroundAppsPolicyOff'
+        Name        = 'Windows apps cannot run in background (policy)'
+        Description = 'Sets the Microsoft policy Let Windows apps run in the background to Force Deny (2) for the whole PC. Microsoft documents 2 as the most restrictive value and warns that it can stop text, email and voicemail notifications in Windows apps. Microsoft lists it for Pro, Enterprise and Education (not Home). The Background apps tweak changes only your user setting; this one is the documented device policy. UNDO puts your old value back.'
+        Source      = 'Microsoft: learn.microsoft.com Privacy Policy CSP + AppPrivacy.admx, LetAppsRunInBackground'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Windows apps blocked in background'
+        OffText     = 'Windows apps can run in background'
+        Registry    = @(
+            @{ Path = 'HKLM:\Software\Policies\Microsoft\Windows\AppPrivacy'; Name = 'LetAppsRunInBackground'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
