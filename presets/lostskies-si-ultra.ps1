@@ -16,6 +16,39 @@ param(
 $Reg = if ($env:SIGAME_LS_REG) { $env:SIGAME_LS_REG } else { 'HKCU:\Software\Bossa Games\LostSkies' }
 $Gpu = if ($env:SIGAME_LS_GPUREG) { $env:SIGAME_LS_GPUREG } else { 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences' }
 
+# Registry access in one place. Test only: SIGAME_REG_MOCK = a JSON file that stands in for the registry
+# ([{Path, Name, Value, Kind}]), so the tests never write the real registry.
+$MockReg = $env:SIGAME_REG_MOCK
+function Read-MockReg { if (Test-Path -LiteralPath $MockReg) { $m = [IO.File]::ReadAllText($MockReg) | ConvertFrom-Json; @($m) } else { @() } }
+function Get-Reg([string]$Path, [string]$Name) {
+    if ($MockReg) {
+        $e = @(Read-MockReg | Where-Object { $_.Path -eq $Path -and $_.Name -eq $Name })
+        if ($e.Count) { return [pscustomobject]@{ Value = $e[0].Value; Kind = [string]$e[0].Kind } }
+        return $null
+    }
+    $k = Get-Item -LiteralPath $Path -ErrorAction SilentlyContinue
+    if ($k -and ($k.GetValueNames() -contains $Name)) { return [pscustomobject]@{ Value = $k.GetValue($Name); Kind = [string]$k.GetValueKind($Name) } }
+    return $null
+}
+function Test-RegKey([string]$Path) {
+    if ($MockReg) { return [bool]@(Read-MockReg | Where-Object { $_.Path -eq $Path -or $_.Path.StartsWith($Path + [IO.Path]::DirectorySeparatorChar) }).Count }
+    return (Test-Path -LiteralPath $Path)
+}
+function Set-Reg([string]$Path, [string]$Name, $Value, [string]$Kind) {
+    if ($MockReg) {
+        $all = @(Read-MockReg | Where-Object { -not ($_.Path -eq $Path -and $_.Name -eq $Name) }) + [pscustomobject]@{ Path = $Path; Name = $Name; Value = $Value; Kind = $Kind }
+        [IO.File]::WriteAllText($MockReg, (ConvertTo-Json -InputObject @($all) -Depth 3)); return
+    }
+    if (-not (Test-Path -LiteralPath $Path)) { New-Item -Path $Path -Force | Out-Null }
+    Set-ItemProperty -LiteralPath $Path -Name $Name -Value $Value -Type $Kind
+}
+function Remove-Reg([string]$Path, [string]$Name) {
+    if ($MockReg) {
+        [IO.File]::WriteAllText($MockReg, (ConvertTo-Json -InputObject @(Read-MockReg | Where-Object { -not ($_.Path -eq $Path -and $_.Name -eq $Name) }) -Depth 3)); return
+    }
+    Remove-ItemProperty -LiteralPath $Path -Name $Name -ErrorAction SilentlyContinue
+}
+
 function Find-Data {
     if ($env:SIGAME_LS_DIR) { return $env:SIGAME_LS_DIR }
     $Steam = (Get-ItemProperty -Path 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).SteamPath
@@ -54,9 +87,9 @@ if ($Undo) {
     $Saved = [IO.File]::ReadAllText($RegBak) | ConvertFrom-Json   # Windows PowerShell pipes a JSON array as ONE object: assign first, then foreach
     foreach ($o in $Saved) {
         if ($o.Absent) {
-            Remove-ItemProperty -LiteralPath $o.Path -Name $o.Name -ErrorAction SilentlyContinue
+            Remove-Reg $o.Path $o.Name
         } else {
-            Set-ItemProperty -LiteralPath $o.Path -Name $o.Name -Value $o.Value -Type $o.Kind
+            Set-Reg $o.Path $o.Name $o.Value $o.Kind
         }
     }
     Remove-Item -LiteralPath $RegBak -Force
@@ -90,9 +123,9 @@ $Vals = @(
 if (-not (Test-Path -LiteralPath $BootBak)) { Copy-Item -LiteralPath $Boot -Destination $BootBak }
 if (-not (Test-Path -LiteralPath $RegBak)) {
     $Old = foreach ($v in $Vals) {
-        $Key = Get-Item -LiteralPath $v[0] -ErrorAction SilentlyContinue
-        if ($Key -and ($Key.GetValueNames() -contains $v[1])) {
-            [pscustomobject]@{ Path = $v[0]; Name = $v[1]; Absent = $false; Value = $Key.GetValue($v[1]); Kind = [string]$Key.GetValueKind($v[1]) }
+        $Key = Get-Reg $v[0] $v[1]
+        if ($Key) {
+            [pscustomobject]@{ Path = $v[0]; Name = $v[1]; Absent = $false; Value = $Key.Value; Kind = $Key.Kind }
         } else {
             [pscustomobject]@{ Path = $v[0]; Name = $v[1]; Absent = $true; Value = $null; Kind = $v[3] }
         }
@@ -123,8 +156,7 @@ foreach ($k in $Lines) {
 
 # --- Registry ---
 foreach ($v in $Vals) {
-    if (-not (Test-Path -LiteralPath $v[0])) { New-Item -Path $v[0] -Force | Out-Null }
-    Set-ItemProperty -LiteralPath $v[0] -Name $v[1] -Value $v[2] -Type $v[3]
+    Set-Reg $v[0] $v[1] $v[2] $v[3]
 }
 Write-Output '[SET]  full screen window, the mode Unity advises over exclusive'
 Write-Output "[SET]  resolution $W x $H, your monitor"

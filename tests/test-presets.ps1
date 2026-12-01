@@ -1271,6 +1271,73 @@ Check 'fn undo removes the lock folder' (Test-Path -LiteralPath $fl) $false
 Check 'fn undo leaves your settings' (Get-Hash $f) $mine
 Remove-Item Env:\SIGAME_FN_CFG, Env:\SIGAME_LOCK_DIR, Env:\SIGAME_EPIC_MANIFESTS, Env:\SIGAME_LOCK_NOTASK
 
+# --- Spider-Man Remastered SI ULTRA (registry through SIGAME_REG_MOCK: the tests never write the real registry) ---
+$sm = Join-Path $tmp 'smr-reg.json'; $sk = 'HKCU:\Software\SIGAME-test\SMR'; $G = "$sk\Graphics"
+$env:SIGAME_REG_MOCK = $sm; $env:SIGAME_SMR_KEY = $sk; $env:SIGAME_SMR_BAKDIR = Join-Path $tmp 'smr-bak'
+function Get-Mock([string]$m, [string]$p, [string]$n) { $j = [IO.File]::ReadAllText($m) | ConvertFrom-Json; $e = @(@($j) | Where-Object { $_.Path -eq $p -and $_.Name -eq $n }); if ($e.Count) { "$($e[0].Value)" } else { 'absent' } }
+$r = Invoke-PresetArgs 'smr-si-ultra.ps1' @()
+Check 'smr no key exit' $r.Code 2
+[IO.File]::WriteAllText($sm, (ConvertTo-Json -Depth 3 -InputObject @(
+    [pscustomobject]@{ Path = $G; Name = 'RTReflections'; Value = 2; Kind = 'DWord' },
+    [pscustomobject]@{ Path = $G; Name = 'Sharpness'; Value = 1; Kind = 'DWord' },
+    [pscustomobject]@{ Path = $G; Name = 'VSync'; Value = 1; Kind = 'DWord' },
+    [pscustomobject]@{ Path = $G; Name = 'TextureQuality'; Value = 3; Kind = 'DWord' },
+    [pscustomobject]@{ Path = $sk; Name = 'ShowLauncher'; Value = 1; Kind = 'DWord' })))
+$r = Invoke-PresetArgs 'smr-si-ultra.ps1' @()
+Check 'smr apply exit' $r.Code 0
+Check 'smr RT reflections off' (Get-Mock $sm $G 'RTReflections') '0'
+Check 'smr vsync off' (Get-Mock $sm $G 'VSync') '0'
+Check 'smr sharpness already lowest: kept' (Get-Mock $sm $G 'Sharpness') '1'
+Check 'smr own value kept' (Get-Mock $sm $G 'TextureQuality') '3'
+Check 'smr launcher popup off' (Get-Mock $sm $sk 'ShowLauncher') '0'
+Check 'smr value the game never saved: not created' (Get-Mock $sm $G 'RTShadows') 'absent'
+$sb = Join-Path $tmp 'smr-bak\smr-si-ultra.bak.json'; $h1 = Get-Hash $sb
+$null = Invoke-PresetArgs 'smr-si-ultra.ps1' @()
+Check 'smr apply again: first backup kept' (Get-Hash $sb) $h1
+$r = Invoke-PresetArgs 'smr-si-ultra.ps1' @('-Undo')
+Check 'smr undo exit' $r.Code 0
+Check 'smr undo: reflections back' (Get-Mock $sm $G 'RTReflections') '2'
+Check 'smr undo: vsync back' (Get-Mock $sm $G 'VSync') '1'
+Check 'smr undo: launcher back' (Get-Mock $sm $sk 'ShowLauncher') '1'
+Check 'smr undo removes the backup' (Test-Path -LiteralPath $sb) $false
+$r = Invoke-PresetArgs 'smr-si-ultra.ps1' @('-Undo')
+Check 'smr second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_SMR_KEY, Env:\SIGAME_SMR_BAKDIR
+
+# --- Lost Skies SI ULTRA (boot.config + registry through SIGAME_REG_MOCK; absent values removed again by UNDO) ---
+$ld = Join-Path $tmp 'ls\LostSkies_Data'; $null = New-Item -ItemType Directory -Path $ld
+$lm = Join-Path $tmp 'ls-reg.json'; $lr = 'HKCU:\Software\SIGAME-test\LS'; $lg = 'HKCU:\Software\SIGAME-test\GPU'
+$env:SIGAME_REG_MOCK = $lm; $env:SIGAME_LS_DIR = $ld; $env:SIGAME_LS_REG = $lr; $env:SIGAME_LS_GPUREG = $lg; $env:SIGAME_TEST_W = '2560'; $env:SIGAME_TEST_H = '1440'
+$r = Invoke-PresetArgs 'lostskies-si-ultra.ps1' @()
+Check 'lostskies no boot.config exit' $r.Code 5
+$f = Join-Path $ld 'boot.config'
+[IO.File]::WriteAllText($f, "gfx-enable-gfx-jobs=0`r`nscripting-runtime-version=latest`r`n")
+[IO.File]::WriteAllText($lm, (ConvertTo-Json -Depth 3 -InputObject @([pscustomobject]@{ Path = $lr; Name = 'Screenmanager Resolution Width_h182942802'; Value = 1920; Kind = 'DWord' })))
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'lostskies-si-ultra.ps1' @()
+Check 'lostskies apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'lostskies graphics jobs on' ($t -match "(?m)^gfx-enable-gfx-jobs=1\r$") $true
+Check 'lostskies gc slice added' ($t -match "(?m)^gc-max-time-slice=3\r$") $true
+Check 'lostskies own line kept' ($t -match "(?m)^scripting-runtime-version=latest\r$") $true
+Check 'lostskies no bare LF' ([regex]::Matches($t, "(?<!\r)\n").Count) 0
+Check 'lostskies width from the monitor' (Get-Mock $lm $lr 'Screenmanager Resolution Width_h182942802') '2560'
+Check 'lostskies height from the monitor' (Get-Mock $lm $lr 'Screenmanager Resolution Height_h2627697771') '1440'
+Check 'lostskies high performance GPU' (Get-Mock $lm $lg (Join-Path (Join-Path $tmp 'ls') 'LostSkies.exe')) 'GpuPreference=2;'
+$h1 = Get-Hash $f; $rb = Join-Path $ld 'LostSkies-registry.sigame.json'; $r1 = Get-Hash $rb
+$null = Invoke-PresetArgs 'lostskies-si-ultra.ps1' @()
+Check 'lostskies apply again changes nothing' (Get-Hash $f) $h1
+Check 'lostskies apply again: first registry backup kept' (Get-Hash $rb) $r1
+$r = Invoke-PresetArgs 'lostskies-si-ultra.ps1' @('-Undo')
+Check 'lostskies undo exit' $r.Code 0
+Check 'lostskies undo gives the same bytes' (Get-Hash $f) $h0
+Check 'lostskies undo: your width back' (Get-Mock $lm $lr 'Screenmanager Resolution Width_h182942802') '1920'
+Check 'lostskies undo: values we added removed' ((Get-Mock $lm $lr 'Screenmanager Resolution Height_h2627697771') + (Get-Mock $lm $lg (Join-Path (Join-Path $tmp 'ls') 'LostSkies.exe'))) 'absentabsent'
+Check 'lostskies undo removes the backups' ((Test-Path -LiteralPath "$f.sigame.bak") -or (Test-Path -LiteralPath $rb)) $false
+$r = Invoke-PresetArgs 'lostskies-si-ultra.ps1' @('-Undo')
+Check 'lostskies second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_REG_MOCK, Env:\SIGAME_LS_DIR, Env:\SIGAME_LS_REG, Env:\SIGAME_LS_GPUREG, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
