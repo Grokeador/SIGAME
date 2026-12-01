@@ -1175,6 +1175,69 @@ $r = Invoke-PresetArgs 'si-opti.ps1' ($oa + @('-MockGpu', 'NVIDIA GeForce RTX 30
 Check 'opti anti-cheat exit' $r.Code 7
 Check 'opti anti-cheat: nothing installed' ([IO.File]::ReadAllText($od)) 'mine'
 
+# --- SI DLSS (driver DLSS overrides through a mock store: first backup kept, UNDO puts your own values back) ---
+$ds = Join-Path $tmp 'dlss-store.txt'; $db = Join-Path $tmp 'dlss\si-dlss.sigame.bak.json'
+[IO.File]::WriteAllLines($ds, @('0x10E41E01 0x5 1', '0x12345678 0x7 1'))
+$da = @('-MockStore', $ds, '-BackupPath', $db)
+$r = Invoke-PresetArgs 'si-dlss.ps1' ($da + @('-MockGpu', 'NVIDIA GeForce GTX 1660'))
+Check 'dlss GTX exit' $r.Code 2
+Check 'dlss GTX: no backup' (Test-Path -LiteralPath $db) $false
+$r = Invoke-PresetArgs 'si-dlss.ps1' ($da + @('-MockGpu', 'NVIDIA GeForce RTX 4070'))
+Check 'dlss apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($ds)
+Check 'dlss SR latest DLL' ($t -match '(?m)^0x10E41E01 0x1 1\r?$') $true
+Check 'dlss preset recommended' ($t -match '(?m)^0x10E41DF3 0xFFFFFF 1\r?$') $true
+Check 'dlss other driver setting kept' ($t -match '(?m)^0x12345678 0x7 1\r?$') $true
+Check 'dlss backup written' (Test-Path -LiteralPath $db) $true
+$h1 = Get-Hash $db
+$null = Invoke-PresetArgs 'si-dlss.ps1' ($da + @('-MockGpu', 'NVIDIA GeForce RTX 4070'))
+Check 'dlss apply again: first backup kept' (Get-Hash $db) $h1
+$r = Invoke-PresetArgs 'si-dlss.ps1' (@('-Undo') + $da)
+Check 'dlss undo exit' $r.Code 0
+Check 'dlss undo puts your value back, drops ours' ((@([IO.File]::ReadAllLines($ds)) | Sort-Object) -join ',') '0x10E41E01 0x5 1,0x12345678 0x7 1'
+Check 'dlss undo retires the backup' (Test-Path -LiteralPath $db) $false
+$r = Invoke-PresetArgs 'si-dlss.ps1' (@('-Undo') + $da)
+Check 'dlss second undo exit' $r.Code 3
+
+# --- DBZ BT3 Tenkaichi3Decomp SI ULTRA (bt3_settings.txt from the monitor; SIGAME_BT3_NO_ENV keeps the user env untouched) ---
+$b3 = Join-Path $tmp 'bt3'; $null = New-Item -ItemType Directory -Path $b3
+$env:SIGAME_BT3_ROOT = $b3; $env:SIGAME_BT3_NO_ENV = '1'; $env:SIGAME_TEST_W = '2560'; $env:SIGAME_TEST_H = '1080'; $env:SIGAME_TEST_HZ = '144'; $env:SIGAME_TEST_CPU = '8'; $env:SIGAME_TEST_RAM_MB = '16384'
+$r = Invoke-PresetArgs 'bt3-si-ultra.ps1' @()
+Check 'bt3 no exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $b3 'Tenkaichi3Decomp.exe'), '')
+$f = Join-Path $b3 'bt3_settings.txt'
+[IO.File]::WriteAllText($f, "scale=1`nvolume=80`nonline_name=`"Goku`"`n")
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'bt3-si-ultra.ps1' @()
+Check 'bt3 apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'bt3 21:9 shape past the menu' ($t -match '(?m)^aspect_milli=2370$') $true
+Check 'bt3 1080 lines: 5x' ($t -match '(?m)^scale=5$') $true
+Check 'bt3 144 Hz: 120 fps motion' ($t -match '(?m)^interp=2$') $true
+Check 'bt3 one scale line' ([regex]::Matches($t, '(?m)^scale=').Count) 1
+Check 'bt3 own number kept before ours' ($t.StartsWith("volume=80`n")) $true
+Check 'bt3 text line kept last' ($t.EndsWith("online_name=`"Goku`"`n")) $true
+Check 'bt3 16 GB: pack 4096 MB' ($r.Out -match 'pack 4096 MB') $true
+Check 'bt3 mod folders made' ((Test-Path -LiteralPath (Join-Path $b3 'textures')) -and (Test-Path -LiteralPath (Join-Path $b3 'songs'))) $true
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'bt3-si-ultra.ps1' @()
+Check 'bt3 apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'bt3-si-ultra.ps1' @('-Undo')
+Check 'bt3 undo exit' $r.Code 0
+Check 'bt3 undo gives the same bytes' (Get-Hash $f) $h0
+Check 'bt3 undo removes the backups' ((Test-Path -LiteralPath "$f.sigame.bak") -or (Test-Path -LiteralPath "$f.sigame.packmb")) $false
+Remove-Item -LiteralPath $f
+$env:SIGAME_TEST_W = '1280'; $env:SIGAME_TEST_H = '1024'; $env:SIGAME_TEST_HZ = '60'; $env:SIGAME_TEST_CPU = '2'
+$null = Invoke-PresetArgs 'bt3-si-ultra.ps1' @()
+$t = [IO.File]::ReadAllText($f)
+Check 'bt3 5:4 floors at 4:3' ($t -match '(?m)^aspect_milli=1333$') $true
+Check 'bt3 2 threads: no render thread' ($t -match '(?m)^render_thread=0$') $true
+$r = Invoke-PresetArgs 'bt3-si-ultra.ps1' @('-Undo')
+Check 'bt3 undo removes the created file' (Test-Path -LiteralPath $f) $false
+$r = Invoke-PresetArgs 'bt3-si-ultra.ps1' @('-Undo')
+Check 'bt3 second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_BT3_ROOT, Env:\SIGAME_BT3_NO_ENV, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ, Env:\SIGAME_TEST_CPU, Env:\SIGAME_TEST_RAM_MB
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

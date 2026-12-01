@@ -58,7 +58,7 @@ if ($Undo) {
     Remove-Item -LiteralPath $Bak -Force
     $was = if (Test-Path -LiteralPath $PackBak) { ([IO.File]::ReadAllText($PackBak)).Trim() } else { '' }
     Remove-Item -LiteralPath $PackBak -Force -ErrorAction SilentlyContinue
-    [Environment]::SetEnvironmentVariable('BT3_PACK_MB', $(if ($was) { $was } else { $null }), 'User')
+    if (-not $env:SIGAME_BT3_NO_ENV) { [Environment]::SetEnvironmentVariable('BT3_PACK_MB', $(if ($was) { $was } else { $null }), 'User') }   # test: user env untouched
     Write-Output '[OK]   bt3_settings.txt restored from the backup, BT3_PACK_MB as it was.'
     exit 0
 }
@@ -121,7 +121,7 @@ foreach ($k in $Order) {
 }
 [IO.File]::WriteAllText($Cfg, ((@($nums) + $new + @($texts)) -join "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
 
-[Environment]::SetEnvironmentVariable('BT3_PACK_MB', "$PackMb", 'User')
+if (-not $env:SIGAME_BT3_NO_ENV) { [Environment]::SetEnvironmentVariable('BT3_PACK_MB', "$PackMb", 'User') }
 Write-Output ('[SET]  {0,-15} {1,-6} {2}' -f 'BT3_PACK_MB', $PackMb, 'PAST THE MENU (HD texture packs kept in memory; default 1024)')
 
 foreach ($d in 'textures', 'stages', 'songs') {

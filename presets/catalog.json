@@ -523,7 +523,7 @@
       "Match": "(?i)tenkaichi|budokai|\\bbt3\\b",
       "DetectPath": "",
       "Script": "bt3-si-ultra.ps1",
-      "Version": 2,
+      "Version": 3,
       "Undo": true,
       "Source": "https://github.com/z3xox/Tenkaichi3Decomp",
       "Video": "https://youtu.be/pX9tSK8sZbA",
