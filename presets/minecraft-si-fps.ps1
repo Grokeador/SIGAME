@@ -19,10 +19,10 @@ foreach ($p in $candidatePaths) {
     if (Test-Path -LiteralPath $p) { $mcDirs += $p }
 }
 
-if ($mcDirs.Count -eq 0) {
-    # Check default .minecraft create if missing for standalone setups
-    $defaultMc = Join-Path $env:APPDATA '.minecraft'
-    $mcDirs += $defaultMc
+if ($mcDirs.Count -eq 0 -and -not $Undo) {
+    # no Java Edition folder: Minecraft for Windows (Bedrock) has no options.txt or JVM flags, never create a fake .minecraft
+    Write-Output '[FAIL] Minecraft Java Edition not found: start it once with the official launcher, Prism or Modrinth, quit it, then APPLY.'
+    exit 2
 }
 
 $jvmFlags = '-XX:+UseG1GC -XX:MaxGCPauseMillis=37 -XX:+UnlockExperimentalVMOptions -XX:+AlwaysPreTouch -XX:+PerfDisableSharedMem -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxTenuringThreshold=1 -XX:+UseNUMA'
