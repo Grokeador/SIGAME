@@ -804,6 +804,46 @@ Check 'minecraft undo removes the created files' ((Test-Path -LiteralPath $mf) -
 Check 'minecraft undo removes the backups' (@(Get-ChildItem -LiteralPath $mc -Recurse -Filter '*.sigame.bak').Count) 0
 Remove-Item Env:\SIGAME_MC_DIR
 
+# --- Monster Hunter Wilds SI ULTRA (config.ini: threads, priority, texture bias by VRAM, the engine's typo) ---
+$mw = Join-Path $tmp 'mhw'; $null = New-Item -ItemType Directory -Path $mw
+$env:SIGAME_MHW_CFG = $mw; $env:SIGAME_TEST_CPU = '16'; $env:SIGAME_TEST_VRAM_MB = '16384'
+$f = Join-Path $mw 'config.ini'
+$r = Invoke-PresetArgs 'mhw-si-ultra.ps1' @()
+Check 'mhw no config.ini exit' $r.Code 2
+[IO.File]::WriteAllText($f, "[Render]`r`nParallelBuildProcessorCount=4`r`nRenderWorkerThreadPriorityAboveNormal=Disable`r`nStreamingTextureLoadLevelBias=0`r`nMinimumStreamingTextureResolution=MinimumStreamingTextureResolution_1024`r`nOther=1`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$h0 = Get-Hash $f
+$r = Invoke-PresetArgs 'mhw-si-ultra.ps1' @()
+Check 'mhw apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($f)
+Check 'mhw 16 build threads' ($t -match "(?m)^ParallelBuildProcessorCount=16\r$") $true
+Check 'mhw priority on 16 threads' ($t -match "(?m)^RenderWorkerThreadPriorityAboveNormal=Enable\r$") $true
+Check 'mhw bias -1 on 16 GB' ($t -match "(?m)^StreamingTextureLoadLevelBias=-1\r$") $true
+Check 'mhw engine typo put back' ($t -match "(?m)^MinimumStreamingTextureResolution=MinimumStreamingTextureResoltuion_1024\r$") $true
+Check 'mhw own line kept' ($t -match "(?m)^Other=1\r$") $true
+Check 'mhw BOM kept' ([IO.File]::ReadAllBytes($f)[0]) 0xEF
+$h1 = Get-Hash $f
+$null = Invoke-PresetArgs 'mhw-si-ultra.ps1' @()
+Check 'mhw apply again changes nothing' (Get-Hash $f) $h1
+$r = Invoke-PresetArgs 'mhw-si-ultra.ps1' @('-Undo')
+Check 'mhw undo exit' $r.Code 0
+Check 'mhw undo gives the same bytes' (Get-Hash $f) $h0
+Check 'mhw undo removes the backup' (Test-Path -LiteralPath "$f.sigame.bak") $false
+$env:SIGAME_TEST_CPU = '4'; $env:SIGAME_TEST_VRAM_MB = '8192'
+[IO.File]::WriteAllText($f, "ParallelBuildProcessorCount=32`r`nRenderWorkerThreadPriorityAboveNormal=Disable`r`nStreamingTextureLoadLevelBias=0`r`n")
+$null = Invoke-PresetArgs 'mhw-si-ultra.ps1' @()
+$t = [IO.File]::ReadAllText($f)
+Check 'mhw more threads of yours kept' ($t -match "(?m)^ParallelBuildProcessorCount=32\r$") $true
+Check 'mhw 4 threads: priority stays yours' ($t -match "(?m)^RenderWorkerThreadPriorityAboveNormal=Disable\r$") $true
+Check 'mhw 8 GB: bias stays yours' ($t -match "(?m)^StreamingTextureLoadLevelBias=0\r$") $true
+$null = Invoke-PresetArgs 'mhw-si-ultra.ps1' @('-Undo')
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $true
+$r = Invoke-PresetArgs 'mhw-si-ultra.ps1' @()
+Check 'mhw read-only exit' $r.Code 5
+Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false
+$r = Invoke-PresetArgs 'mhw-si-ultra.ps1' @('-Undo')
+Check 'mhw second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_MHW_CFG, Env:\SIGAME_TEST_CPU, Env:\SIGAME_TEST_VRAM_MB
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
