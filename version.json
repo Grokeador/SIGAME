@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.97",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No app notifications on the lock screen (Logon.admx DisableLockScreenAppNotifications = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.98",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No cloud optimized content (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "90fe7d422a9fc05d59f71d7ad3bd5eae891a093197fb90fa435e5609ad3fde32"
+      "Sha256": "50d4ef94793b8cc1296932b5a2bd0a5643b777770245b6395af847c57104e58b"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "ea4eeac38de066dee6c847570b63c3b406fde39e27ab1a3551cdadf0c851f253"
+      "Sha256": "8d693721aaf64f713b23a023ce84b27c672465eedecd100a84e3fe587db6181a"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "8f6075bf2c07ffc7e755ac16b53e3062e9c967acedf6554ad025b2b95c3c2d55"
+      "Sha256": "909a25d2a3e93a710b2287e9164d66470a783134547cace1a79cb67a4a2b0b9a"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "0bc5c5d5bde2f9aec60ec5fb6d78dbf4b2be5596d314ee4db93edc865fc2ea9a"
+      "Sha256": "5867be1e20ea4cb078b5347857eb56735c4f464260d226bfe16c0d1b11e7d472"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente notifiche delle app nella schermata di blocco (Logon.admx DisableLockScreenAppNotifications = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes de aplicativos na tela de bloqueio (Logon.admx DisableLockScreenAppNotifications = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones de aplicaciones en la pantalla de bloqueo (Logon.admx DisableLockScreenAppNotifications = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine App-Benachrichtigungen auf dem Sperrbildschirm (Logon.admx DisableLockScreenAppNotifications = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications des applications sur l ecran de verrouillage (Logon.admx DisableLockScreenAppNotifications = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente contenuto ottimizzato nel cloud (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem conteudo otimizado em nuvem (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin contenido optimizado en la nube (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine cloudoptimierten Inhalte (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de contenu optimise pour le cloud (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO remet votre ancienne valeur."
   }
 }

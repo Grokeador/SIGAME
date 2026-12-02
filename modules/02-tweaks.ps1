@@ -3402,6 +3402,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'CloudContentOff'
+        Name        = 'No cloud optimized content (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Turn off cloud optimized content (DisableCloudOptimizedContent = 1). Microsoft documents in CloudContent.admx that this policy lets you turn off cloud optimized content in all Windows experiences; if you enable it, Windows experiences that use the cloud optimized content client component will present the default fallback content instead. If you disable it or do not configure it, Windows experiences will be able to use cloud optimized content. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy CloudContent.admx (Windows PolicyDefinitions), DisableCloudOptimizedContent (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Cloud optimized content off'
+        OffText     = 'Cloud optimized content as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableCloudOptimizedContent'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
