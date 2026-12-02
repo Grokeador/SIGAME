@@ -3732,6 +3732,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'DefenderScanLowCpu'
+        Name        = 'Configure low CPU priority for scheduled scans (policy)'
+        Description = 'Sets the Microsoft Group Policy Configure low CPU priority for scheduled scans (LowCpuPriority = 1) for the whole PC. Microsoft documents in WindowsDefender.admx that this policy setting allows you to enable or disable low CPU priority for scheduled scans; if you enable this setting, low CPU priority will be used during scheduled scans, and if you disable or do not configure it, no changes will be made to CPU priority for scheduled scans. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsDefender.admx (Windows PolicyDefinitions), Scan_LowCpuPriority / LowCpuPriority (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Scheduled scans at low CPU priority'
+        OffText     = 'Scheduled scan priority as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Scan'; Name = 'LowCpuPriority'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.123",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Prevent the use of security questions for local accounts (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.124",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Configure low CPU priority for scheduled scans (WindowsDefender.admx LowCpuPriority = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "660b68d7f62be59075f32613a75cba036a6c0c7d3b6d6d22c1bdff4d3e06c940"
+      "Sha256": "7f43018c9b92fa7ccb8470f0bfd86dcda7086d18c2bab6192b31911bbecdd290"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "c83ed42c61f72f799115f7d6035166171c7a93b45f7d259f4c8eb5a35b2a25a7"
+      "Sha256": "d26b2150e5a94b2ee10e2981002bd53bd3c635efd80a6f46333016fd243408d7"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "44a2bc5a847d784ba96fe75dd4772ed8c1f3908db1b82564e100ad259ad2527b"
+      "Sha256": "0b99a0fec1fac787fd9b67f54fd0c1bb29e086063fbce926ac51ccec5d6f6918"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "64ba744cfb3c5b8985bfeeb4172732ef4e37894c9d7077cc6a126f3947a362ca"
+      "Sha256": "4c067a676b501cd82da809ba458351adc3b34ac331d1c6439f669a029a0ff96b"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente domande di sicurezza per gli account locali (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem perguntas de seguranca para contas locais (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin preguntas de seguridad para cuentas locales (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Sicherheitsfragen fuer lokale Konten (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de questions de securite pour les comptes locaux (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Scansioni pianificate a bassa priorita CPU (WindowsDefender.admx LowCpuPriority = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Verificacoes agendadas com baixa prioridade da CPU (WindowsDefender.admx LowCpuPriority = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Examenes programados con baja prioridad de CPU (WindowsDefender.admx LowCpuPriority = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Geplante Scans mit niedriger CPU-Prioritaet (WindowsDefender.admx LowCpuPriority = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Analyses planifiees en faible priorite CPU (WindowsDefender.admx LowCpuPriority = 1). UNDO remet votre ancienne valeur."
   }
 }
