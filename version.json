@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.143",
-  "Notes": "Faster: the state of TCP auto-tuning and of the DNS server is now read once instead of twice when SIGAME checks all tweaks (each reading costs up to a second on a slow PC).",
+  "Version": "2026.11.28.144",
+  "Notes": "Faster: when the power plan and Widgets rows load the backup file, SIGAME now keeps it in memory instead of reading and converting it again (about a second on a slow PC).",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "c0d1c9b621a78359a1adb837585b1cb7ff827cc971766126f4b9d66dfc706f67"
+      "Sha256": "8e9f7b4e5d2bba8ad3538ca2992f8533506a972a2c10d834ae6e976c182dd1db"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "5735e9024f566aa1df7fefa712fc837375b6c13f287167eca629beee4f93af09"
+      "Sha256": "ae4698ec2d25d540d3f3dfaef989d0fa0a2b298623cb977b40ac89be62aa6f17"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Piu veloce: lo stato di TCP auto-tuning e del server DNS ora viene letto una volta invece di due quando SIGAME controlla tutti i tweak (ogni lettura costa fino a un secondo su un PC lento).",
-    "pt-BR": "Mais rapido: o estado do TCP auto-tuning e do servidor DNS agora e lido uma vez em vez de duas quando o SIGAME verifica todos os tweaks (cada leitura custa ate um segundo em um PC lento).",
-    "es": "Mas rapido: el estado de TCP auto-tuning y del servidor DNS ahora se lee una vez en lugar de dos cuando SIGAME revisa todos los tweaks (cada lectura cuesta hasta un segundo en un PC lento).",
-    "de": "Schneller: Der Zustand von TCP Auto-Tuning und des DNS-Servers wird jetzt einmal statt zweimal gelesen, wenn SIGAME alle Tweaks prueft (jede Abfrage kostet auf einem langsamen PC bis zu einer Sekunde).",
-    "fr": "Plus rapide : l etat du TCP auto-tuning et du serveur DNS est maintenant lu une fois au lieu de deux quand SIGAME verifie tous les tweaks (chaque lecture coute jusqu a une seconde sur un PC lent)."
+    "it": "Piu veloce: quando le righe Piano energetico e Widgets caricano il file di backup, SIGAME ora lo tiene in memoria invece di rileggerlo e riconvertirlo (circa un secondo su un PC lento).",
+    "pt-BR": "Mais rapido: quando as linhas Plano de energia e Widgets carregam o arquivo de backup, o SIGAME agora o mantem na memoria em vez de le-lo e converte-lo de novo (cerca de um segundo em um PC lento).",
+    "es": "Mas rapido: cuando las filas Plan de energia y Widgets cargan el archivo de copia, SIGAME ahora lo guarda en memoria en lugar de leerlo y convertirlo otra vez (cerca de un segundo en un PC lento).",
+    "de": "Schneller: Wenn die Zeilen Energiesparplan und Widgets die Sicherungsdatei laden, behaelt SIGAME sie jetzt im Speicher, statt sie erneut zu lesen und umzuwandeln (etwa eine Sekunde auf einem langsamen PC).",
+    "fr": "Plus rapide : quand les lignes Mode d alimentation et Widgets chargent le fichier de sauvegarde, SIGAME le garde maintenant en memoire au lieu de le relire et le reconvertir (environ une seconde sur un PC lent)."
   }
 }

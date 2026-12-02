@@ -105,7 +105,9 @@ function Get-SIPowerSchemeInfo {
         $savedUltimate = ''
         try {
             $b = $script:SIBackup
-            if (-not $b) { $b = Get-SIBackup }
+            # Kept in memory, like the engine does: reading and converting the
+            # JSON backup costs about a second on a slow PC.
+            if (-not $b) { $b = Get-SIBackup; $script:SIBackup = $b }
             if ($b -and $b.Contains('Tweaks') -and $b.Tweaks.Contains('UltimatePerformance')) {
                 $ex = $b.Tweaks['UltimatePerformance']['Extra']
                 if ($ex -and $ex.Contains('NewScheme') -and $ex['NewScheme']) {
@@ -644,7 +646,7 @@ function Get-SITweakTable {
                 # still in it, and the row would say "not available" when
                 # SIGAME had removed the panel.
                 $backup = $script:SIBackup
-                if (-not $backup) { $backup = Get-SIBackup }
+                if (-not $backup) { $backup = Get-SIBackup; $script:SIBackup = $backup }
                 if ($backup -and $backup.Contains('Tweaks') -and $backup.Tweaks.Contains('Widgets')) {
                     $known = $backup.Tweaks['Widgets']
                     if ($known.Contains('Extra')) {
