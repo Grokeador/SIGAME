@@ -4002,6 +4002,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'RecommendedTroubleshootingAsk'
+        Name        = 'Windows recommended troubleshooting asks before it runs (policy)'
+        Description = 'Sets the Microsoft Group Policy Troubleshooting: Allow users to access recommended troubleshooting for known problems to Enabled with value 2 (TroubleshootingAllowRecommendations = 2) for the whole PC. Microsoft documents in MSDT.admx that this policy setting applies recommended troubleshooting for known problems on the device; not configuring it allows the user to configure if and how recommended troubleshooting is applied; enabling it allows you to configure how recommended troubleshooting is applied on the user device, with the values 0 = turn this feature off, 1 = turn this feature off but still apply critical troubleshooting, 2 = notify users when recommended troubleshooting is available, then allow the user to run or ignore it, 3 = run recommended troubleshooting automatically and notify the user after it ran successfully, 4 = run recommended troubleshooting automatically without notifying the user, 5 = allow the user to choose their own recommended troubleshooting settings. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy MSDT.admx (Windows PolicyDefinitions), TroubleshootingAllowRecommendations (Enabled, 2 = notify and let the user run or ignore it, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Recommended troubleshooting asks first'
+        OffText     = 'Recommended troubleshooting as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Troubleshooting\AllowRecommendations'; Name = 'TroubleshootingAllowRecommendations'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

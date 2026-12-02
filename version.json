@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.141",
-  "Notes": "New tweak with a documented Microsoft Group Policy: User name, account picture and domain hidden from apps (UserProfiles.admx AllowUserInfoAccess = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.142",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Recommended troubleshooting asks before it runs (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "f67be8607318f626fd7b897022a260056897ff649e63001c37276601faf00ee0"
+      "Sha256": "0a332f2925a6f5e53da3846a2792de44c3d6d4943219b84663942d475bcbd31f"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "43ade45dd52904c7847083f9121913b9322c241ba7c7528c032bff65f884a139"
+      "Sha256": "5dee009c46515bb82c7fa20161a6eeca503368c34785cea2e66467faa437638c"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "60640f0ad82d50ea126047c2ac54de6d001b263dbeada7a79eb039f9c5bc16bf"
+      "Sha256": "24e7c3c2ac8a1105f29608d9ac07d22b6444d1fcaa58e6a905173142968b67e8"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "b8de88e2b64548a845e16e0886aabfbfda8e461911237fc1995a08037af75f6d"
+      "Sha256": "68bf7abdfa215b987a11268935ac95a3209dbf9564560467cd8e1be2e99a9ebd"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nome utente, immagine account e dominio nascosti alle app (UserProfiles.admx AllowUserInfoAccess = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Nome de usuario, imagem da conta e dominio ocultos dos apps (UserProfiles.admx AllowUserInfoAccess = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Nombre de usuario, imagen de cuenta y dominio ocultos a las apps (UserProfiles.admx AllowUserInfoAccess = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Benutzername, Kontobild und Domaene vor Apps verborgen (UserProfiles.admx AllowUserInfoAccess = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Nom d utilisateur, image du compte et domaine caches aux applications (UserProfiles.admx AllowUserInfoAccess = 2). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: La risoluzione problemi consigliata chiede prima di partire (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: A solucao de problemas recomendada pergunta antes de rodar (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: La solucion de problemas recomendada pregunta antes (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Empfohlene Problembehandlung fragt vor dem Start (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Le depannage recommande demande avant de s executer (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO remet votre ancienne valeur."
   }
 }
