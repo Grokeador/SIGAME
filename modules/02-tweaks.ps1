@@ -3927,6 +3927,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ScheduledDiagnosticsOff'
+        Name        = 'Windows scheduled diagnostics (maintenance troubleshooting) off (policy)'
+        Description = 'Sets the Microsoft Group Policy Configure Scheduled Maintenance Behavior to Disabled (EnabledExecution = 0) for the whole PC. Microsoft documents in sdiagschd.admx that this policy determines whether scheduled diagnostics will run to proactively detect and resolve system problems; if you enable it you must choose an execution level: with detection and troubleshooting only, Windows periodically detects and troubleshoots problems and the user is notified for interactive resolution, and with detection, troubleshooting and resolution, Windows resolves some of these problems silently without user interaction; if you disable this policy setting, Windows cannot detect, troubleshoot or resolve problems on a schedule; if you do not configure it, local troubleshooting preferences take precedence, as configured in the control panel, and if none are configured, scheduled diagnostics are enabled for detection, troubleshooting and resolution by default; no reboots or service restarts are required, changes take effect immediately; the policy only takes effect when the Task Scheduler service is running. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy sdiagschd.admx (Windows PolicyDefinitions), ScheduledDiagnosticsExecutionPolicy / EnabledExecution (Disabled = 0, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Scheduled diagnostics off'
+        OffText     = 'Scheduled diagnostics as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\ScheduledDiagnostics'; Name = 'EnabledExecution'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.136",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Windows Media Player media sharing blocked (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.137",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Windows scheduled diagnostics off (sdiagschd.admx EnabledExecution = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "50bed4d24c3ad6c53f88a90d12f22abea2c37649091bfb3644ffaed8e0bc4c26"
+      "Sha256": "b45ad39db82f4799b3fe7afaf35bcd3695ec933653f572756a974e30c7cdd60a"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "aa14c0b7dc8a2545acfab53b072ba7ddcb3bc17541246b5ef025d22bb903a19a"
+      "Sha256": "a3a15599e28b545bec18a045950c7a01fae4d06e1dbd06d28dcad4c90a524483"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "bc47c0cc77dba1a955c978194b11553c031cdbf8a7ed5a0292f7b1177e2b4ee2"
+      "Sha256": "119811bdc50d73cf996abf4745ec9783ca4a295baf96d0cb3dd538bbe002fcdc"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "8e7ff75e18a0dbbed9d70052c3dc232d29d67a4697f2a07dd4862fc85070a853"
+      "Sha256": "776ebccb6cccccc05db85b1b8a42e227027c062266cf16dee506d6bae8e3fe03"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Condivisione multimediale di Windows Media Player bloccata (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Compartilhamento de midia do Windows Media Player bloqueado (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Uso compartido de multimedia de Windows Media Player bloqueado (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Medienfreigabe von Windows Media Player blockiert (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Partage multimedia de Windows Media Player bloque (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Diagnostica programmata di Windows spenta (sdiagschd.admx EnabledExecution = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Diagnostico programado do Windows desligado (sdiagschd.admx EnabledExecution = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Diagnostico programado de Windows apagado (sdiagschd.admx EnabledExecution = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Geplante Windows-Diagnose aus (sdiagschd.admx EnabledExecution = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Diagnostics planifies de Windows coupes (sdiagschd.admx EnabledExecution = 0). UNDO remet votre ancienne valeur."
   }
 }
