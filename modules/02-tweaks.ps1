@@ -3687,6 +3687,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'RemoteJumpListItemsOff'
+        Name        = 'Do not display or track items in Jump Lists from remote locations (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Do not display or track items in Jump Lists from remote locations (NoRemoteDestinations = 1). Microsoft documents in Taskbar.admx that if you enable it, the Start menu and taskbar only track the files that the user opens locally on this computer; files that the user opens over the network from remote computers are not tracked or shown in the Jump Lists. Microsoft says to use this setting to reduce network traffic, particularly over slow network connections. It does not prevent Windows from displaying remote files that the user has explicitly pinned to the Jump Lists. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Taskbar.admx (Windows PolicyDefinitions), NoRemoteDestinations (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No remote items in Jump Lists'
+        OffText     = 'Remote Jump List items as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'NoRemoteDestinations'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

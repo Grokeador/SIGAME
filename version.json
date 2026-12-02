@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.120",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off the display of snippets in Content view mode (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.121",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Do not display or track items in Jump Lists from remote locations (Taskbar.admx NoRemoteDestinations = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "2bcbc77eda362ab38cfcc22d81a1d562c7da881d958b9a49d585af17d230a32d"
+      "Sha256": "2cbe05c90af03c5a991990002751d5dbe94f1fba1131edcfc96e32c440437766"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "da94cbe1abef42b589840dd2d498ad2187849fff29af981e676d368dcbc464a0"
+      "Sha256": "5615b0822d51563d34aa47777a7cfa937087524072c3fae49c149cfd653e4ef6"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "b396500390d4da63b673e79ce760ed62aa4b618d33880f4fceadc4db39cf3ebf"
+      "Sha256": "4de1a2253ca3455982c689c9b8159f3c818b7d4b74c7cc861f65e9dd33735790"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "d7f89390796e78a26fd548e571d0d74475cccdf7067fd1621c4bc8292281999f"
+      "Sha256": "d703068206d6d5ad13a61ee4c72f9cb2d4ce8571c11a3a6c8d26f1998482b7da"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente estratti nella visualizzazione Contenuto (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem trechos no modo de exibicao Conteudo (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin fragmentos en la vista Contenido (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Ausschnitte in der Inhaltsansicht (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d extraits dans l affichage Contenu (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente elementi remoti nelle Jump List (Taskbar.admx NoRemoteDestinations = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem itens remotos nas Listas de Atalhos (Taskbar.admx NoRemoteDestinations = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin elementos remotos en las Jump Lists (Taskbar.admx NoRemoteDestinations = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Remoteelemente in Sprunglisten (Taskbar.admx NoRemoteDestinations = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d elements distants dans les listes de raccourcis (Taskbar.admx NoRemoteDestinations = 1). UNDO remet votre ancienne valeur."
   }
 }
