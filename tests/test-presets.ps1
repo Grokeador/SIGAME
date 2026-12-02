@@ -1569,6 +1569,41 @@ $r = Invoke-PresetArgs 'pkp-si-lite.ps1' @()
 Check 'pkp without pkp.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_PKP_DIR
 
+# xc2-si-lite: nxrt.ini beside xc2-launcher.exe, [upscale] render_quality = performance (weile10000/xc2-ns2-recomp render_quality.h, CONFIG.md)
+$xc = Join-Path $tmp 'xc2'; $null = New-Item -ItemType Directory -Path $xc
+[IO.File]::WriteAllText((Join-Path $xc 'xc2-launcher.exe'), '')
+$xi = Join-Path $xc 'nxrt.ini'
+$env:SIGAME_XC2_DIR = $xc
+$r = Invoke-PresetArgs 'xc2-si-lite.ps1' @()
+Check 'xc2 apply without nxrt.ini exit' $r.Code 2
+Check 'xc2 apply without nxrt.ini writes nothing' (Test-Path -LiteralPath $xi) $false
+[IO.File]::WriteAllText($xi, "; mine`n[gfx]`npresent_mode = fifo`nastc_quality = uncompressed`n[UpScale]`nrender_quality = native ; F1`nlock_render_size = 1`n[xc2]`nfps = 60`nnative_res = 1`n[dlss]`nrender_quality = keep`n")
+$x0 = Get-Hash $xi
+$r = Invoke-PresetArgs 'xc2-si-lite.ps1' @()
+Check 'xc2 apply exit' $r.Code 0
+Check 'xc2 rows changed in their sections, other lines kept' ([IO.File]::ReadAllText($xi)) "; mine`n[gfx]`npresent_mode = fifo`nastc_quality = high`n[UpScale]`nrender_quality = performance`nlock_render_size = 1`n[xc2]`nfps = 60`nnative_res = 1`n[dlss]`nrender_quality = keep`n"
+Check 'xc2 says native_res wins' ([bool]($r.Out -match 'native_res = 1 wins')) $true
+Check 'xc2 says what it was' ([bool]($r.Out -match 'was native')) $true
+$x1 = Get-Hash $xi
+$null = Invoke-PresetArgs 'xc2-si-lite.ps1' @()
+Check 'xc2 apply again changes nothing' (Get-Hash $xi) $x1
+$r = Invoke-PresetArgs 'xc2-si-lite.ps1' @('-Undo')
+Check 'xc2 undo exit' $r.Code 0
+Check 'xc2 undo gives the same bytes' (Get-Hash $xi) $x0
+Check 'xc2 undo removes the backup' (Test-Path -LiteralPath "$xi.sigame.bak") $false
+$r = Invoke-PresetArgs 'xc2-si-lite.ps1' @('-Undo')
+Check 'xc2 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($xi, "[am]`r`nresolution = 1920x1080`r`n")
+[IO.File]::WriteAllText((Join-Path $xc 'controls.ini'), "[display]`nastc_quality = uncompressed`n")
+$r = Invoke-PresetArgs 'xc2-si-lite.ps1' @()
+Check 'xc2 adds the section, CRLF kept' ([IO.File]::ReadAllText($xi)) "[am]`r`nresolution = 1920x1080`r`n`r`n[upscale]`r`nrender_quality = performance`r`n"
+Check 'xc2 says the F1 texture setting is uncompressed' ([bool]($r.Out -match 'Texture compression quality is Uncompressed')) $true
+$null = Invoke-PresetArgs 'xc2-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath (Join-Path $xc 'xc2-launcher.exe')
+$r = Invoke-PresetArgs 'xc2-si-lite.ps1' @()
+Check 'xc2 without xc2-launcher.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_XC2_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

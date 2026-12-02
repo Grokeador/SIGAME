@@ -1206,6 +1206,26 @@
         "de": "Fur integrierte Grafik und Einsteiger-Laptops: schreibt das Laptop-Preset des Ports in controls.ini (Renderskala 75%, 60 FPS, leichtere Texturen und Schatten) und startet das Spiel randlos in deiner Bildschirmauflosung; FSR 3/DLSS aus, wie das README rat.",
         "fr": "Pour la graphique integree et les PC portables d'entree de gamme : ecrit dans controls.ini le preset Laptop du port (echelle de rendu 75%, 60 FPS, textures et ombres plus legeres) et lance le jeu sans bordure a la taille de ton ecran ; FSR 3/DLSS coupes comme le conseille le README."
       }
+    },
+    {
+      "Id": "xc2-si-lite",
+      "Game": "Xenoblade Chronicles 2 (xc2-ns2-recomp native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)xenoblade chronicles 2|xc2-ns2|xc2[_-](boot|launcher)",
+      "DetectPath": "",
+      "Script": "xc2-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/weile10000/xc2-ns2-recomp/blob/main/third_party/fefw-recomp/runtime/include/nxrt/render_quality.h",
+      "Video": "",
+      "Summary": {
+        "en": "For mid-range cards and laptops: sets the port's own Performance render quality in nxrt.ini (the 3D at half the output height, locked, then upscaled by TAAU or the upscaler you chose) instead of the setup's native; uncompressed textures go back to High.",
+        "it": "Per schede medie e portatili: imposta in nxrt.ini la qualita di render Performance del port (il 3D a meta dell'altezza d'uscita, bloccato, poi scalato da TAAU o dall'upscaler che hai scelto) al posto di native del setup; le texture non compresse tornano su High.",
+        "pt-BR": "Para placas intermediarias e notebooks: define no nxrt.ini a qualidade de render Performance do proprio port (o 3D na metade da altura de saida, travado, depois ampliado pelo TAAU ou pelo upscaler que voce escolheu) no lugar do native do setup; texturas sem compressao voltam para High.",
+        "es": "Para tarjetas medias y portatiles: pone en nxrt.ini la calidad de render Performance del propio port (el 3D a la mitad de la altura de salida, fijo, luego escalado por TAAU o el upscaler que elegiste) en lugar del native del setup; las texturas sin comprimir vuelven a High.",
+        "de": "Fur Mittelklasse-Karten und Laptops: setzt in nxrt.ini die Render-Qualitat Performance des Ports (3D mit halber Ausgabehohe, fixiert, dann von TAAU oder deinem Upscaler hochskaliert) statt native aus dem Setup; unkomprimierte Texturen gehen zuruck auf High.",
+        "fr": "Pour les cartes milieu de gamme et les portables : met dans nxrt.ini la qualite de rendu Performance du port (la 3D a la moitie de la hauteur de sortie, fixe, puis agrandie par TAAU ou l'upscaler choisi) a la place du native du setup ; les textures non compressees repassent en High."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
