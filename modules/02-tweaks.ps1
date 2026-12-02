@@ -3522,6 +3522,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ExplorerMenuBarOn'
+        Name        = 'Always show the menu bar in File Explorer (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Display the menu bar in File Explorer (AlwaysShowClassicMenu = 1). Microsoft documents in Explorer.admx that this policy setting configures File Explorer to always display the menu bar; by default the menu bar is not displayed in File Explorer; if you enable it, the menu bar is displayed in File Explorer; if you disable or do not configure it, the menu bar is not displayed; when the menu bar is not displayed, users can access it by pressing the ALT key. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Explorer.admx (Windows PolicyDefinitions), AlwaysShowClassicMenu (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'File Explorer menu bar always shown'
+        OffText     = 'File Explorer menu bar as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'AlwaysShowClassicMenu'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
