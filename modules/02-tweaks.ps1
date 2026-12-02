@@ -3492,6 +3492,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'MapsSettingsTrafficOff'
+        Name        = 'No unsolicited network traffic on the Offline Maps settings page (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Turn off unsolicited network traffic on the Offline Maps settings page (AllowUntriggeredNetworkTrafficOnSettingsPage = 0). Microsoft documents in WinMaps.admx that this policy setting allows you to turn on or off unsolicited network traffic on the Offline Maps page in Settings > System > Offline Maps. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WinMaps.admx (Windows PolicyDefinitions), DisallowUntriggeredNetworkOnSettingsPage (Enabled = 0)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Offline Maps settings page traffic off'
+        OffText     = 'Offline Maps settings page traffic as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Maps'; Name = 'AllowUntriggeredNetworkTrafficOnSettingsPage'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

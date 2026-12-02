@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.107",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No guaranteed network in standby when plugged in (Power.admx ACConnectivityInStandby ACSettingIndex = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.108",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No unsolicited network traffic on the Offline Maps settings page (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "dc446da856863d44b722ccd555f6e77003bff7e9d02bf258493eac3e3e4bf048"
+      "Sha256": "4a9000c5b0e1875a67e68adee021cbff027a0685915d898d73ed07b48c662918"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "64ecf11ff1ce1a09ce611495b982a313c2784e4b8b42573e8133c97b2853c750"
+      "Sha256": "bb5bd9181a48dab29249d4326f1e8546ef7cb3572a1129e584cb82517b431a16"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "00211e2089650c01a6007cad2b0ade57cc3e65333ac4130c2f346991e171a1f7"
+      "Sha256": "4ce30180347e72731cfd73e2fff3bc11b90ebf43e2ee4c80683567ec405cac83"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "51d785decad3485ad05bcb9781b3469704574dec75bcb1840c073b6b907de00a"
+      "Sha256": "aa3db5936c97e3ee7b34f998b7923dd014e92aef88a71782a381b76cef073efd"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Rete in standby con alimentazione non garantita (Power.admx ACConnectivityInStandby ACSettingIndex = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Rede em espera conectado a energia nao garantida (Power.admx ACConnectivityInStandby ACSettingIndex = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Red en espera enchufado no garantizada (Power.admx ACConnectivityInStandby ACSettingIndex = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Netzwerk im Standby im Netzbetrieb nicht garantiert (Power.admx ACConnectivityInStandby ACSettingIndex = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Reseau en veille sur secteur non garanti (Power.admx ACConnectivityInStandby ACSettingIndex = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente traffico di rete non richiesto nella pagina Mappe offline (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem trafego de rede indesejado na pagina Mapas Offline (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin trafico de red no solicitado en la pagina Mapas sin conexion (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein unaufgeforderter Netzwerkverkehr auf der Seite Offlinekarten (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de trafic reseau non sollicite sur la page Cartes hors connexion (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO remet votre ancienne valeur."
   }
 }
