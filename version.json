@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.95",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Diagnostic Data Viewer (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.96",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No window animations (DWM.admx DisallowAnimations = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "8369414c753f3fb20ac6e119157489498931b3af0b46a24b338dbee32b84fcb6"
+      "Sha256": "e2550a0e6de7416b9ec7781c52e6f41d6a6c79743b30e94f8cbd4cf24a1b47fe"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "eea2f5485907006a4575456250f7bee6cc92d6d33935bb526fefa8806d20d9c7"
+      "Sha256": "22e8d2814c2daf5178d5618fde8b82ef336a9881701af2fd8e17bfac41db0169"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "39e54fcdc4c7df4c7375cb76a6360b28fe301969d1d31c4b1a5b7ab90f772698"
+      "Sha256": "0ceee3ff349d298dd279b874b5f922881f013e7fbe0a5bdbb1f371597291aed0"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "f08932c85ae64c01f271220b64b4e092f846446060066ca5f4e62261ddeeaf41"
+      "Sha256": "d3dd3e7a2761bad7c15da18364366c82cb0ba4318e5aa1f373fabf549d003b23"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente Visualizzatore dati di diagnostica (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Visualizador de Dados de Diagnostico (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Visor de datos de diagnostico (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Diagnosedatenanzeige (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de Visionneuse des donnees de diagnostic (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente animazioni delle finestre (DWM.admx DisallowAnimations = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem animacoes de janelas (DWM.admx DisallowAnimations = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin animaciones de ventanas (DWM.admx DisallowAnimations = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Fensteranimationen (DWM.admx DisallowAnimations = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d animations des fenetres (DWM.admx DisallowAnimations = 1). UNDO remet votre ancienne valeur."
   }
 }

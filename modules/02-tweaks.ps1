@@ -3372,6 +3372,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'DwmAnimOff'
+        Name        = 'No window animations (DWM policy)'
+        Description = 'Sets the Microsoft Group Policy Do not allow window animations (DisallowAnimations = 1) for your user. Microsoft documents in DWM.admx that this policy controls the appearance of window animations such as those found when restoring, minimizing and maximizing windows; if you enable it, window animations are turned off. If you disable it or do not configure it, window animations are turned on. Changing this policy requires a log off for it to be applied. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy DWM.admx (Windows PolicyDefinitions), DisallowAnimations (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Window animations off (policy)'
+        OffText     = 'Window animations as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\DWM'; Name = 'DisallowAnimations'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
