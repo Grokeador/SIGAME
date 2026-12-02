@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.98",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No cloud optimized content (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.99",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No cloud account state content (CloudContent.admx DisableConsumerAccountStateContent = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "50d4ef94793b8cc1296932b5a2bd0a5643b777770245b6395af847c57104e58b"
+      "Sha256": "a510bc5e527a1c8a6cde7350e2232e919d6886ca515cd61bfef134498efdef58"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "8d693721aaf64f713b23a023ce84b27c672465eedecd100a84e3fe587db6181a"
+      "Sha256": "ee99fb116e7d39b281295786b2e96f9383b2e94ac4b0d77adbc0509da3019bd5"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "909a25d2a3e93a710b2287e9164d66470a783134547cace1a79cb67a4a2b0b9a"
+      "Sha256": "472142c3fd5da0f2beaf401ff0605950478cabc19ddfad1b19f0299d9a968193"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "5867be1e20ea4cb078b5347857eb56735c4f464260d226bfe16c0d1b11e7d472"
+      "Sha256": "9b2e6e8a37130e3b950bc36b822c0d259f70a4df953fabbfd92f1e59965a2b18"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente contenuto ottimizzato nel cloud (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem conteudo otimizado em nuvem (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin contenido optimizado en la nube (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine cloudoptimierten Inhalte (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de contenu optimise pour le cloud (CloudContent.admx DisableCloudOptimizedContent = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente contenuto dello stato dell account nel cloud (CloudContent.admx DisableConsumerAccountStateContent = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem conteudo do estado da conta na nuvem (CloudContent.admx DisableConsumerAccountStateContent = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin contenido del estado de la cuenta en la nube (CloudContent.admx DisableConsumerAccountStateContent = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Cloudinhalte zum Kontostatus (CloudContent.admx DisableConsumerAccountStateContent = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de contenu d etat du compte dans le cloud (CloudContent.admx DisableConsumerAccountStateContent = 1). UNDO remet votre ancienne valeur."
   }
 }

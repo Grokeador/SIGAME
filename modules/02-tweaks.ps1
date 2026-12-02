@@ -3417,6 +3417,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AcctStateContentOff'
+        Name        = 'No cloud consumer account state content (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Turn off cloud consumer account state content (DisableConsumerAccountStateContent = 1). Microsoft documents in CloudContent.admx that this policy lets you turn off cloud consumer account state content in all Windows experiences; if you enable it, Windows experiences that use the cloud consumer account state content client component will present the default fallback content instead. If you disable it or do not configure it, Windows experiences will be able to use cloud consumer account state content. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy CloudContent.admx (Windows PolicyDefinitions), DisableConsumerAccountStateContent (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Account state content off'
+        OffText     = 'Account state content as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent'; Name = 'DisableConsumerAccountStateContent'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
