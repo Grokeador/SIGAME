@@ -438,6 +438,7 @@ $script:SITweakText['ja'] = @{
     DeviceMetadataAppsOff = @("Windows がデバイス メタデータに関連付けられたアプリをダウンロードしない (ポリシー)", "Microsoft のグループ ポリシー「デバイス メタデータに関連付けられたアプリの自動ダウンロードを禁止する」(PreventDeviceMetadataFromNetwork = 1) を PC 全体に設定します。Microsoft の DeviceSetup.admx の説明: このポリシーは、Windows がデバイス メタデータに関連付けられたアプリをダウンロードしないようにします。有効にすると、Windows はインストール済みのデバイスについてデバイス メタデータに関連付けられたアプリをダウンロードせず、このポリシーは [デバイスのインストール設定] ダイアログ ボックス (コントロール パネル、システムとセキュリティ、システム、システムの詳細設定、[ハードウェア] タブ) の設定より優先されます。無効または未構成の場合は、このダイアログ ボックスの設定でダウンロードするかどうかが決まります。UNDO で元の値に戻します。")
     PerfTrackOff = @("Windows PerfTrack の応答性追跡をオフ (ポリシー)", "Microsoft のグループ ポリシー「PerfTrack を有効/無効にする」を無効 (ScenarioExecutionEnabled = 0) に PC 全体で設定します。Microsoft の PerformancePerftrack.admx の説明: このポリシーは応答性イベントの追跡を有効にするか無効にするかを指定します。有効にすると、応答性イベントは処理・集計され、集計データは SQM を通じて Microsoft に送信されます。無効にすると、応答性イベントは処理されません。構成しない場合、DPS は既定で Windows Performance PerfTrack を有効にします。UNDO で元の値に戻します。")
     LegacyShutdownPipeOff = @("従来のリモート シャットダウン インターフェイス (名前付きパイプ) をオフ (ポリシー)", "Microsoft のグループ ポリシー「従来のリモート シャットダウン インターフェイスをオフにする」(DisableShutdownNamedPipe = 1) を PC 全体に設定します。Microsoft の WinInit.admx の説明: このポリシーは従来のリモート シャットダウン インターフェイス (名前付きパイプ) を制御します。名前付きパイプのリモート シャットダウン インターフェイスは、リモートの Windows XP または Windows Server 2003 システムからこのシステムをシャットダウンするために必要です。有効にすると、システムは名前付きパイプのリモート シャットダウン インターフェイスを作成しません。無効または未構成の場合、システムはこのインターフェイスを作成します。UNDO で元の値に戻します。")
+    WmpMediaSharingOff = @("Windows Media Player のメディア共有をブロック (ポリシー)", "Microsoft のグループ ポリシー「メディア共有を禁止する」(PreventLibrarySharing = 1) を PC 全体に設定します。Microsoft の WindowsMediaPlayer.admx の説明: このポリシーは Windows Media Player からのメディア共有を禁止します。有効にすると、このコンピューターのすべてのユーザーは、Windows Media Player のデジタル メディア コンテンツを同じネットワーク上の他のコンピューターやデバイスと共有できず、メディア共有は Windows Media Player や、プレーヤーのメディア共有機能に依存するプログラムで無効になります。無効または未構成の場合、Windows Media Player のユーザーは誰でもメディア共有をオンまたはオフにできます。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -609,6 +610,7 @@ $script:SITweakStateText['ja'] = @{
     DeviceMetadataAppsOff = @("デバイス メタデータのアプリ ダウンロードはオフ", "デバイス メタデータのアプリ ダウンロードは以前のまま")
     PerfTrackOff = @("PerfTrack の追跡はオフ", "PerfTrack の追跡は以前のまま")
     LegacyShutdownPipeOff = @("従来のリモート シャットダウン インターフェイスはオフ", "従来のリモート シャットダウン インターフェイスは以前のまま")
+    WmpMediaSharingOff = @("Media Player のメディア共有はブロック", "メディア共有は以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -1046,6 +1048,7 @@ $script:SITweakText['ko'] = @{
     DeviceMetadataAppsOff = @("Windows가 장치 메타데이터에 연결된 앱을 다운로드하지 않음 (정책)", "Microsoft 그룹 정책 '장치 메타데이터에 연결된 앱의 자동 다운로드 금지'(PreventDeviceMetadataFromNetwork = 1)를 PC 전체에 설정합니다. Microsoft DeviceSetup.admx 설명: 이 정책은 Windows가 장치 메타데이터에 연결된 앱을 다운로드하지 않도록 합니다. 사용하면 Windows는 설치된 장치에 대해 장치 메타데이터에 연결된 앱을 다운로드하지 않으며, 이 정책은 장치 설치 설정 대화 상자(제어판, 시스템 및 보안, 시스템, 고급 시스템 설정, 하드웨어 탭)의 설정보다 우선합니다. 사용 안 함 또는 구성되지 않음이면 이 대화 상자의 설정이 다운로드 여부를 결정합니다. UNDO로 원래 값을 되돌립니다.")
     PerfTrackOff = @("Windows PerfTrack 응답성 추적 끄기 (정책)", "Microsoft 그룹 정책 'PerfTrack 사용/사용 안 함'을 사용 안 함(ScenarioExecutionEnabled = 0)으로 PC 전체에 설정합니다. Microsoft PerformancePerftrack.admx 설명: 이 정책은 응답성 이벤트 추적을 사용할지 여부를 지정합니다. 사용하면 응답성 이벤트가 처리 및 집계되고 집계된 데이터는 SQM을 통해 Microsoft로 전송됩니다. 사용 안 함이면 응답성 이벤트가 처리되지 않습니다. 구성하지 않으면 DPS가 기본적으로 Windows Performance PerfTrack을 사용합니다. UNDO로 원래 값을 되돌립니다.")
     LegacyShutdownPipeOff = @("레거시 원격 종료 인터페이스(명명된 파이프) 끄기 (정책)", "Microsoft 그룹 정책 '레거시 원격 종료 인터페이스 끄기'(DisableShutdownNamedPipe = 1)를 PC 전체에 설정합니다. Microsoft WinInit.admx 설명: 이 정책은 레거시 원격 종료 인터페이스(명명된 파이프)를 제어합니다. 명명된 파이프 원격 종료 인터페이스는 원격 Windows XP 또는 Windows Server 2003 시스템에서 이 시스템을 종료하는 데 필요합니다. 사용하면 시스템이 명명된 파이프 원격 종료 인터페이스를 만들지 않습니다. 사용 안 함 또는 구성되지 않음이면 시스템이 이 인터페이스를 만듭니다. UNDO로 원래 값을 되돌립니다.")
+    WmpMediaSharingOff = @("Windows Media Player 미디어 공유 차단 (정책)", "Microsoft 그룹 정책 '미디어 공유 금지'(PreventLibrarySharing = 1)를 PC 전체에 설정합니다. Microsoft WindowsMediaPlayer.admx 설명: 이 정책은 Windows Media Player의 미디어 공유를 금지합니다. 사용하면 이 컴퓨터의 모든 사용자가 Windows Media Player의 디지털 미디어 콘텐츠를 같은 네트워크의 다른 컴퓨터 및 장치와 공유할 수 없으며, 미디어 공유는 Windows Media Player 또는 플레이어의 미디어 공유 기능에 의존하는 프로그램에서 해제됩니다. 사용 안 함 또는 구성되지 않음이면 Windows Media Player 사용자는 누구나 미디어 공유를 켜거나 끌 수 있습니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -1217,6 +1220,7 @@ $script:SITweakStateText['ko'] = @{
     DeviceMetadataAppsOff = @("장치 메타데이터 앱 다운로드 꺼짐", "장치 메타데이터 앱 다운로드 이전 상태")
     PerfTrackOff = @("PerfTrack 추적 꺼짐", "PerfTrack 추적 이전 상태")
     LegacyShutdownPipeOff = @("레거시 원격 종료 인터페이스 꺼짐", "레거시 원격 종료 인터페이스 이전 상태")
+    WmpMediaSharingOff = @("Media Player 미디어 공유 차단됨", "미디어 공유 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1654,6 +1658,7 @@ $script:SITweakText['zh-Hans'] = @{
     DeviceMetadataAppsOff = @("Windows 不下载与设备元数据关联的应用（策略）", "为整台电脑设置 Microsoft 组策略「阻止自动下载与设备元数据关联的应用」(PreventDeviceMetadataFromNetwork = 1)。Microsoft 在 DeviceSetup.admx 中说明：此策略阻止 Windows 下载与设备元数据关联的应用；启用后，Windows 不会为已安装的设备下载与设备元数据关联的应用，并且此策略优先于「设备安装设置」对话框（控制面板、系统和安全、系统、高级系统设置、「硬件」选项卡）中的设置；禁用或未配置时，由该对话框的设置决定是否下载这些应用。UNDO 会恢复你原来的值。")
     PerfTrackOff = @("关闭 Windows PerfTrack 响应能力跟踪（策略）", "为整台电脑将 Microsoft 组策略「启用/禁用 PerfTrack」设为已禁用 (ScenarioExecutionEnabled = 0)。Microsoft 在 PerformancePerftrack.admx 中说明：此策略指定是启用还是禁用响应能力事件跟踪；启用后，响应能力事件会被处理和汇总，汇总数据将通过 SQM 发送给 Microsoft；禁用后，响应能力事件不会被处理；未配置时，DPS 默认启用 Windows Performance PerfTrack。UNDO 会恢复你原来的值。")
     LegacyShutdownPipeOff = @("关闭旧版远程关机接口（命名管道）（策略）", "为整台电脑设置 Microsoft 组策略「关闭旧版远程关机接口」(DisableShutdownNamedPipe = 1)。Microsoft 在 WinInit.admx 中说明：此策略控制旧版远程关机接口（命名管道），从远程 Windows XP 或 Windows Server 2003 系统关闭此系统需要该命名管道远程关机接口；启用后，系统不会创建命名管道远程关机接口；禁用或未配置时，系统会创建该接口。UNDO 会恢复你原来的值。")
+    WmpMediaSharingOff = @("阻止 Windows Media Player 媒体共享（策略）", "为整台电脑设置 Microsoft 组策略「阻止媒体共享」(PreventLibrarySharing = 1)。Microsoft 在 WindowsMediaPlayer.admx 中说明：此策略阻止从 Windows Media Player 共享媒体；启用后，此计算机上的所有用户都无法将 Windows Media Player 中的数字媒体内容与同一网络上的其他计算机和设备共享，并且在 Windows Media Player 或依赖播放机媒体共享功能的程序中禁用媒体共享；禁用或未配置时，任何使用 Windows Media Player 的用户都可以打开或关闭媒体共享。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1825,6 +1830,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     DeviceMetadataAppsOff = @("设备元数据应用下载已关闭", "设备元数据应用下载保持原样")
     PerfTrackOff = @("PerfTrack 跟踪已关闭", "PerfTrack 跟踪保持原样")
     LegacyShutdownPipeOff = @("旧版远程关机接口已关闭", "旧版远程关机接口保持原样")
+    WmpMediaSharingOff = @("Media Player 媒体共享已阻止", "媒体共享保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -2262,6 +2268,7 @@ $script:SITweakText['ru'] = @{
     DeviceMetadataAppsOff = @("Windows не загружает приложения, связанные с метаданными устройств (политика)", "Задает для всего ПК групповую политику Microsoft «Запретить автоматическую загрузку приложений, связанных с метаданными устройства» (PreventDeviceMetadataFromNetwork = 1). Microsoft документирует в DeviceSetup.admx: эта политика запрещает Windows загружать приложения, связанные с метаданными устройства; при ее включении Windows не загружает такие приложения для установленных устройств, а политика имеет приоритет над параметром диалогового окна «Параметры установки устройств» (Панель управления, Система и безопасность, Система, Дополнительные параметры системы, вкладка «Оборудование»); если политика отключена или не настроена, загрузку этих приложений определяет это диалоговое окно. UNDO возвращает ваше прежнее значение.")
     PerfTrackOff = @("Отслеживание отзывчивости Windows PerfTrack выключено (политика)", "Задает для всего ПК групповую политику Microsoft «Включить или отключить PerfTrack» в значение «Отключено» (ScenarioExecutionEnabled = 0). Microsoft документирует в PerformancePerftrack.admx: эта политика определяет, включено ли отслеживание событий отзывчивости; при ее включении события отзывчивости обрабатываются и агрегируются, а агрегированные данные передаются в Microsoft через SQM; при ее отключении события отзывчивости не обрабатываются; если политика не настроена, DPS по умолчанию включает Windows Performance PerfTrack. UNDO возвращает ваше прежнее значение.")
     LegacyShutdownPipeOff = @("Устаревший интерфейс удаленного завершения работы (именованный канал) выключен (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить устаревший интерфейс удаленного завершения работы» (DisableShutdownNamedPipe = 1). Microsoft документирует в WinInit.admx: эта политика управляет устаревшим интерфейсом удаленного завершения работы (именованный канал), который нужен, чтобы завершать работу этой системы с удаленной системы Windows XP или Windows Server 2003; при ее включении система не создает этот интерфейс именованного канала; если политика отключена или не настроена, система создает этот интерфейс. UNDO возвращает ваше прежнее значение.")
+    WmpMediaSharingOff = @("Общий доступ к мультимедиа Windows Media Player заблокирован (политика)", "Задает для всего ПК групповую политику Microsoft «Запретить общий доступ к мультимедиа» (PreventLibrarySharing = 1). Microsoft документирует в WindowsMediaPlayer.admx: эта политика запрещает общий доступ к мультимедиа из Windows Media Player; при ее включении всем пользователям этого компьютера запрещено предоставлять общий доступ к цифровому мультимедиа-содержимому Windows Media Player другим компьютерам и устройствам в той же сети, а общий доступ к мультимедиа отключается в Windows Media Player и в программах, зависящих от этой функции проигрывателя; если политика отключена или не настроена, любой пользователь Windows Media Player может включать и выключать общий доступ к мультимедиа. UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -2433,6 +2440,7 @@ $script:SITweakStateText['ru'] = @{
     DeviceMetadataAppsOff = @("Загрузка приложений метаданных устройств выключена", "Загрузка приложений метаданных устройств как раньше")
     PerfTrackOff = @("Отслеживание PerfTrack выключено", "Отслеживание PerfTrack как раньше")
     LegacyShutdownPipeOff = @("Устаревший интерфейс удаленного завершения выключен", "Устаревший интерфейс удаленного завершения как раньше")
+    WmpMediaSharingOff = @("Общий доступ к мультимедиа Media Player заблокирован", "Общий доступ к мультимедиа как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2870,6 +2878,7 @@ $script:SITweakText['hi'] = @{
     DeviceMetadataAppsOff = @("Windows डिवाइस मेटाडेटा से जुड़े ऐप डाउनलोड नहीं करता (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'डिवाइस मेटाडेटा से जुड़े ऐप का स्वचालित डाउनलोड रोकें' (PreventDeviceMetadataFromNetwork = 1) सेट करता है। Microsoft DeviceSetup.admx में बताता है: यह नीति Windows को डिवाइस मेटाडेटा से जुड़े ऐप डाउनलोड करने से रोकती है; इसे सक्षम करने पर Windows इंस्टॉल किए गए डिवाइस के लिए डिवाइस मेटाडेटा से जुड़े ऐप डाउनलोड नहीं करता, और यह नीति डिवाइस इंस्टॉलेशन सेटिंग्स संवाद (कंट्रोल पैनल, सिस्टम और सुरक्षा, सिस्टम, उन्नत सिस्टम सेटिंग्स, हार्डवेयर टैब) की सेटिंग पर प्राथमिकता लेती है; अक्षम या कॉन्फ़िगर न होने पर यही संवाद तय करता है कि ये ऐप डाउनलोड हों या नहीं। UNDO आपका पुराना मान वापस लाता है।")
     PerfTrackOff = @("Windows PerfTrack प्रतिक्रियाशीलता ट्रैकिंग बंद (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'PerfTrack सक्षम/अक्षम करें' को अक्षम (ScenarioExecutionEnabled = 0) पर सेट करता है। Microsoft PerformancePerftrack.admx में बताता है: यह नीति तय करती है कि प्रतिक्रियाशीलता घटनाओं की ट्रैकिंग सक्षम हो या अक्षम; सक्षम करने पर प्रतिक्रियाशीलता घटनाएँ संसाधित और एकत्रित होती हैं और एकत्रित डेटा SQM के माध्यम से Microsoft को भेजा जाता है; अक्षम करने पर प्रतिक्रियाशीलता घटनाएँ संसाधित नहीं होतीं; कॉन्फ़िगर न होने पर DPS डिफ़ॉल्ट रूप से Windows Performance PerfTrack सक्षम करता है। UNDO आपका पुराना मान वापस लाता है।")
     LegacyShutdownPipeOff = @("पुराना रिमोट शटडाउन इंटरफ़ेस (नेम्ड पाइप) बंद (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'पुराना रिमोट शटडाउन इंटरफ़ेस बंद करें' (DisableShutdownNamedPipe = 1) सेट करता है। Microsoft WinInit.admx में बताता है: यह नीति पुराने रिमोट शटडाउन इंटरफ़ेस (नेम्ड पाइप) को नियंत्रित करती है, जो किसी रिमोट Windows XP या Windows Server 2003 सिस्टम से इस सिस्टम को बंद करने के लिए ज़रूरी है; सक्षम करने पर सिस्टम नेम्ड पाइप रिमोट शटडाउन इंटरफ़ेस नहीं बनाता; अक्षम या कॉन्फ़िगर न होने पर सिस्टम यह इंटरफ़ेस बनाता है। UNDO आपका पुराना मान वापस लाता है।")
+    WmpMediaSharingOff = @("Windows Media Player मीडिया साझाकरण अवरुद्ध (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'मीडिया साझाकरण रोकें' (PreventLibrarySharing = 1) सेट करता है। Microsoft WindowsMediaPlayer.admx में बताता है: यह नीति Windows Media Player से मीडिया साझाकरण रोकती है; सक्षम करने पर इस कंप्यूटर के सभी उपयोगकर्ता Windows Media Player की डिजिटल मीडिया सामग्री को उसी नेटवर्क के अन्य कंप्यूटरों और डिवाइसों के साथ साझा नहीं कर सकते, और Windows Media Player में या प्लेयर की मीडिया साझाकरण सुविधा पर निर्भर प्रोग्रामों में मीडिया साझाकरण बंद हो जाता है; अक्षम या कॉन्फ़िगर न होने पर Windows Media Player का कोई भी उपयोगकर्ता मीडिया साझाकरण चालू या बंद कर सकता है। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -3041,6 +3050,7 @@ $script:SITweakStateText['hi'] = @{
     DeviceMetadataAppsOff = @("डिवाइस मेटाडेटा ऐप डाउनलोड बंद", "डिवाइस मेटाडेटा ऐप डाउनलोड पहले जैसा")
     PerfTrackOff = @("PerfTrack ट्रैकिंग बंद", "PerfTrack ट्रैकिंग पहले जैसी")
     LegacyShutdownPipeOff = @("पुराना रिमोट शटडाउन इंटरफ़ेस बंद", "पुराना रिमोट शटडाउन इंटरफ़ेस पहले जैसा")
+    WmpMediaSharingOff = @("Media Player मीडिया साझाकरण अवरुद्ध", "मीडिया साझाकरण पहले जैसा")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 

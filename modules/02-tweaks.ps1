@@ -3912,6 +3912,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WmpMediaSharingOff'
+        Name        = 'Windows Media Player media sharing blocked (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent Media Sharing (PreventLibrarySharing = 1) for the whole PC. Microsoft documents in WindowsMediaPlayer.admx that this policy setting allows you to prevent media sharing from Windows Media Player; if you enable this policy setting, any user on this computer is prevented from sharing digital media content from Windows Media Player with other computers and devices that are on the same network, and media sharing is disabled from Windows Media Player or from programs that depend on the Player media sharing feature; if you disable or do not configure this policy setting, anyone using Windows Media Player can turn media sharing on or off. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsMediaPlayer.admx (Windows PolicyDefinitions), PreventLibrarySharing / PreventLibrarySharing (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Media Player media sharing blocked'
+        OffText     = 'Media Player media sharing as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer'; Name = 'PreventLibrarySharing'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

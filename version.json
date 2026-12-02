@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.135",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Legacy remote shutdown interface off (WinInit.admx DisableShutdownNamedPipe = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.136",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Windows Media Player media sharing blocked (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "af6e732392b090a4a0a6a96e21e7fe43d165aba028242fdbf4d6e396d2bf741d"
+      "Sha256": "50bed4d24c3ad6c53f88a90d12f22abea2c37649091bfb3644ffaed8e0bc4c26"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "ce0ff6e2af3cf891a002a2ed5ba34c418ac0762a7ea994f225f6fd7527882e69"
+      "Sha256": "aa14c0b7dc8a2545acfab53b072ba7ddcb3bc17541246b5ef025d22bb903a19a"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "4a609cf6df8de7b9aa5d484058cffad36be331fb67da91fd2306743dcbdf8a5f"
+      "Sha256": "bc47c0cc77dba1a955c978194b11553c031cdbf8a7ed5a0292f7b1177e2b4ee2"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "8788bb5455653140ea3a143ea3a6eab6075880736a610baa65c1816bf262fe87"
+      "Sha256": "8e7ff75e18a0dbbed9d70052c3dc232d29d67a4697f2a07dd4862fc85070a853"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Interfaccia di spegnimento remoto legacy spenta (WinInit.admx DisableShutdownNamedPipe = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Interface de desligamento remota herdada desligada (WinInit.admx DisableShutdownNamedPipe = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Interfaz heredada de apagado remoto desactivada (WinInit.admx DisableShutdownNamedPipe = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Alte Remote-Herunterfahren-Schnittstelle aus (WinInit.admx DisableShutdownNamedPipe = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Ancienne interface d arret a distance coupee (WinInit.admx DisableShutdownNamedPipe = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Condivisione multimediale di Windows Media Player bloccata (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Compartilhamento de midia do Windows Media Player bloqueado (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Uso compartido de multimedia de Windows Media Player bloqueado (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Medienfreigabe von Windows Media Player blockiert (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Partage multimedia de Windows Media Player bloque (WindowsMediaPlayer.admx PreventLibrarySharing = 1). UNDO remet votre ancienne valeur."
   }
 }
