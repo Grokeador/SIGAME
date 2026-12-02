@@ -3777,6 +3777,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'DefenderRestorePointOn'
+        Name        = 'Microsoft Defender Antivirus creates a daily system restore point before cleaning (policy)'
+        Description = 'Sets the Microsoft Group Policy Create a system restore point to Enabled (DisableRestorePoint = 0) for the whole PC. Microsoft documents in WindowsDefender.admx that this policy setting allows you to create a system restore point on the computer on a daily basis prior to cleaning; if you enable this setting, a system restore point will be created; if you disable or do not configure it, a system restore point will not be created. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsDefender.admx (Windows PolicyDefinitions), Scan_DisableRestorePoint / DisableRestorePoint (Enabled = 0, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Defender daily restore point on'
+        OffText     = 'Defender restore point as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Scan'; Name = 'DisableRestorePoint'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

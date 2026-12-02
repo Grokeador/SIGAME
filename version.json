@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.126",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off Microsoft Defender Antivirus enhanced notifications (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.127",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Microsoft Defender Antivirus creates a daily system restore point before cleaning (WindowsDefender.admx DisableRestorePoint = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "8b02559f4791e28302f7fd9941317b6b71404f78ce734b48a2e17abb3c236c10"
+      "Sha256": "8adaf30b315db28e738ede553d800ea1aa8c655f0d8c28dfb11d68bf25a7e63e"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "6efe2495ccaca00ebb0b0332fc8e0bbf9110f592d22d3faffebc75b834e6bc6f"
+      "Sha256": "192125f383a4e0bb7c89f9e38ae7237af5b84bdc246d7edade9bfca86bee3765"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "0569c8e6ee0124fd8b7cff0342983eb01b96e9d571dc308c7563a34a920001a3"
+      "Sha256": "3cc72cbb6bd15fe4687e6b7ee8b26de8045269d386dbaeab04cd53c68df4126a"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "22fb2d03a830e41035213072edc411f435b4a6d40a6eb64e7a459e58f708761a"
+      "Sha256": "1e870ac57e71100d8c30562248f866fe9e046b7c3c0e178992c7e68f7b60712f"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente notifiche avanzate di Microsoft Defender Antivirus (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes avancadas do Microsoft Defender Antivirus (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones mejoradas de Antivirus de Microsoft Defender (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine erweiterten Benachrichtigungen von Microsoft Defender Antivirus (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications avancees de l Antivirus Microsoft Defender (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Punto di ripristino giornaliero di Defender prima della pulizia (WindowsDefender.admx DisableRestorePoint = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Ponto de restauracao diario do Defender antes da limpeza (WindowsDefender.admx DisableRestorePoint = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Punto de restauracion diario de Defender antes de la limpieza (WindowsDefender.admx DisableRestorePoint = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Taeglicher Defender-Wiederherstellungspunkt vor der Bereinigung (WindowsDefender.admx DisableRestorePoint = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Point de restauration quotidien de Defender avant le nettoyage (WindowsDefender.admx DisableRestorePoint = 0). UNDO remet votre ancienne valeur."
   }
 }

@@ -429,6 +429,7 @@ $script:SITweakText['ja'] = @{
     DefenderScanLowCpu = @("スケジュール スキャンを低い CPU 優先度で (ポリシー)", "Microsoft のグループ ポリシー「スケジュールされたスキャンの CPU 優先度を低く構成する」(LowCpuPriority = 1) を PC 全体に設定します。Microsoft の WindowsDefender.admx の説明: このポリシーで、スケジュールされたスキャンの低い CPU 優先度を有効または無効にできます。有効にすると、スケジュールされたスキャン中は低い CPU 優先度が使われます。無効または未構成の場合、スケジュールされたスキャンの CPU 優先度は変更されません。UNDO で元の値に戻します。")
     RestartAutoSignOnOff = @("再起動後の自動サインインとロックなし (ポリシー)", "Microsoft のグループ ポリシー「再起動後に最後の対話ユーザーで自動的にサインインしてロックする」を PC 全体で無効 (DisableAutomaticRestartSignOn = 1) にします。Microsoft の WinLogon.admx の説明: このポリシーは、システムの再起動後、またはシャットダウンとコールド ブートの後に、デバイスが最後の対話ユーザーで自動的にサインインしてロックするかどうかを制御します。未構成の場合は既定で有効です。無効にすると、デバイスは自動サインインを構成せず、システムの再起動後にユーザーのロック画面アプリは再起動されません。UNDO で元の値に戻します。")
     DefenderEnhancedNotifyOff = @("Microsoft Defender ウイルス対策の拡張通知なし (ポリシー)", "Microsoft のグループ ポリシー「拡張通知をオフにする」(DisableEnhancedNotifications = 1) を PC 全体に設定します。Microsoft の WindowsDefender.admx の説明: このポリシーは、Microsoft Defender ウイルス対策の拡張通知をクライアントに表示するかどうかを指定します。無効または未構成の場合は表示され、有効にすると表示されません。UNDO で元の値に戻します。")
+    DefenderRestorePointOn = @("Defender がクリーニング前に毎日復元ポイントを作成 (ポリシー)", "Microsoft のグループ ポリシー「システムの復元ポイントを作成する」を PC 全体で有効 (DisableRestorePoint = 0) にします。Microsoft の WindowsDefender.admx の説明: このポリシーで、クリーニングの前に毎日コンピューターにシステムの復元ポイントを作成できます。有効にするとシステムの復元ポイントが作成され、無効または未構成の場合は作成されません。UNDO で元の値に戻します。")
     EdgeBackgroundOff = @("Edge をバックグラウンドで実行しない", "Microsoft Edge のポリシー StartupBoostEnabled と BackgroundModeEnabled を無効にします。Microsoft は、これらのポリシーが Windows へのサインイン時に Edge のプロセスを起動し、最後のウィンドウを閉じた後も実行し続けると説明しています。無効にするとスタートアップ ブーストとバックグラウンド モードがオフになります。ポリシーが設定されている間、Edge の設定の 2 つのスイッチはそれに従います。UNDO で元の値に戻ります。")
 }
 $script:SITweakStateText['ja'] = @{
@@ -591,6 +592,7 @@ $script:SITweakStateText['ja'] = @{
     DefenderScanLowCpu = @("スケジュール スキャンは低い CPU 優先度", "スケジュール スキャンの優先度は以前のまま")
     RestartAutoSignOnOff = @("再起動後の自動サインインはオフ", "再起動後の自動サインインは以前のまま")
     DefenderEnhancedNotifyOff = @("Defender の拡張通知はオフ", "Defender の拡張通知は以前のまま")
+    DefenderRestorePointOn = @("Defender の毎日の復元ポイントはオン", "Defender の復元ポイントは以前のまま")
     EdgeBackgroundOff = @("Edge はサインイン時に起動せず、バックグラウンドに残らない", "Edge はサインイン時に起動し、バックグラウンドに残る場合がある")
 }
 
@@ -1019,6 +1021,7 @@ $script:SITweakText['ko'] = @{
     DefenderScanLowCpu = @("예약된 검사를 낮은 CPU 우선 순위로 (정책)", "Microsoft 그룹 정책 '예약된 검사에 낮은 CPU 우선 순위 구성'(LowCpuPriority = 1)을 PC 전체에 설정합니다. Microsoft WindowsDefender.admx 설명: 이 정책으로 예약된 검사의 낮은 CPU 우선 순위를 사용하거나 사용하지 않을 수 있습니다. 사용하면 예약된 검사 중에 낮은 CPU 우선 순위가 사용되고, 사용 안 함 또는 구성되지 않음이면 예약된 검사의 CPU 우선 순위가 변경되지 않습니다. UNDO로 원래 값을 되돌립니다.")
     RestartAutoSignOnOff = @("다시 시작 후 자동 로그인 및 잠금 안 함 (정책)", "Microsoft 그룹 정책 '다시 시작 후 마지막 대화형 사용자로 자동 로그인 및 잠금'을 PC 전체에 사용 안 함(DisableAutomaticRestartSignOn = 1)으로 설정합니다. Microsoft WinLogon.admx 설명: 이 정책은 시스템을 다시 시작한 후 또는 종료 및 콜드 부팅 후에 장치가 마지막 대화형 사용자로 자동 로그인하고 잠글지 여부를 제어합니다. 구성하지 않으면 기본적으로 사용됩니다. 사용 안 함으로 설정하면 장치가 자동 로그인을 구성하지 않으며 시스템을 다시 시작한 후 사용자의 잠금 화면 앱이 다시 시작되지 않습니다. UNDO로 원래 값을 되돌립니다.")
     DefenderEnhancedNotifyOff = @("Microsoft Defender 바이러스 백신 고급 알림 없음 (정책)", "Microsoft 그룹 정책 '고급 알림 끄기'(DisableEnhancedNotifications = 1)를 PC 전체에 설정합니다. Microsoft WindowsDefender.admx 설명: 이 정책은 Microsoft Defender 바이러스 백신 고급 알림을 클라이언트에 표시할지 여부를 지정합니다. 사용 안 함 또는 구성되지 않음이면 표시되고, 사용하면 표시되지 않습니다. UNDO로 원래 값을 되돌립니다.")
+    DefenderRestorePointOn = @("Defender가 정리 전에 매일 복원 지점 만들기 (정책)", "Microsoft 그룹 정책 '시스템 복원 지점 만들기'를 PC 전체에 사용(DisableRestorePoint = 0)으로 설정합니다. Microsoft WindowsDefender.admx 설명: 이 정책으로 정리 전에 매일 컴퓨터에 시스템 복원 지점을 만들 수 있습니다. 사용하면 시스템 복원 지점이 만들어지고, 사용 안 함 또는 구성되지 않음이면 만들어지지 않습니다. UNDO로 원래 값을 되돌립니다.")
     EdgeBackgroundOff = @("Edge가 백그라운드에서 실행되지 않음", "Microsoft Edge 정책 StartupBoostEnabled와 BackgroundModeEnabled를 사용 안 함으로 설정합니다. Microsoft는 이 정책들이 Windows 로그인 시 Edge 프로세스를 시작하고 마지막 창을 닫은 뒤에도 계속 실행되게 한다고 설명합니다. 사용 안 함은 시작 부스트와 백그라운드 모드를 끕니다. 정책이 설정되어 있는 동안 Edge 설정의 두 스위치는 정책을 따릅니다. UNDO로 이전 값을 되돌립니다.")
 }
 $script:SITweakStateText['ko'] = @{
@@ -1181,6 +1184,7 @@ $script:SITweakStateText['ko'] = @{
     DefenderScanLowCpu = @("예약된 검사 낮은 CPU 우선 순위", "예약된 검사 우선 순위 이전 상태")
     RestartAutoSignOnOff = @("다시 시작 후 자동 로그인 꺼짐", "다시 시작 후 자동 로그인 이전 상태")
     DefenderEnhancedNotifyOff = @("Defender 고급 알림 꺼짐", "Defender 고급 알림 이전 상태")
+    DefenderRestorePointOn = @("Defender 매일 복원 지점 켜짐", "Defender 복원 지점 이전 상태")
     EdgeBackgroundOff = @("Edge가 로그인 시 시작되지 않고 백그라운드에 남지 않음", "Edge가 로그인 시 시작되어 백그라운드에 남을 수 있음")
 }
 
@@ -1609,6 +1613,7 @@ $script:SITweakText['zh-Hans'] = @{
     DefenderScanLowCpu = @("计划扫描使用低 CPU 优先级（策略）", "为整台电脑设置 Microsoft 组策略「为计划扫描配置低 CPU 优先级」(LowCpuPriority = 1)。Microsoft 在 WindowsDefender.admx 中说明：此策略可启用或禁用计划扫描的低 CPU 优先级；启用后，计划扫描期间将使用低 CPU 优先级；禁用或未配置时，计划扫描的 CPU 优先级不会更改。UNDO 会恢复你原来的值。")
     RestartAutoSignOnOff = @("重启后不自动登录并锁定（策略）", "为整台电脑将 Microsoft 组策略「重启后自动登录并锁定最后一个交互式用户」设为已禁用 (DisableAutomaticRestartSignOn = 1)。Microsoft 在 WinLogon.admx 中说明：此策略控制设备在系统重启后或关机并冷启动后，是否自动登录并锁定最后一个交互式用户；未配置时默认启用；禁用后，设备不会配置自动登录，系统重启后不会重新启动用户的锁屏应用。UNDO 会恢复你原来的值。")
     DefenderEnhancedNotifyOff = @("不显示 Microsoft Defender 防病毒增强通知（策略）", "为整台电脑设置 Microsoft 组策略「关闭增强通知」(DisableEnhancedNotifications = 1)。Microsoft 在 WindowsDefender.admx 中说明：此策略指定是否在客户端上显示 Microsoft Defender 防病毒的增强通知；禁用或未配置时会显示；启用后不会显示。UNDO 会恢复你原来的值。")
+    DefenderRestorePointOn = @("Defender 在清理前每天创建还原点（策略）", "为整台电脑将 Microsoft 组策略「创建系统还原点」设为已启用 (DisableRestorePoint = 0)。Microsoft 在 WindowsDefender.admx 中说明：此策略允许在清理前每天在计算机上创建系统还原点；启用后会创建系统还原点；禁用或未配置时不会创建。UNDO 会恢复你原来的值。")
     EdgeBackgroundOff = @("Edge 不在后台运行", "将 Microsoft Edge 策略 StartupBoostEnabled 和 BackgroundModeEnabled 设为禁用。Microsoft 说明这些策略会让 Edge 进程在登录 Windows 时启动，并在关闭最后一个窗口后继续运行；禁用会关闭启动增强和后台模式。只要策略已设置，Edge 设置中的这两个开关就会跟随它。UNDO 恢复你原来的值。")
 }
 $script:SITweakStateText['zh-Hans'] = @{
@@ -1771,6 +1776,7 @@ $script:SITweakStateText['zh-Hans'] = @{
     DefenderScanLowCpu = @("计划扫描使用低 CPU 优先级", "计划扫描优先级保持原样")
     RestartAutoSignOnOff = @("重启后自动登录已关闭", "重启后自动登录保持原样")
     DefenderEnhancedNotifyOff = @("Defender 增强通知已关闭", "Defender 增强通知保持原样")
+    DefenderRestorePointOn = @("Defender 每日还原点已开启", "Defender 还原点保持原样")
     EdgeBackgroundOff = @("Edge 不在登录时启动，也不留在后台", "Edge 可能在登录时启动并留在后台")
 }
 
@@ -2199,6 +2205,7 @@ $script:SITweakText['ru'] = @{
     DefenderScanLowCpu = @("Плановые проверки с низким приоритетом ЦП (политика)", "Задает для всего ПК групповую политику Microsoft «Настроить низкий приоритет ЦП для запланированных проверок» (LowCpuPriority = 1). Microsoft документирует в WindowsDefender.admx: эта политика позволяет включить или отключить низкий приоритет ЦП для запланированных проверок; при ее включении во время запланированных проверок используется низкий приоритет ЦП, а если она отключена или не настроена, приоритет ЦП для запланированных проверок не меняется. UNDO возвращает ваше прежнее значение.")
     RestartAutoSignOnOff = @("Без автоматического входа и блокировки после перезапуска (политика)", "Задает для всего ПК групповую политику Microsoft «Автоматически входить и блокировать последнего интерактивного пользователя после перезапуска» в значение «Отключено» (DisableAutomaticRestartSignOn = 1). Microsoft документирует в WinLogon.admx: эта политика определяет, будет ли устройство автоматически выполнять вход и блокировать последнего интерактивного пользователя после перезапуска системы или после завершения работы и холодной загрузки; если она не настроена, по умолчанию она включена; если ее отключить, устройство не настраивает автоматический вход, а приложения экрана блокировки пользователя не перезапускаются после перезапуска системы. UNDO возвращает ваше прежнее значение.")
     DefenderEnhancedNotifyOff = @("Без расширенных уведомлений антивирусной программы Microsoft Defender (политика)", "Задает для всего ПК групповую политику Microsoft «Отключить расширенные уведомления» (DisableEnhancedNotifications = 1). Microsoft документирует в WindowsDefender.admx: эта политика определяет, отображаются ли на клиентах расширенные уведомления антивирусной программы Microsoft Defender; если она отключена или не настроена, они отображаются; если включена, не отображаются. UNDO возвращает ваше прежнее значение.")
+    DefenderRestorePointOn = @("Ежедневная точка восстановления Defender перед очисткой (политика)", "Задает для всего ПК групповую политику Microsoft «Создать точку восстановления системы» в значение «Включено» (DisableRestorePoint = 0). Microsoft документирует в WindowsDefender.admx: эта политика позволяет ежедневно создавать точку восстановления системы на компьютере перед очисткой; если ее включить, точка восстановления системы создается; если она отключена или не настроена, не создается. UNDO возвращает ваше прежнее значение.")
     EdgeBackgroundOff = @("Edge не работает в фоне", "Ставит политики Microsoft Edge StartupBoostEnabled и BackgroundModeEnabled в значение Отключено. Microsoft указывает, что эти политики запускают процессы Edge при входе в Windows и оставляют их работать после закрытия последнего окна; Отключено выключает ускорение запуска и фоновый режим. Пока политика задана, два переключателя в настройках Edge следуют ей. UNDO возвращает ваши прежние значения.")
 }
 $script:SITweakStateText['ru'] = @{
@@ -2361,6 +2368,7 @@ $script:SITweakStateText['ru'] = @{
     DefenderScanLowCpu = @("Плановые проверки с низким приоритетом ЦП", "Приоритет плановых проверок как раньше")
     RestartAutoSignOnOff = @("Автоматический вход после перезапуска выключен", "Автоматический вход после перезапуска как раньше")
     DefenderEnhancedNotifyOff = @("Расширенные уведомления Defender выключены", "Расширенные уведомления Defender как раньше")
+    DefenderRestorePointOn = @("Ежедневная точка восстановления Defender включена", "Точка восстановления Defender как раньше")
     EdgeBackgroundOff = @("Edge не запускается при входе и не остается в фоне", "Edge может запускаться при входе и оставаться в фоне")
 }
 
@@ -2789,6 +2797,7 @@ $script:SITweakText['hi'] = @{
     DefenderScanLowCpu = @("निर्धारित स्कैन कम CPU प्राथमिकता पर (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'निर्धारित स्कैन के लिए कम CPU प्राथमिकता कॉन्फ़िगर करें' (LowCpuPriority = 1) सेट करता है। Microsoft WindowsDefender.admx में बताता है: यह नीति निर्धारित स्कैन के लिए कम CPU प्राथमिकता को सक्षम या अक्षम करने देती है; इसे सक्षम करने पर निर्धारित स्कैन के दौरान कम CPU प्राथमिकता उपयोग होती है, और अक्षम या कॉन्फ़िगर न होने पर निर्धारित स्कैन की CPU प्राथमिकता नहीं बदलती। UNDO आपका पुराना मान वापस लाता है।")
     RestartAutoSignOnOff = @("पुनरारंभ के बाद स्वचालित साइन-इन और लॉक नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'पुनरारंभ के बाद अंतिम इंटरैक्टिव उपयोगकर्ता को स्वचालित रूप से साइन इन और लॉक करें' को अक्षम (DisableAutomaticRestartSignOn = 1) करता है। Microsoft WinLogon.admx में बताता है: यह नीति नियंत्रित करती है कि सिस्टम पुनरारंभ होने या शटडाउन और कोल्ड बूट के बाद डिवाइस अंतिम इंटरैक्टिव उपयोगकर्ता को स्वचालित रूप से साइन इन और लॉक करे या नहीं; कॉन्फ़िगर न होने पर यह डिफ़ॉल्ट रूप से सक्षम होती है; अक्षम करने पर डिवाइस स्वचालित साइन इन कॉन्फ़िगर नहीं करता और सिस्टम पुनरारंभ के बाद उपयोगकर्ता के लॉक स्क्रीन ऐप्स पुनरारंभ नहीं होते। UNDO आपका पुराना मान वापस लाता है।")
     DefenderEnhancedNotifyOff = @("Microsoft Defender एंटीवायरस की उन्नत सूचनाएँ नहीं (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'उन्नत सूचनाएँ बंद करें' (DisableEnhancedNotifications = 1) सेट करता है। Microsoft WindowsDefender.admx में बताता है: यह नीति तय करती है कि Microsoft Defender एंटीवायरस की उन्नत सूचनाएँ क्लाइंट पर दिखें या नहीं; अक्षम या कॉन्फ़िगर न होने पर वे दिखती हैं; सक्षम करने पर वे नहीं दिखतीं। UNDO आपका पुराना मान वापस लाता है।")
+    DefenderRestorePointOn = @("सफ़ाई से पहले Defender का दैनिक पुनर्स्थापना बिंदु (नीति)", "पूरे PC के लिए Microsoft की समूह नीति 'सिस्टम पुनर्स्थापना बिंदु बनाएँ' को सक्षम (DisableRestorePoint = 0) करता है। Microsoft WindowsDefender.admx में बताता है: यह नीति सफ़ाई से पहले हर दिन कंप्यूटर पर सिस्टम पुनर्स्थापना बिंदु बनाने देती है; सक्षम करने पर सिस्टम पुनर्स्थापना बिंदु बनाया जाता है; अक्षम या कॉन्फ़िगर न होने पर नहीं बनाया जाता। UNDO आपका पुराना मान वापस लाता है।")
     EdgeBackgroundOff = @("Edge बैकग्राउंड में नहीं चलता", "Microsoft Edge की नीतियां StartupBoostEnabled और BackgroundModeEnabled को अक्षम पर सेट करता है। Microsoft बताता है कि ये नीतियां Windows साइन-इन पर Edge प्रोसेस शुरू करती हैं और आखिरी विंडो बंद होने के बाद भी उन्हें चलाती रहती हैं; अक्षम स्टार्टअप बूस्ट और बैकग्राउंड मोड बंद करता है। जब तक नीति सेट है, Edge सेटिंग्स के दोनों स्विच उसी का पालन करते हैं। UNDO आपके पुराने मान वापस लाता है।")
 }
 $script:SITweakStateText['hi'] = @{
@@ -2951,6 +2960,7 @@ $script:SITweakStateText['hi'] = @{
     DefenderScanLowCpu = @("निर्धारित स्कैन कम CPU प्राथमिकता पर", "निर्धारित स्कैन प्राथमिकता पहले जैसी")
     RestartAutoSignOnOff = @("पुनरारंभ के बाद स्वचालित साइन-इन बंद", "पुनरारंभ के बाद स्वचालित साइन-इन पहले जैसा")
     DefenderEnhancedNotifyOff = @("Defender उन्नत सूचनाएँ बंद", "Defender उन्नत सूचनाएँ पहले जैसी")
+    DefenderRestorePointOn = @("Defender दैनिक पुनर्स्थापना बिंदु चालू", "Defender पुनर्स्थापना बिंदु पहले जैसा")
     EdgeBackgroundOff = @("Edge साइन-इन पर शुरू नहीं होता और बैकग्राउंड में नहीं रहता", "Edge साइन-इन पर शुरू होकर बैकग्राउंड में रह सकता है")
 }
 
