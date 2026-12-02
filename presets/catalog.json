@@ -1266,6 +1266,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: schreibt in gvrecomp.ini die Bildrate, die das README des Ports fur einen schwachen PC nennt (stabile 30 fps, Spiel in voller Geschwindigkeit), Schatten Low (\"leichter fur die GPU\"), Lossless-Scaling-Frame-Generation aus, Vertex-Arbeit auf der GPU, Skalierung 1x und MSAA aus.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : ecrit dans gvrecomp.ini la frequence d'images que le README du port donne pour un PC faible (30 fps stables, jeu a pleine vitesse), ombres Low (\"plus legeres pour le GPU\"), frame generation de Lossless Scaling coupee, sommets sur le GPU, echelle 1x et MSAA coupe."
       }
+    },
+    {
+      "Id": "sfneo-si-lite",
+      "Game": "Shining Force Neo (PC port, Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)shining ?force ?neo",
+      "DetectPath": "",
+      "Script": "sfneo-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Anyelou/ShiningForceNeo-Recomp#settings-guide",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: writes to options.ini the port README's own list for a slow game: Resolution Native, Frame rate 30 (no interpolated frames), Contact shading off, Scene glow at Full resolution (the faster one).",
+        "it": "Per grafica integrata, portatili e schede deboli: scrive in options.ini l'elenco del README del port per un gioco lento: Resolution Native, Frame rate 30 (niente frame interpolati), Contact shading spento, Scene glow a Full resolution (il piu veloce).",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: grava no options.ini a lista do proprio README do port para um jogo lento: Resolution Native, Frame rate 30 (sem quadros interpolados), Contact shading desligado, Scene glow em Full resolution (o mais rapido).",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: escribe en options.ini la lista del propio README del port para un juego lento: Resolution Native, Frame rate 30 (sin fotogramas interpolados), Contact shading apagado, Scene glow en Full resolution (el mas rapido).",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: schreibt in options.ini die Liste aus dem README des Ports fur ein langsames Spiel: Resolution Native, Frame rate 30 (keine interpolierten Bilder), Contact shading aus, Scene glow auf Full resolution (die schnellere).",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : ecrit dans options.ini la liste du README du port pour un jeu lent : Resolution Native, Frame rate 30 (sans images interpolees), Contact shading coupe, Scene glow en Full resolution (la plus rapide)."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

@@ -1667,6 +1667,32 @@ $r = Invoke-PresetArgs 'gunvalkyrie-si-lite.ps1' @()
 Check 'gv without GunValkyrieRecomp.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_GV_DIR; Remove-Item Env:\SIGAME_GV_PREF
 
+# sfneo-si-lite: options.ini next to ShiningForceNeo.exe, the README's "If the game runs slowly" list (Anyelou/ShiningForceNeo-Recomp sfn_options.cpp)
+$sf = Join-Path $tmp 'sfn'; $null = New-Item -ItemType Directory -Path $sf
+[IO.File]::WriteAllText((Join-Path $sf 'ShiningForceNeo.exe'), '')
+$env:SIGAME_SFN_DIR = $sf
+$si = Join-Path $sf 'options.ini'
+$r = Invoke-PresetArgs 'sfneo-si-lite.ps1' @()
+Check 'sfneo without options.ini asks for a first start' $r.Code 2
+Check 'sfneo writes nothing without options.ini' (Test-Path -LiteralPath $si) $false
+[IO.File]::WriteAllText($si, "; Shining Force Neo (PC) options.`ndisplay=window`nresolution=x3`nfotogramas=60`nglow=original`niso=C:\a;b.iso`n")
+$s0 = Get-Hash $si
+$r = Invoke-PresetArgs 'sfneo-si-lite.ps1' @()
+Check 'sfneo apply exit' $r.Code 0
+Check 'sfneo rows set, Spanish key rewritten, other lines kept' ([IO.File]::ReadAllText($si)) "; Shining Force Neo (PC) options.`ndisplay=window`nresolution=x1`nframe_rate=30`nglow=full`niso=C:\a;b.iso`ncontact_shading=off`n"
+$s1 = Get-Hash $si
+$null = Invoke-PresetArgs 'sfneo-si-lite.ps1' @()
+Check 'sfneo apply again changes nothing' (Get-Hash $si) $s1
+$r = Invoke-PresetArgs 'sfneo-si-lite.ps1' @('-Undo')
+Check 'sfneo undo exit' $r.Code 0
+Check 'sfneo undo gives the same bytes' (Get-Hash $si) $s0
+$r = Invoke-PresetArgs 'sfneo-si-lite.ps1' @('-Undo')
+Check 'sfneo second undo exit' $r.Code 3
+Remove-Item -LiteralPath (Join-Path $sf 'ShiningForceNeo.exe')
+$r = Invoke-PresetArgs 'sfneo-si-lite.ps1' @()
+Check 'sfneo without ShiningForceNeo.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_SFN_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
