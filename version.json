@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.116",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off autocorrect misspelled words (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.117",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off offer text predictions as I type (Globalization.admx TurnOffOfferTextPredictions = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "cf3f549ab76e0b8479b5dae137e347d50124e9a43c2af09265c32c3e8964d2d4"
+      "Sha256": "98d04edcab9de94d44651d4ca2f0bdb0d8945b308c5f3f96789d6b2855464541"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "63544e4917c346e6a44057edf293ca6bcd7769dc4954ff1a46056a79dc6a6638"
+      "Sha256": "58e2e37c2bc200bf8e038cc59b22fc292cefefb0bf4de2f2648f399ce276627d"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "27849a6dd55e8d7c610f6cb09fd7b5e882e18090f4e963a58c8ebfcb4b31f622"
+      "Sha256": "020fc8cbd674647636250f8ba889fb8a8e8218f3d8959082a1f418e78c43a15a"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "a97ee51b86354aa2cbf072e58bf0b1fe88ddcf2ab1236a27a923c505ad29fffa"
+      "Sha256": "c89f77bf078b4adf898730650b6f42401ccbfc6e4016d0e51d926984c08b5c61"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Disattiva la correzione automatica delle parole errate (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Desativar a correcao automatica de palavras incorretas (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Desactivar la autocorreccion de palabras mal escritas (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Automatische Korrektur falsch geschriebener Woerter deaktivieren (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Desactiver la correction automatique des mots mal orthographies (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Disattiva i suggerimenti di testo durante la digitazione (Globalization.admx TurnOffOfferTextPredictions = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Desativar a oferta de previsoes de texto ao digitar (Globalization.admx TurnOffOfferTextPredictions = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Desactivar las predicciones de texto al escribir (Globalization.admx TurnOffOfferTextPredictions = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Textvorschlaege bei der Eingabe deaktivieren (Globalization.admx TurnOffOfferTextPredictions = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Desactiver les suggestions de texte pendant la saisie (Globalization.admx TurnOffOfferTextPredictions = 1). UNDO remet votre ancienne valeur."
   }
 }

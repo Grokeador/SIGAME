@@ -3627,6 +3627,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'TextPredictionsOff'
+        Name        = 'Turn off offer text predictions as I type (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Turn off offer text predictions as I type (TurnOffOfferTextPredictions = 1). Microsoft documents in Globalization.admx that this policy turns off the offer text predictions as I type option, which controls whether text prediction suggestions are presented to the user on the on-screen keyboard; if you enable it, the option is locked to not offer text predictions; if you disable or do not configure it, the user is free to change the setting. It does not prevent the user or an application from changing the setting programmatically, and its availability and function depend on supported languages being enabled. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Globalization.admx (Windows PolicyDefinitions), TurnOffOfferTextPredictions (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Text predictions off'
+        OffText     = 'Text predictions as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Control Panel\International'; Name = 'TurnOffOfferTextPredictions'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
