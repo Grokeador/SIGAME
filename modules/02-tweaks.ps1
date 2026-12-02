@@ -3822,6 +3822,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'HibernateMenuOn'
+        Name        = 'Hibernate shown in the power options menu (policy)'
+        Description = 'Sets the Microsoft Group Policy Show hibernate in the power options menu (ShowHibernateOption = 1) for the whole PC. Microsoft documents in WindowsExplorer.admx that this policy shows or hides hibernate from the power options menu; if you enable this policy setting, the hibernate option will be shown in the Power Options menu (as long as it is supported by the machine hardware); if you disable this policy setting, the hibernate option will never be shown in the Power Options menu; if you do not configure this policy setting, users will be able to choose if they want hibernate to show through the Power Options Control Panel. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsExplorer.admx (Windows PolicyDefinitions), ShowHibernateOption / ShowHibernateOption (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Hibernate shown in power menu'
+        OffText     = 'Hibernate in power menu as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'; Name = 'ShowHibernateOption'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

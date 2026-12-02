@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.129",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Meet Now icon in the notification area (Taskbar.admx HideSCAMeetNow = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.130",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Hibernate shown in the power options menu (WindowsExplorer.admx ShowHibernateOption = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "cd4be53003c96a3ad2b81470479d9ca44c4a111036f2f838cb1296f6cbc4b664"
+      "Sha256": "b596ac75f47a98bfd043ff98a07186f641aa6259c92391a213fb6ad828ab5ec2"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "067b7286bfdcb63e09c9a7f03302f56909d60ecf619e6faa23e2e16da77bf3d9"
+      "Sha256": "94fa0d8044b3a98e016de964680b947414abdec6ec5168e578cd22feaabc4a53"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "892fda6359a0b90894d4f4a99a3198082b459bb394e43752c5dd41b20e5e4958"
+      "Sha256": "e91b1b64d76a3dbb6d64c20976fc072dc7a433cbff00abe3593dc013560d6d92"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "cccf11f4e94effd7d88414a1918f93d9f864bba0c06b34d78fad73cd0da7be04"
+      "Sha256": "3eebeaf621dc44de3378fa440aa05568f2cff41e8b0166e4ada34ec88dc05ab9"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente icona Riunione immediata nell area di notifica (Taskbar.admx HideSCAMeetNow = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem icone Reunir Agora na area de notificacao (Taskbar.admx HideSCAMeetNow = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin icono Reunirse ahora en el area de notificacion (Taskbar.admx HideSCAMeetNow = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Symbol Jetzt besprechen im Infobereich (Taskbar.admx HideSCAMeetNow = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d icone Converser maintenant dans la zone de notification (Taskbar.admx HideSCAMeetNow = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Ibernazione nel menu delle opzioni di risparmio energia (WindowsExplorer.admx ShowHibernateOption = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Hibernacao no menu de opcoes de energia (WindowsExplorer.admx ShowHibernateOption = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Hibernar en el menu de opciones de energia (WindowsExplorer.admx ShowHibernateOption = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Ruhezustand im Menue der Energieoptionen (WindowsExplorer.admx ShowHibernateOption = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Veille prolongee dans le menu des options d alimentation (WindowsExplorer.admx ShowHibernateOption = 1). UNDO remet votre ancienne valeur."
   }
 }
