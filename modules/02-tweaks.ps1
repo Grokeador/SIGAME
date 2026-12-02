@@ -3747,6 +3747,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'RestartAutoSignOnOff'
+        Name        = 'No automatic sign-in and lock of the last user after a restart (policy)'
+        Description = 'Sets the Microsoft Group Policy Sign-in and lock last interactive user automatically after a restart to Disabled (DisableAutomaticRestartSignOn = 1) for the whole PC. Microsoft documents in WinLogon.admx that this policy setting controls whether a device will automatically sign in and lock the last interactive user after the system restarts or after a shutdown and cold boot; if you do not configure it, it is enabled by default; if you disable it, the device does not configure automatic sign in and the user lock screen apps are not restarted after the system restarts. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WinLogon.admx (Windows PolicyDefinitions), AutomaticRestartSignOn / DisableAutomaticRestartSignOn (Disabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Automatic sign-in after restart off'
+        OffText     = 'Automatic sign-in after restart as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'DisableAutomaticRestartSignOn'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

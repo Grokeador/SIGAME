@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.124",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Configure low CPU priority for scheduled scans (WindowsDefender.admx LowCpuPriority = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.125",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No automatic sign-in and lock of the last user after a restart (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "7f43018c9b92fa7ccb8470f0bfd86dcda7086d18c2bab6192b31911bbecdd290"
+      "Sha256": "2c7c7419052008e20e57a0c75e92aa20b2d2179406d3130a7bd47d7500f0107a"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "d26b2150e5a94b2ee10e2981002bd53bd3c635efd80a6f46333016fd243408d7"
+      "Sha256": "5cee13fa7beb7cfd8e48c79a54614332d98d5893041f4a5e94467a3a4dc77092"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "0b99a0fec1fac787fd9b67f54fd0c1bb29e086063fbce926ac51ccec5d6f6918"
+      "Sha256": "4783cd481534cd9e91ce308b954529b6016ebbe17d255c1308a35348ce5c061b"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "4c067a676b501cd82da809ba458351adc3b34ac331d1c6439f669a029a0ff96b"
+      "Sha256": "3565631fbfdc260b1b5394db57571053fcfb2e7af1214c4516f6bacfdfcf3ec3"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Scansioni pianificate a bassa priorita CPU (WindowsDefender.admx LowCpuPriority = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Verificacoes agendadas com baixa prioridade da CPU (WindowsDefender.admx LowCpuPriority = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Examenes programados con baja prioridad de CPU (WindowsDefender.admx LowCpuPriority = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Geplante Scans mit niedriger CPU-Prioritaet (WindowsDefender.admx LowCpuPriority = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Analyses planifiees en faible priorite CPU (WindowsDefender.admx LowCpuPriority = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente accesso e blocco automatici dopo il riavvio (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem entrada e bloqueio automaticos apos reiniciar (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin inicio de sesion y bloqueo automaticos tras reiniciar (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine automatische Anmeldung und Sperre nach Neustart (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de connexion et verrouillage automatiques apres redemarrage (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO remet votre ancienne valeur."
   }
 }
