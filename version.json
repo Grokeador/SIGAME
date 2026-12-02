@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.105",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No privacy settings screens at sign-in (OOBE.admx DisablePrivacyExperience = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.106",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No guaranteed network in standby on battery (Power.admx DCConnectivityInStandby DCSettingIndex = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "3e7d24c99fa4860469a898858f13b02c7b296abdf5911ab6f464c5a8eac2dd06"
+      "Sha256": "fcbd5342c87fddd0aa55573e02de7c2c9947ccbe4cd358ef13ff96e49a4d4e71"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "47185bd996c276aafa00a5da98277cf52fa317d161aeff724084baec9db2068d"
+      "Sha256": "f7ba4748e1c502de00070ef5312a6879aa026daf1ce91992b995b751546e275e"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "8d7a7ffad61cbb38abd0d11ab2204de518ddf31ffdd80a5c26caae88f4390805"
+      "Sha256": "64e90aecd5fc301fea985924a89e89f9af9eaa28d705a5d052454f49af3bd391"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "61ede4e5cb4bc7fb9e687437face01abdb1a5a702cc52c1cd6cdc00f3dd95653"
+      "Sha256": "c88c5dac9c11f3228ef0832fba38cd5fdad5358c82acfbf6e84a3de4f2311b92"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente schermate delle impostazioni di privacy all accesso (OOBE.admx DisablePrivacyExperience = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem telas de configuracoes de privacidade no logon (OOBE.admx DisablePrivacyExperience = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin pantallas de configuracion de privacidad al iniciar sesion (OOBE.admx DisablePrivacyExperience = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Bildschirme fuer Datenschutzeinstellungen bei der Anmeldung (OOBE.admx DisablePrivacyExperience = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d ecrans de parametres de confidentialite a la connexion (OOBE.admx DisablePrivacyExperience = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Rete in standby a batteria non garantita (Power.admx DCConnectivityInStandby DCSettingIndex = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Rede em espera na bateria nao garantida (Power.admx DCConnectivityInStandby DCSettingIndex = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Red en espera con bateria no garantizada (Power.admx DCConnectivityInStandby DCSettingIndex = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Netzwerk im Standby im Akkubetrieb nicht garantiert (Power.admx DCConnectivityInStandby DCSettingIndex = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Reseau en veille sur batterie non garanti (Power.admx DCConnectivityInStandby DCSettingIndex = 0). UNDO remet votre ancienne valeur."
   }
 }
