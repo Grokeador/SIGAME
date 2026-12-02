@@ -2766,21 +2766,6 @@ function Get-SITweakTable {
     }
 
     $tweaks += @{
-        Id          = 'InternetOpenWithOff'
-        Name        = 'No web service lookup for unknown file types (policy)'
-        Description = 'Sets the Microsoft Group Policy Turn off Internet File Association service (NoInternetOpenWith = 1) for the whole PC. Microsoft documents in ICM.admx that when a user opens a file whose extension is not associated with any app on the computer, the user can pick a local app or use the Microsoft web service to find one, and that with this policy enabled the link and the dialog for using the web service to open an unhandled file association are removed. UNDO puts your old value back.'
-        Source      = 'Microsoft: Group Policy ICM.admx (Windows PolicyDefinitions), ShellNoUseInternetOpenWith_2 (Enabled = 1)'
-        Group       = 'Pro'
-        Gaming      = $false
-        Optimize    = $false
-        OnText      = 'Web lookup for unknown files off'
-        OffText     = 'Web lookup for unknown files as before'
-        Registry    = @(
-            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'NoInternetOpenWith'; Type = 'DWord'; Value = 1 }
-        )
-    }
-
-    $tweaks += @{
         Id          = 'StoreOpenWithOff'
         Name        = 'No Store lookup in the Open With dialog (policy)'
         Description = 'Sets the Microsoft Group Policy Turn off access to the Store (NoUseStoreOpenWith = 1) for the whole PC. Microsoft documents in ICM.admx that when a user opens a file type or protocol not associated with any app on the computer, the user can pick a local app or use the Store service to find one, and that with this policy enabled the Look for an app in the Store item in the Open With dialog is removed. UNDO puts your old value back.'

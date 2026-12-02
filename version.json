@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.103",
-  "Notes": "Removed tweak No error report for generic drivers (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): Microsoft Windows.adml lists this policy as supported only up to Windows 10 version 1709.",
+  "Version": "2026.11.28.104",
+  "Notes": "Removed tweak No web service lookup for unknown file types (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): Microsoft Windows.adml lists this policy as supported only on Windows XP, Vista, 7, Server 2003 and Server 2008.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "27bdff64a2c7d3c6cac767277322f6cb73e6984fc0ff4a76cecc1519075535f0"
+      "Sha256": "531c31b258c7f581b6fb67f18488aacc648e4c04761eedeba2a6d7c3947c011d"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "1feb2763aa870369c74523a533d10de69d80d266680a5c7acc7f5b68192ee646"
+      "Sha256": "ebe76b49ce8256a733b975fc9cb0d6e2b270fadd57ff0789bff04e75264a7c84"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "3636be24cf5eda1b9f4904a07140ff73140bbf3f3e94aea3b8ef7d9124ca9eac"
+      "Sha256": "6d38b0f27d7f40edff808e44dbe3cef192e0d97df60f3512997562933cb4bc81"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "9031214de04505a9be4d088ff05b64cdefc5aff73ed3dc2cc39ba95f471902e0"
+      "Sha256": "1dd2ff2974c1f18e18435bf012c650c717c284169d16bf249b6bfd7087fd4b6d"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Tolto il tweak Niente segnalazione errori per i driver generici (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): il Windows.adml di Microsoft indica questa policy come supportata solo fino a Windows 10 versione 1709.",
-    "pt-BR": "Removido o tweak Sem relatorio de erros para drivers genericos (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): o Windows.adml da Microsoft indica esta politica como suportada somente ate o Windows 10 versao 1709.",
-    "es": "Quitado el tweak Sin informe de errores para controladores genericos (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): el Windows.adml de Microsoft indica esta directiva como compatible solo hasta Windows 10 version 1709.",
-    "de": "Tweak Kein Fehlerbericht fuer generische Treiber entfernt (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): Microsofts Windows.adml fuehrt diese Richtlinie nur bis Windows 10 Version 1709 als unterstuetzt.",
-    "fr": "Tweak Pas de rapport d erreurs pour les pilotes generiques retire (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER) : le Windows.adml de Microsoft indique cette strategie comme prise en charge uniquement jusqu a Windows 10 version 1709."
+    "it": "Tolto il tweak Nessuna ricerca sul web per tipi di file sconosciuti (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): il Windows.adml di Microsoft indica questa policy come supportata solo su Windows XP, Vista, 7, Server 2003 e Server 2008.",
+    "pt-BR": "Removido o tweak Sem busca na web para tipos de arquivo desconhecidos (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): o Windows.adml da Microsoft indica esta politica como suportada somente no Windows XP, Vista, 7, Server 2003 e Server 2008.",
+    "es": "Quitado el tweak Sin busqueda web para tipos de archivo desconocidos (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): el Windows.adml de Microsoft indica esta directiva como compatible solo con Windows XP, Vista, 7, Server 2003 y Server 2008.",
+    "de": "Tweak Keine Websuche fuer unbekannte Dateitypen entfernt (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): Microsofts Windows.adml fuehrt diese Richtlinie nur fuer Windows XP, Vista, 7, Server 2003 und Server 2008 als unterstuetzt.",
+    "fr": "Tweak Pas de recherche Web pour les types de fichiers inconnus retire (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith) : le Windows.adml de Microsoft indique cette strategie comme prise en charge uniquement sur Windows XP, Vista, 7, Server 2003 et Server 2008."
   }
 }
