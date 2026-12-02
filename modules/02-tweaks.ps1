@@ -3462,21 +3462,6 @@ function Get-SITweakTable {
         )
     }
 
-    $tweaks += @{
-        Id          = 'GenericDrvWerOff'
-        Name        = 'No error report for generic drivers (policy)'
-        Description = 'Sets for the whole PC the Microsoft Group Policy Do not send a Windows error report when a generic driver is installed on a device (DisableSendGenericDriverNotFoundToWER = 1). Microsoft documents in DeviceSetup.admx that Windows has a feature that sends generic driver installed reports through the Windows Error Reporting infrastructure, and that this policy lets you disable it: if you enable it, an error report is not sent when a generic driver is installed. UNDO puts your old value back.'
-        Source      = 'Microsoft: Group Policy DeviceSetup.admx (Windows PolicyDefinitions), DisableSendGenericDriverNotFoundToWER (Enabled = 1)'
-        Group       = 'Pro'
-        Gaming      = $false
-        Optimize    = $false
-        OnText      = 'Generic driver error reports off'
-        OffText     = 'Generic driver error reports as before'
-        Registry    = @(
-            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Settings'; Name = 'DisableSendGenericDriverNotFoundToWER'; Type = 'DWord'; Value = 1 }
-        )
-    }
-
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

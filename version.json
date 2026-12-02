@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.102",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No error report for generic drivers (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.103",
+  "Notes": "Removed tweak No error report for generic drivers (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): Microsoft Windows.adml lists this policy as supported only up to Windows 10 version 1709.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "7c05d97cf1b9e7273bf3f7e2d6019f3be06fb378a3bed43db9bdcae64401aad2"
+      "Sha256": "27bdff64a2c7d3c6cac767277322f6cb73e6984fc0ff4a76cecc1519075535f0"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "31fa78a7022ea5d5b0030dad91bd57fcceff703ab48aac2b448328bc0f782bec"
+      "Sha256": "1feb2763aa870369c74523a533d10de69d80d266680a5c7acc7f5b68192ee646"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "852b71991524de57ee79c9568aeefcb6a985e8b29aebc0ec9ad4f6e6fb2ec436"
+      "Sha256": "3636be24cf5eda1b9f4904a07140ff73140bbf3f3e94aea3b8ef7d9124ca9eac"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "b77dfa5a1a52535688cdc546e7f2230b356b05dc62b73f2fc31bf9aa1fb7fd8b"
+      "Sha256": "9031214de04505a9be4d088ff05b64cdefc5aff73ed3dc2cc39ba95f471902e0"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente segnalazione errori per i driver generici (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem relatorio de erros para drivers genericos (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin informe de errores para controladores genericos (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Fehlerbericht fuer generische Treiber (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de rapport d erreurs pour les pilotes generiques (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER = 1). UNDO remet votre ancienne valeur."
+    "it": "Tolto il tweak Niente segnalazione errori per i driver generici (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): il Windows.adml di Microsoft indica questa policy come supportata solo fino a Windows 10 versione 1709.",
+    "pt-BR": "Removido o tweak Sem relatorio de erros para drivers genericos (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): o Windows.adml da Microsoft indica esta politica como suportada somente ate o Windows 10 versao 1709.",
+    "es": "Quitado el tweak Sin informe de errores para controladores genericos (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): el Windows.adml de Microsoft indica esta directiva como compatible solo hasta Windows 10 version 1709.",
+    "de": "Tweak Kein Fehlerbericht fuer generische Treiber entfernt (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER): Microsofts Windows.adml fuehrt diese Richtlinie nur bis Windows 10 Version 1709 als unterstuetzt.",
+    "fr": "Tweak Pas de rapport d erreurs pour les pilotes generiques retire (DeviceSetup.admx DisableSendGenericDriverNotFoundToWER) : le Windows.adml de Microsoft indique cette strategie comme prise en charge uniquement jusqu a Windows 10 version 1709."
   }
 }
