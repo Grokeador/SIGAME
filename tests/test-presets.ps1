@@ -1604,6 +1604,38 @@ $r = Invoke-PresetArgs 'xc2-si-lite.ps1' @()
 Check 'xc2 without xc2-launcher.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_XC2_DIR
 
+# ac6-si-lite: ac6_settings.toml next to AceCombat6.exe, the overlay's Performance preset (Dipshet/GracemeriaRecomp overlay.cpp kPresets, settings.cpp SaveLines)
+$ac = Join-Path $tmp 'ac6'; $null = New-Item -ItemType Directory -Path $ac
+[IO.File]::WriteAllText((Join-Path $ac 'AceCombat6.exe'), '')
+$at = Join-Path $ac 'ac6_settings.toml'
+$env:SIGAME_AC6_DIR = $ac
+[IO.File]::WriteAllText($at, "# mine`r`n`r`n[display]`r`nresolution = `"native`"`r`nrender_resolution = 1.5   # x`r`n`r`n[graphics]`r`naa = `"smaa`"  # y`r`n# msaa = `"console`"`r`nbloom = `"enhanced`"`r`nlod_scale = 2`r`n#   help`r`n`r`n[mouse]`r`nsens = 1`r`n")
+$a0 = Get-Hash $at
+$r = Invoke-PresetArgs 'ac6-si-lite.ps1' @()
+Check 'ac6 apply exit' $r.Code 0
+Check 'ac6 rows as the overlay saves them, other lines kept' ([IO.File]::ReadAllText($at)) "# mine`r`n`r`n[display]`r`nresolution = `"native`"`r`n`r`n[graphics]`r`naa = `"fsr`"  # y`r`nmsaa = `"1`"`r`n# lod_scale = 1`r`n#   help`r`nfsr_quality = `"quality`"`r`nanisotropic_override = 8`r`n`r`n[mouse]`r`nsens = 1`r`n"
+$a1 = Get-Hash $at
+$null = Invoke-PresetArgs 'ac6-si-lite.ps1' @()
+Check 'ac6 apply again changes nothing' (Get-Hash $at) $a1
+$r = Invoke-PresetArgs 'ac6-si-lite.ps1' @('-Undo')
+Check 'ac6 undo exit' $r.Code 0
+Check 'ac6 undo gives the same bytes' (Get-Hash $at) $a0
+$r = Invoke-PresetArgs 'ac6-si-lite.ps1' @('-Undo')
+Check 'ac6 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($at, "[display]`nrender_resolution = 0.5`n")
+$null = Invoke-PresetArgs 'ac6-si-lite.ps1' @()
+Check 'ac6 empty section goes, LF kept' ([IO.File]::ReadAllText($at)) "[graphics]`naa = `"fsr`"`nfsr_quality = `"quality`"`nmsaa = `"1`"`nanisotropic_override = 8"
+$null = Invoke-PresetArgs 'ac6-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath $at
+$null = Invoke-PresetArgs 'ac6-si-lite.ps1' @()
+Check 'ac6 without a settings file writes the preset' ([IO.File]::ReadAllText($at)) "[graphics]`naa = `"fsr`"`nfsr_quality = `"quality`"`nmsaa = `"1`"`nanisotropic_override = 8"
+$r = Invoke-PresetArgs 'ac6-si-lite.ps1' @('-Undo')
+Check 'ac6 undo removes the new file' (Test-Path -LiteralPath $at) $false
+Remove-Item -LiteralPath (Join-Path $ac 'AceCombat6.exe')
+$r = Invoke-PresetArgs 'ac6-si-lite.ps1' @()
+Check 'ac6 without AceCombat6.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_AC6_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

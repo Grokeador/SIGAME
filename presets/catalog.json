@@ -1226,6 +1226,26 @@
         "de": "Fur Mittelklasse-Karten und Laptops: setzt in nxrt.ini die Render-Qualitat Performance des Ports (3D mit halber Ausgabehohe, fixiert, dann von TAAU oder deinem Upscaler hochskaliert) statt native aus dem Setup; unkomprimierte Texturen gehen zuruck auf High.",
         "fr": "Pour les cartes milieu de gamme et les portables : met dans nxrt.ini la qualite de rendu Performance du port (la 3D a la moitie de la hauteur de sortie, fixe, puis agrandie par TAAU ou l'upscaler choisi) a la place du native du setup ; les textures non compressees repassent en High."
       }
+    },
+    {
+      "Id": "ac6-si-lite",
+      "Game": "Ace Combat 6: Fires of Liberation (GracemeriaRecomp native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)ace ?combat ?6|gracemeria",
+      "DetectPath": "",
+      "Script": "ac6-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Dipshet/GracemeriaRecomp/blob/main/GracemeriaRecomp/src/ui/overlay.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and mid-range cards: writes the settings overlay's own Performance preset to ac6_settings.toml (FSR 3.1 Quality upscaling, MSAA off, 8x anisotropic filtering, the heavy effects back to their defaults), as F4 > Graphics does.",
+        "it": "Per grafica integrata, portatili e schede medie: scrive in ac6_settings.toml il preset Performance dell'overlay del port (upscaling FSR 3.1 Quality, MSAA spento, filtro anisotropico 8x, effetti pesanti ai valori di default), come fa F4 > Graphics.",
+        "pt-BR": "Para graficos integrados, notebooks e placas intermediarias: grava no ac6_settings.toml o preset Performance do proprio overlay do port (upscaling FSR 3.1 Quality, MSAA desligado, filtro anisotropico 8x, efeitos pesados no padrao), como faz F4 > Graphics.",
+        "es": "Para graficos integrados, portatiles y tarjetas medias: escribe en ac6_settings.toml el preset Performance del propio overlay del port (escalado FSR 3.1 Quality, MSAA apagado, filtro anisotropico 8x, efectos pesados en su valor por defecto), como hace F4 > Graphics.",
+        "de": "Fur integrierte Grafik, Laptops und Mittelklasse-Karten: schreibt das Performance-Preset des Port-Overlays in ac6_settings.toml (FSR 3.1 Quality Upscaling, MSAA aus, 8x anisotrope Filterung, schwere Effekte auf Standard), wie F4 > Graphics.",
+        "fr": "Pour les graphismes integres, les portables et les cartes milieu de gamme : ecrit dans ac6_settings.toml le preset Performance de l'overlay du port (upscaling FSR 3.1 Quality, MSAA coupe, filtrage anisotrope 8x, effets lourds par defaut), comme F4 > Graphics."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
