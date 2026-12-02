@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.115",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Always open All Control Panel Items (ControlPanel.admx ForceClassicControlPanel = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.116",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off autocorrect misspelled words (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "96e9630a37f2944531018712146a73294cf215e14fc632489d330223bc805b2a"
+      "Sha256": "cf3f549ab76e0b8479b5dae137e347d50124e9a43c2af09265c32c3e8964d2d4"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "a70ae4c9e99993d150015a5e49caa026bb06bea40aeef8585964249ae72a13cb"
+      "Sha256": "63544e4917c346e6a44057edf293ca6bcd7769dc4954ff1a46056a79dc6a6638"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "ae7fea71edd7b7d9fa9c63e34467366f49ee0c970f3f3baf88373080ebc25948"
+      "Sha256": "27849a6dd55e8d7c610f6cb09fd7b5e882e18090f4e963a58c8ebfcb4b31f622"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "71144e90d6cb97d3ccb8b561670c4c2ceff9c736007f1788e336334d1969db3e"
+      "Sha256": "a97ee51b86354aa2cbf072e58bf0b1fe88ddcf2ab1236a27a923c505ad29fffa"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Apri sempre tutti gli elementi del Pannello di controllo (ControlPanel.admx ForceClassicControlPanel = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sempre abrir todos os itens do Painel de Controle (ControlPanel.admx ForceClassicControlPanel = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Abrir siempre todos los elementos del Panel de control (ControlPanel.admx ForceClassicControlPanel = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Immer alle Systemsteuerungselemente oeffnen (ControlPanel.admx ForceClassicControlPanel = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Toujours ouvrir tous les elements du Panneau de configuration (ControlPanel.admx ForceClassicControlPanel = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Disattiva la correzione automatica delle parole errate (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Desativar a correcao automatica de palavras incorretas (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Desactivar la autocorreccion de palabras mal escritas (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Automatische Korrektur falsch geschriebener Woerter deaktivieren (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Desactiver la correction automatique des mots mal orthographies (Globalization.admx TurnOffAutocorrectMisspelledWords = 1). UNDO remet votre ancienne valeur."
   }
 }
