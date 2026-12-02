@@ -3537,6 +3537,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'FastUserSwitchHide'
+        Name        = 'Hide Switch user entry points (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Hide entry points for Fast User Switching (HideFastUserSwitching = 1). Microsoft documents in Logon.admx that this policy setting lets you hide the Switch user interface in the Logon UI, the Start menu and the Task Manager; if you enable it, the Switch user interface is hidden from the user who is attempting to log on or is logged on to the computer that has this policy applied; if you disable or do not configure it, the Switch user interface is accessible to the user in the three locations. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Logon.admx (Windows PolicyDefinitions), HideFastUserSwitching (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Switch user entry points hidden'
+        OffText     = 'Switch user entry points as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'HideFastUserSwitching'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
