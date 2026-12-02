@@ -51,6 +51,9 @@ $cards = @(
     @('Geometry Dash', 'GeometryDash.exe', 'Geometry Dash', ''),
     @('mw2', 'mw2-launcher.exe', 'mw2-v0.9.2-windows', 'mw2-si-ultra'),
     @('Call of Duty: Modern Warfare 2 Campaign Remastered', 'MW2CR.exe', 'Modern Warfare 2 Campaign Remastered', ''),
+    @('The Legend of Zelda: Tears of the Kingdom', 'totk.exe', 'totk-pc-recomp', 'totk-si-ultra'),
+    @('Weeping of the Empire', 'TotK Launcher.exe', 'Weeping of the Empire', ''),
+    @('Tears of the Kingdom', 'UltraTears Launcher.exe', 'UltraTears-0.4.0-windows-x86_64', ''),
     @('Among Us', 'Among Us.exe', 'Among Us', '')
 )
 foreach ($c in $cards) {
