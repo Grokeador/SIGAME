@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.134",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Windows PerfTrack responsiveness tracking off (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.135",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Legacy remote shutdown interface off (WinInit.admx DisableShutdownNamedPipe = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "a2e98cc469c07c039f67aedf548e247f81759f0c2a6a60a6a464d60cd3bf1102"
+      "Sha256": "af6e732392b090a4a0a6a96e21e7fe43d165aba028242fdbf4d6e396d2bf741d"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "bb1c0ff14a3585d1395e238a7d8e0cdb308e4c5bd3d8b09e9e85aa477dae5125"
+      "Sha256": "ce0ff6e2af3cf891a002a2ed5ba34c418ac0762a7ea994f225f6fd7527882e69"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "667c28bba7107f108dbb5512e470ec634d45edeb48032d993b9e1995502c0766"
+      "Sha256": "4a609cf6df8de7b9aa5d484058cffad36be331fb67da91fd2306743dcbdf8a5f"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "ff4dbd1ca58b1349810525eacf22e0b57031bc6c405b2cae2d487989938c4b34"
+      "Sha256": "8788bb5455653140ea3a143ea3a6eab6075880736a610baa65c1816bf262fe87"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Tracciamento reattivita PerfTrack di Windows spento (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Acompanhamento PerfTrack do Windows desligado (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Seguimiento PerfTrack de Windows apagado (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows PerfTrack Reaktionsfaehigkeits-Tracking aus (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Suivi de reactivite PerfTrack de Windows coupe (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Interfaccia di spegnimento remoto legacy spenta (WinInit.admx DisableShutdownNamedPipe = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Interface de desligamento remota herdada desligada (WinInit.admx DisableShutdownNamedPipe = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Interfaz heredada de apagado remoto desactivada (WinInit.admx DisableShutdownNamedPipe = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Alte Remote-Herunterfahren-Schnittstelle aus (WinInit.admx DisableShutdownNamedPipe = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Ancienne interface d arret a distance coupee (WinInit.admx DisableShutdownNamedPipe = 1). UNDO remet votre ancienne valeur."
   }
 }

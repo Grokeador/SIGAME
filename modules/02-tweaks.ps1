@@ -3897,6 +3897,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'LegacyShutdownPipeOff'
+        Name        = 'Legacy remote shutdown interface (named pipe) off (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off legacy remote shutdown interface (DisableShutdownNamedPipe = 1) for the whole PC. Microsoft documents in WinInit.admx that this policy setting controls the legacy remote shutdown interface (named pipe), and that the named pipe remote shutdown interface is needed in order to shut down this system from a remote Windows XP or Windows Server 2003 system; if you enable this policy setting, the system does not create the named pipe remote shutdown interface; if you disable or do not configure this policy setting, the system creates the named pipe remote shutdown interface. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WinInit.admx (Windows PolicyDefinitions), DisableNamedPipeShutdownPolicyDescription / DisableShutdownNamedPipe (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Legacy remote shutdown interface off'
+        OffText     = 'Legacy remote shutdown interface as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'DisableShutdownNamedPipe'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
