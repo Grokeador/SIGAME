@@ -3972,6 +3972,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ActiveHelpLinksOff'
+        Name        = 'Windows Help active links (ShellExecute, Guided Help) off (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off Active Help to Enabled (NoActiveHelp = 1) for the whole PC. Microsoft documents in HelpAndSupport.admx that this policy setting specifies whether active content links in trusted assistance content are rendered; by default the Help viewer renders trusted assistance content with active elements such as ShellExecute links and Guided Help links; if you enable this policy setting, active content links are not rendered: the text is displayed, but there are no clickable links for these elements; if you disable or do not configure it, the default behavior applies. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy HelpAndSupport.admx (Windows PolicyDefinitions), ActiveHelp / NoActiveHelp (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Active Help links off'
+        OffText     = 'Active Help links as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Assistance\Client\1.0'; Name = 'NoActiveHelp'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

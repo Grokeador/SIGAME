@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.139",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Windows Media Player codec download blocked (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.140",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Windows Help active links off (HelpAndSupport.admx NoActiveHelp = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "9efc659a05eb1611992c8ddf4375c3b4af71e8983cffeda250acc819689495c7"
+      "Sha256": "812f063652bdb40a9a2ae1a0d4495d88050f98523922d4d7369bb74cf33ed88a"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "827528a775f63fd476634b992c816ebbab3bfdeaa1a2ef7a26ca54d09d9ac77d"
+      "Sha256": "6d53e32b98ae7205029c889cfbb194080685999c4955ea203866bf22b8b0119d"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "f77262a6550a7954566f118c484df965987267534d3064c573af6e4eb768ac32"
+      "Sha256": "1ac4723b27d6323c3fe9a2fe9d39c1d244e6a908d6bcccdfc88ea76128e46e2b"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "ef7725c8c69efacdf67997b988077e7e12b3e7e02c9c939e4340cc199c975815"
+      "Sha256": "9f672870d5db26471a3eebf48b2fd5c0b2069c919ca9c99046c8611d3efad584"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Download dei codec di Windows Media Player bloccato (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Download de codecs do Windows Media Player bloqueado (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Descarga de codecs de Windows Media Player bloqueada (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Codec-Download von Windows Media Player blockiert (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Telechargement de codecs du Lecteur Windows Media bloque (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Link attivi della Guida di Windows spenti (HelpAndSupport.admx NoActiveHelp = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Links ativos da Ajuda do Windows desligados (HelpAndSupport.admx NoActiveHelp = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Vinculos activos de la Ayuda de Windows apagados (HelpAndSupport.admx NoActiveHelp = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Aktive Links der Windows-Hilfe aus (HelpAndSupport.admx NoActiveHelp = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Liens actifs de l Aide Windows coupes (HelpAndSupport.admx NoActiveHelp = 1). UNDO remet votre ancienne valeur."
   }
 }
