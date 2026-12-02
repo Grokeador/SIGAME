@@ -3582,6 +3582,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AeroShakeOff'
+        Name        = 'Turn off Aero Shake window minimizing (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Turn off Aero Shake window minimizing mouse gesture (NoWindowMinimizingShortcuts = 1). Microsoft documents in Desktop.admx that this policy prevents windows from being minimized or restored when the active window is shaken back and forth with the mouse; if you enable it, application windows are not minimized or restored when the active window is shaken back and forth with the mouse; if you disable or do not configure it, this window minimizing and restoring gesture applies. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Desktop.admx (Windows PolicyDefinitions), NoWindowMinimizingShortcuts (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Aero Shake off'
+        OffText     = 'Aero Shake as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'NoWindowMinimizingShortcuts'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
