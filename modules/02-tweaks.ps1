@@ -3852,6 +3852,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WmpDiscMetadataOff'
+        Name        = 'Windows Media Player does not fetch CD and DVD media info from the Internet (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent CD and DVD Media Information Retrieval (PreventCDDVDMetadataRetrieval = 1) for your user. Microsoft documents in WindowsMediaPlayer.admx that this policy setting allows you to prevent media information for CDs and DVDs from being retrieved from the Internet; if you enable this policy setting, the Player cannot automatically obtain media information from the Internet for CDs and DVDs played by users, and the Retrieve media information for CDs and DVDs from the Internet check box on the Privacy Options tab of the first use dialog box and on the Privacy tab of the Player is not selected and is not available; if you disable or do not configure this policy setting, users can change the setting of that check box. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsMediaPlayer.admx (Windows PolicyDefinitions), PreventCDDVDMetadataRetrieval / PreventCDDVDMetadataRetrieval (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Media Player CD and DVD info lookup off'
+        OffText     = 'Media Player CD and DVD info lookup as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\WindowsMediaPlayer'; Name = 'PreventCDDVDMetadataRetrieval'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

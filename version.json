@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.131",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Windows Media Player does not fetch music file media info from the Internet (WindowsMediaPlayer.admx PreventMusicFileMetadataRetrieval = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.132",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Windows Media Player does not fetch CD and DVD media info from the Internet (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "5cc4fdc4eb8ed02ade50d83cf34eedf5283fb48acf32ff6569ee932b3a810d82"
+      "Sha256": "aa74e22de2cde471c7bb2b7ced94b9ec7f5deac4c7005971f81fc1f3f13529b0"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "3580309bd588362fc71a73907fefe3311b5e051aa5d65a91d5cabcb65a60a016"
+      "Sha256": "58a6ad3aa18f49f4998879cc5769fb7719eeba962df4d203a06045d7c4a994dc"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "783e337d60b80c27433bf9267d0106b1dcec2668b62c370b6011ca9fd514e570"
+      "Sha256": "256d0b79541cc6c1d18a22381d2870cb3a627a831415e4f2452f9eb28f65d469"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "ceccc81a41a99b1d7170c2dabeeefa2fd36d386b0d79c2f5caec7a95faa349fa"
+      "Sha256": "efcad50dd22de234028e7199ba27b19b23213125e0aaf6e02c1f2cf3431412f4"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Windows Media Player non scarica da Internet le info dei file musicali (WindowsMediaPlayer.admx PreventMusicFileMetadataRetrieval = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Windows Media Player nao busca na Internet informacoes de arquivos de musica (WindowsMediaPlayer.admx PreventMusicFileMetadataRetrieval = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Windows Media Player no obtiene de Internet la informacion de archivos de musica (WindowsMediaPlayer.admx PreventMusicFileMetadataRetrieval = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows Media Player ruft keine Musikdatei-Infos aus dem Internet ab (WindowsMediaPlayer.admx PreventMusicFileMetadataRetrieval = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Windows Media Player ne recupere pas sur Internet les infos des fichiers musicaux (WindowsMediaPlayer.admx PreventMusicFileMetadataRetrieval = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Windows Media Player non scarica da Internet le info di CD e DVD (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Windows Media Player nao busca na Internet informacoes de CDs e DVDs (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Windows Media Player no obtiene de Internet la informacion de CD y DVD (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows Media Player ruft keine CD- und DVD-Infos aus dem Internet ab (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Windows Media Player ne recupere pas sur Internet les infos des CD et DVD (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO remet votre ancienne valeur."
   }
 }
