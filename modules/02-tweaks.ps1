@@ -3477,6 +3477,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'StandbyNetACOff'
+        Name        = 'No guaranteed network in standby when plugged in (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Allow network connectivity during connected-standby (plugged in) to Disabled (ACSettingIndex = 0). Microsoft documents in Power.admx that this policy setting allows you to control the network connectivity state in standby on modern standby-capable systems, that if you disable it network connectivity in standby is not guaranteed, and that this connectivity restriction currently only applies to WLAN networks and is subject to change. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Power.admx (Windows PolicyDefinitions), ACConnectivityInStandby_2 (Disabled = 0)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Network in standby when plugged in not guaranteed'
+        OffText     = 'Network in standby as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9'; Name = 'ACSettingIndex'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
