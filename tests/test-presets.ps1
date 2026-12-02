@@ -1531,6 +1531,44 @@ $r = Invoke-PresetArgs 'dkb-si-lite.ps1' @()
 Check 'dkb without dkb.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_DKB_DIR
 
+# pkp-si-lite: controls.ini in the game folder, the port's Laptop preset rows (Dittobyte/Recompia pkp_quality.cpp, controls_schema.json)
+$pk = Join-Path $tmp 'pkp'; $null = New-Item -ItemType Directory -Path $pk
+[IO.File]::WriteAllText((Join-Path $pk 'pkp.exe'), '')
+$pc = Join-Path $pk 'controls.ini'
+$pkAll = "[display]`nquality_preset = laptop`nrender_scale = 75`nfps_limit = 60`nanisotropy = 4`nlod_bias = 0`nshadow_quality = default`nwindow_mode = borderless`n`n[upscale]`naa = off`n"
+$env:SIGAME_PKP_DIR = $pk
+$r = Invoke-PresetArgs 'pkp-si-lite.ps1' @()
+Check 'pkp apply without controls.ini exit' $r.Code 0
+Check 'pkp new controls.ini has the Laptop rows' ([IO.File]::ReadAllText($pc)) $pkAll
+$r = Invoke-PresetArgs 'pkp-si-lite.ps1' @('-Undo')
+Check 'pkp undo of a new file exit' $r.Code 0
+Check 'pkp undo removes the file it made' (Test-Path -LiteralPath $pc) $false
+Check 'pkp undo removes the marker' (Test-Path -LiteralPath "$pc.sigame.new") $false
+[IO.File]::WriteAllText($pc, "# mine`r`n[Display]`r`nwidth = 1920`r`nfps_cap = 30 ; old`r`nRender_Scale = 100`r`n`r`n[upscale]`r`nmode = dlss`r`n`r`n[bindings.all]`r`n; = jump`r`nrender_scale = keep`r`n")
+[IO.File]::WriteAllText((Join-Path $pk 'pkp.ini'), "[pkp]`nquality_preset = ultra`n")
+$p0 = Get-Hash $pc
+$r = Invoke-PresetArgs 'pkp-si-lite.ps1' @()
+Check 'pkp apply exit' $r.Code 0
+Check 'pkp rows changed in their sections, other lines and CRLF kept' ([IO.File]::ReadAllText($pc)) "# mine`r`n[Display]`r`nwidth = 1920`r`nfps_limit = 60`r`nrender_scale = 75`r`nquality_preset = laptop`r`nanisotropy = 4`r`nlod_bias = 0`r`nshadow_quality = default`r`nwindow_mode = borderless`r`n`r`n[upscale]`r`nmode = off`r`naa = off`r`n`r`n[bindings.all]`r`n; = jump`r`nrender_scale = keep`r`n"
+Check 'pkp says pkp.ini quality_preset wins' ([bool]($r.Out -match 'quality_preset = ultra')) $true
+$p1 = Get-Hash $pc
+$null = Invoke-PresetArgs 'pkp-si-lite.ps1' @()
+Check 'pkp apply again changes nothing' (Get-Hash $pc) $p1
+$r = Invoke-PresetArgs 'pkp-si-lite.ps1' @('-Undo')
+Check 'pkp undo exit' $r.Code 0
+Check 'pkp undo gives the same bytes' (Get-Hash $pc) $p0
+Check 'pkp undo removes the backup' (Test-Path -LiteralPath "$pc.sigame.bak") $false
+$r = Invoke-PresetArgs 'pkp-si-lite.ps1' @('-Undo')
+Check 'pkp second undo exit' $r.Code 3
+[IO.File]::WriteAllText($pc, "[upscale]`nmode = fsr1`n")
+$null = Invoke-PresetArgs 'pkp-si-lite.ps1' @()
+Check 'pkp keeps FSR 1' ([IO.File]::ReadAllText($pc)) "[upscale]`nmode = fsr1`naa = off`n`n[display]`nquality_preset = laptop`nrender_scale = 75`nfps_limit = 60`nanisotropy = 4`nlod_bias = 0`nshadow_quality = default`nwindow_mode = borderless`n"
+$null = Invoke-PresetArgs 'pkp-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath (Join-Path $pk 'pkp.exe')
+$r = Invoke-PresetArgs 'pkp-si-lite.ps1' @()
+Check 'pkp without pkp.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_PKP_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

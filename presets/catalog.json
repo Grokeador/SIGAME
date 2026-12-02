@@ -1186,6 +1186,26 @@
         "de": "Fur 4-GB-Karten und Gaming-Laptops: schreibt die Einstellungen aus dem Leitfaden des Ports in dkb.ini (Spielbild 1920x1080 mit seinem FSR, Texturen fruher freigegeben, GPU-Arbeit in kleineren Teilen, randlos, FPS im Bild).",
         "fr": "Pour les cartes de 4 Go et les PC portables gaming : ecrit dans dkb.ini les reglages du guide du port (ecran du jeu 1920x1080 avec son FSR, textures liberees plus tot, travail GPU en plus petites parties, sans bordure, FPS a l'ecran)."
       }
+    },
+    {
+      "Id": "pkp-si-lite",
+      "Game": "Pokopia (Recompia native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)pokopia|recompia|(^|\\| )pkp(\\.exe)?( \\||$)",
+      "DetectPath": "",
+      "Script": "pkp-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Dittobyte/Recompia/blob/main/runtime/games/pkp/render/pkp_quality.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics and entry laptops: writes the port's own Laptop preset to controls.ini (75% render scale, 60 fps, lighter textures and shadows) and starts the game borderless at your screen's size; FSR 3/DLSS off as the README advises.",
+        "it": "Per grafica integrata e portatili base: scrive in controls.ini il preset Laptop del port (scala di render 75%, 60 FPS, texture e ombre piu leggere) e avvia il gioco senza bordi alla risoluzione del tuo schermo; FSR 3/DLSS spenti come consiglia il README.",
+        "pt-BR": "Para graficos integrados e notebooks de entrada: grava no controls.ini o preset Laptop do proprio port (escala de render 75%, 60 FPS, texturas e sombras mais leves) e abre o jogo sem bordas na resolucao da sua tela; FSR 3/DLSS desligados como o README recomenda.",
+        "es": "Para graficos integrados y portatiles basicos: escribe en controls.ini el preset Laptop del propio port (escala de render 75%, 60 FPS, texturas y sombras mas ligeras) y abre el juego sin bordes a la resolucion de tu pantalla; FSR 3/DLSS apagados como aconseja el README.",
+        "de": "Fur integrierte Grafik und Einsteiger-Laptops: schreibt das Laptop-Preset des Ports in controls.ini (Renderskala 75%, 60 FPS, leichtere Texturen und Schatten) und startet das Spiel randlos in deiner Bildschirmauflosung; FSR 3/DLSS aus, wie das README rat.",
+        "fr": "Pour la graphique integree et les PC portables d'entree de gamme : ecrit dans controls.ini le preset Laptop du port (echelle de rendu 75%, 60 FPS, textures et ombres plus legeres) et lance le jeu sans bordure a la taille de ton ecran ; FSR 3/DLSS coupes comme le conseille le README."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
