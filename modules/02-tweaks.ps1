@@ -3597,6 +3597,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ControlPanelIconView'
+        Name        = 'Always open All Control Panel Items (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Always open All Control Panel Items when opening Control Panel (ForceClassicControlPanel = 1). Microsoft documents in ControlPanel.admx that this policy controls the default Control Panel view, by category or icons; if you enable it, Control Panel opens to the icon view; if you disable it, Control Panel opens to the category view; if you do not configure it, Control Panel opens to the view used in the last Control Panel session. Note: icon size depends on what the user set in the previous session. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy ControlPanel.admx (Windows PolicyDefinitions), ForceClassicControlPanel (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Control Panel opens in icon view'
+        OffText     = 'Control Panel view as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'ForceClassicControlPanel'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.114",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off Aero Shake window minimizing (Desktop.admx NoWindowMinimizingShortcuts = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.115",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Always open All Control Panel Items (ControlPanel.admx ForceClassicControlPanel = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "17c27baa26302339c6f5ef44433d29d81bb272af971de4009fd866c93d49fe14"
+      "Sha256": "96e9630a37f2944531018712146a73294cf215e14fc632489d330223bc805b2a"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "b2439de0a5ec7ea34de04c1cbbf73fb7426daf5c527cc1703cd41a4aa7df1bb9"
+      "Sha256": "a70ae4c9e99993d150015a5e49caa026bb06bea40aeef8585964249ae72a13cb"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "6485f7a7e57fe30c1efbd0e3c1c39b7e8799786eb9c413c85f9659488fed97d9"
+      "Sha256": "ae7fea71edd7b7d9fa9c63e34467366f49ee0c970f3f3baf88373080ebc25948"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "8b47811bcdfac5026bada99b13b94ab413da39c8a11db14ae993542f195cf1e1"
+      "Sha256": "71144e90d6cb97d3ccb8b561670c4c2ceff9c736007f1788e336334d1969db3e"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Disattiva la riduzione a icona con Aero Shake (Desktop.admx NoWindowMinimizingShortcuts = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Desativar a minimizacao de janelas com Aero Shake (Desktop.admx NoWindowMinimizingShortcuts = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Desactivar la minimizacion de ventanas con Aero Shake (Desktop.admx NoWindowMinimizingShortcuts = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Aero Shake zum Minimieren von Fenstern deaktivieren (Desktop.admx NoWindowMinimizingShortcuts = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Desactiver la reduction des fenetres par Aero Shake (Desktop.admx NoWindowMinimizingShortcuts = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Apri sempre tutti gli elementi del Pannello di controllo (ControlPanel.admx ForceClassicControlPanel = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sempre abrir todos os itens do Painel de Controle (ControlPanel.admx ForceClassicControlPanel = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Abrir siempre todos los elementos del Panel de control (ControlPanel.admx ForceClassicControlPanel = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Immer alle Systemsteuerungselemente oeffnen (ControlPanel.admx ForceClassicControlPanel = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Toujours ouvrir tous les elements du Panneau de configuration (ControlPanel.admx ForceClassicControlPanel = 1). UNDO remet votre ancienne valeur."
   }
 }
