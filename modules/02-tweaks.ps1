@@ -3387,6 +3387,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'LockAppNotifOff'
+        Name        = 'No app notifications on the lock screen (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Turn off app notifications on the lock screen (DisableLockScreenAppNotifications = 1). Microsoft documents in Logon.admx that this policy lets you prevent app notifications from appearing on the lock screen; if you enable it, no app notifications are displayed on the lock screen. If you disable it or do not configure it, users can choose which apps display notifications on the lock screen. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Logon.admx (Windows PolicyDefinitions), DisableLockScreenAppNotifications (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Lock screen app notifications off'
+        OffText     = 'Lock screen app notifications as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'DisableLockScreenAppNotifications'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

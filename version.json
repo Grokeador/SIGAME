@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.96",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No window animations (DWM.admx DisallowAnimations = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.97",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No app notifications on the lock screen (Logon.admx DisableLockScreenAppNotifications = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "e2550a0e6de7416b9ec7781c52e6f41d6a6c79743b30e94f8cbd4cf24a1b47fe"
+      "Sha256": "90fe7d422a9fc05d59f71d7ad3bd5eae891a093197fb90fa435e5609ad3fde32"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "22e8d2814c2daf5178d5618fde8b82ef336a9881701af2fd8e17bfac41db0169"
+      "Sha256": "ea4eeac38de066dee6c847570b63c3b406fde39e27ab1a3551cdadf0c851f253"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "0ceee3ff349d298dd279b874b5f922881f013e7fbe0a5bdbb1f371597291aed0"
+      "Sha256": "8f6075bf2c07ffc7e755ac16b53e3062e9c967acedf6554ad025b2b95c3c2d55"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "d3dd3e7a2761bad7c15da18364366c82cb0ba4318e5aa1f373fabf549d003b23"
+      "Sha256": "0bc5c5d5bde2f9aec60ec5fb6d78dbf4b2be5596d314ee4db93edc865fc2ea9a"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente animazioni delle finestre (DWM.admx DisallowAnimations = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem animacoes de janelas (DWM.admx DisallowAnimations = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin animaciones de ventanas (DWM.admx DisallowAnimations = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Fensteranimationen (DWM.admx DisallowAnimations = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d animations des fenetres (DWM.admx DisallowAnimations = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente notifiche delle app nella schermata di blocco (Logon.admx DisableLockScreenAppNotifications = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes de aplicativos na tela de bloqueio (Logon.admx DisableLockScreenAppNotifications = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones de aplicaciones en la pantalla de bloqueo (Logon.admx DisableLockScreenAppNotifications = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine App-Benachrichtigungen auf dem Sperrbildschirm (Logon.admx DisableLockScreenAppNotifications = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications des applications sur l ecran de verrouillage (Logon.admx DisableLockScreenAppNotifications = 1). UNDO remet votre ancienne valeur."
   }
 }
