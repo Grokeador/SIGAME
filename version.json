@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.119",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off insert a space after selecting a text prediction (Globalization.admx TurnOffInsertSpace = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.120",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off the display of snippets in Content view mode (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "752ede91bcb540f54d47a19f1c3625eaed2421aa3128beb45599794407998bc5"
+      "Sha256": "2bcbc77eda362ab38cfcc22d81a1d562c7da881d958b9a49d585af17d230a32d"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "38edf5379729f336033b9905d6a2eccc22446fb94162e99b1ebb3047a5129e04"
+      "Sha256": "da94cbe1abef42b589840dd2d498ad2187849fff29af981e676d368dcbc464a0"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "f80fddd59edb3a26e5eab67550e808025e417f907ce966d23e8e65839c67e34a"
+      "Sha256": "b396500390d4da63b673e79ce760ed62aa4b618d33880f4fceadc4db39cf3ebf"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "def4e6981069814f48d445b49bfdf6a40a836b0787060644b4e062bcef7993dd"
+      "Sha256": "d7f89390796e78a26fd548e571d0d74475cccdf7067fd1621c4bc8292281999f"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente spazio dopo aver scelto un suggerimento di testo (Globalization.admx TurnOffInsertSpace = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem espaco depois de selecionar uma previsao de texto (Globalization.admx TurnOffInsertSpace = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin espacio tras elegir una prediccion de texto (Globalization.admx TurnOffInsertSpace = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Leerzeichen nach Auswahl eines Textvorschlags (Globalization.admx TurnOffInsertSpace = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d espace apres le choix d une suggestion de texte (Globalization.admx TurnOffInsertSpace = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente estratti nella visualizzazione Contenuto (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem trechos no modo de exibicao Conteudo (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin fragmentos en la vista Contenido (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Ausschnitte in der Inhaltsansicht (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d extraits dans l affichage Contenu (WindowsExplorer.admx HideContentViewModeSnippets = 1). UNDO remet votre ancienne valeur."
   }
 }

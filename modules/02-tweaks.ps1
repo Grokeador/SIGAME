@@ -3672,6 +3672,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'ContentViewSnippetsOff'
+        Name        = 'Turn off the display of snippets in Content view mode (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Turn off the display of snippets in Content view mode (HideContentViewModeSnippets = 1). Microsoft documents in WindowsExplorer.admx that this policy setting allows you to turn off the display of snippets in Content view mode; if you enable it, File Explorer will not display snippets in Content view mode; if you disable or do not configure it, File Explorer shows snippets in Content view mode by default. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsExplorer.admx (Windows PolicyDefinitions), HideContentViewModeSnippets (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No snippets in Content view'
+        OffText     = 'Content view snippets as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'HideContentViewModeSnippets'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
