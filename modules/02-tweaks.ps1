@@ -3642,6 +3642,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'HighlightMisspelledOff'
+        Name        = 'Turn off highlight misspelled words (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Turn off highlight misspelled words (TurnOffHighlightMisspelledWords = 1). Microsoft documents in Globalization.admx that this policy turns off the highlight misspelled words option, which controls whether spelling errors in typed text are highlighted; if you enable it, the option is locked to not highlight misspelled words; if you disable or do not configure it, the user is free to change the setting. It does not prevent the user or an application from changing the setting programmatically, and its availability and function depend on supported languages being enabled. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Globalization.admx (Windows PolicyDefinitions), TurnOffHighlightMisspelledWords (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Misspelling highlight off'
+        OffText     = 'Misspelling highlight as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Control Panel\International'; Name = 'TurnOffHighlightMisspelledWords'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
