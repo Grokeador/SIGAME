@@ -1438,6 +1438,58 @@ $r = Invoke-PresetArgs 'cod3-si-ultra.ps1' @()
 Check 'cod3 without CoD3SP_s.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_COD3_DIR
 
+# mkw-si-ultrawide: mkw.ini beside mkw.exe, in GAME_DIR or in recompdata (adriadam10/mkw-recomp runtime/core/base/cfg.c)
+$mk = Join-Path $tmp 'mkw'; $null = New-Item -ItemType Directory -Path $mk
+foreach ($f in 'mkw.exe', 'mkwgame.id') { [IO.File]::WriteAllText((Join-Path $mk $f), '') }
+$mi = Join-Path $mk 'mkw.ini'
+$env:SIGAME_MKW_DIR = $mk
+$r = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @()
+Check 'mkw apply without an ini exit' $r.Code 0
+Check 'mkw new ini has the two keys' ([IO.File]::ReadAllText($mi)) "[display]`nASPECT = window`nFULLSCREEN = 1`n"
+$r = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @('-Undo')
+Check 'mkw undo of a new ini exit' $r.Code 0
+Check 'mkw undo removes the ini it made' (Test-Path -LiteralPath $mi) $false
+Check 'mkw undo removes the marker' (Test-Path -LiteralPath "$mi.sigame.new") $false
+[IO.File]::WriteAllText($mi, "# mkw`r`n[display]`nmkw_fullscreen = 0`nASPECT = 16:9`nfullscreen=0`n[audio]`nVOLUME = 80`n")
+$m0 = Get-Hash $mi
+$r = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @()
+Check 'mkw apply exit' $r.Code 0
+Check 'mkw last line of each key changed, own lines kept' ([IO.File]::ReadAllText($mi)) "# mkw`n[display]`nmkw_fullscreen = 0`nASPECT = window`nFULLSCREEN = 1`n[audio]`nVOLUME = 80`n"
+$m1 = Get-Hash $mi
+$null = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @()
+Check 'mkw apply again changes nothing' (Get-Hash $mi) $m1
+$r = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @('-Undo')
+Check 'mkw undo exit' $r.Code 0
+Check 'mkw undo gives the same bytes' (Get-Hash $mi) $m0
+Check 'mkw undo removes the backup' (Test-Path -LiteralPath "$mi.sigame.bak") $false
+[IO.File]::WriteAllText($mi, "ASPECT = 21:9`n")
+$null = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @()
+Check 'mkw keeps a chosen 21:9' ([IO.File]::ReadAllText($mi)) "ASPECT = 21:9`n[display]`nFULLSCREEN = 1`n"
+$null = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @('-Undo')
+$r = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @('-Undo')
+Check 'mkw second undo exit' $r.Code 3
+$rd = Join-Path $mk 'recompdata'; $null = New-Item -ItemType Directory -Path $rd
+Remove-Item -LiteralPath $mi
+$null = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @()
+Check 'mkw RecompLauncher recompdata ini written' ([IO.File]::ReadAllText((Join-Path $rd 'mkw.ini'))) "[display]`nASPECT = window`nFULLSCREEN = 1`n"
+Check 'mkw ini beside mkw.exe written too' (Test-Path -LiteralPath $mi) $true
+$null = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @('-Undo')
+Check 'mkw undo clears recompdata' (@(Get-ChildItem -LiteralPath $rd -Force).Count) 0
+Check 'mkw undo clears beside mkw.exe' (Test-Path -LiteralPath $mi) $false
+$gd = Join-Path $tmp 'mkw game'; $null = New-Item -ItemType Directory -Path $gd
+[IO.File]::WriteAllText($mi, "[paths]`nGAME_DIR = $gd`n")
+$g0 = Get-Hash $mi
+$null = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @()
+Check 'mkw GAME_DIR ini written' ([IO.File]::ReadAllText((Join-Path $gd 'mkw.ini'))) "[display]`nASPECT = window`nFULLSCREEN = 1`n"
+Check 'mkw launcher ini left alone with GAME_DIR' (Get-Hash $mi) $g0
+Check 'mkw recompdata left alone with GAME_DIR' (@(Get-ChildItem -LiteralPath $rd -Force).Count) 0
+$null = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @('-Undo')
+Check 'mkw undo clears GAME_DIR' (@(Get-ChildItem -LiteralPath $gd -Force).Count) 0
+Remove-Item -LiteralPath (Join-Path $mk 'mkwgame.id')
+$r = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @()
+Check 'mkw without mkwgame.id exit' $r.Code 2
+Remove-Item Env:\SIGAME_MKW_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

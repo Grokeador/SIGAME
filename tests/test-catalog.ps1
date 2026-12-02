@@ -57,6 +57,10 @@ $cards = @(
     @('Call of Duty 3', 'CoD3SP_s.exe', 'CoD3Recomp', 'cod3-si-ultra'),
     @('CoD3SP_s', 'CoD3SP_s.exe', 'Games', 'cod3-si-ultra'),
     @('Call of Duty: Black Ops III', 'BlackOps3.exe', 'Call of Duty Black Ops III', ''),
+    @('Mario Kart World', 'mkw.exe', 'mkw-recomp-0.1.21-windows-x64', 'mkw-si-ultrawide'),
+    @('mkw', 'mkw.exe', 'Games', 'mkw-si-ultrawide'),
+    @('MKWii', 'Dolphin.exe', 'Dolphin', ''),
+    @('Mario Kart 8 Deluxe', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Among Us', 'Among Us.exe', 'Among Us', '')
 )
 foreach ($c in $cards) {
