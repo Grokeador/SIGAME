@@ -1070,18 +1070,19 @@ function Get-SITweakTable {
         Optimize    = $true
         OnText      = 'TCP auto-tuning is normal'
         OffText     = 'TCP auto-tuning is not normal'
+        CacheKeys   = @('TcpAutoTuning')
         AvailabilityScript = {
             param($option)
             # The fast CIM reading answers first; the slow command check runs
             # only when that reading fails.
-            if (-not (Get-SITcpAutoTuningLevel)) {
+            if (-not (Get-SICachedValue -Key 'TcpAutoTuning' -Producer { Get-SITcpAutoTuningLevel })) {
                 return 'not available on this Windows version: the TCP settings cannot be read'
             }
             return ''
         }
         StateScript = {
             param($option)
-            $level = Get-SITcpAutoTuningLevel
+            $level = Get-SICachedValue -Key 'TcpAutoTuning' -Producer { Get-SITcpAutoTuningLevel }
             if (-not $level) {
                 return @{ Status = 'NotAvailable'; Text = 'not available: the TCP settings cannot be read' }
             }
@@ -1121,11 +1122,12 @@ function Get-SITweakTable {
         Gaming      = $false
         OnText      = 'The DNS server is set'
         OffText     = 'The DNS server is the one of Windows'
+        CacheKeys   = @('DnsState')
         AvailabilityScript = {
             param($option)
             # The fast reading answers first; the slow command check runs only
             # when no adapter was found, to tell the two reasons apart.
-            $state = Get-SIDnsState
+            $state = Get-SICachedValue -Key 'DnsState' -Producer { Get-SIDnsState }
             if ($state.Index -le 0 -and -not (Test-SIHasCommand 'Get-DnsClientServerAddress')) {
                 return 'not available on this Windows version: the DNS of the adapter cannot be read'
             }
@@ -1136,7 +1138,7 @@ function Get-SITweakTable {
         }
         StateScript = {
             param($option)
-            $state = Get-SIDnsState
+            $state = Get-SICachedValue -Key 'DnsState' -Producer { Get-SIDnsState }
             if ($state.Index -le 0) {
                 return @{ Status = 'NotAvailable'; Text = 'not available: no network adapter with a default route' }
             }

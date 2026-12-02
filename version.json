@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.142",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Recommended troubleshooting asks before it runs (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO puts your old value back.",
+  "Version": "2026.11.28.143",
+  "Notes": "Faster: the state of TCP auto-tuning and of the DNS server is now read once instead of twice when SIGAME checks all tweaks (each reading costs up to a second on a slow PC).",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "0a332f2925a6f5e53da3846a2792de44c3d6d4943219b84663942d475bcbd31f"
+      "Sha256": "c0d1c9b621a78359a1adb837585b1cb7ff827cc971766126f4b9d66dfc706f67"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "5dee009c46515bb82c7fa20161a6eeca503368c34785cea2e66467faa437638c"
+      "Sha256": "5735e9024f566aa1df7fefa712fc837375b6c13f287167eca629beee4f93af09"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: La risoluzione problemi consigliata chiede prima di partire (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: A solucao de problemas recomendada pergunta antes de rodar (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: La solucion de problemas recomendada pregunta antes (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Empfohlene Problembehandlung fragt vor dem Start (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Le depannage recommande demande avant de s executer (MSDT.admx TroubleshootingAllowRecommendations = 2). UNDO remet votre ancienne valeur."
+    "it": "Piu veloce: lo stato di TCP auto-tuning e del server DNS ora viene letto una volta invece di due quando SIGAME controlla tutti i tweak (ogni lettura costa fino a un secondo su un PC lento).",
+    "pt-BR": "Mais rapido: o estado do TCP auto-tuning e do servidor DNS agora e lido uma vez em vez de duas quando o SIGAME verifica todos os tweaks (cada leitura custa ate um segundo em um PC lento).",
+    "es": "Mas rapido: el estado de TCP auto-tuning y del servidor DNS ahora se lee una vez en lugar de dos cuando SIGAME revisa todos los tweaks (cada lectura cuesta hasta un segundo en un PC lento).",
+    "de": "Schneller: Der Zustand von TCP Auto-Tuning und des DNS-Servers wird jetzt einmal statt zweimal gelesen, wenn SIGAME alle Tweaks prueft (jede Abfrage kostet auf einem langsamen PC bis zu einer Sekunde).",
+    "fr": "Plus rapide : l etat du TCP auto-tuning et du serveur DNS est maintenant lu une fois au lieu de deux quand SIGAME verifie tous les tweaks (chaque lecture coute jusqu a une seconde sur un PC lent)."
   }
 }
