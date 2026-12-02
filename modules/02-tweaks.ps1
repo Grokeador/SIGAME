@@ -3432,6 +3432,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'FirstLogonAnimOff'
+        Name        = 'No first sign-in animation (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Show first sign-in animation to Disabled (EnableFirstLogonAnimation = 0). Microsoft documents in Logon.admx that this policy controls whether users see the first sign-in animation when signing in to the computer for the first time, for the first user who completes the initial setup and for users added to the computer later, and whether Microsoft account users are offered the opt-in prompt for services during their first sign-in. If you disable it, users will not see the animation and Microsoft account users will not see the opt-in prompt for services. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Logon.admx (Windows PolicyDefinitions), EnableFirstLogonAnimation (Disabled = 0)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'First sign-in animation off'
+        OffText     = 'First sign-in animation as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'EnableFirstLogonAnimation'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
