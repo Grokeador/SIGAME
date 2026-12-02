@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.121",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Do not display or track items in Jump Lists from remote locations (Taskbar.admx NoRemoteDestinations = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.122",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Prevent clients from querying the index remotely (Search.admx PreventRemoteQueries = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "2cbe05c90af03c5a991990002751d5dbe94f1fba1131edcfc96e32c440437766"
+      "Sha256": "68a4d8dea8df32eec33bc67e5b3078856c0ebd0b3c225bf38aba56fee02ab5b2"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "5615b0822d51563d34aa47777a7cfa937087524072c3fae49c149cfd653e4ef6"
+      "Sha256": "b44174dbd9dae4732540bc23d5d49c215703a291526983b513d8b5116ba0770d"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "4de1a2253ca3455982c689c9b8159f3c818b7d4b74c7cc861f65e9dd33735790"
+      "Sha256": "94198a62be1199e2282ca686b944a7696dc916b4283b232de5409c253716aa9b"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "d703068206d6d5ad13a61ee4c72f9cb2d4ce8571c11a3a6c8d26f1998482b7da"
+      "Sha256": "1f1b9b31636950a277d5ebc950193a1c86652af5abcb71533555b71dca5286af"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente elementi remoti nelle Jump List (Taskbar.admx NoRemoteDestinations = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem itens remotos nas Listas de Atalhos (Taskbar.admx NoRemoteDestinations = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin elementos remotos en las Jump Lists (Taskbar.admx NoRemoteDestinations = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Remoteelemente in Sprunglisten (Taskbar.admx NoRemoteDestinations = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d elements distants dans les listes de raccourcis (Taskbar.admx NoRemoteDestinations = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente ricerche remote nell indice (Search.admx PreventRemoteQueries = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem consultas remotas ao indice (Search.admx PreventRemoteQueries = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin consultas remotas al indice (Search.admx PreventRemoteQueries = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Remoteabfragen des Index (Search.admx PreventRemoteQueries = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de requetes distantes sur l index (Search.admx PreventRemoteQueries = 1). UNDO remet votre ancienne valeur."
   }
 }

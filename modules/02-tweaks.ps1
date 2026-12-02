@@ -3702,6 +3702,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'RemoteIndexQueriesOff'
+        Name        = 'Prevent clients from querying the index remotely (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent clients from querying the index remotely (PreventRemoteQueries = 1) for the whole PC. Microsoft documents in Search.admx that if enabled, clients will be unable to query this computer index remotely, so when they are browsing network shares stored on this computer, they will not be able to search them using the index; if disabled, client search requests will use this computer index, and the default is disabled. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Search.admx (Windows PolicyDefinitions), PreventRemoteQueries (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Remote index queries blocked'
+        OffText     = 'Remote index queries as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search'; Name = 'PreventRemoteQueries'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
