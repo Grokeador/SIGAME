@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.118",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off highlight misspelled words (Globalization.admx TurnOffHighlightMisspelledWords = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.119",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off insert a space after selecting a text prediction (Globalization.admx TurnOffInsertSpace = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "45f2e77eebd0d8672d1d35725bea7530ee3f692c55116213844ef14888da9a93"
+      "Sha256": "752ede91bcb540f54d47a19f1c3625eaed2421aa3128beb45599794407998bc5"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "f423a63dcc4d70c8ff22675e5621d22b2e6dc076d8253ca32a0962d104b45643"
+      "Sha256": "38edf5379729f336033b9905d6a2eccc22446fb94162e99b1ebb3047a5129e04"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "07b084462f28b60fe7b513fe78d02e5f582999715c20ea54981d7e6dcaf47bf6"
+      "Sha256": "f80fddd59edb3a26e5eab67550e808025e417f907ce966d23e8e65839c67e34a"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "f399ed70f31728011fe41a527edd349482ef2fb0f27ebea0eeb10f7f12814a3b"
+      "Sha256": "def4e6981069814f48d445b49bfdf6a40a836b0787060644b4e062bcef7993dd"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Disattiva l evidenziazione delle parole errate (Globalization.admx TurnOffHighlightMisspelledWords = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Desativar o realce de palavras incorretas (Globalization.admx TurnOffHighlightMisspelledWords = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Desactivar el resaltado de palabras mal escritas (Globalization.admx TurnOffHighlightMisspelledWords = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Hervorhebung falsch geschriebener Woerter deaktivieren (Globalization.admx TurnOffHighlightMisspelledWords = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Desactiver la mise en surbrillance des mots mal orthographies (Globalization.admx TurnOffHighlightMisspelledWords = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente spazio dopo aver scelto un suggerimento di testo (Globalization.admx TurnOffInsertSpace = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem espaco depois de selecionar uma previsao de texto (Globalization.admx TurnOffInsertSpace = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin espacio tras elegir una prediccion de texto (Globalization.admx TurnOffInsertSpace = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Leerzeichen nach Auswahl eines Textvorschlags (Globalization.admx TurnOffInsertSpace = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d espace apres le choix d une suggestion de texte (Globalization.admx TurnOffInsertSpace = 1). UNDO remet votre ancienne valeur."
   }
 }

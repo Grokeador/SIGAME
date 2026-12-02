@@ -3657,6 +3657,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'InsertSpaceAfterPredictionOff'
+        Name        = 'Turn off insert a space after selecting a text prediction (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Turn off insert a space after selecting a text prediction (TurnOffInsertSpace = 1). Microsoft documents in Globalization.admx that this policy turns off the insertion of a space after selecting a text prediction, an option that controls whether a space is inserted after the user selects a text prediction candidate when using the on-screen keyboard; if you enable it, the option is locked to not insert a space after selecting a text prediction; if you disable or do not configure it, the user is free to change the setting. It does not prevent the user or an application from changing the setting programmatically, and its availability and function depend on supported languages being enabled. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Globalization.admx (Windows PolicyDefinitions), TurnOffInsertSpace (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'No space after text prediction'
+        OffText     = 'Space after text prediction as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Control Panel\International'; Name = 'TurnOffInsertSpace'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
