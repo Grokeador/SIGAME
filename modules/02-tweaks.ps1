@@ -3807,6 +3807,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'MeetNowIconOff'
+        Name        = 'No Meet Now icon in the notification area (policy)'
+        Description = 'Sets the Microsoft Group Policy Remove the Meet Now icon (HideSCAMeetNow = 1) for your user. Microsoft documents in Taskbar.admx that this policy setting allows you to remove the Meet Now icon from the system control area; if you enable this policy setting, the Meet Now icon is not displayed in the system notification area; if you disable or do not configure this policy setting, the Meet Now icon is displayed in the system notification area. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Taskbar.admx (Windows PolicyDefinitions), HideSCAMeetNow / HideSCAMeetNow (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Meet Now icon hidden'
+        OffText     = 'Meet Now icon as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer'; Name = 'HideSCAMeetNow'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

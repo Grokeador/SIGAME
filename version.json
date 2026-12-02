@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.128",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Run as different user command shown in Start (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.129",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Meet Now icon in the notification area (Taskbar.admx HideSCAMeetNow = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "792061589133754b563eb4f85e7db8862db05edfff6fab69887c40f8492b1e40"
+      "Sha256": "cd4be53003c96a3ad2b81470479d9ca44c4a111036f2f838cb1296f6cbc4b664"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "dbcfc99cef8e7d01c265f98415d924d1c2fbd1dcce03fa8a4315dc1f7cd404d9"
+      "Sha256": "067b7286bfdcb63e09c9a7f03302f56909d60ecf619e6faa23e2e16da77bf3d9"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "c77b375be1426ad2c34aaa5034ed27fb9c35c941dd5325aa1e60667d0487ff43"
+      "Sha256": "892fda6359a0b90894d4f4a99a3198082b459bb394e43752c5dd41b20e5e4958"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "d77c2f8280ebb8cfd132b8856d112d9b9dfb6d63b1f5a774e7b7322d909d03f3"
+      "Sha256": "cccf11f4e94effd7d88414a1918f93d9f864bba0c06b34d78fad73cd0da7be04"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Comando Esegui come altro utente in Start (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Comando Executar como usuario diferente no Iniciar (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Comando Ejecutar como otro usuario en Inicio (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Befehl Als anderer Benutzer ausfuehren im Startmenue (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Commande Executer en tant qu autre utilisateur dans Demarrer (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente icona Riunione immediata nell area di notifica (Taskbar.admx HideSCAMeetNow = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem icone Reunir Agora na area de notificacao (Taskbar.admx HideSCAMeetNow = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin icono Reunirse ahora en el area de notificacion (Taskbar.admx HideSCAMeetNow = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Symbol Jetzt besprechen im Infobereich (Taskbar.admx HideSCAMeetNow = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d icone Converser maintenant dans la zone de notification (Taskbar.admx HideSCAMeetNow = 1). UNDO remet votre ancienne valeur."
   }
 }
