@@ -3837,6 +3837,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WmpMusicMetadataOff'
+        Name        = 'Windows Media Player does not fetch music file media info from the Internet (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent Music File Media Information Retrieval (PreventMusicFileMetadataRetrieval = 1) for your user. Microsoft documents in WindowsMediaPlayer.admx that this policy setting allows you to prevent media information for music files from being retrieved from the Internet; if you enable this policy setting, the Player cannot automatically obtain media information from the Internet for music files such as Windows Media Audio (WMA) and MP3 files, and the Update my music files (WMA and MP3 files) by retrieving missing media info from the Internet check box in the first use dialog box and on the Privacy and Media Library tabs of the Player is not selected and is not available; if you disable or do not configure this policy setting, users can change the setting of that check box. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsMediaPlayer.admx (Windows PolicyDefinitions), PreventMusicFileMetadataRetrieval / PreventMusicFileMetadataRetrieval (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Media Player music info lookup off'
+        OffText     = 'Media Player music info lookup as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\WindowsMediaPlayer'; Name = 'PreventMusicFileMetadataRetrieval'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
