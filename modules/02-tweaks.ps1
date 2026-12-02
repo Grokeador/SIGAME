@@ -3867,6 +3867,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'DeviceMetadataAppsOff'
+        Name        = 'Windows does not download apps tied to device metadata (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent automatic download of applications associated with device metadata (PreventDeviceMetadataFromNetwork = 1) for the whole PC. Microsoft documents in DeviceSetup.admx that this policy setting allows you to prevent Windows from downloading apps associated with device metadata; if you enable this policy setting, Windows does not download apps associated with device metadata for installed devices, and this policy setting overrides the setting in the Device Installation Settings dialog box (Control Panel, System and Security, System, Advanced System Settings, Hardware tab); if you disable or do not configure this policy setting, the setting in the Device Installation Settings dialog box controls whether Windows downloads apps associated with device metadata. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy DeviceSetup.admx (Windows PolicyDefinitions), DeviceMetadata_PreventDeviceMetadataFromNetwork / PreventDeviceMetadataFromNetwork (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Device metadata app downloads off'
+        OffText     = 'Device metadata app downloads as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata'; Name = 'PreventDeviceMetadataFromNetwork'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

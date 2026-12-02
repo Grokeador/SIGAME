@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.132",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Windows Media Player does not fetch CD and DVD media info from the Internet (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.133",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Windows does not download apps tied to device metadata (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "aa74e22de2cde471c7bb2b7ced94b9ec7f5deac4c7005971f81fc1f3f13529b0"
+      "Sha256": "2b11a5be78ba09538b3828eac29a7e3e59e91d841d60c7ca43388f57add80f99"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "58a6ad3aa18f49f4998879cc5769fb7719eeba962df4d203a06045d7c4a994dc"
+      "Sha256": "e77f1d016da2d24f707f791dfd96f17a6b1057fbcaab83aeb44ae7f984502bbc"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "256d0b79541cc6c1d18a22381d2870cb3a627a831415e4f2452f9eb28f65d469"
+      "Sha256": "4d88cde5b6ad7fd877e61c2984126f5dc6cac55e3ac4f9c6714d80c86cb1e4ed"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "efcad50dd22de234028e7199ba27b19b23213125e0aaf6e02c1f2cf3431412f4"
+      "Sha256": "71dcf1853ce9fac7b8b7d9666192b47f0759ecdec4364ea83be66205c0c75cec"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Windows Media Player non scarica da Internet le info di CD e DVD (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Windows Media Player nao busca na Internet informacoes de CDs e DVDs (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Windows Media Player no obtiene de Internet la informacion de CD y DVD (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows Media Player ruft keine CD- und DVD-Infos aus dem Internet ab (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Windows Media Player ne recupere pas sur Internet les infos des CD et DVD (WindowsMediaPlayer.admx PreventCDDVDMetadataRetrieval = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Windows non scarica le app associate ai metadati dei dispositivi (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Windows nao baixa aplicativos associados aos metadados do dispositivo (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Windows no descarga aplicaciones asociadas a los metadatos del dispositivo (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows laedt keine an Geraetemetadaten gebundenen Apps herunter (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Windows ne telecharge pas les applications liees aux metadonnees des peripheriques (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO remet votre ancienne valeur."
   }
 }
