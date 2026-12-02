@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.108",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No unsolicited network traffic on the Offline Maps settings page (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.109",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No account details on the sign-in screen (Logon.admx BlockUserFromShowingAccountDetailsOnSignin = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "4a9000c5b0e1875a67e68adee021cbff027a0685915d898d73ed07b48c662918"
+      "Sha256": "b43657b450043e70a85555815ca385c44823d440de9b70843b257657623571d8"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "bb5bd9181a48dab29249d4326f1e8546ef7cb3572a1129e584cb82517b431a16"
+      "Sha256": "673b9d6bab4befa9b663023bbae619adf8595675ffae86f0286485d64c7074bd"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "4ce30180347e72731cfd73e2fff3bc11b90ebf43e2ee4c80683567ec405cac83"
+      "Sha256": "ae825e04c87340339735dbfd4123e1e1bfaf0a1c51171d2a3b2e42a4832ccf02"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "aa3db5936c97e3ee7b34f998b7923dd014e92aef88a71782a381b76cef073efd"
+      "Sha256": "d2c5501da40c4f11115945b77fb6df4be8e204f4b067268e9ebc26e3d53913c9"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente traffico di rete non richiesto nella pagina Mappe offline (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem trafego de rede indesejado na pagina Mapas Offline (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin trafico de red no solicitado en la pagina Mapas sin conexion (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein unaufgeforderter Netzwerkverkehr auf der Seite Offlinekarten (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de trafic reseau non sollicite sur la page Cartes hors connexion (WinMaps.admx AllowUntriggeredNetworkTrafficOnSettingsPage = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente dettagli dell account nella schermata di accesso (Logon.admx BlockUserFromShowingAccountDetailsOnSignin = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem detalhes da conta na tela de entrada (Logon.admx BlockUserFromShowingAccountDetailsOnSignin = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin detalles de la cuenta en la pantalla de inicio de sesion (Logon.admx BlockUserFromShowingAccountDetailsOnSignin = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Kontodetails auf dem Anmeldebildschirm (Logon.admx BlockUserFromShowingAccountDetailsOnSignin = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de details du compte sur l ecran de connexion (Logon.admx BlockUserFromShowingAccountDetailsOnSignin = 1). UNDO remet votre ancienne valeur."
   }
 }

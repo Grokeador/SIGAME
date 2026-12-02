@@ -3507,6 +3507,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'SigninAccountDetailsOff'
+        Name        = 'No account details on the sign-in screen (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Block user from showing account details on sign-in (BlockUserFromShowingAccountDetailsOnSignin = 1). Microsoft documents in Logon.admx that this policy prevents the user from showing account details (email address or user name) on the sign-in screen; if you enable it, the user cannot choose to show account details on the sign-in screen; if you disable or do not configure it, the user can choose to show them. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Logon.admx (Windows PolicyDefinitions), BlockUserFromShowingAccountDetailsOnSignin (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Account details on sign-in screen blocked'
+        OffText     = 'Account details on sign-in screen as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'BlockUserFromShowingAccountDetailsOnSignin'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
