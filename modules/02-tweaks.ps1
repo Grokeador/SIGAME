@@ -3882,6 +3882,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'PerfTrackOff'
+        Name        = 'Windows PerfTrack responsiveness tracking off (policy)'
+        Description = 'Sets the Microsoft Group Policy Enable/Disable PerfTrack to Disabled (ScenarioExecutionEnabled = 0) for the whole PC. Microsoft documents in PerformancePerftrack.admx that this policy setting specifies whether to enable or disable tracking of responsiveness events; if you enable this policy setting, responsiveness events are processed and aggregated, and the aggregated data will be transmitted to Microsoft through SQM; if you disable this policy setting, responsiveness events are not processed; if you do not configure this policy setting, the DPS will enable Windows Performance PerfTrack by default. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy PerformancePerftrack.admx (Windows PolicyDefinitions), WdiScenarioExecutionPolicy / ScenarioExecutionEnabled (Disabled = 0, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'PerfTrack responsiveness tracking off'
+        OffText     = 'PerfTrack responsiveness tracking as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WDI\{9c5a40da-b965-4fc3-8781-88dd50a6299d}'; Name = 'ScenarioExecutionEnabled'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

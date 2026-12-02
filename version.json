@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.133",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Windows does not download apps tied to device metadata (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.134",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Windows PerfTrack responsiveness tracking off (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "2b11a5be78ba09538b3828eac29a7e3e59e91d841d60c7ca43388f57add80f99"
+      "Sha256": "a2e98cc469c07c039f67aedf548e247f81759f0c2a6a60a6a464d60cd3bf1102"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "e77f1d016da2d24f707f791dfd96f17a6b1057fbcaab83aeb44ae7f984502bbc"
+      "Sha256": "bb1c0ff14a3585d1395e238a7d8e0cdb308e4c5bd3d8b09e9e85aa477dae5125"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "4d88cde5b6ad7fd877e61c2984126f5dc6cac55e3ac4f9c6714d80c86cb1e4ed"
+      "Sha256": "667c28bba7107f108dbb5512e470ec634d45edeb48032d993b9e1995502c0766"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "71dcf1853ce9fac7b8b7d9666192b47f0759ecdec4364ea83be66205c0c75cec"
+      "Sha256": "ff4dbd1ca58b1349810525eacf22e0b57031bc6c405b2cae2d487989938c4b34"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Windows non scarica le app associate ai metadati dei dispositivi (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Windows nao baixa aplicativos associados aos metadados do dispositivo (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Windows no descarga aplicaciones asociadas a los metadatos del dispositivo (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows laedt keine an Geraetemetadaten gebundenen Apps herunter (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Windows ne telecharge pas les applications liees aux metadonnees des peripheriques (DeviceSetup.admx PreventDeviceMetadataFromNetwork = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Tracciamento reattivita PerfTrack di Windows spento (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Acompanhamento PerfTrack do Windows desligado (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Seguimiento PerfTrack de Windows apagado (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows PerfTrack Reaktionsfaehigkeits-Tracking aus (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Suivi de reactivite PerfTrack de Windows coupe (PerformancePerftrack.admx ScenarioExecutionEnabled = 0). UNDO remet votre ancienne valeur."
   }
 }
