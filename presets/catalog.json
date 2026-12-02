@@ -1106,6 +1106,26 @@
         "de": "Schreibt die .env-Datei von MW2 Recompiled (der native PC-Recomp von Modern Warfare 2, 2009) fuer deinen Monitor, mit den eigenen Schluesseln des Ports: die RESOLUTION-Zeile des Launchers, die zu deinem Bildschirm passt (bis 4K, 16:9, 16:10 oder 4:3), FPS-Limit = deine Bildwiederholrate, FOV 90 (Konsole 65), 4x MSAA, 16x anisotrop, schaerfere 2x-Schatten, Vollbild. Deine Mods, Netzwerk- und eigenen Zeilen bleiben. Backup zuerst, UNDO stellt es zurueck.",
         "fr": "Ecrit le fichier .env de MW2 Recompiled (le recomp natif PC de Modern Warfare 2, 2009) pour ton ecran, avec les cles du port : la ligne RESOLUTION du launcher adaptee a ton ecran (jusqu'a 4K, 16:9, 16:10 ou 4:3), limite de FPS = ta frequence, FOV 90 (console 65), MSAA 4x, anisotrope 16x, ombres 2x plus nettes, plein ecran. Tes mods, reseau et lignes a toi restent. Sauvegarde d'abord, UNDO remet tout."
       }
+    },
+    {
+      "Id": "ultratears-si-ultra",
+      "Game": "The Legend of Zelda: Tears of the Kingdom (UltraTears native PC port)",
+      "Title": "SI ULTRA",
+      "Match": "(?i)ultra.?tears",
+      "DetectPath": "",
+      "Script": "ultratears-si-ultra.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/kuraeow/ultratears/blob/main/src/launcher/ui.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "Writes UltraTears' own ultratears.cfg with the launcher's own options: resolution = your screen's size in its own shape (16:9, 16:10, 21:9, 32:9; the default is 1920x1080), frame limit = your refresh rate (default 60), FSR 3.1 upscaling (temporal, sharper and steadier in motion than FSR 1, anti-aliases by itself), borderless window. Your mods, cheats, language and other lines are kept. Backup first, UNDO puts it back.",
+        "it": "Scrive l'ultratears.cfg di UltraTears con le opzioni del suo launcher: risoluzione = quella del tuo schermo nella sua forma (16:9, 16:10, 21:9, 32:9; di base e' 1920x1080), limite FPS = frequenza del monitor (di base 60), upscaling FSR 3.1 (temporale, piu' nitido e stabile in movimento di FSR 1, fa anche da anti-aliasing), finestra senza bordi. Mod, trucchi, lingua e altre righe restano. Backup prima, UNDO rimette tutto.",
+        "pt-BR": "Escreve o ultratears.cfg do UltraTears com as opcoes do proprio launcher: resolucao = a da sua tela no formato dela (16:9, 16:10, 21:9, 32:9; o padrao e 1920x1080), limite de FPS = taxa de atualizacao (padrao 60), upscaling FSR 3.1 (temporal, mais nitido e estavel em movimento que o FSR 1, tambem faz anti-aliasing), janela sem bordas. Mods, cheats, idioma e outras linhas ficam. Backup antes, UNDO desfaz.",
+        "es": "Escribe el ultratears.cfg de UltraTears con las opciones de su propio launcher: resolucion = la de tu pantalla en su forma (16:9, 16:10, 21:9, 32:9; por defecto 1920x1080), limite de FPS = tu tasa de refresco (por defecto 60), escalado FSR 3.1 (temporal, mas nitido y estable en movimiento que FSR 1, tambien hace anti-aliasing), ventana sin bordes. Tus mods, trucos, idioma y demas lineas se mantienen. Copia antes, UNDO lo deshace.",
+        "de": "Schreibt die ultratears.cfg von UltraTears mit den Optionen seines eigenen Launchers: Aufloesung = die deines Bildschirms in seinem Format (16:9, 16:10, 21:9, 32:9; Standard 1920x1080), FPS-Limit = deine Bildwiederholrate (Standard 60), FSR-3.1-Upscaling (temporal, schaerfer und ruhiger in Bewegung als FSR 1, glaettet Kanten selbst), randloses Fenster. Mods, Cheats, Sprache und andere Zeilen bleiben. Backup zuerst, UNDO stellt alles wieder her.",
+        "fr": "Ecrit le ultratears.cfg d'UltraTears avec les options de son propre launcher : resolution = celle de ton ecran dans son format (16:9, 16:10, 21:9, 32:9 ; par defaut 1920x1080), limite FPS = ta frequence (par defaut 60), upscaling FSR 3.1 (temporel, plus net et plus stable en mouvement que FSR 1, fait aussi l'anti-aliasing), fenetre sans bordure. Tes mods, cheats, langue et autres lignes restent. Sauvegarde d'abord, UNDO remet tout."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

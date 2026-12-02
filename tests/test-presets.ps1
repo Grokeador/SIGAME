@@ -1375,6 +1375,34 @@ $r = Invoke-PresetArgs 'mw2-si-ultra.ps1' @('-Undo')
 Check 'mw2 second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_MW2_DIR, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
 
+# ultratears-si-ultra: ultratears.cfg beside UltraTears.exe (kuraeow/ultratears src/launcher/ui.cpp)
+$ut = Join-Path $tmp 'ultratears'; $null = New-Item -ItemType Directory -Path $ut
+[IO.File]::WriteAllText((Join-Path $ut 'UltraTears.exe'), '')
+$uc = Join-Path $ut 'ultratears.cfg'
+[IO.File]::WriteAllText($uc, "lang=it`r`nfps=40`nscale=150`nmods_order=a,b`nfps=30`n")
+$u0 = Get-Hash $uc
+$env:SIGAME_UT_DIR = $ut
+$r = Invoke-PresetArgs 'ultratears-si-ultra.ps1' @()
+Check 'ultratears apply exit' $r.Code 0
+Check 'ultratears keys in place, own lines kept, scale 150 back to the game''s' ([IO.File]::ReadAllText($uc)) "lang=it`nfps=display`nmods_order=a,b`nresolution=display`nantialias=fsr3`nwindow=borderless`n"
+$u1 = Get-Hash $uc
+$null = Invoke-PresetArgs 'ultratears-si-ultra.ps1' @()
+Check 'ultratears apply again changes nothing' (Get-Hash $uc) $u1
+$r = Invoke-PresetArgs 'ultratears-si-ultra.ps1' @('-Undo')
+Check 'ultratears undo exit' $r.Code 0
+Check 'ultratears undo gives the same bytes' (Get-Hash $uc) $u0
+Check 'ultratears undo removes the backup' (Test-Path -LiteralPath "$uc.sigame.bak") $false
+[IO.File]::WriteAllText($uc, "scale=67`n")
+$null = Invoke-PresetArgs 'ultratears-si-ultra.ps1' @()
+Check 'ultratears keeps a lower FSR 3.1 scale' (([IO.File]::ReadAllText($uc)) -match "(?m)^scale=67$") $true
+$null = Invoke-PresetArgs 'ultratears-si-ultra.ps1' @('-Undo')
+$r = Invoke-PresetArgs 'ultratears-si-ultra.ps1' @('-Undo')
+Check 'ultratears second undo exit' $r.Code 3
+Remove-Item -LiteralPath (Join-Path $ut 'ultratears.cfg')
+$r = Invoke-PresetArgs 'ultratears-si-ultra.ps1' @()
+Check 'ultratears without ultratears.cfg exit' $r.Code 2
+Remove-Item Env:\SIGAME_UT_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
