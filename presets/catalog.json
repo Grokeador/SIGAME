@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "Updated": "2026-11-28",
+  "Updated": "2026-12-02",
   "Presets": [
     {
       "Id": "stalker-si-tactical",
@@ -1085,6 +1085,26 @@
         "es": "Desactiva los ajustes que la guía oficial del soporte de Paradox indica cambiar para el rendimiento: Depth of Field y Volumetrics (baja la calidad de las nubes volumétricas), más el Motion Blur, que según la misma guía hace que los FPS bajos se sientan peor. Solo cambian esas tres claves del Settings.coc del juego; la resolución y todo lo demás siguen siendo tuyos. UNDO devuelve tu archivo idéntico.",
         "de": "Schaltet die Einstellungen aus, die Paradox' eigener Support-Leitfaden für die Leistung empfiehlt: Depth of Field und Volumetrics (senkt die Qualität der volumetrischen Wolken), dazu Motion Blur, das laut demselben Leitfaden niedrige FPS schlechter wirken lässt. Nur diese drei Schlüssel in der Settings.coc des Spiels ändern sich; Auflösung und alles andere bleiben deine Wahl. UNDO stellt deine Datei exakt wieder her.",
         "fr": "Désactive les réglages que le guide officiel du support Paradox conseille de changer pour les performances : Depth of Field et Volumetrics (baisse la qualité des nuages volumétriques), plus le Motion Blur, qui selon le même guide rend les FPS bas plus pénibles. Seules ces trois clés du Settings.coc du jeu changent ; la résolution et tout le reste restent à vous. UNDO remet votre fichier à l'identique."
+      }
+    },
+    {
+      "Id": "mw2-si-ultra",
+      "Game": "Call of Duty: Modern Warfare 2 (MW2 Recompiled native PC port v0.9)",
+      "Title": "SI ULTRA",
+      "Match": "(?i)mw2-launcher|(^|\\| )mw2\\.exe( \\||$)|mw2.?recomp",
+      "DetectPath": "",
+      "Script": "mw2-si-ultra.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/PaulCombal/mw2-recompiled/blob/main/launcher/src/settings.rs",
+      "Video": "",
+      "Summary": {
+        "en": "Writes the .env file of MW2 Recompiled (the native PC recomp of Modern Warfare 2, 2009) for your monitor, with the port's own keys: the launcher's RESOLUTION row that fits your screen (up to 4K, 16:9, 16:10 or 4:3), FPS limit = your refresh rate, FOV 90 (console 65), 4x MSAA, 16x anisotropic, sharper 2x shadows, fullscreen. Your mods, network and own lines are kept. Backup first, UNDO puts it back.",
+        "it": "Scrive il file .env di MW2 Recompiled (il recomp nativo PC di Modern Warfare 2, 2009) per il tuo monitor, con le chiavi del port: la riga RESOLUTION del launcher adatta al tuo schermo (fino a 4K, 16:9, 16:10 o 4:3), limite FPS = frequenza del monitor, FOV 90 (console 65), MSAA 4x, anisotropico 16x, ombre 2x piu' nitide, schermo intero. Mod, rete e righe tue restano. Backup prima, UNDO rimette tutto.",
+        "pt-BR": "Escreve o arquivo .env do MW2 Recompiled (o recomp nativo de PC do Modern Warfare 2, 2009) para o seu monitor, com as chaves do proprio port: a linha RESOLUTION do launcher que cabe na sua tela (ate 4K, 16:9, 16:10 ou 4:3), limite de FPS = taxa de atualizacao, FOV 90 (console 65), MSAA 4x, anisotropico 16x, sombras 2x mais nitidas, tela cheia. Seus mods, rede e linhas proprias ficam. Backup antes, UNDO desfaz.",
+        "es": "Escribe el archivo .env de MW2 Recompiled (el recomp nativo de PC de Modern Warfare 2, 2009) para tu monitor, con las claves del propio port: la fila RESOLUTION del launcher que cabe en tu pantalla (hasta 4K, 16:9, 16:10 o 4:3), limite de FPS = tu frecuencia, FOV 90 (consola 65), MSAA 4x, anisotropico 16x, sombras 2x mas nitidas, pantalla completa. Tus mods, red y lineas propias se mantienen. Backup antes, UNDO lo revierte.",
+        "de": "Schreibt die .env-Datei von MW2 Recompiled (der native PC-Recomp von Modern Warfare 2, 2009) fuer deinen Monitor, mit den eigenen Schluesseln des Ports: die RESOLUTION-Zeile des Launchers, die zu deinem Bildschirm passt (bis 4K, 16:9, 16:10 oder 4:3), FPS-Limit = deine Bildwiederholrate, FOV 90 (Konsole 65), 4x MSAA, 16x anisotrop, schaerfere 2x-Schatten, Vollbild. Deine Mods, Netzwerk- und eigenen Zeilen bleiben. Backup zuerst, UNDO stellt es zurueck.",
+        "fr": "Ecrit le fichier .env de MW2 Recompiled (le recomp natif PC de Modern Warfare 2, 2009) pour ton ecran, avec les cles du port : la ligne RESOLUTION du launcher adaptee a ton ecran (jusqu'a 4K, 16:9, 16:10 ou 4:3), limite de FPS = ta frequence, FOV 90 (console 65), MSAA 4x, anisotrope 16x, ombres 2x plus nettes, plein ecran. Tes mods, reseau et lignes a toi restent. Sauvegarde d'abord, UNDO remet tout."
       }
     }
   ],

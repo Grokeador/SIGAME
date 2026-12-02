@@ -1338,6 +1338,43 @@ $r = Invoke-PresetArgs 'lostskies-si-ultra.ps1' @('-Undo')
 Check 'lostskies second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_REG_MOCK, Env:\SIGAME_LS_DIR, Env:\SIGAME_LS_REG, Env:\SIGAME_LS_GPUREG, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H
 
+# mw2-si-ultra: .env beside mw2-launcher.exe (PaulCombal/mw2-recompiled launcher/src/settings.rs)
+$mw = Join-Path $tmp 'mw2'; $null = New-Item -ItemType Directory -Path $mw
+$me = Join-Path $mw '.env'
+[IO.File]::WriteAllText($me, "MW2_NETWORK=lan
+MW2_NO_MSAA=1
+MW2_RENDER=960x540
+ZZ_OWN=x y
+")
+$m0 = Get-Hash $me
+$env:SIGAME_MW2_DIR = $mw; $env:SIGAME_TEST_W = '2560'; $env:SIGAME_TEST_H = '1440'; $env:SIGAME_TEST_HZ = '165'
+$r = Invoke-PresetArgs 'mw2-si-ultra.ps1' @()
+Check 'mw2 apply exit' $r.Code 0
+$t = [IO.File]::ReadAllText($me)
+Check 'mw2 1440p = console frame x2, no MW2_RENDER line' (($t -match "(?m)^MW2_SCALE=2$") -and ($t -notmatch 'MW2_RENDER=')) $true
+Check 'mw2 FPS limit = refresh rate' ($t -match "(?m)^MW2_FPS_LIMIT=165$") $true
+Check 'mw2 NO_MSAA replaced by MSAA 4' (($t -match "(?m)^MW2_MSAA=4$") -and ($t -notmatch 'NO_MSAA')) $true
+Check 'mw2 own lines kept, CR dropped' (($t -match "(?m)^MW2_NETWORK=lan$") -and ($t -match "(?m)^ZZ_OWN=x y$")) $true
+Check 'mw2 no CR written' ($t.Contains("`r")) $false
+Check 'mw2 lines in name order' (($t.Trim() -split "`n" | ForEach-Object { ($_ -split '=')[0] }) -join ',') 'MW2_ANISOTROPY,MW2_FOV,MW2_FPS_LIMIT,MW2_FULLSCREEN,MW2_MSAA,MW2_NETWORK,MW2_SCALE,MW2_SHADOW_SCALE,ZZ_OWN'
+$m1 = Get-Hash $me
+$null = Invoke-PresetArgs 'mw2-si-ultra.ps1' @()
+Check 'mw2 apply again changes nothing' (Get-Hash $me) $m1
+$r = Invoke-PresetArgs 'mw2-si-ultra.ps1' @('-Undo')
+Check 'mw2 undo exit' $r.Code 0
+Check 'mw2 undo gives the same bytes' (Get-Hash $me) $m0
+Check 'mw2 undo removes the backup' (Test-Path -LiteralPath "$me.sigame.bak") $false
+Remove-Item -LiteralPath $me
+$env:SIGAME_TEST_W = '1920'; $env:SIGAME_TEST_H = '1200'; $env:SIGAME_TEST_HZ = '60'
+$null = Invoke-PresetArgs 'mw2-si-ultra.ps1' @()
+$t = [IO.File]::ReadAllText($me)
+Check 'mw2 16:10 1200p = 960x600 x2' (($t -match "(?m)^MW2_RENDER=960x600$") -and ($t -match "(?m)^MW2_SCALE=2$")) $true
+$r = Invoke-PresetArgs 'mw2-si-ultra.ps1' @('-Undo')
+Check 'mw2 undo with no .env before removes it' (Test-Path -LiteralPath $me) $false
+$r = Invoke-PresetArgs 'mw2-si-ultra.ps1' @('-Undo')
+Check 'mw2 second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_MW2_DIR, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

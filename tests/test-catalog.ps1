@@ -49,6 +49,8 @@ $cards = @(
     @('Terraria', 'Terraria.exe', 'Terraria', 'terraria-si-lite'),
     @("Garry's Mod", 'gmod.exe', 'GarrysMod', ''),
     @('Geometry Dash', 'GeometryDash.exe', 'Geometry Dash', ''),
+    @('mw2', 'mw2-launcher.exe', 'mw2-v0.9.2-windows', 'mw2-si-ultra'),
+    @('Call of Duty: Modern Warfare 2 Campaign Remastered', 'MW2CR.exe', 'Modern Warfare 2 Campaign Remastered', ''),
     @('Among Us', 'Among Us.exe', 'Among Us', '')
 )
 foreach ($c in $cards) {
