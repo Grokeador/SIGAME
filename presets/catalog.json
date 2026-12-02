@@ -1246,6 +1246,26 @@
         "de": "Fur integrierte Grafik, Laptops und Mittelklasse-Karten: schreibt das Performance-Preset des Port-Overlays in ac6_settings.toml (FSR 3.1 Quality Upscaling, MSAA aus, 8x anisotrope Filterung, schwere Effekte auf Standard), wie F4 > Graphics.",
         "fr": "Pour les graphismes integres, les portables et les cartes milieu de gamme : ecrit dans ac6_settings.toml le preset Performance de l'overlay du port (upscaling FSR 3.1 Quality, MSAA coupe, filtrage anisotrope 8x, effets lourds par defaut), comme F4 > Graphics."
       }
+    },
+    {
+      "Id": "gunvalkyrie-si-lite",
+      "Game": "GunValkyrie (GunValkyrie Recomp native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)gun ?valkyrie|gvrecomp",
+      "DetectPath": "",
+      "Script": "gunvalkyrie-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/wootbeer/gvrecomp/blob/main/src/gfx/overlay.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: writes to gvrecomp.ini the frame rate the port's README gives a weak PC (a steady 30 fps, the game at full speed), Low shadows (\"lighter on the GPU\"), Lossless Scaling frame generation off, vertex work on the GPU, 1x scale and MSAA off.",
+        "it": "Per grafica integrata, portatili e schede deboli: scrive in gvrecomp.ini il frame rate che il README del port indica per un PC debole (30 fps stabili, gioco a velocita piena), ombre Low (\"piu leggere per la GPU\"), frame generation di Lossless Scaling spenta, vertici sulla GPU, scala 1x e MSAA spento.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: grava no gvrecomp.ini o frame rate que o README do port indica para um PC fraco (30 fps estaveis, jogo em velocidade total), sombras Low (\"mais leves para a GPU\"), frame generation do Lossless Scaling desligada, vertices na GPU, escala 1x e MSAA desligado.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: escribe en gvrecomp.ini la tasa de frames que el README del port indica para un PC debil (30 fps estables, juego a velocidad completa), sombras Low (\"mas ligeras para la GPU\"), frame generation de Lossless Scaling apagada, vertices en la GPU, escala 1x y MSAA apagado.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: schreibt in gvrecomp.ini die Bildrate, die das README des Ports fur einen schwachen PC nennt (stabile 30 fps, Spiel in voller Geschwindigkeit), Schatten Low (\"leichter fur die GPU\"), Lossless-Scaling-Frame-Generation aus, Vertex-Arbeit auf der GPU, Skalierung 1x und MSAA aus.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : ecrit dans gvrecomp.ini la frequence d'images que le README du port donne pour un PC faible (30 fps stables, jeu a pleine vitesse), ombres Low (\"plus legeres pour le GPU\"), frame generation de Lossless Scaling coupee, sommets sur le GPU, echelle 1x et MSAA coupe."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

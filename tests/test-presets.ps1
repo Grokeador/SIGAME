@@ -1636,6 +1636,37 @@ $r = Invoke-PresetArgs 'ac6-si-lite.ps1' @()
 Check 'ac6 without AceCombat6.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_AC6_DIR
 
+# gunvalkyrie-si-lite: gvrecomp.ini in the folder config.c gvr_data_dir picks, frame_rate 30 / shadows low (wootbeer/gvrecomp README, overlay.c, renderer.c)
+$gv = Join-Path $tmp 'gv'; $gp = Join-Path $tmp 'gvpref'; $null = New-Item -ItemType Directory -Path $gv
+[IO.File]::WriteAllText((Join-Path $gv 'GunValkyrieRecomp.exe'), '')
+$env:SIGAME_GV_DIR = $gv; $env:SIGAME_GV_PREF = $gp
+$gi = Join-Path $gv 'gvrecomp.ini'
+$r = Invoke-PresetArgs 'gunvalkyrie-si-lite.ps1' @()
+Check 'gv first start exit' $r.Code 0
+Check 'gv first start makes the portable.txt the game writes' (Test-Path -LiteralPath (Join-Path $gv 'portable.txt')) $true
+Check 'gv first start writes the preset' ([IO.File]::ReadAllText($gi)) "# GunValkyrie Recomp settings`nrender_scale=1`nmsaa=1`ngpu_vertex=1`ngpu_fixed=1`nlsfg_multiplier=1`nframe_rate=30`nshadows=low`n"
+$r = Invoke-PresetArgs 'gunvalkyrie-si-lite.ps1' @('-Undo')
+Check 'gv undo removes the new file and portable.txt' "$((Test-Path -LiteralPath $gi))$((Test-Path -LiteralPath (Join-Path $gv 'portable.txt')))" 'FalseFalse'
+$null = New-Item -ItemType Directory -Path $gp
+$gi = Join-Path $gp 'gvrecomp.ini'
+[IO.File]::WriteAllText($gi, "# GunValkyrie Recomp settings`r`ngame_dir=C:\gv`r`nrender_scale=4`r`nframe_rate=60`r`nshadows=high`r`nmenu=Escape`r`n")
+$g0 = Get-Hash $gi
+$r = Invoke-PresetArgs 'gunvalkyrie-si-lite.ps1' @()
+Check 'gv user folder exit' $r.Code 0
+Check 'gv user folder lines replaced, others kept, CRLF kept' ([IO.File]::ReadAllText($gi)) "# GunValkyrie Recomp settings`r`ngame_dir=C:\gv`r`nrender_scale=1`r`nframe_rate=30`r`nshadows=low`r`nmenu=Escape`r`nmsaa=1`r`ngpu_vertex=1`r`ngpu_fixed=1`r`nlsfg_multiplier=1`r`n"
+$g1 = Get-Hash $gi
+$null = Invoke-PresetArgs 'gunvalkyrie-si-lite.ps1' @()
+Check 'gv apply again changes nothing' (Get-Hash $gi) $g1
+$r = Invoke-PresetArgs 'gunvalkyrie-si-lite.ps1' @('-Undo')
+Check 'gv undo exit' $r.Code 0
+Check 'gv undo gives the same bytes' (Get-Hash $gi) $g0
+$r = Invoke-PresetArgs 'gunvalkyrie-si-lite.ps1' @('-Undo')
+Check 'gv second undo exit' $r.Code 3
+Remove-Item -LiteralPath (Join-Path $gv 'GunValkyrieRecomp.exe')
+$r = Invoke-PresetArgs 'gunvalkyrie-si-lite.ps1' @()
+Check 'gv without GunValkyrieRecomp.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_GV_DIR; Remove-Item Env:\SIGAME_GV_PREF
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

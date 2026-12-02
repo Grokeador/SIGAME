@@ -68,6 +68,8 @@ $cards = @(
     @('Xenoblade Chronicles 3', 'yuzu.exe', 'yuzu', ''),
     @('Ace Combat 6', 'AceCombat6.exe', 'GracemeriaRecomp', 'ac6-si-lite'),
     @('AceCombat6', 'AceCombat6.exe', 'Games', 'ac6-si-lite'),
+    @('GunValkyrie Recomp', 'GunValkyrieRecomp.exe', 'GunValkyrieRecomp', 'gunvalkyrie-si-lite'),
+    @('GunValkyrie', 'GunValkyrieRecomp.exe', 'Games', 'gunvalkyrie-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),
