@@ -3342,6 +3342,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'NotifCenterOff'
+        Name        = 'No Action Center and notifications in the taskbar (policy)'
+        Description = 'Sets the Microsoft Group Policy Remove Notifications and Action Center (DisableNotificationCenter = 1) for your user. Microsoft documents in Taskbar.admx that this policy removes Notifications and Action Center from the notification area on the taskbar; if you enable it, Notifications and Action Center are not displayed in the notification area, the user can read notifications when they appear but cannot review any notifications they miss. If you disable it or do not configure it, Notifications and Security and Maintenance are displayed on the taskbar. A reboot is required for this policy to take effect. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Taskbar.admx (Windows PolicyDefinitions), DisableNotificationCenter (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Action Center removed'
+        OffText     = 'Action Center as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'DisableNotificationCenter'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
