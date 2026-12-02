@@ -3987,6 +3987,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'AppsUserInfoAccessOff'
+        Name        = 'Apps (not desktop apps) cannot read your user name, account picture and domain (policy)'
+        Description = 'Sets the Microsoft Group Policy User management of sharing user name, account picture, and domain information with apps (not desktop apps) to Enabled with Always off (AllowUserInfoAccess = 2) for the whole PC. Microsoft documents in UserProfiles.admx that with Always off users will not be able to change this setting and the user name and account picture will not be shared with apps (not desktop apps); in addition apps (not desktop apps) that have the enterprise authentication capability will not be able to retrieve the user UPN, SIP/URI and DNS; selecting this option may have a negative impact on certain enterprise software and/or line of business apps that depend on the domain information protected by this setting to connect with network resources; if you do not configure or disable this policy, the user has full control over this setting and can turn it off and on. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy UserProfiles.admx (Windows PolicyDefinitions), UserInfoAccessAction / AllowUserInfoAccess (Enabled, Always off = 2, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'User info hidden from apps'
+        OffText     = 'User info sharing as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'AllowUserInfoAccess'; Type = 'DWord'; Value = 2 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
