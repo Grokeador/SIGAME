@@ -3447,6 +3447,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'MsgCloudSyncOff'
+        Name        = 'No message cloud sync (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Allow Message Service Cloud Sync to Disabled (AllowMessageSync = 0). Microsoft documents in Messaging.admx that this policy setting allows backup and restore of cellular text messages to Microsoft cloud services. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Messaging.admx (Windows PolicyDefinitions), AllowMessageSync (Disabled = 0)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Message cloud sync off'
+        OffText     = 'Message cloud sync as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Messaging'; Name = 'AllowMessageSync'; Type = 'DWord'; Value = 0 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

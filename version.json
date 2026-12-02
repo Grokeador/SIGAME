@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.100",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No first sign-in animation (Logon.admx EnableFirstLogonAnimation = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.101",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No message cloud sync (Messaging.admx AllowMessageSync = 0). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "e9484b2a2155417e00e6a9c6f5fddb9293771bdde3d8e8307faea0604d6ac2a3"
+      "Sha256": "27bdff64a2c7d3c6cac767277322f6cb73e6984fc0ff4a76cecc1519075535f0"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "f89d64f399f90a127c86abec98c2100ec6b97b083bdfc9f91ef7584a3bb11bfa"
+      "Sha256": "1585965b76406243fba5f7edf4237ae4c49d5f99aa3ec8d7634c591dc4b09e7f"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "35c3a4859a14211dc2c2698e2d498aa7010774af778b1b0387d4003c66cbb542"
+      "Sha256": "3636be24cf5eda1b9f4904a07140ff73140bbf3f3e94aea3b8ef7d9124ca9eac"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "62920afc534e4e2df194aea38eab2e65bb115294ed52aed937a4a93e57735c83"
+      "Sha256": "9031214de04505a9be4d088ff05b64cdefc5aff73ed3dc2cc39ba95f471902e0"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente animazione del primo accesso (Logon.admx EnableFirstLogonAnimation = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem animacao da primeira entrada (Logon.admx EnableFirstLogonAnimation = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin animacion del primer inicio de sesion (Logon.admx EnableFirstLogonAnimation = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Animation bei der ersten Anmeldung (Logon.admx EnableFirstLogonAnimation = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d animation de premiere connexion (Logon.admx EnableFirstLogonAnimation = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente sincronizzazione dei messaggi nel cloud (Messaging.admx AllowMessageSync = 0). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem sincronizacao de mensagens na nuvem (Messaging.admx AllowMessageSync = 0). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin sincronizacion de mensajes en la nube (Messaging.admx AllowMessageSync = 0). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Cloudsynchronisierung von Nachrichten (Messaging.admx AllowMessageSync = 0). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de synchronisation des messages dans le cloud (Messaging.admx AllowMessageSync = 0). UNDO remet votre ancienne valeur."
   }
 }
