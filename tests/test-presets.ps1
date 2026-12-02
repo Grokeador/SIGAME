@@ -1490,6 +1490,47 @@ $r = Invoke-PresetArgs 'mkw-si-ultrawide.ps1' @()
 Check 'mkw without mkwgame.id exit' $r.Code 2
 Remove-Item Env:\SIGAME_MKW_DIR
 
+# dkb-si-lite: dkb.ini beside dkb.exe, the 4 GB VRAM guide's values (Lucas-blip-png/dkb-pc-recomp runtime/cfg.c)
+$dk = Join-Path $tmp 'dkb'; $null = New-Item -ItemType Directory -Path $dk
+[IO.File]::WriteAllText((Join-Path $dk 'dkb.exe'), '')
+$di = Join-Path $dk 'dkb.ini'
+$dkAll = "[frame rate]`nfps_limit = 60`n[performance]`ntex_vram_pressure = 75`nsplit_draws = 16`nsplit_us = 100`n[display]`nvk_present = mailbox`nwindow_mode = borderless`nassume_focus = 1`nperf_overlay = fps`noutput_res = 1920x1080`nscene_res = auto`nupscaler = fsr`nsharpness = 40`n"
+$env:SIGAME_DKB_DIR = $dk
+$r = Invoke-PresetArgs 'dkb-si-lite.ps1' @()
+Check 'dkb apply without an ini exit' $r.Code 0
+Check 'dkb new ini has the guide keys by section' ([IO.File]::ReadAllText($di)) $dkAll
+$r = Invoke-PresetArgs 'dkb-si-lite.ps1' @('-Undo')
+Check 'dkb undo of a new ini exit' $r.Code 0
+Check 'dkb undo removes the ini it made' (Test-Path -LiteralPath $di) $false
+Check 'dkb undo removes the marker' (Test-Path -LiteralPath "$di.sigame.new") $false
+[IO.File]::WriteAllText($di, "# mine`r`n[display]`nDKB_SHARPNESS = 90`nupscaler=dlss`nsharpness = 70`n`n[audio]`nvolume = 80`n")
+$d0 = Get-Hash $di
+$r = Invoke-PresetArgs 'dkb-si-lite.ps1' @()
+Check 'dkb apply exit' $r.Code 0
+Check 'dkb last line of each key changed, own lines kept' ([IO.File]::ReadAllText($di)) "# mine`n[display]`nDKB_SHARPNESS = 90`nupscaler = fsr`nsharpness = 40`nvk_present = mailbox`nwindow_mode = borderless`nassume_focus = 1`nperf_overlay = fps`noutput_res = 1920x1080`nscene_res = auto`n`n[audio]`nvolume = 80`n[frame rate]`nfps_limit = 60`n[performance]`ntex_vram_pressure = 75`nsplit_draws = 16`nsplit_us = 100`n"
+$d1 = Get-Hash $di
+$null = Invoke-PresetArgs 'dkb-si-lite.ps1' @()
+Check 'dkb apply again changes nothing' (Get-Hash $di) $d1
+$r = Invoke-PresetArgs 'dkb-si-lite.ps1' @('-Undo')
+Check 'dkb undo exit' $r.Code 0
+Check 'dkb undo gives the same bytes' (Get-Hash $di) $d0
+Check 'dkb undo removes the backup' (Test-Path -LiteralPath "$di.sigame.bak") $false
+$r = Invoke-PresetArgs 'dkb-si-lite.ps1' @('-Undo')
+Check 'dkb second undo exit' $r.Code 3
+Remove-Item -LiteralPath $di
+$ti = Join-Path $dk 'totk.ini'
+[IO.File]::WriteAllText($ti, "[audio]`nvolume = 50`n")
+$t0 = Get-Hash $ti
+$null = Invoke-PresetArgs 'dkb-si-lite.ps1' @()
+Check 'dkb starts from an older totk.ini as the port does' ([IO.File]::ReadAllText($di)) ("[audio]`nvolume = 50`n" + $dkAll)
+Check 'dkb leaves totk.ini alone' (Get-Hash $ti) $t0
+$null = Invoke-PresetArgs 'dkb-si-lite.ps1' @('-Undo')
+Check 'dkb undo removes dkb.ini, totk.ini stays' ((Test-Path -LiteralPath $di), (Get-Hash $ti) -join ' ') ("False $t0")
+Remove-Item -LiteralPath (Join-Path $dk 'dkb.exe')
+$r = Invoke-PresetArgs 'dkb-si-lite.ps1' @()
+Check 'dkb without dkb.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_DKB_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

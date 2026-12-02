@@ -59,6 +59,9 @@ $cards = @(
     @('Call of Duty: Black Ops III', 'BlackOps3.exe', 'Call of Duty Black Ops III', ''),
     @('Mario Kart World', 'mkw.exe', 'mkw-recomp-0.1.21-windows-x64', 'mkw-si-ultrawide'),
     @('mkw', 'mkw.exe', 'Games', 'mkw-si-ultrawide'),
+    @('Donkey Kong Bananza', 'dkb.exe', 'DKB-Recomp', 'dkb-si-lite'),
+    @('dkb', 'dkb.exe', 'Games', 'dkb-si-lite'),
+    @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),
     @('MKWii', 'Dolphin.exe', 'Dolphin', ''),
     @('Mario Kart 8 Deluxe', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Among Us', 'Among Us.exe', 'Among Us', '')

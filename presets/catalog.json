@@ -1166,6 +1166,26 @@
         "de": "Schreibt die mkw.ini des Ports (die Einstellungsdatei seines Menues, auch die von RecompLauncher oder Choose game folder): Vollbild (Standard: ein Fenster) und Aspect ratio Window, das Bild in der Form deines Monitors, so sehen Ultrawide-Bildschirme mehr Strecke an den Seiten (Standard: das 16:9 der Konsole; ein gewaehltes 21:9, 32:9 oder 48:9 bleibt). Alle anderen Zeilen bleiben; Undo stellt die Datei wieder her.",
         "fr": "Ecrit le mkw.ini du port (le fichier de reglages de son menu, aussi celui de RecompLauncher ou de Choose game folder) : plein ecran (par defaut : une fenetre) et Aspect ratio Window, l'image a la forme de ton ecran, ainsi les ecrans ultrawide voient plus de circuit sur les cotes (par defaut : le 16:9 de la console ; un 21:9, 32:9 ou 48:9 choisi est garde). Toutes les autres lignes restent ; Undo restaure le fichier."
       }
+    },
+    {
+      "Id": "dkb-si-lite",
+      "Game": "Donkey Kong Bananza (dkb-pc-recomp native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)donkey.?kong.?bananza|dkb.?(pc.?)?recomp|(^|\\| )dkb(\\.exe)?( \\||$)",
+      "DetectPath": "",
+      "Script": "dkb-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Lucas-blip-png/dkb-pc-recomp/blob/main/docs/4gb-vram-optimization.md",
+      "Video": "",
+      "Summary": {
+        "en": "For 4 GB cards and gaming laptops: writes the port's own guide settings to dkb.ini (game display 1920x1080 with its FSR, textures released earlier, GPU work in smaller parts, borderless, frame rate on screen).",
+        "it": "Per schede da 4 GB e portatili da gioco: scrive in dkb.ini le impostazioni della guida del port (schermo del gioco 1920x1080 con il suo FSR, texture liberate prima, lavoro GPU in parti piu piccole, senza bordi, FPS a schermo).",
+        "pt-BR": "Para placas de 4 GB e notebooks gamer: grava no dkb.ini as configuracoes do guia do proprio port (tela do jogo 1920x1080 com o FSR dele, texturas liberadas antes, trabalho da GPU em partes menores, sem bordas, FPS na tela).",
+        "es": "Para tarjetas de 4 GB y portatiles gaming: escribe en dkb.ini los ajustes de la guia del propio port (pantalla del juego 1920x1080 con su FSR, texturas liberadas antes, trabajo de la GPU en partes mas pequenas, sin bordes, FPS en pantalla).",
+        "de": "Fur 4-GB-Karten und Gaming-Laptops: schreibt die Einstellungen aus dem Leitfaden des Ports in dkb.ini (Spielbild 1920x1080 mit seinem FSR, Texturen fruher freigegeben, GPU-Arbeit in kleineren Teilen, randlos, FPS im Bild).",
+        "fr": "Pour les cartes de 4 Go et les PC portables gaming : ecrit dans dkb.ini les reglages du guide du port (ecran du jeu 1920x1080 avec son FSR, textures liberees plus tot, travail GPU en plus petites parties, sans bordure, FPS a l'ecran)."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
