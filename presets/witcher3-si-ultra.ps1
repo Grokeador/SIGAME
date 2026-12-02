@@ -3,7 +3,7 @@
 # LEIA-ME: "Restore defaults" puts a game with its own profile back on the general defaults, filters off (src/helper/source/implementation/adapter-menu/adapter_menu.cpp).
 # This writes back the profile's structure, style and filter keys, same names, same values.
 # NeuralPreScalePercent is a value list in the mod's menu ("less % = faster job and less detail"). The author tested only the RX 9070 XT: XT stays at 100, the untested non-XT gets 75 = our limit.
-# Only an AMD Radeon RX 9070 / RX 9070 XT is written to: the mod's README supports no other card. Close the game first. The value applies when the game reopens.
+# Only an AMD Radeon RX 9070 / RX 9070 XT is written to: the README of AMDLSS5 1.6.1 (the version these values are for) supports no other card. Close the game first. The value applies when the game reopens.
 # Backup first (dlssnr_on_amd.ini.sigame.bak), every other line stays. -Undo puts your exact file back.
 param(
     [switch]$Undo
@@ -62,7 +62,7 @@ if ($env:SIGAME_TEST_GPU) {
     }
 }
 if ($Gpu -notmatch 'RX\s*9070') {
-    Write-Output '[SKIP] AMDLSS5 supports only the RX 9070 and RX 9070 XT: nothing written'
+    Write-Output '[SKIP] SI ULTRA is for AMDLSS5 1.6.1, which supports only the RX 9070 and RX 9070 XT: nothing written'
     exit 0
 }
 if (-not (Test-Path -LiteralPath $Ini)) {

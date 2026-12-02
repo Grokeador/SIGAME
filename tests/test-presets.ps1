@@ -1403,6 +1403,41 @@ $r = Invoke-PresetArgs 'ultratears-si-ultra.ps1' @()
 Check 'ultratears without ultratears.cfg exit' $r.Code 2
 Remove-Item Env:\SIGAME_UT_DIR
 
+# cod3-si-ultra: CoD3Recomp.ini beside CoD3SP_s.exe (FrankHUN88453/CoD3Recomp CoD3Host/settings.cpp)
+$c3 = Join-Path $tmp 'cod3'; $null = New-Item -ItemType Directory -Path $c3
+[IO.File]::WriteAllText((Join-Path $c3 'CoD3SP_s.exe'), '')
+$ci = Join-Path $c3 'CoD3Recomp.ini'
+$env:SIGAME_COD3_DIR = $c3
+$r = Invoke-PresetArgs 'cod3-si-ultra.ps1' @()
+Check 'cod3 apply without an ini exit' $r.Code 0
+Check 'cod3 new ini has the three keys' ([IO.File]::ReadAllText($ci)) "[graphics]`nshadow_quality = 3`naspect_ratio = 1`nwindow_mode = 1`n"
+$r = Invoke-PresetArgs 'cod3-si-ultra.ps1' @('-Undo')
+Check 'cod3 undo of a new ini exit' $r.Code 0
+Check 'cod3 undo removes the ini it made' (Test-Path -LiteralPath $ci) $false
+Check 'cod3 undo removes the marker' (Test-Path -LiteralPath "$ci.sigame.new") $false
+[IO.File]::WriteAllText($ci, "# menu`r`n[graphics]`nrenderer = 0`nwindow_mode = 0`naspect_ratio = 0`nshadow_quality = 1`n[game]`nfov = 80`n")
+$c0 = Get-Hash $ci
+$r = Invoke-PresetArgs 'cod3-si-ultra.ps1' @()
+Check 'cod3 apply exit' $r.Code 0
+Check 'cod3 keys in place, own lines kept' ([IO.File]::ReadAllText($ci)) "# menu`n[graphics]`nrenderer = 0`nwindow_mode = 1`naspect_ratio = 1`nshadow_quality = 3`n[game]`nfov = 80`n"
+$c1 = Get-Hash $ci
+$null = Invoke-PresetArgs 'cod3-si-ultra.ps1' @()
+Check 'cod3 apply again changes nothing' (Get-Hash $ci) $c1
+$r = Invoke-PresetArgs 'cod3-si-ultra.ps1' @('-Undo')
+Check 'cod3 undo exit' $r.Code 0
+Check 'cod3 undo gives the same bytes' (Get-Hash $ci) $c0
+Check 'cod3 undo removes the backup' (Test-Path -LiteralPath "$ci.sigame.bak") $false
+[IO.File]::WriteAllText($ci, "aspect_ratio = 2`nshadow_quality = 4`n")
+$null = Invoke-PresetArgs 'cod3-si-ultra.ps1' @()
+Check 'cod3 keeps a chosen 21:9 and 4096' ([IO.File]::ReadAllText($ci)) "[graphics]`nwindow_mode = 1`naspect_ratio = 2`nshadow_quality = 4`n"
+$null = Invoke-PresetArgs 'cod3-si-ultra.ps1' @('-Undo')
+$r = Invoke-PresetArgs 'cod3-si-ultra.ps1' @('-Undo')
+Check 'cod3 second undo exit' $r.Code 3
+Remove-Item -LiteralPath (Join-Path $c3 'CoD3SP_s.exe')
+$r = Invoke-PresetArgs 'cod3-si-ultra.ps1' @()
+Check 'cod3 without CoD3SP_s.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_COD3_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

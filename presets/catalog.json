@@ -817,7 +817,7 @@
       "Match": "(?i)witcher.?3",
       "DetectPath": "%ProgramFiles(x86)%\\Steam\\steamapps\\common\\The Witcher 3",
       "Script": "witcher3-si-ultra.ps1",
-      "Version": 1,
+      "Version": 2,
       "Undo": true,
       "Source": "https://github.com/Wehaveall/AMDLSS5",
       "Video": "",
@@ -1125,6 +1125,26 @@
         "es": "Escribe el ultratears.cfg de UltraTears con las opciones de su propio launcher: resolucion = la de tu pantalla en su forma (16:9, 16:10, 21:9, 32:9; por defecto 1920x1080), limite de FPS = tu tasa de refresco (por defecto 60), escalado FSR 3.1 (temporal, mas nitido y estable en movimiento que FSR 1, tambien hace anti-aliasing), ventana sin bordes. Tus mods, trucos, idioma y demas lineas se mantienen. Copia antes, UNDO lo deshace.",
         "de": "Schreibt die ultratears.cfg von UltraTears mit den Optionen seines eigenen Launchers: Aufloesung = die deines Bildschirms in seinem Format (16:9, 16:10, 21:9, 32:9; Standard 1920x1080), FPS-Limit = deine Bildwiederholrate (Standard 60), FSR-3.1-Upscaling (temporal, schaerfer und ruhiger in Bewegung als FSR 1, glaettet Kanten selbst), randloses Fenster. Mods, Cheats, Sprache und andere Zeilen bleiben. Backup zuerst, UNDO stellt alles wieder her.",
         "fr": "Ecrit le ultratears.cfg d'UltraTears avec les options de son propre launcher : resolution = celle de ton ecran dans son format (16:9, 16:10, 21:9, 32:9 ; par defaut 1920x1080), limite FPS = ta frequence (par defaut 60), upscaling FSR 3.1 (temporel, plus net et plus stable en mouvement que FSR 1, fait aussi l'anti-aliasing), fenetre sans bordure. Tes mods, cheats, langue et autres lignes restent. Sauvegarde d'abord, UNDO remet tout."
+      }
+    },
+    {
+      "Id": "cod3-si-ultra",
+      "Game": "Call of Duty 3 (CoD3Recomp native PC port)",
+      "Title": "SI ULTRA",
+      "Match": "(?i)cod3sp|cod3.?recomp|call.?of.?duty.?3(?!\\d)",
+      "DetectPath": "",
+      "Script": "cod3-si-ultra.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/FrankHUN88453/CoD3Recomp/blob/main/CoD3Host/settings.h",
+      "Video": "",
+      "Summary": {
+        "en": "Writes the port's own CoD3Recomp.ini (the F11/VIDEO menu's file, read at every start): borderless full screen (default: a window), the picture in your window's shape so wide screens see more to the sides with the HUD kept in the middle (default: the console's 16:9; a 21:9 or 32:9 you chose is kept), 2048 shadow maps (default: the console's 512 times the frame's scale; 4096 you chose is kept). The rest is already the port's highest by default. Every other line stays. Close the game first. Undo puts your file back.",
+        "it": "Scrive il CoD3Recomp.ini del port (il file del menu F11/VIDEO, letto a ogni avvio): schermo intero senza bordi (di base: finestra), immagine nella forma della tua finestra, cosi' gli schermi larghi vedono di piu' ai lati con l'HUD al centro (di base: il 16:9 della console; un 21:9 o 32:9 scelto da te resta), ombre a 2048 (di base: 512 della console per la scala del frame; 4096 scelto da te resta). Il resto e' gia' al massimo di base. Ogni altra riga resta. Chiudi prima il gioco. Undo rimette il tuo file.",
+        "pt-BR": "Escreve o CoD3Recomp.ini do port (o arquivo do menu F11/VIDEO, lido a cada inicio): tela cheia sem bordas (padrao: janela), a imagem no formato da sua janela, entao telas largas veem mais dos lados com o HUD no meio (padrao: o 16:9 do console; um 21:9 ou 32:9 que voce escolheu fica), sombras em 2048 (padrao: 512 do console vezes a escala do quadro; 4096 que voce escolheu fica). O resto ja e o maximo do port por padrao. Todas as outras linhas ficam. Feche o jogo antes. Desfazer devolve seu arquivo.",
+        "es": "Escribe el CoD3Recomp.ini del port (el archivo del menu F11/VIDEO, leido en cada inicio): pantalla completa sin bordes (por defecto: ventana), la imagen con la forma de tu ventana, asi las pantallas anchas ven mas a los lados con el HUD en el centro (por defecto: el 16:9 de la consola; un 21:9 o 32:9 que elegiste se queda), sombras a 2048 (por defecto: 512 de la consola por la escala del cuadro; 4096 que elegiste se queda). El resto ya es lo maximo del port por defecto. Las demas lineas se quedan. Cierra el juego antes. Deshacer devuelve tu archivo.",
+        "de": "Schreibt die CoD3Recomp.ini des Ports (die Datei des F11/VIDEO-Menues, bei jedem Start gelesen): randloses Vollbild (Standard: Fenster), das Bild im Format deines Fensters, so sehen breite Bildschirme mehr an den Seiten, das HUD bleibt in der Mitte (Standard: 16:9 der Konsole; ein gewaehltes 21:9 oder 32:9 bleibt), Schatten mit 2048 (Standard: 512 der Konsole mal Bildskalierung; gewaehlte 4096 bleiben). Der Rest ist im Port schon standardmaessig am hoechsten. Alle anderen Zeilen bleiben. Schliesse zuerst das Spiel. Rueckgaengig stellt deine Datei wieder her.",
+        "fr": "Ecrit le CoD3Recomp.ini du port (le fichier du menu F11/VIDEO, lu a chaque lancement) : plein ecran sans bordure (par defaut : fenetre), l'image a la forme de ta fenetre, les ecrans larges voient plus sur les cotes avec le HUD au centre (par defaut : le 16:9 de la console ; un 21:9 ou 32:9 choisi reste), ombres en 2048 (par defaut : 512 de la console fois l'echelle de l'image ; 4096 choisi reste). Le reste est deja au maximum du port par defaut. Toutes les autres lignes restent. Ferme le jeu avant. Annuler remet ton fichier."
       }
     }
   ],

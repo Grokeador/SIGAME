@@ -54,6 +54,9 @@ $cards = @(
     @('The Legend of Zelda: Tears of the Kingdom', 'totk.exe', 'totk-pc-recomp', 'totk-si-ultra'),
     @('Weeping of the Empire', 'TotK Launcher.exe', 'Weeping of the Empire', ''),
     @('Tears of the Kingdom', 'UltraTears Launcher.exe', 'UltraTears-0.4.0-windows-x86_64', 'ultratears-si-ultra'),
+    @('Call of Duty 3', 'CoD3SP_s.exe', 'CoD3Recomp', 'cod3-si-ultra'),
+    @('CoD3SP_s', 'CoD3SP_s.exe', 'Games', 'cod3-si-ultra'),
+    @('Call of Duty: Black Ops III', 'BlackOps3.exe', 'Call of Duty Black Ops III', ''),
     @('Among Us', 'Among Us.exe', 'Among Us', '')
 )
 foreach ($c in $cards) {
