@@ -3792,6 +3792,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'StartRunAsOtherUserOn'
+        Name        = 'Run as different user command shown in Start (policy)'
+        Description = 'Sets the Microsoft Group Policy Show Run as different user command on Start (ShowRunAsDifferentUserInStart = 1) for your user. Microsoft documents in StartMenu.admx that this policy setting shows or hides the Run as different user command on the Start application bar; if you enable this setting, users can access the Run as different user command from Start for applications which support this functionality; if you disable or do not configure it, users cannot access the Run as different user command from Start for any applications. This setting does not prevent users from using other methods, such as the shift right-click menu on application jumplists in the taskbar, to issue the Run as different user command. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy StartMenu.admx (Windows PolicyDefinitions), ShowRunAsDifferentUserInStart / ShowRunAsDifferentUserInStart (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Run as different user shown in Start'
+        OffText     = 'Run as different user as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'ShowRunAsDifferentUserInStart'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

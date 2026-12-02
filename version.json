@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.127",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Microsoft Defender Antivirus creates a daily system restore point before cleaning (WindowsDefender.admx DisableRestorePoint = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.128",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Run as different user command shown in Start (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "8adaf30b315db28e738ede553d800ea1aa8c655f0d8c28dfb11d68bf25a7e63e"
+      "Sha256": "792061589133754b563eb4f85e7db8862db05edfff6fab69887c40f8492b1e40"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "192125f383a4e0bb7c89f9e38ae7237af5b84bdc246d7edade9bfca86bee3765"
+      "Sha256": "dbcfc99cef8e7d01c265f98415d924d1c2fbd1dcce03fa8a4315dc1f7cd404d9"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "3cc72cbb6bd15fe4687e6b7ee8b26de8045269d386dbaeab04cd53c68df4126a"
+      "Sha256": "c77b375be1426ad2c34aaa5034ed27fb9c35c941dd5325aa1e60667d0487ff43"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "1e870ac57e71100d8c30562248f866fe9e046b7c3c0e178992c7e68f7b60712f"
+      "Sha256": "d77c2f8280ebb8cfd132b8856d112d9b9dfb6d63b1f5a774e7b7322d909d03f3"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Punto di ripristino giornaliero di Defender prima della pulizia (WindowsDefender.admx DisableRestorePoint = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Ponto de restauracao diario do Defender antes da limpeza (WindowsDefender.admx DisableRestorePoint = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Punto de restauracion diario de Defender antes de la limpieza (WindowsDefender.admx DisableRestorePoint = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Taeglicher Defender-Wiederherstellungspunkt vor der Bereinigung (WindowsDefender.admx DisableRestorePoint = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Point de restauration quotidien de Defender avant le nettoyage (WindowsDefender.admx DisableRestorePoint = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Comando Esegui come altro utente in Start (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Comando Executar como usuario diferente no Iniciar (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Comando Ejecutar como otro usuario en Inicio (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Befehl Als anderer Benutzer ausfuehren im Startmenue (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Commande Executer en tant qu autre utilisateur dans Demarrer (StartMenu.admx ShowRunAsDifferentUserInStart = 1). UNDO remet votre ancienne valeur."
   }
 }
