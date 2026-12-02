@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.104",
-  "Notes": "Removed tweak No web service lookup for unknown file types (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): Microsoft Windows.adml lists this policy as supported only on Windows XP, Vista, 7, Server 2003 and Server 2008.",
+  "Version": "2026.11.28.105",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No privacy settings screens at sign-in (OOBE.admx DisablePrivacyExperience = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "531c31b258c7f581b6fb67f18488aacc648e4c04761eedeba2a6d7c3947c011d"
+      "Sha256": "3e7d24c99fa4860469a898858f13b02c7b296abdf5911ab6f464c5a8eac2dd06"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "ebe76b49ce8256a733b975fc9cb0d6e2b270fadd57ff0789bff04e75264a7c84"
+      "Sha256": "47185bd996c276aafa00a5da98277cf52fa317d161aeff724084baec9db2068d"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "6d38b0f27d7f40edff808e44dbe3cef192e0d97df60f3512997562933cb4bc81"
+      "Sha256": "8d7a7ffad61cbb38abd0d11ab2204de518ddf31ffdd80a5c26caae88f4390805"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "1dd2ff2974c1f18e18435bf012c650c717c284169d16bf249b6bfd7087fd4b6d"
+      "Sha256": "61ede4e5cb4bc7fb9e687437face01abdb1a5a702cc52c1cd6cdc00f3dd95653"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Tolto il tweak Nessuna ricerca sul web per tipi di file sconosciuti (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): il Windows.adml di Microsoft indica questa policy come supportata solo su Windows XP, Vista, 7, Server 2003 e Server 2008.",
-    "pt-BR": "Removido o tweak Sem busca na web para tipos de arquivo desconhecidos (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): o Windows.adml da Microsoft indica esta politica como suportada somente no Windows XP, Vista, 7, Server 2003 e Server 2008.",
-    "es": "Quitado el tweak Sin busqueda web para tipos de archivo desconocidos (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): el Windows.adml de Microsoft indica esta directiva como compatible solo con Windows XP, Vista, 7, Server 2003 y Server 2008.",
-    "de": "Tweak Keine Websuche fuer unbekannte Dateitypen entfernt (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith): Microsofts Windows.adml fuehrt diese Richtlinie nur fuer Windows XP, Vista, 7, Server 2003 und Server 2008 als unterstuetzt.",
-    "fr": "Tweak Pas de recherche Web pour les types de fichiers inconnus retire (ICM.admx ShellNoUseInternetOpenWith_2, NoInternetOpenWith) : le Windows.adml de Microsoft indique cette strategie comme prise en charge uniquement sur Windows XP, Vista, 7, Server 2003 et Server 2008."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente schermate delle impostazioni di privacy all accesso (OOBE.admx DisablePrivacyExperience = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem telas de configuracoes de privacidade no logon (OOBE.admx DisablePrivacyExperience = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin pantallas de configuracion de privacidad al iniciar sesion (OOBE.admx DisablePrivacyExperience = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Bildschirme fuer Datenschutzeinstellungen bei der Anmeldung (OOBE.admx DisablePrivacyExperience = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas d ecrans de parametres de confidentialite a la connexion (OOBE.admx DisablePrivacyExperience = 1). UNDO remet votre ancienne valeur."
   }
 }

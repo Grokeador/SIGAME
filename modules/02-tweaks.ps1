@@ -3447,6 +3447,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'PrivacyOobeOff'
+        Name        = 'No privacy settings screens at sign-in (policy)'
+        Description = 'Sets for the whole PC the Microsoft Group Policy Do not launch privacy settings experience on user logon (DisablePrivacyExperience = 1). Microsoft documents in OOBE.admx that when signing in to a new user account for the first time, or after an upgrade in some scenarios, the user may see a screen or a series of screens asking to choose privacy settings for the account, and that if this policy is enabled the privacy experience will not launch for newly created user accounts or for accounts that would be prompted to choose their privacy settings after an upgrade. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy OOBE.admx (Windows PolicyDefinitions), DisablePrivacyExperience (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Privacy settings screens at sign-in off'
+        OffText     = 'Privacy settings screens as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE'; Name = 'DisablePrivacyExperience'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
