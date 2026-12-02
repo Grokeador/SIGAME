@@ -3552,6 +3552,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'BalloonNotificationsOn'
+        Name        = 'Classic balloon notifications instead of toasts (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Disable showing balloon notifications as toasts (EnableLegacyBalloonNotifications = 1). Microsoft documents in Taskbar.admx that this policy turns off the feature that converts balloons to toast notifications; if you enable it, system and application notifications render as balloons instead of toast notifications; Microsoft says to enable it if a specific app or system component that uses balloon notifications has compatibility issues with toast notifications; if you disable or do not configure it, all notifications appear as toast notifications. A restart is required for this policy to take effect. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Taskbar.admx (Windows PolicyDefinitions), EnableLegacyBalloonNotifications (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Notifications shown as balloons (after restart)'
+        OffText     = 'Notifications as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'EnableLegacyBalloonNotifications'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

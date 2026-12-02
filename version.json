@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.111",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Hide Switch user entry points (Logon.admx HideFastUserSwitching = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.112",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Classic balloon notifications instead of toasts (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "595c63c4f3f3706aad7f60d3cf096cb66de1950c27e5e5ebb245cf5169a7432e"
+      "Sha256": "f532b994a6d000c295c38e0f3346fe26db1ee1477ee20a93bf28a4881f34b248"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "d012eacdde0a7a25c8d2666c60c6ae967e255fb4f85952bbf30e60bb81a6bef2"
+      "Sha256": "c48a8435ecd1272f3a5fe474d35dc7847f0fb7cb66dcd65d8b18a05751bcc25a"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "9e90cb6f719f9348fcc21235021f4be4d74894797a21d17d122d897ff8d61738"
+      "Sha256": "31e8dde3dc6e658bf4f5c20081347dfb7309a1aa8a7285de8f755dcec383caaf"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "28278ff7d3827ea78bda5d94e33e3bae470014a19101a39d33e49ef77b3dc31b"
+      "Sha256": "0b3da45b7ee041f443484317c4aa272ee3aca87652f11bf8655ff172d09f52bd"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Nascondi i punti di accesso a Cambia utente (Logon.admx HideFastUserSwitching = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Ocultar pontos de entrada de Trocar Usuario (Logon.admx HideFastUserSwitching = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Ocultar los puntos de entrada de Cambiar usuario (Logon.admx HideFastUserSwitching = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Einstiegspunkte fuer Benutzer wechseln ausblenden (Logon.admx HideFastUserSwitching = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Masquer les points d entree de Changer d utilisateur (Logon.admx HideFastUserSwitching = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Notifiche a fumetto classiche invece dei toast (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Notificacoes de balao classicas (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Notificaciones de globo clasicas (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Klassische Sprechblasen statt Popupbenachrichtigungen (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Bulles de notification classiques au lieu des toasts (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO remet votre ancienne valeur."
   }
 }
