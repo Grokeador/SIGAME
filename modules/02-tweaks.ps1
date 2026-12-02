@@ -3942,6 +3942,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'LocationScriptingOff'
+        Name        = 'Windows location scripting off (policy, your user)'
+        Description = 'Sets the Microsoft Group Policy Turn off location scripting to Enabled (DisableLocationScripting = 1) for your user. Microsoft documents in Sensors.admx that this policy setting turns off scripting for the location feature; if you enable it, scripts for the location feature will not run; if you disable or do not configure it, all location scripts will run. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Sensors.admx (Windows PolicyDefinitions), DisableLocationScripting_1 / DisableLocationScripting (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Location scripting off'
+        OffText     = 'Location scripting as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\LocationAndSensors'; Name = 'DisableLocationScripting'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

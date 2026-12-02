@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.137",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Windows scheduled diagnostics off (sdiagschd.admx EnabledExecution = 0). UNDO puts your old value back.",
+  "Version": "2026.11.28.138",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Windows location scripting off (Sensors.admx DisableLocationScripting = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "b45ad39db82f4799b3fe7afaf35bcd3695ec933653f572756a974e30c7cdd60a"
+      "Sha256": "e1ddb23ca0fc58414de3d920922deb871760fd1684d4a44db89c1c1e9d008296"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "a3a15599e28b545bec18a045950c7a01fae4d06e1dbd06d28dcad4c90a524483"
+      "Sha256": "5e4e1a756fe4014536ba4dae10ef678b94f0961051e384b30b8aeea462f40382"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "119811bdc50d73cf996abf4745ec9783ca4a295baf96d0cb3dd538bbe002fcdc"
+      "Sha256": "18ca4b1c12365e4128bdfb144229bcc50c0cf02813c50823a308d608279a29cb"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "776ebccb6cccccc05db85b1b8a42e227027c062266cf16dee506d6bae8e3fe03"
+      "Sha256": "2959a740703ff7f19727f6bd4927378c50d73b760afe86623109a518793502cc"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Diagnostica programmata di Windows spenta (sdiagschd.admx EnabledExecution = 0). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Diagnostico programado do Windows desligado (sdiagschd.admx EnabledExecution = 0). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Diagnostico programado de Windows apagado (sdiagschd.admx EnabledExecution = 0). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Geplante Windows-Diagnose aus (sdiagschd.admx EnabledExecution = 0). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Diagnostics planifies de Windows coupes (sdiagschd.admx EnabledExecution = 0). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Script di posizione di Windows spenti (Sensors.admx DisableLocationScripting = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Script de local do Windows desligado (Sensors.admx DisableLocationScripting = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Scripts de ubicacion de Windows apagados (Sensors.admx DisableLocationScripting = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows-Standortskripts aus (Sensors.admx DisableLocationScripting = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Scripts de localisation de Windows coupes (Sensors.admx DisableLocationScripting = 1). UNDO remet votre ancienne valeur."
   }
 }
