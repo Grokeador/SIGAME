@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.94",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No Action Center and notifications in the taskbar (Taskbar.admx DisableNotificationCenter = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.95",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No Diagnostic Data Viewer (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "7cbba660d5b91ad707b19b5af26947fdbfeace365e8087de76c9fad98b022a3e"
+      "Sha256": "8369414c753f3fb20ac6e119157489498931b3af0b46a24b338dbee32b84fcb6"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "e73bd5834109c83e69fcf660638ad1d41f3f9158839c970609b1bfd815e48618"
+      "Sha256": "eea2f5485907006a4575456250f7bee6cc92d6d33935bb526fefa8806d20d9c7"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "0179d1412224dc59e304c6a3efd04b759162b27c8c566c193914da7e94d766d4"
+      "Sha256": "39e54fcdc4c7df4c7375cb76a6360b28fe301969d1d31c4b1a5b7ab90f772698"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "415c7ae8c1c12cacb77153f876786bfb5278cf0a155388012f345d693bd9a125"
+      "Sha256": "f08932c85ae64c01f271220b64b4e092f846446060066ca5f4e62261ddeeaf41"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente Centro notifiche nella barra delle applicazioni (Taskbar.admx DisableNotificationCenter = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Central de Acoes e Notificacoes na barra de tarefas (Taskbar.admx DisableNotificationCenter = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Centro de actividades en la barra de tareas (Taskbar.admx DisableNotificationCenter = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Kein Info-Center in der Taskleiste (Taskbar.admx DisableNotificationCenter = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de Centre de notifications dans la barre des taches (Taskbar.admx DisableNotificationCenter = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente Visualizzatore dati di diagnostica (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem Visualizador de Dados de Diagnostico (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin Visor de datos de diagnostico (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Diagnosedatenanzeige (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de Visionneuse des donnees de diagnostic (DataCollection.admx DisableDiagnosticDataViewer = 1). UNDO remet votre ancienne valeur."
   }
 }

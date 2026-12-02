@@ -3357,6 +3357,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'DiagViewerOff'
+        Name        = 'No Diagnostic Data Viewer (policy)'
+        Description = 'Sets the Microsoft Group Policy Disable diagnostic data viewer (DisableDiagnosticDataViewer = 1) for the whole PC. Microsoft documents in DataCollection.admx that this policy controls whether users can enable and launch the Diagnostic Data Viewer from the Diagnostic and Feedback Settings page; if you enable it, the Diagnostic Data Viewer is not enabled in the Settings page and the viewer is prevented from showing diagnostic data collected by Microsoft from the device. If you disable it or do not configure it, the Diagnostic Data Viewer is enabled in the Settings page. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy DataCollection.admx (Windows PolicyDefinitions), DisableDiagnosticDataViewer (Enabled = 1)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Diagnostic Data Viewer off'
+        OffText     = 'Diagnostic Data Viewer as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name = 'DisableDiagnosticDataViewer'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
