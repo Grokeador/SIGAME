@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.125",
-  "Notes": "New tweak with a documented Microsoft Group Policy: No automatic sign-in and lock of the last user after a restart (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.126",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Turn off Microsoft Defender Antivirus enhanced notifications (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "2c7c7419052008e20e57a0c75e92aa20b2d2179406d3130a7bd47d7500f0107a"
+      "Sha256": "8b02559f4791e28302f7fd9941317b6b71404f78ce734b48a2e17abb3c236c10"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "5cee13fa7beb7cfd8e48c79a54614332d98d5893041f4a5e94467a3a4dc77092"
+      "Sha256": "6efe2495ccaca00ebb0b0332fc8e0bbf9110f592d22d3faffebc75b834e6bc6f"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "4783cd481534cd9e91ce308b954529b6016ebbe17d255c1308a35348ce5c061b"
+      "Sha256": "0569c8e6ee0124fd8b7cff0342983eb01b96e9d571dc308c7563a34a920001a3"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "3565631fbfdc260b1b5394db57571053fcfb2e7af1214c4516f6bacfdfcf3ec3"
+      "Sha256": "22fb2d03a830e41035213072edc411f435b4a6d40a6eb64e7a459e58f708761a"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente accesso e blocco automatici dopo il riavvio (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem entrada e bloqueio automaticos apos reiniciar (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin inicio de sesion y bloqueo automaticos tras reiniciar (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine automatische Anmeldung und Sperre nach Neustart (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de connexion et verrouillage automatiques apres redemarrage (WinLogon.admx DisableAutomaticRestartSignOn = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente notifiche avanzate di Microsoft Defender Antivirus (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem notificacoes avancadas do Microsoft Defender Antivirus (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin notificaciones mejoradas de Antivirus de Microsoft Defender (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine erweiterten Benachrichtigungen von Microsoft Defender Antivirus (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de notifications avancees de l Antivirus Microsoft Defender (WindowsDefender.admx DisableEnhancedNotifications = 1). UNDO remet votre ancienne valeur."
   }
 }

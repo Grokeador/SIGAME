@@ -3762,6 +3762,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'DefenderEnhancedNotifyOff'
+        Name        = 'Turn off Microsoft Defender Antivirus enhanced notifications (policy)'
+        Description = 'Sets the Microsoft Group Policy Turn off enhanced notifications (DisableEnhancedNotifications = 1) for the whole PC. Microsoft documents in WindowsDefender.admx that this policy setting specifies whether Microsoft Defender Antivirus enhanced notifications display on clients; if you disable or do not configure it, they display; if you enable it, they do not display. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsDefender.admx (Windows PolicyDefinitions), Reporting_DisableEnhancedNotifications / DisableEnhancedNotifications (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Defender enhanced notifications off'
+        OffText     = 'Defender enhanced notifications as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting'; Name = 'DisableEnhancedNotifications'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
