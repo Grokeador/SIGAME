@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.122",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Prevent clients from querying the index remotely (Search.admx PreventRemoteQueries = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.123",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Prevent the use of security questions for local accounts (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "68a4d8dea8df32eec33bc67e5b3078856c0ebd0b3c225bf38aba56fee02ab5b2"
+      "Sha256": "660b68d7f62be59075f32613a75cba036a6c0c7d3b6d6d22c1bdff4d3e06c940"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "b44174dbd9dae4732540bc23d5d49c215703a291526983b513d8b5116ba0770d"
+      "Sha256": "c83ed42c61f72f799115f7d6035166171c7a93b45f7d259f4c8eb5a35b2a25a7"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "94198a62be1199e2282ca686b944a7696dc916b4283b232de5409c253716aa9b"
+      "Sha256": "44a2bc5a847d784ba96fe75dd4772ed8c1f3908db1b82564e100ad259ad2527b"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "1f1b9b31636950a277d5ebc950193a1c86652af5abcb71533555b71dca5286af"
+      "Sha256": "64ba744cfb3c5b8985bfeeb4172732ef4e37894c9d7077cc6a126f3947a362ca"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Niente ricerche remote nell indice (Search.admx PreventRemoteQueries = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem consultas remotas ao indice (Search.admx PreventRemoteQueries = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin consultas remotas al indice (Search.admx PreventRemoteQueries = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Remoteabfragen des Index (Search.admx PreventRemoteQueries = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de requetes distantes sur l index (Search.admx PreventRemoteQueries = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente domande di sicurezza per gli account locali (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem perguntas de seguranca para contas locais (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin preguntas de seguridad para cuentas locales (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine Sicherheitsfragen fuer lokale Konten (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de questions de securite pour les comptes locaux (CredUI.admx NoLocalPasswordResetQuestions = 1). UNDO remet votre ancienne valeur."
   }
 }

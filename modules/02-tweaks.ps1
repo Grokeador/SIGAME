@@ -3717,6 +3717,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'LocalSecurityQuestionsOff'
+        Name        = 'Prevent the use of security questions for local accounts (policy)'
+        Description = 'Sets the Microsoft Group Policy Prevent the use of security questions for local accounts (NoLocalPasswordResetQuestions = 1) for the whole PC. Microsoft documents in CredUI.admx that if you turn on this policy setting, local users will not be able to set up and use security questions to reset their passwords. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy CredUI.admx (Windows PolicyDefinitions), NoLocalPasswordResetQuestions (Enabled = 1, Machine)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Local security questions off'
+        OffText     = 'Local security questions as before'
+        Registry    = @(
+            @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'NoLocalPasswordResetQuestions'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
