@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.138",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Windows location scripting off (Sensors.admx DisableLocationScripting = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.139",
+  "Notes": "New tweak with a documented Microsoft Group Policy: Windows Media Player codec download blocked (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "e1ddb23ca0fc58414de3d920922deb871760fd1684d4a44db89c1c1e9d008296"
+      "Sha256": "9efc659a05eb1611992c8ddf4375c3b4af71e8983cffeda250acc819689495c7"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "5e4e1a756fe4014536ba4dae10ef678b94f0961051e384b30b8aeea462f40382"
+      "Sha256": "827528a775f63fd476634b992c816ebbab3bfdeaa1a2ef7a26ca54d09d9ac77d"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "18ca4b1c12365e4128bdfb144229bcc50c0cf02813c50823a308d608279a29cb"
+      "Sha256": "f77262a6550a7954566f118c484df965987267534d3064c573af6e4eb768ac32"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "2959a740703ff7f19727f6bd4927378c50d73b760afe86623109a518793502cc"
+      "Sha256": "ef7725c8c69efacdf67997b988077e7e12b3e7e02c9c939e4340cc199c975815"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Script di posizione di Windows spenti (Sensors.admx DisableLocationScripting = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Script de local do Windows desligado (Sensors.admx DisableLocationScripting = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Scripts de ubicacion de Windows apagados (Sensors.admx DisableLocationScripting = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Windows-Standortskripts aus (Sensors.admx DisableLocationScripting = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Scripts de localisation de Windows coupes (Sensors.admx DisableLocationScripting = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Download dei codec di Windows Media Player bloccato (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Download de codecs do Windows Media Player bloqueado (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Descarga de codecs de Windows Media Player bloqueada (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Codec-Download von Windows Media Player blockiert (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Telechargement de codecs du Lecteur Windows Media bloque (WindowsMediaPlayer.admx PreventCodecDownload = 1). UNDO remet votre ancienne valeur."
   }
 }

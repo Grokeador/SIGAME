@@ -3957,6 +3957,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'WmpCodecDownloadOff'
+        Name        = 'Windows Media Player automatic codec download blocked (policy, your user)'
+        Description = 'Sets the Microsoft Group Policy Prevent Codec Download to Enabled (PreventCodecDownload = 1) for your user. Microsoft documents in WindowsMediaPlayer.admx that this policy setting allows you to prevent Windows Media Player from downloading codecs; if you enable it, the Player is prevented from automatically downloading codecs to your computer, and the Download codecs automatically check box on the Player tab is not available; if you disable it, codecs are automatically downloaded and the check box is not available; if you do not configure it, users can change the setting of the Download codecs automatically check box. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy WindowsMediaPlayer.admx (Windows PolicyDefinitions), PolicyCodecUpdate / PreventCodecDownload (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'Codec download blocked'
+        OffText     = 'Codec download as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\WindowsMediaPlayer'; Name = 'PreventCodecDownload'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks
