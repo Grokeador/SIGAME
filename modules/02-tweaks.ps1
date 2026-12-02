@@ -3567,6 +3567,21 @@ function Get-SITweakTable {
         )
     }
 
+    $tweaks += @{
+        Id          = 'TrayIconPromotionOff'
+        Name        = 'No automatic promotion of new tray icons (policy)'
+        Description = 'Sets for your user the Microsoft Group Policy Turn off automatic promotion of notification icons to the taskbar (NoSystraySystemPromotion = 1). Microsoft documents in Taskbar.admx that this policy setting lets you turn off automatic promotion of notification icons to the taskbar; if you enable it, newly added notification icons are not temporarily promoted to the taskbar; users can still configure icons to be shown or hidden in the Notification Control Panel; if you disable or do not configure it, newly added notification icons are temporarily promoted to the taskbar. UNDO puts your old value back.'
+        Source      = 'Microsoft: Group Policy Taskbar.admx (Windows PolicyDefinitions), NoSystraySystemPromotion (Enabled = 1, User)'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        OnText      = 'New tray icons stay hidden'
+        OffText     = 'Tray icon promotion as before'
+        Registry    = @(
+            @{ Path = 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'; Name = 'NoSystraySystemPromotion'; Type = 'DWord'; Value = 1 }
+        )
+    }
+
     if (Get-Command Set-SITweakLanguage -ErrorAction SilentlyContinue) { Set-SITweakLanguage -Tweaks $tweaks }
     $script:SITweakTableCache = $tweaks
     return $tweaks

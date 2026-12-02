@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.112",
-  "Notes": "New tweak with a documented Microsoft Group Policy: Classic balloon notifications instead of toasts (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO puts your old value back.",
+  "Version": "2026.11.28.113",
+  "Notes": "New tweak with a documented Microsoft Group Policy: No automatic promotion of new tray icons (Taskbar.admx NoSystraySystemPromotion = 1). UNDO puts your old value back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "f532b994a6d000c295c38e0f3346fe26db1ee1477ee20a93bf28a4881f34b248"
+      "Sha256": "880382d1cf0865a981cbd6a52821f6d4ab49a32ebf6b9f759560c0f2d683e7ca"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "c48a8435ecd1272f3a5fe474d35dc7847f0fb7cb66dcd65d8b18a05751bcc25a"
+      "Sha256": "47cc78473721e586cff2d8d2c2edf1fece817a3068ad22927324eaccc656170a"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "31e8dde3dc6e658bf4f5c20081347dfb7309a1aa8a7285de8f755dcec383caaf"
+      "Sha256": "fae6d6f2d8d567939b3a4322ae66e498e033fdc6cfee3070a8e2504f3ffd61b8"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "0b3da45b7ee041f443484317c4aa272ee3aca87652f11bf8655ff172d09f52bd"
+      "Sha256": "46158d5e87b897456dd6611ba869bbe308b6f00cbe2ed0f5d43bcf7b9cce7209"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Nuovo tweak con policy Microsoft documentata: Notifiche a fumetto classiche invece dei toast (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO rimette il tuo valore.",
-    "pt-BR": "Novo tweak com politica documentada da Microsoft: Notificacoes de balao classicas (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO devolve o seu valor.",
-    "es": "Nuevo tweak con directiva documentada de Microsoft: Notificaciones de globo clasicas (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO devuelve tu valor.",
-    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Klassische Sprechblasen statt Popupbenachrichtigungen (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO stellt deinen alten Wert wieder her.",
-    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Bulles de notification classiques au lieu des toasts (Taskbar.admx EnableLegacyBalloonNotifications = 1). UNDO remet votre ancienne valeur."
+    "it": "Nuovo tweak con policy Microsoft documentata: Niente promozione automatica delle nuove icone di notifica (Taskbar.admx NoSystraySystemPromotion = 1). UNDO rimette il tuo valore.",
+    "pt-BR": "Novo tweak com politica documentada da Microsoft: Sem promocao automatica de novos icones de notificacao (Taskbar.admx NoSystraySystemPromotion = 1). UNDO devolve o seu valor.",
+    "es": "Nuevo tweak con directiva documentada de Microsoft: Sin promocion automatica de nuevos iconos de notificacion (Taskbar.admx NoSystraySystemPromotion = 1). UNDO devuelve tu valor.",
+    "de": "Neuer Tweak mit dokumentierter Microsoft-Richtlinie: Keine automatische Hervorhebung neuer Infobereichssymbole (Taskbar.admx NoSystraySystemPromotion = 1). UNDO stellt deinen alten Wert wieder her.",
+    "fr": "Nouveau tweak avec une strategie Microsoft documentee : Pas de promotion automatique des nouvelles icones de notification (Taskbar.admx NoSystraySystemPromotion = 1). UNDO remet votre ancienne valeur."
   }
 }
