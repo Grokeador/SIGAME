@@ -1943,6 +1943,47 @@ function Get-SITweakTable {
     }
 
     $tweaks += @{
+        Id          = 'WakeTimersOff'
+        Name        = 'Wake timers off (power plan)'
+        Description = 'Sets Allow wake timers (RTCWAKE) of the active power plan to Disable on mains and on battery, so scheduled tasks can no longer wake the PC from sleep. Windows lists the values 0 = Disable, 1 = Enable, 2 = Important wake timers only; Microsoft documents in msched.admx that when the operating system wake policy is explicitly disabled, the Automatic Maintenance wake policy has no effect. UNDO puts your old values back.'
+        Source      = 'Microsoft: Windows power setting RTCWAKE (powercfg /qh SUB_SLEEP RTCWAKE: 0 Disable, 1 Enable, 2 Important wake timers only); Group Policy msched.admx (Windows PolicyDefinitions), WakeUp help'
+        Group       = 'Pro'
+        Gaming      = $false
+        Optimize    = $false
+        CacheKeys   = @('WakeTimerIndex')
+        OnText      = 'Wake timers are off'
+        OffText     = 'Wake timers as before'
+        StateScript = {
+            param($option)
+            $i = Get-SIPowerIndex -PowerSub 'SUB_SLEEP' -PowerSetting 'RTCWAKE' -Key 'WakeTimerIndex'
+            if ($i.AC -lt 0) { return @{ Status = 'NotAvailable'; Text = 'The wake timers setting could not be read' } }
+            if ($i.AC -eq 0 -and $i.DC -eq 0) { return @{ Status = 'Applied'; Text = 'Wake timers are off' } }
+            $names = @{ 0 = 'Disable'; 1 = 'Enable'; 2 = 'Important wake timers only' }
+            $ac = if ($names.ContainsKey([int]$i.AC)) { $names[[int]$i.AC] } else { [string]$i.AC }
+            $dc = if ($names.ContainsKey([int]$i.DC)) { $names[[int]$i.DC] } else { [string]$i.DC }
+            return @{ Status = 'NotApplied'; Text = ('Wake timers: ' + $ac + ' on mains, ' + $dc + ' on battery') }
+        }
+        SnapshotScript = {
+            Clear-SICache -Keys @('WakeTimerIndex')
+            $i = Get-SIPowerIndex -PowerSub 'SUB_SLEEP' -PowerSetting 'RTCWAKE' -Key 'WakeTimerIndex'
+            return @{ WakeScheme = [string]$i.Scheme; WakeAC = [int]$i.AC; WakeDC = [int]$i.DC }
+        }
+        ApplyScript = {
+            $i = Get-SIPowerIndex -PowerSub 'SUB_SLEEP' -PowerSetting 'RTCWAKE' -Key 'WakeTimerIndex'
+            if (-not $i.Scheme -or $i.AC -lt 0) { throw 'The wake timers setting could not be read.' }
+            Set-SIPowerIndex -Scheme $i.Scheme -PowerSub 'SUB_SLEEP' -PowerSetting 'RTCWAKE' -AC 0 -DC 0 -Keys @('WakeTimerIndex')
+            Write-SILog -Component 'Tweak' -Message 'Wake timers set to Disable on mains and on battery in the active power plan.'
+        }
+        UndoScript = {
+            param($Extra)
+            if ($Extra -and $Extra.Contains('WakeScheme') -and $Extra.WakeScheme -and [int]$Extra.WakeAC -ge 0) {
+                Set-SIPowerIndex -Scheme $Extra.WakeScheme -PowerSub 'SUB_SLEEP' -PowerSetting 'RTCWAKE' -AC ([int]$Extra.WakeAC) -DC ([int]$Extra.WakeDC) -Keys @('WakeTimerIndex')
+            }
+            Write-SILog -Component 'Tweak' -Message 'Wake timers put back.'
+        }
+    }
+
+    $tweaks += @{
         Id          = 'FastStartupOff'
         Name        = 'Fast startup off'
         Description = 'Sets HiberbootEnabled to 0, the value Microsoft documents to disable fast startup, so Shut down no longer uses fast startup. UNDO puts your old value back.'

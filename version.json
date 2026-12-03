@@ -1,6 +1,6 @@
 {
-  "Version": "2026.11.28.144",
-  "Notes": "Faster: when the power plan and Widgets rows load the backup file, SIGAME now keeps it in memory instead of reading and converting it again (about a second on a slow PC).",
+  "Version": "2026.11.28.145",
+  "Notes": "New pro tweak: Wake timers off in the active power plan (RTCWAKE = Disable on mains and battery), so scheduled tasks no longer wake the PC from sleep. UNDO puts your old values back.",
   "Files": [
     {
       "Path": "SI-GAME-AUTO.ps1",
@@ -16,7 +16,7 @@
     },
     {
       "Path": "modules/02-tweaks.ps1",
-      "Sha256": "8e9f7b4e5d2bba8ad3538ca2992f8533506a972a2c10d834ae6e976c182dd1db"
+      "Sha256": "afbe538d3a5fb1d0492dbf23c96b20bc1ae807dcadb69a2fac6c939ec54ff376"
     },
     {
       "Path": "modules/03-features.ps1",
@@ -48,7 +48,7 @@
     },
     {
       "Path": "modules/10-community.ps1",
-      "Sha256": "ae4698ec2d25d540d3f3dfaef989d0fa0a2b298623cb977b40ac89be62aa6f17"
+      "Sha256": "fea86792c0c007bd5d7c351b51122de14ee2c5f411483a306b81bd06ddafbe54"
     },
     {
       "Path": "modules/11-fps.ps1",
@@ -60,7 +60,7 @@
     },
     {
       "Path": "modules/13-tweaktext.ps1",
-      "Sha256": "24e7c3c2ac8a1105f29608d9ac07d22b6444d1fcaa58e6a905173142968b67e8"
+      "Sha256": "645ce5904d2cf8e6789deebe1115a8ea596b0cc09426e29b9ca5bbcc0b634081"
     },
     {
       "Path": "modules/14-pro.ps1",
@@ -68,7 +68,7 @@
     },
     {
       "Path": "modules/15-lang.ps1",
-      "Sha256": "68bf7abdfa215b987a11268935ac95a3209dbf9564560467cd8e1be2e99a9ebd"
+      "Sha256": "290e080a465fd40d10278af7570b1c7aaa1bbd951a361ca9622dc5c4699bc956"
     },
     {
       "Path": "modules/16-extra.ps1",
@@ -80,10 +80,10 @@
     }
   ],
   "NotesLang": {
-    "it": "Piu veloce: quando le righe Piano energetico e Widgets caricano il file di backup, SIGAME ora lo tiene in memoria invece di rileggerlo e riconvertirlo (circa un secondo su un PC lento).",
-    "pt-BR": "Mais rapido: quando as linhas Plano de energia e Widgets carregam o arquivo de backup, o SIGAME agora o mantem na memoria em vez de le-lo e converte-lo de novo (cerca de um segundo em um PC lento).",
-    "es": "Mas rapido: cuando las filas Plan de energia y Widgets cargan el archivo de copia, SIGAME ahora lo guarda en memoria en lugar de leerlo y convertirlo otra vez (cerca de un segundo en un PC lento).",
-    "de": "Schneller: Wenn die Zeilen Energiesparplan und Widgets die Sicherungsdatei laden, behaelt SIGAME sie jetzt im Speicher, statt sie erneut zu lesen und umzuwandeln (etwa eine Sekunde auf einem langsamen PC).",
-    "fr": "Plus rapide : quand les lignes Mode d alimentation et Widgets chargent le fichier de sauvegarde, SIGAME le garde maintenant en memoire au lieu de le relire et le reconvertir (environ une seconde sur un PC lent)."
+    "it": "Nuovo tweak pro: Timer di riattivazione spenti nel piano energetico attivo (RTCWAKE = Disattiva a corrente e a batteria), cosi le attivita pianificate non risvegliano piu il PC. UNDO rimette i tuoi valori.",
+    "pt-BR": "Novo tweak pro: Despertadores desligados no plano de energia ativo (RTCWAKE = Desativar na tomada e na bateria), assim tarefas agendadas nao acordam mais o PC. UNDO devolve os seus valores.",
+    "es": "Nuevo tweak pro: Temporizadores de reactivacion desactivados en el plan de energia activo (RTCWAKE = Deshabilitar con corriente y bateria), asi las tareas programadas ya no despiertan el PC. UNDO devuelve tus valores.",
+    "de": "Neuer Pro-Tweak: Reaktivierungszeitgeber aus im aktiven Energiesparplan (RTCWAKE = Deaktivieren im Netz- und Akkubetrieb), geplante Aufgaben wecken den PC nicht mehr. UNDO stellt deine alten Werte wieder her.",
+    "fr": "Nouveau tweak pro : Minuteurs de sortie de veille coupes dans le mode d alimentation actif (RTCWAKE = Desactiver sur secteur et batterie), les taches planifiees ne reveillent plus le PC. UNDO remet vos anciennes valeurs."
   }
 }
