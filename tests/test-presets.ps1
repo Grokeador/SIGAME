@@ -1693,6 +1693,65 @@ $r = Invoke-PresetArgs 'sfneo-si-lite.ps1' @()
 Check 'sfneo without ShiningForceNeo.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_SFN_DIR
 
+# twinsnakes-si-lite: settings.ini in "user" next to mgs_snakes.exe (gminustwo/mgs-snakes mods.cpp userDir), the port's Android first-start profile
+$ts = Join-Path $tmp 'ts'; $null = New-Item -ItemType Directory -Path $ts
+$env:SIGAME_TS_DIR = $ts; $env:SIGAME_TS_APPDATA = Join-Path $tmp 'ts-appdata'
+$r = Invoke-PresetArgs 'twinsnakes-si-lite.ps1' @()
+Check 'twinsnakes without mgs_snakes.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $ts 'mgs_snakes.exe'), '')
+$ti = Join-Path $ts 'user\settings.ini'
+$r = Invoke-PresetArgs 'twinsnakes-si-lite.ps1' @()
+Check 'twinsnakes first start exit' $r.Code 0
+Check 'twinsnakes first start writes only its lines' ([IO.File]::ReadAllText($ti)) "# Twin Snakes Recomp settings`nresolution=2`nubershaders=0`nmsaa=1`nanisotropy=1`n"
+$r = Invoke-PresetArgs 'twinsnakes-si-lite.ps1' @('-Undo')
+Check 'twinsnakes undo of a first start exit' $r.Code 0
+Check 'twinsnakes undo removes the file it made' (Test-Path -LiteralPath $ti) $false
+[IO.File]::WriteAllText($ti, "# x`r`ndisc_path=C:\a=b.iso`r`nresolution=0`r`nmsaa=4`r`nfps=60`r`n")
+$null = New-Item -ItemType Directory -Path (Join-Path $ts 'recompdata')
+$t0 = Get-Hash $ti
+$r = Invoke-PresetArgs 'twinsnakes-si-lite.ps1' @()
+Check 'twinsnakes apply exit' $r.Code 0
+Check 'twinsnakes rows set, CRLF and other lines kept' ([IO.File]::ReadAllText($ti)) "# x`r`ndisc_path=C:\a=b.iso`r`nresolution=2`r`nmsaa=1`r`nfps=60`r`nubershaders=0`r`nanisotropy=1`r`n"
+Check 'twinsnakes RecompLauncher folder gets the lines too' (Test-Path -LiteralPath (Join-Path $ts 'recompdata\settings.ini')) $true
+$t1 = Get-Hash $ti
+$null = Invoke-PresetArgs 'twinsnakes-si-lite.ps1' @()
+Check 'twinsnakes apply again changes nothing' (Get-Hash $ti) $t1
+$r = Invoke-PresetArgs 'twinsnakes-si-lite.ps1' @('-Undo')
+Check 'twinsnakes undo exit' $r.Code 0
+Check 'twinsnakes undo gives the same bytes' (Get-Hash $ti) $t0
+Check 'twinsnakes undo removes the RecompLauncher file it made' (Test-Path -LiteralPath (Join-Path $ts 'recompdata\settings.ini')) $false
+$r = Invoke-PresetArgs 'twinsnakes-si-lite.ps1' @('-Undo')
+Check 'twinsnakes second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_TS_DIR; Remove-Item Env:\SIGAME_TS_APPDATA
+
+# rr3-si-lite: rr3_pc.ini next to rr3_pc.exe, the launcher's lowest (PythonnXD/Real-Racing-3-PC-Port config.cpp, configurator.cpp)
+$rr = Join-Path $tmp 'rr3'; $null = New-Item -ItemType Directory -Path $rr
+$env:SIGAME_RR3_DIR = $rr
+$r = Invoke-PresetArgs 'rr3-si-lite.ps1' @()
+Check 'rr3 without rr3_pc.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $rr 'rr3_pc.exe'), '')
+$ri = Join-Path $rr 'rr3_pc.ini'
+[IO.File]::WriteAllText($ri, "[display]`r`nvsync=true`r`n[graphics]`r`n# q`r`nquality_preset=ultra`r`nrender_scale=1.0`r`nanisotropy=16`r`nmsaa_samples=0`r`n")
+$q0 = Get-Hash $ri
+$r = Invoke-PresetArgs 'rr3-si-lite.ps1' @()
+Check 'rr3 apply exit' $r.Code 0
+Check 'rr3 rows set, CRLF and other lines kept' ([IO.File]::ReadAllText($ri)) "[display]`r`nvsync=true`r`n[graphics]`r`n# q`r`nquality_preset=low`r`nrender_scale=0.75`r`nanisotropy=1`r`nmsaa_samples=0`r`n"
+$q1 = Get-Hash $ri
+$null = Invoke-PresetArgs 'rr3-si-lite.ps1' @()
+Check 'rr3 apply again changes nothing' (Get-Hash $ri) $q1
+$r = Invoke-PresetArgs 'rr3-si-lite.ps1' @('-Undo')
+Check 'rr3 undo exit' $r.Code 0
+Check 'rr3 undo gives the same bytes' (Get-Hash $ri) $q0
+$r = Invoke-PresetArgs 'rr3-si-lite.ps1' @('-Undo')
+Check 'rr3 second undo exit' $r.Code 3
+Remove-Item -LiteralPath $ri
+$r = Invoke-PresetArgs 'rr3-si-lite.ps1' @()
+Check 'rr3 without rr3_pc.ini exit' $r.Code 0
+Check 'rr3 without rr3_pc.ini writes its lines' ([IO.File]::ReadAllText($ri)) "[graphics]`nanisotropy=1`nrender_scale=0.75`nquality_preset=low`n"
+$r = Invoke-PresetArgs 'rr3-si-lite.ps1' @('-Undo')
+Check 'rr3 undo removes the file it made' (Test-Path -LiteralPath $ri) $false
+Remove-Item Env:\SIGAME_RR3_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

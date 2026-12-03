@@ -71,6 +71,8 @@ $cards = @(
     @('GunValkyrie Recomp', 'GunValkyrieRecomp.exe', 'GunValkyrieRecomp', 'gunvalkyrie-si-lite'),
     @('GunValkyrie', 'GunValkyrieRecomp.exe', 'Games', 'gunvalkyrie-si-lite'),
     @('Shining Force Neo', 'ShiningForceNeo.exe', 'ShiningForceNeo', 'sfneo-si-lite'),
+    @('Twin Snakes Recomp', 'mgs_snakes.exe', 'TwinSnakesRecomp', 'twinsnakes-si-lite'),
+    @('Real Racing 3 PC Port', 'rr3_pc.exe', 'RealRacing3-PC-Port', 'rr3-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),

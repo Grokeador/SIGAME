@@ -1286,6 +1286,46 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: schreibt in options.ini die Liste aus dem README des Ports fur ein langsames Spiel: Resolution Native, Frame rate 30 (keine interpolierten Bilder), Contact shading aus, Scene glow auf Full resolution (die schnellere).",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : ecrit dans options.ini la liste du README du port pour un jeu lent : Resolution Native, Frame rate 30 (sans images interpolees), Contact shading coupe, Scene glow en Full resolution (la plus rapide)."
       }
+    },
+    {
+      "Id": "twinsnakes-si-lite",
+      "Game": "Metal Gear Solid: The Twin Snakes (PC port, Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)twin ?snakes|mgs_snakes",
+      "DetectPath": "",
+      "Script": "twinsnakes-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/gminustwo/mgs-snakes/blob/main/src/runtime/settings.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: writes to settings.ini the port's own first-start profile for a phone's GPU: Internal resolution 960p instead of the window's size, Ubershaders off (less GPU work), plus 4x MSAA and anisotropic filtering off.",
+        "it": "Per grafica integrata, portatili e schede deboli: scrive in settings.ini il profilo che il port stesso usa al primo avvio per la GPU di un telefono: Internal resolution 960p invece della misura della finestra, Ubershaders spenti (meno lavoro per la GPU), piu MSAA 4x e filtro anisotropico spenti.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: grava no settings.ini o perfil que o proprio port usa na primeira execucao para a GPU de um celular: Internal resolution 960p em vez do tamanho da janela, Ubershaders desligados (menos trabalho para a GPU), e MSAA 4x e filtro anisotropico desligados.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: escribe en settings.ini el perfil que el propio port usa en el primer inicio para la GPU de un telefono: Internal resolution 960p en lugar del tamano de la ventana, Ubershaders apagados (menos trabajo para la GPU), y MSAA 4x y filtro anisotropico apagados.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: schreibt in settings.ini das Profil, das der Port selbst beim ersten Start fur die GPU eines Handys nutzt: Internal resolution 960p statt der Fenstergrosse, Ubershaders aus (weniger GPU-Arbeit), dazu 4x MSAA und anisotroper Filter aus.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : ecrit dans settings.ini le profil que le port utilise lui-meme au premier lancement pour le GPU d'un telephone : Internal resolution 960p au lieu de la taille de la fenetre, Ubershaders coupes (moins de travail pour le GPU), plus MSAA 4x et filtrage anisotrope coupes."
+      }
+    },
+    {
+      "Id": "rr3-si-lite",
+      "Game": "Real Racing 3 (PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)real ?racing ?3|rr3_pc",
+      "DetectPath": "",
+      "Script": "rr3-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/PythonnXD/Real-Racing-3-PC-Port/blob/main/port/src/configurator.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the release's rr3_pc.ini starts at Ultra with 16x anisotropic filtering; this writes the lowest the port's launcher offers: the game's own Low quality preset, 75% render scale and anisotropic filtering Off.",
+        "it": "Per grafica integrata, portatili e schede deboli: il rr3_pc.ini della release parte da Ultra con filtro anisotropico 16x; questo scrive il minimo che offre il launcher del port: il preset di qualita Low del gioco, render scale al 75% e filtro anisotropico spento.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: o rr3_pc.ini da release comeca em Ultra com filtro anisotropico 16x; isto grava o minimo que o launcher do port oferece: o preset de qualidade Low do proprio jogo, render scale de 75% e filtro anisotropico desligado.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: el rr3_pc.ini de la release empieza en Ultra con filtro anisotropico 16x; esto escribe el minimo que ofrece el launcher del port: el preset de calidad Low del propio juego, render scale al 75% y filtro anisotropico apagado.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: die rr3_pc.ini der Release startet auf Ultra mit 16x anisotropem Filter; das schreibt das Niedrigste, was der Launcher des Ports bietet: das eigene Low-Qualitatsprofil des Spiels, 75% Render Scale und anisotropen Filter aus.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : le rr3_pc.ini de la release demarre en Ultra avec un filtrage anisotrope 16x ; ceci ecrit le minimum que propose le launcher du port : le preset de qualite Low du jeu, render scale a 75 % et filtrage anisotrope coupe."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
