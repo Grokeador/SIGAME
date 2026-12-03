@@ -1752,6 +1752,89 @@ $r = Invoke-PresetArgs 'rr3-si-lite.ps1' @('-Undo')
 Check 'rr3 undo removes the file it made' (Test-Path -LiteralPath $ri) $false
 Remove-Item Env:\SIGAME_RR3_DIR
 
+# star-si-lite: "STAR settings.ini" next to STAR.exe, the port's lighter values (crow15669/STAR-Shadow-Tower-Abyss-Recomp options.cpp)
+$sd = Join-Path $tmp 'star'; $null = New-Item -ItemType Directory -Path $sd
+$env:SIGAME_STAR_DIR = $sd
+$r = Invoke-PresetArgs 'star-si-lite.ps1' @()
+Check 'star without STAR.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $sd 'STAR.exe'), '')
+$si = Join-Path $sd 'STAR settings.ini'
+[IO.File]::WriteAllText($si, "# n`r`ndisc_image = C:\a=b;#.iso`r`nResolution = 3`r`nfxaa = on`r`nsmooth_60fps = on`r`npreset = star`r`n")
+$s0 = Get-Hash $si
+$r = Invoke-PresetArgs 'star-si-lite.ps1' @()
+Check 'star apply exit' $r.Code 0
+Check 'star rows set, CRLF and other lines kept' ([IO.File]::ReadAllText($si)) "# n`r`ndisc_image = C:\a=b;#.iso`r`nresolution = 2`r`nfxaa = off`r`nsmooth_60fps = on`r`npreset = custom`r`nsharp_shadows = off`r`nshadow_walls = off`r`n"
+$s1 = Get-Hash $si
+$null = Invoke-PresetArgs 'star-si-lite.ps1' @()
+Check 'star apply again changes nothing' (Get-Hash $si) $s1
+$r = Invoke-PresetArgs 'star-si-lite.ps1' @('-Undo')
+Check 'star undo exit' $r.Code 0
+Check 'star undo gives the same bytes' (Get-Hash $si) $s0
+$r = Invoke-PresetArgs 'star-si-lite.ps1' @('-Undo')
+Check 'star second undo exit' $r.Code 3
+Remove-Item -LiteralPath $si
+$r = Invoke-PresetArgs 'star-si-lite.ps1' @()
+Check 'star without its ini exit' $r.Code 0
+Check 'star without its ini writes its lines' ([IO.File]::ReadAllText($si)) "# STAR settings`nresolution = 2`nfxaa = off`nsharp_shadows = off`nshadow_walls = off`npreset = custom`n"
+$r = Invoke-PresetArgs 'star-si-lite.ps1' @('-Undo')
+Check 'star undo removes the file it made' (Test-Path -LiteralPath $si) $false
+Remove-Item Env:\SIGAME_STAR_DIR
+
+# gr2-si-lite: settings.toml beside GhostRecon2.exe, top-level keys only (PepperBelly01/GR2-XBERecomp settings.cpp, menu.cpp)
+$gd = Join-Path $tmp 'gr2'; $null = New-Item -ItemType Directory -Path $gd
+$env:SIGAME_GR2_DIR = $gd
+$r = Invoke-PresetArgs 'gr2-si-lite.ps1' @()
+Check 'gr2 without GhostRecon2.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $gd 'GhostRecon2.exe'), '')
+$gt = Join-Path $gd 'settings.toml'
+[IO.File]::WriteAllText($gt, "display_mode = 'borderless'`nrender_percent = 100`nmsaa = 4`nvsync = true`n`n[keys]`nfire = [ 1, 0 ]`n")
+$g0 = Get-Hash $gt
+$r = Invoke-PresetArgs 'gr2-si-lite.ps1' @()
+Check 'gr2 apply exit' $r.Code 0
+Check 'gr2 keys set before the first table' ([IO.File]::ReadAllText($gt)) "display_mode = 'borderless'`nrender_percent = 75`nmsaa = 0`nvsync = true`n`nsmaa = false`nambient_occlusion = 0`ngrass_distance = 100`n[keys]`nfire = [ 1, 0 ]`n"
+$g1 = Get-Hash $gt
+$null = Invoke-PresetArgs 'gr2-si-lite.ps1' @()
+Check 'gr2 apply again changes nothing' (Get-Hash $gt) $g1
+$r = Invoke-PresetArgs 'gr2-si-lite.ps1' @('-Undo')
+Check 'gr2 undo exit' $r.Code 0
+Check 'gr2 undo gives the same bytes' (Get-Hash $gt) $g0
+$r = Invoke-PresetArgs 'gr2-si-lite.ps1' @('-Undo')
+Check 'gr2 second undo exit' $r.Code 3
+Remove-Item -LiteralPath $gt
+$r = Invoke-PresetArgs 'gr2-si-lite.ps1' @()
+Check 'gr2 without settings.toml exit' $r.Code 0
+Check 'gr2 without settings.toml writes its keys' ([IO.File]::ReadAllText($gt)) "render_percent = 75`nmsaa = 0`nsmaa = false`nambient_occlusion = 0`ngrass_distance = 100`n"
+$r = Invoke-PresetArgs 'gr2-si-lite.ps1' @('-Undo')
+Check 'gr2 undo removes the file it made' (Test-Path -LiteralPath $gt) $false
+Remove-Item Env:\SIGAME_GR2_DIR
+
+# 50cent-si-lite: userdata\settings.toml beside Bulletproof.exe, top-level keys only (Atecep/50Cent-Bulletproof-PC-Port settings.cpp, userdata.cpp)
+$fd = Join-Path $tmp '50cent'; $null = New-Item -ItemType Directory -Path $fd
+$env:SIGAME_50CENT_DIR = $fd
+$r = Invoke-PresetArgs '50cent-si-lite.ps1' @()
+Check '50cent without Bulletproof.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $fd 'Bulletproof.exe'), '')
+$ft = Join-Path $fd 'userdata\settings.toml'
+$r = Invoke-PresetArgs '50cent-si-lite.ps1' @()
+Check '50cent without settings.toml exit' $r.Code 0
+Check '50cent without settings.toml writes its keys' ([IO.File]::ReadAllText($ft)) "render_percent = 75`nanti_aliasing = `"off`"`nanisotropic_filtering = 0`nsharpening_percent = 0`n"
+$r = Invoke-PresetArgs '50cent-si-lite.ps1' @('-Undo')
+Check '50cent undo removes the file it made' (Test-Path -LiteralPath $ft) $false
+[IO.File]::WriteAllText($ft, "display_mode = 'borderless'`nrender_percent = 100`nanti_aliasing = 'smaa'`nvsync = true`n`n[controls]`nfire = 1`n")
+$f0 = Get-Hash $ft
+$r = Invoke-PresetArgs '50cent-si-lite.ps1' @()
+Check '50cent apply exit' $r.Code 0
+Check '50cent keys set before the first table' ([IO.File]::ReadAllText($ft)) "display_mode = 'borderless'`nrender_percent = 75`nanti_aliasing = `"off`"`nvsync = true`n`nanisotropic_filtering = 0`nsharpening_percent = 0`n[controls]`nfire = 1`n"
+$f1 = Get-Hash $ft
+$null = Invoke-PresetArgs '50cent-si-lite.ps1' @()
+Check '50cent apply again changes nothing' (Get-Hash $ft) $f1
+$r = Invoke-PresetArgs '50cent-si-lite.ps1' @('-Undo')
+Check '50cent undo exit' $r.Code 0
+Check '50cent undo gives the same bytes' (Get-Hash $ft) $f0
+$r = Invoke-PresetArgs '50cent-si-lite.ps1' @('-Undo')
+Check '50cent second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_50CENT_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

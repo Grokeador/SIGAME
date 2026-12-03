@@ -1326,6 +1326,66 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: die rr3_pc.ini der Release startet auf Ultra mit 16x anisotropem Filter; das schreibt das Niedrigste, was der Launcher des Ports bietet: das eigene Low-Qualitatsprofil des Spiels, 75% Render Scale und anisotropen Filter aus.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : le rr3_pc.ini de la release demarre en Ultra avec un filtrage anisotrope 16x ; ceci ecrit le minimum que propose le launcher du port : le preset de qualite Low du jeu, render scale a 75 % et filtrage anisotrope coupe."
       }
+    },
+    {
+      "Id": "star-si-lite",
+      "Game": "Shadow Tower Abyss (STAR, PC Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)shadow ?tower|\bSTAR\\.exe",
+      "DetectPath": "",
+      "Script": "star-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/crow15669/STAR-Shadow-Tower-Abyss-Recomp/blob/main/src/star/options.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: STAR starts on its STAR preset (3x resolution, FXAA, sharp shadows); this writes the lighter values the port itself offers: 2x resolution (1280x896), FXAA off, the game's own shadow buffer and shadows as the game draws them. Unlocked framerate and widescreen stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: STAR parte dal suo preset STAR (risoluzione 3x, FXAA, ombre nitide); questo scrive i valori piu leggeri che offre il port stesso: risoluzione 2x (1280x896), FXAA spento, il buffer delle ombre del gioco e le ombre come le disegna il gioco. Framerate sbloccato e widescreen restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: o STAR comeca no seu preset STAR (resolucao 3x, FXAA, sombras nitidas); isto grava os valores mais leves que o proprio port oferece: resolucao 2x (1280x896), FXAA desligado, o buffer de sombras do proprio jogo e as sombras como o jogo as desenha. Framerate desbloqueado e widescreen ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: STAR empieza en su preset STAR (resolucion 3x, FXAA, sombras nitidas); esto escribe los valores mas ligeros que ofrece el propio port: resolucion 2x (1280x896), FXAA apagado, el buffer de sombras del propio juego y las sombras como las dibuja el juego. Framerate desbloqueado y widescreen se quedan.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: STAR startet auf seinem STAR-Preset (3x Auflosung, FXAA, scharfe Schatten); das schreibt die leichteren Werte, die der Port selbst bietet: 2x Auflosung (1280x896), FXAA aus, der eigene Schattenpuffer des Spiels und Schatten, wie das Spiel sie zeichnet. Freie Bildrate und Widescreen bleiben.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : STAR demarre sur son preset STAR (resolution 3x, FXAA, ombres nettes) ; ceci ecrit les valeurs plus legeres que propose le port lui-meme : resolution 2x (1280x896), FXAA coupe, le tampon d'ombres du jeu et les ombres telles que le jeu les dessine. Framerate debloque et widescreen restent."
+      }
+    },
+    {
+      "Id": "gr2-si-lite",
+      "Game": "Tom Clancy's Ghost Recon 2 (GR2-XBERecomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)ghost ?recon ?2|GhostRecon2",
+      "DetectPath": "",
+      "Script": "gr2-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/PepperBelly01/GR2-XBERecomp/blob/main/runtime/app/menu.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: draws the game at 75% of the output resolution (the step under the default 100%) and puts MSAA, SMAA, ambient occlusion and grass distance back to the port's own lightest defaults. Frame rate cap, V-Sync and controls stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: disegna il gioco al 75% della risoluzione di uscita (il gradino sotto il 100% predefinito) e riporta MSAA, SMAA, occlusione ambientale e distanza dell'erba ai valori piu leggeri predefiniti del port. Limite di FPS, V-Sync e controlli restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: desenha o jogo a 75% da resolucao de saida (o degrau abaixo dos 100% padrao) e volta MSAA, SMAA, oclusao ambiente e distancia da grama aos padroes mais leves do proprio port. Limite de FPS, V-Sync e controles ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: dibuja el juego al 75% de la resolucion de salida (el escalon bajo el 100% por defecto) y devuelve MSAA, SMAA, oclusion ambiental y distancia de la hierba a los valores mas ligeros por defecto del port. Limite de FPS, V-Sync y controles se quedan.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: zeichnet das Spiel mit 75% der Ausgabeauflosung (die Stufe unter den standardmassigen 100%) und setzt MSAA, SMAA, Umgebungsverdeckung und Grasdistanz auf die leichtesten Standardwerte des Ports zuruck. FPS-Limit, V-Sync und Steuerung bleiben.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : dessine le jeu a 75 % de la resolution de sortie (le cran sous les 100 % par defaut) et remet MSAA, SMAA, occlusion ambiante et distance de l'herbe aux valeurs par defaut les plus legeres du port. Limite de FPS, V-Sync et commandes restent."
+      }
+    },
+    {
+      "Id": "50cent-si-lite",
+      "Game": "50 Cent: Bulletproof (PC Port)",
+      "Title": "SI LITE",
+      "Match": "(?i)50 ?cent|bulletproof",
+      "DetectPath": "",
+      "Script": "50cent-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Atecep/50Cent-Bulletproof-PC-Port/blob/main/sdk/linux/runtime/app/settings.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: 3D render scale 75% (one step under the default 100%) and SMAA, forced anisotropic filtering and CAS sharpening back to the port's own lightest defaults. Resolution, frame rate cap, V-Sync, HDR and controls stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: scala di rendering 3D al 75% (un gradino sotto il 100% predefinito) e SMAA, filtro anisotropico forzato e nitidezza CAS riportati ai valori piu leggeri predefiniti del port. Risoluzione, limite di FPS, V-Sync, HDR e controlli restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: escala de renderizacao 3D em 75% (um degrau abaixo dos 100% padrao) e SMAA, filtro anisotropico forcado e nitidez CAS de volta aos padroes mais leves do proprio port. Resolucao, limite de FPS, V-Sync, HDR e controles ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: escala de renderizado 3D al 75% (un escalon bajo el 100% por defecto) y SMAA, filtrado anisotropico forzado y nitidez CAS de vuelta a los valores mas ligeros por defecto del port. Resolucion, limite de FPS, V-Sync, HDR y controles se quedan.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: 3D-Renderskalierung 75% (eine Stufe unter den standardmassigen 100%) und SMAA, erzwungene anisotrope Filterung und CAS-Scharfe zuruck auf die leichtesten Standardwerte des Ports. Auflosung, FPS-Limit, V-Sync, HDR und Steuerung bleiben.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : echelle de rendu 3D a 75 % (un cran sous les 100 % par defaut) et SMAA, filtrage anisotrope force et nettete CAS remis aux valeurs par defaut les plus legeres du port. Resolution, limite de FPS, V-Sync, HDR et commandes restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
