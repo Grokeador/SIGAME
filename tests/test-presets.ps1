@@ -1835,6 +1835,36 @@ $r = Invoke-PresetArgs '50cent-si-lite.ps1' @('-Undo')
 Check '50cent second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_50CENT_DIR
 
+# nova-si-lite: NovaData\Player\settings.ini, key = value with case (aggc01/phantasy-star-nova-recomp settings.c, overlay.cpp)
+$nd = Join-Path $tmp 'nova'; $null = New-Item -ItemType Directory -Path $nd
+$env:SIGAME_NOVA_DIR = $nd
+$r = Invoke-PresetArgs 'nova-si-lite.ps1' @()
+Check 'nova without Phantasy Star Nova.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $nd 'Phantasy Star Nova.exe'), '')
+$r = Invoke-PresetArgs 'nova-si-lite.ps1' @()
+Check 'nova without NovaData\Player exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $nd 'NovaData\Player')
+$ni = Join-Path $nd 'NovaData\Player\settings.ini'
+$r = Invoke-PresetArgs 'nova-si-lite.ps1' @()
+Check 'nova without settings.ini exit' $r.Code 0
+Check 'nova without settings.ini writes its keys' ([IO.File]::ReadAllText($ni)) "render_scale = 1`nfsr = 0`nshadow_filter = 0`nframe_rate = 30`n"
+$r = Invoke-PresetArgs 'nova-si-lite.ps1' @('-Undo')
+Check 'nova undo removes the file it made' (Test-Path -LiteralPath $ni) $false
+[IO.File]::WriteAllText($ni, "# settings`r`nrender_scale = 4`r`nFSR = 9`r`nfsr = 1`r`npost_aa = 1`r`nlanguage = en`r`n")
+$n0 = Get-Hash $ni
+$r = Invoke-PresetArgs 'nova-si-lite.ps1' @()
+Check 'nova apply exit' $r.Code 0
+Check 'nova keys set, case kept, CRLF kept' ([IO.File]::ReadAllText($ni)) "# settings`r`nrender_scale = 1`r`nFSR = 9`r`nfsr = 0`r`npost_aa = 1`r`nlanguage = en`r`nshadow_filter = 0`r`nframe_rate = 30`r`n"
+$n1 = Get-Hash $ni
+$null = Invoke-PresetArgs 'nova-si-lite.ps1' @()
+Check 'nova apply again changes nothing' (Get-Hash $ni) $n1
+$r = Invoke-PresetArgs 'nova-si-lite.ps1' @('-Undo')
+Check 'nova undo exit' $r.Code 0
+Check 'nova undo gives the same bytes' (Get-Hash $ni) $n0
+$r = Invoke-PresetArgs 'nova-si-lite.ps1' @('-Undo')
+Check 'nova second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_NOVA_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

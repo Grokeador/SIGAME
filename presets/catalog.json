@@ -1386,6 +1386,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: 3D-Renderskalierung 75% (eine Stufe unter den standardmassigen 100%) und SMAA, erzwungene anisotrope Filterung und CAS-Scharfe zuruck auf die leichtesten Standardwerte des Ports. Auflosung, FPS-Limit, V-Sync, HDR und Steuerung bleiben.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : echelle de rendu 3D a 75 % (un cran sous les 100 % par defaut) et SMAA, filtrage anisotrope force et nettete CAS remis aux valeurs par defaut les plus legeres du port. Resolution, limite de FPS, V-Sync, HDR et commandes restent."
       }
+    },
+    {
+      "Id": "nova-si-lite",
+      "Game": "Phantasy Star Nova (PC Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)phantasy ?star ?nova",
+      "DetectPath": "",
+      "Script": "nova-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/aggc01/phantasy-star-nova-recomp/blob/main/runtime/ui/overlay.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: Resolution 1x (the Vita's own 960 x 544, the default), FSR 3.1 off, shadow edges Original and the game's own 30 FPS. FXAA, widescreen, fullscreen, controls and language stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione 1x (i 960 x 544 della Vita, il predefinito), FSR 3.1 spento, bordi delle ombre Original e i 30 FPS del gioco. FXAA, widescreen, schermo intero, controlli e lingua restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao 1x (os 960 x 544 do Vita, o padrao), FSR 3.1 desligado, bordas das sombras Original e os 30 FPS do proprio jogo. FXAA, widescreen, tela cheia, controles e idioma ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion 1x (los 960 x 544 de la Vita, el predeterminado), FSR 3.1 apagado, bordes de sombras Original y los 30 FPS del propio juego. FXAA, panoramico, pantalla completa, controles e idioma se quedan.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: Auflosung 1x (die 960 x 544 der Vita, der Standard), FSR 3.1 aus, Schattenkanten Original und die 30 FPS des Spiels. FXAA, Breitbild, Vollbild, Steuerung und Sprache bleiben.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : resolution 1x (les 960 x 544 de la Vita, par defaut), FSR 3.1 coupe, bords des ombres Original et les 30 FPS du jeu. FXAA, ecran large, plein ecran, commandes et langue restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
