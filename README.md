@@ -190,6 +190,10 @@ Offline, the check is skipped silently.
 `SI-GAME-update-backup` (the scripts replaced by an update), `SI-GAME-history.jsonl` (your play sessions, only
 while AUTO-BOOST is on), `SI-GAME-saves` (save backups made before a SI PRESET, the newest 3 per game).
 
+## Recommended Gaming & Local AI Hardware
+
+Looking for tested budget controllers (zero-drift Hall-Effect), Mini PCs, or GPUs for 4K 120 FPS gaming and local AI? Check the official **SI NEWS Hardware Guide**: [sinews-gear-hub.sinews.workers.dev](https://sinews-gear-hub.sinews.workers.dev/?topic=gaming) • YouTube: [@SINEWS-q5x](https://www.youtube.com/@SINEWS-q5x).
+
 ## Licence
 
 SIGAME is released under the MIT License (see [LICENSE](LICENSE)). It is provided "as is", without warranty:
