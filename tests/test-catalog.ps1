@@ -97,6 +97,7 @@ $cards = @(
     @('Sonic 4 Episode I', 'Sonic4RecompLauncher.exe', 'Sonic4RecompLauncher_Windows_x64_v0.1.0-alpha.5', 'sonic4-si-lite'),
     @('Sega GT Online', 'sega_gt_online_windows.exe', 'sega_gt_online', 'segagt-si-lite'),
     @('Dynasty Warriors 8 Xtreme Legends', 'DW8XL.exe', 'DW8XL', 'dw8xl-si-lite'),
+    @('MotorStorm Arctic Edge', 'msae_recomp.exe', 'msae_recomp', 'msae-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),

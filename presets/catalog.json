@@ -1806,6 +1806,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: Spiel-Engine mit 60 FPS statt standardmaessig 120 (halb so viele Bilder zu zeichnen) und Tiefenschaerfe aus, in UserData dw8xl.ini. Aufloesung, Anzeigemodus, Upscaler, Steuerung und DLC bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : moteur du jeu a 60 FPS au lieu de 120 par defaut (moitie moins d'images a dessiner) et profondeur de champ coupee, dans UserData dw8xl.ini. Resolution, mode d'affichage, upscaler, commandes et DLC restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "msae-si-lite",
+      "Game": "MotorStorm: Arctic Edge (MotorStorm AE PS2 Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)motorstorm|msae",
+      "DetectPath": "",
+      "Script": "msae-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/KushagraSingh78/MotorStormAEPS2Recomp/blob/main/launcher/Models/LauncherConfig.cs",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: resolution 1x (Native) instead of the default 2x (HD), anisotropic filtering off instead of 16x, Visual Enhancements (1.1x FOV, 1.5x draw distance) and High-Quality Reflections off, in launcher_config.json. FPS cap, window mode, backend, AA, FSR and textures stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione 1x (Native) invece del 2x (HD) di default, filtro anisotropico spento invece di 16x, Visual Enhancements (FOV 1.1x, distanza di visuale 1.5x) e High-Quality Reflections spenti, in launcher_config.json. Limite FPS, finestra, backend, AA, FSR e texture restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao 1x (Native) em vez do 2x (HD) padrao, filtro anisotropico desligado em vez de 16x, Visual Enhancements (FOV 1.1x, distancia de visao 1.5x) e High-Quality Reflections desligados, em launcher_config.json. Limite de FPS, janela, backend, AA, FSR e texturas ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion 1x (Native) en vez del 2x (HD) por defecto, filtro anisotropico apagado en vez de 16x, Visual Enhancements (FOV 1.1x, distancia de dibujado 1.5x) y High-Quality Reflections apagados, en launcher_config.json. Limite de FPS, ventana, backend, AA, FSR y texturas se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: Aufloesung 1x (Native) statt standardmaessig 2x (HD), anisotrope Filterung aus statt 16x, Visual Enhancements (FOV 1.1x, Sichtweite 1.5x) und High-Quality Reflections aus, in launcher_config.json. FPS-Limit, Fenstermodus, Backend, AA, FSR und Texturen bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : resolution 1x (Native) au lieu de 2x (HD) par defaut, filtrage anisotrope coupe au lieu de 16x, Visual Enhancements (FOV 1.1x, distance d'affichage 1.5x) et High-Quality Reflections coupes, dans launcher_config.json. Limite FPS, fenetre, backend, AA, FSR et textures restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

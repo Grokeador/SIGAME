@@ -2503,6 +2503,28 @@ $r = Invoke-PresetArgs 'dw8xl-si-lite.ps1' @('-Undo')
 Check 'dw8xl second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_DW8XL_DIR
 
+# msae-si-lite: four values in launcher_config.json beside MotorStormLauncher.exe (MotorStorm AE PS2 Recomp LauncherConfig.cs)
+$md = Join-Path $tmp 'MSAE'; $null = New-Item -ItemType Directory -Path $md
+$env:SIGAME_MSAE_DIR = $md
+$r = Invoke-PresetArgs 'msae-si-lite.ps1' @()
+Check 'msae without launcher_config.json exit' $r.Code 2
+$mc = Join-Path $md 'launcher_config.json'
+[IO.File]::WriteAllText($mc, "{`r`n  `"isoPath`": `"D:/Games/MSAE.iso`",`r`n  `"fpsCap`": `"60`",`r`n  `"resScale`": 2,`r`n  `"anisoEnabled`": true,`r`n  `"anisoLevel`": 16,`r`n  `"gfxEnhance`": true,`r`n  `"customMusicMode`": `"mix`"`r`n}")
+$m0 = Get-Hash $mc
+$r = Invoke-PresetArgs 'msae-si-lite.ps1' @()
+Check 'msae apply exit' $r.Code 0
+Check 'msae json after apply' ([IO.File]::ReadAllText($mc)) "{`r`n  `"hqReflections`": false,`r`n  `"isoPath`": `"D:/Games/MSAE.iso`",`r`n  `"fpsCap`": `"60`",`r`n  `"resScale`": 1,`r`n  `"anisoEnabled`": false,`r`n  `"anisoLevel`": 16,`r`n  `"gfxEnhance`": false,`r`n  `"customMusicMode`": `"mix`"`r`n}"
+Check 'msae json parses' ([string]((Get-Content -LiteralPath $mc -Raw | ConvertFrom-Json).resScale)) '1'
+$m1 = Get-Hash $mc
+$null = Invoke-PresetArgs 'msae-si-lite.ps1' @()
+Check 'msae apply again changes nothing' (Get-Hash $mc) $m1
+$r = Invoke-PresetArgs 'msae-si-lite.ps1' @('-Undo')
+Check 'msae undo exit' $r.Code 0
+Check 'msae undo same bytes' (Get-Hash $mc) $m0
+$r = Invoke-PresetArgs 'msae-si-lite.ps1' @('-Undo')
+Check 'msae second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_MSAE_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
