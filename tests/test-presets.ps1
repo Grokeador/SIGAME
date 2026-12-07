@@ -2162,6 +2162,45 @@ Check 'origami already light keeps the bytes' (Get-Hash $gc) $g2
 Check 'origami already light makes no backup' (Test-Path -LiteralPath "$gc.sigame.bak") $false
 Remove-Item Env:\SIGAME_ORIGAMI_DIR
 
+# 3dnewworld-si-lite: Steam Deck 60 fps graphics keys in 3dnewworld.ini (gminustwo/3dnew-world runtime/settings.c settings_steam_deck_preset)
+$wd = Join-Path $tmp '3dnewworld'; $null = New-Item -ItemType Directory -Path $wd
+$env:SIGAME_3DNEWWORLD_DIR = $wd
+$r = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @()
+Check '3dnewworld without the exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $wd '3dnewworld.exe'), '')
+$r = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @()
+Check '3dnewworld without the ini exit' $r.Code 2
+$wc = Join-Path $wd '3dnewworld.ini'
+[IO.File]::WriteAllText($wc, "game_fps = 60`nupscaler = fsr1`nantialias = smaa`naniso = 16`nresolution = match`nmods_order = a,b`n")
+$w0 = Get-Hash $wc
+$r = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @()
+Check '3dnewworld apply exit' $r.Code 0
+Check '3dnewworld ini after apply' ([IO.File]::ReadAllText($wc)) "game_fps = 60`nupscaler = fsr1`nantialias = off`naniso = 2`nresolution = 75%`nmods_order = a,b`n"
+$w1 = Get-Hash $wc
+$null = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @()
+Check '3dnewworld apply again changes nothing' (Get-Hash $wc) $w1
+$r = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @('-Undo')
+Check '3dnewworld undo exit' $r.Code 0
+Check '3dnewworld undo gives the same bytes' (Get-Hash $wc) $w0
+$r = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @('-Undo')
+Check '3dnewworld second undo exit' $r.Code 3
+[IO.File]::WriteAllText($wc, "antialias = fxaa`r`naniso = 8`r`nresolution = 50%`r`n")
+$r = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @()
+Check '3dnewworld lighter resolution exit' $r.Code 0
+Check '3dnewworld keeps a lighter resolution' ([IO.File]::ReadAllText($wc)) "antialias = off`r`naniso = 2`r`nresolution = 50%`r`n"
+Remove-Item -LiteralPath "$wc.sigame.bak"
+[IO.File]::WriteAllText($wc, "volume = 1.00`n")
+$r = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @()
+Check '3dnewworld missing keys added' ([IO.File]::ReadAllText($wc)) "volume = 1.00`nantialias = off`naniso = 2`nresolution = 75%`n"
+Remove-Item -LiteralPath "$wc.sigame.bak"
+[IO.File]::WriteAllText($wc, "antialias = off`naniso = 2`nresolution = 75%`n")
+$w2 = Get-Hash $wc
+$r = Invoke-PresetArgs '3dnewworld-si-lite.ps1' @()
+Check '3dnewworld already light exit' $r.Code 0
+Check '3dnewworld already light keeps the bytes' (Get-Hash $wc) $w2
+Check '3dnewworld already light makes no backup' (Test-Path -LiteralPath "$wc.sigame.bak") $false
+Remove-Item Env:\SIGAME_3DNEWWORLD_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
