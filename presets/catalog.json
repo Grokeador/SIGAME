@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "Updated": "2026-12-02",
+  "Updated": "2026-12-07",
   "Presets": [
     {
       "Id": "stalker-si-tactical",
@@ -1405,6 +1405,26 @@
         "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion 1x (los 960 x 544 de la Vita, el predeterminado), FSR 3.1 apagado, bordes de sombras Original y los 30 FPS del propio juego. FXAA, panoramico, pantalla completa, controles e idioma se quedan.",
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: Auflosung 1x (die 960 x 544 der Vita, der Standard), FSR 3.1 aus, Schattenkanten Original und die 30 FPS des Spiels. FXAA, Breitbild, Vollbild, Steuerung und Sprache bleiben.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : resolution 1x (les 960 x 544 de la Vita, par defaut), FSR 3.1 coupe, bords des ombres Original et les 30 FPS du jeu. FXAA, ecran large, plein ecran, commandes et langue restent."
+      }
+    },
+    {
+      "Id": "shpc-si-lite",
+      "Game": "Silent Hill (Silent Hill PC)",
+      "Title": "SI LITE",
+      "Match": "(?i)silent ?hill ?pc",
+      "DetectPath": "",
+      "Script": "shpc-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/keklick1337/silent-hill-pc/blob/main/assets/config.cfg",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: Render Scale 50% (the port's own advice for weak PCs), MSAA off and the OpenGL renderer. Graphics preset, resolution, fullscreen, vsync, frame limit and controls stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: Render Scale 50% (il consiglio del port per i PC deboli), MSAA spento e il renderer OpenGL. Preset grafico, risoluzione, schermo intero, vsync, limite FPS e controlli restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: Render Scale 50% (o conselho do proprio port para PCs fracos), MSAA desligado e o renderizador OpenGL. Preset grafico, resolucao, tela cheia, vsync, limite de FPS e controles ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: Render Scale 50% (el consejo del propio port para PCs debiles), MSAA apagado y el renderizador OpenGL. Preset grafico, resolucion, pantalla completa, vsync, limite de FPS y controles se quedan.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: Render Scale 50% (der Rat des Ports fur schwache PCs), MSAA aus und der OpenGL-Renderer. Grafik-Preset, Auflosung, Vollbild, VSync, FPS-Limit und Steuerung bleiben.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : Render Scale 50% (le conseil du port pour les PC faibles), MSAA coupe et le rendu OpenGL. Preset graphique, resolution, plein ecran, vsync, limite FPS et commandes restent."
       }
     }
   ],

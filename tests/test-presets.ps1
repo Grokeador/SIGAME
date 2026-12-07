@@ -1876,6 +1876,31 @@ $r = Invoke-PresetArgs 'nova-si-lite.ps1' @('-Undo')
 Check 'nova second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_NOVA_DIR
 
+# shpc-si-lite: config.cfg next to SilentHillPC.exe, key = value trimmed (keklick1337/silent-hill-pc pc_paths.h, pc_config.cpp, assets/config.cfg)
+$sd = Join-Path $tmp 'shpc'; $null = New-Item -ItemType Directory -Path $sd
+$env:SIGAME_SHPC_DIR = $sd
+$r = Invoke-PresetArgs 'shpc-si-lite.ps1' @()
+Check 'shpc without SilentHillPC.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $sd 'SilentHillPC.exe'), '')
+$r = Invoke-PresetArgs 'shpc-si-lite.ps1' @()
+Check 'shpc without config.cfg exit' $r.Code 2
+$sc = Join-Path $sd 'config.cfg'
+Check 'shpc without config.cfg writes nothing' (Test-Path -LiteralPath $sc) $false
+[IO.File]::WriteAllText($sc, "# Silent Hill PC configuration`r`n# render_scale = 1.0`r`n  renderer  =  vulkan`r`nRender_Scale = 2`r`nmsaa = 8`r`n; msaa = 4`r`nwidth = 1024`r`n")
+$s0 = Get-Hash $sc
+$r = Invoke-PresetArgs 'shpc-si-lite.ps1' @()
+Check 'shpc apply exit' $r.Code 0
+Check 'shpc keys set, comments and case kept, CRLF kept' ([IO.File]::ReadAllText($sc)) "# Silent Hill PC configuration`r`n# render_scale = 1.0`r`nrenderer = gl`r`nRender_Scale = 2`r`nmsaa = 0`r`n; msaa = 4`r`nwidth = 1024`r`nrender_scale = 0.5`r`n"
+$s1 = Get-Hash $sc
+$null = Invoke-PresetArgs 'shpc-si-lite.ps1' @()
+Check 'shpc apply again changes nothing' (Get-Hash $sc) $s1
+$r = Invoke-PresetArgs 'shpc-si-lite.ps1' @('-Undo')
+Check 'shpc undo exit' $r.Code 0
+Check 'shpc undo gives the same bytes' (Get-Hash $sc) $s0
+$r = Invoke-PresetArgs 'shpc-si-lite.ps1' @('-Undo')
+Check 'shpc second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_SHPC_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
