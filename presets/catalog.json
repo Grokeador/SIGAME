@@ -1606,6 +1606,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die vom Port dokumentierten leichteren Werte - Schatten low (Shadow Map 1024 statt 1792) und Umgebungsverdeckung aus (ihr GPU-Pass entfaellt). Aufloesung, Upscaler und Bildrate bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : les valeurs plus legeres documentees par le port - ombres low (shadow map 1024 au lieu de 1792) et occlusion ambiante coupee (sa passe GPU sautee). Resolution, upscaler et frame rate restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "crisis-si-lite",
+      "Game": "Time Crisis II / 3 / Crisis Zone (Crisis Launcher)",
+      "Title": "SI LITE",
+      "Match": "(?i)time ?crisis|crisis ?(launcher|zone)",
+      "DetectPath": "",
+      "Script": "crisis-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/projectedan/CrisisLauncher/blob/main/games/tc3/src/game/tc3_settings.h",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the Quick Menu's lightest resolution, ORIG - the console's 640 x 448 (1x) instead of DESK, which scales up to fill the screen (3x on 1080p). V-Sync, window and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: la risoluzione piu leggera del Quick Menu, ORIG - i 640 x 448 della console (1x) invece di DESK, che scala fino a riempire lo schermo (3x a 1080p). V-Sync, finestra e controlli restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: a resolucao mais leve do Quick Menu, ORIG - os 640 x 448 do console (1x) em vez de DESK, que escala ate encher a tela (3x em 1080p). V-Sync, janela e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: la resolucion mas ligera del Quick Menu, ORIG - los 640 x 448 de la consola (1x) en vez de DESK, que escala hasta llenar la pantalla (3x en 1080p). V-Sync, ventana y controles se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die leichteste Aufloesung des Quick Menu, ORIG - die 640 x 448 der Konsole (1x) statt DESK, das bis zum Fuellen des Bildschirms skaliert (3x bei 1080p). V-Sync, Fenster und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : la resolution la plus legere du Quick Menu, ORIG - les 640 x 448 de la console (1x) au lieu de DESK, qui monte jusqu'a remplir l'ecran (3x en 1080p). V-Sync, fenetre et controles restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

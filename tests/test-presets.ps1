@@ -2241,6 +2241,41 @@ $r = Invoke-PresetArgs 'rnc-si-lite.ps1' @()
 Check 'rnc default save folder' ([IO.File]::ReadAllText((Join-Path $rds 'settings.ini'))) "upscaler=off`nshadow_quality=low`nambient_occlusion=0`n"
 Remove-Item Env:\SIGAME_RNC_DIR
 
+# crisis-si-lite: resolution = 0 (ORIG) in each game's tc3_settings.ini (projectedan/CrisisLauncher tc3_quick_menu.cpp, launcher main.cpp)
+$cd = Join-Path $tmp 'crisis'; $null = New-Item -ItemType Directory -Path $cd
+$env:SIGAME_CRISIS_DIR = $cd
+$r = Invoke-PresetArgs 'crisis-si-lite.ps1' @()
+Check 'crisis without the exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $cd 'CrisisLauncher.exe'), '')
+$r = Invoke-PresetArgs 'crisis-si-lite.ps1' @()
+Check 'crisis without settings exit' $r.Code 2
+$c3 = Join-Path $cd 'games\tc3'; $null = New-Item -ItemType Directory -Path $c3 -Force
+$cs3 = Join-Path $c3 'tc3_settings.ini'
+[IO.File]::WriteAllText($cs3, "window_mode = 1`nresolution = 1`n")
+$cz = Join-Path $tmp 'czdev'; $null = New-Item -ItemType Directory -Path $cz
+[IO.File]::WriteAllText((Join-Path $cd 'launcher.ini'), "# dev`r`ncz=$cz`r`n")
+$csz = Join-Path $cz 'tc3_settings.ini'
+[IO.File]::WriteAllText($csz, "crosshair = 1`r`nresolution = 3`r`nvsync = 1`r`nresolution = 4`r`n")
+$c30 = Get-Hash $cs3; $cz0 = Get-Hash $csz
+$r = Invoke-PresetArgs 'crisis-si-lite.ps1' @()
+Check 'crisis apply exit' $r.Code 0
+Check 'crisis tc3 after apply' ([IO.File]::ReadAllText($cs3)) "window_mode = 1`nresolution = 0`n"
+Check 'crisis cz (launcher.ini folder) after apply' ([IO.File]::ReadAllText($csz)) "crosshair = 1`r`nresolution = 0`r`nvsync = 1`r`nresolution = 0`r`n"
+Check 'crisis no tc2 file made' (Test-Path (Join-Path $cd 'games\tc2')) $false
+$c31 = Get-Hash $cs3
+$null = Invoke-PresetArgs 'crisis-si-lite.ps1' @()
+Check 'crisis apply again changes nothing' (Get-Hash $cs3) $c31
+$r = Invoke-PresetArgs 'crisis-si-lite.ps1' @('-Undo')
+Check 'crisis undo exit' $r.Code 0
+Check 'crisis undo tc3 same bytes' (Get-Hash $cs3) $c30
+Check 'crisis undo cz same bytes' (Get-Hash $csz) $cz0
+$r = Invoke-PresetArgs 'crisis-si-lite.ps1' @('-Undo')
+Check 'crisis second undo exit' $r.Code 3
+[IO.File]::WriteAllText($cs3, "size = 2")
+$r = Invoke-PresetArgs 'crisis-si-lite.ps1' @()
+Check 'crisis adds a missing key' ([IO.File]::ReadAllText($cs3)) "size = 2`nresolution = 0`n"
+Remove-Item Env:\SIGAME_CRISIS_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
