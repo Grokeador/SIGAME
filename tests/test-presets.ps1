@@ -1901,6 +1901,32 @@ $r = Invoke-PresetArgs 'shpc-si-lite.ps1' @('-Undo')
 Check 'shpc second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_SHPC_DIR
 
+# otherm-si-lite: UserData\Config.toml beside MetroidOtherM.exe, keys in [video] (gminustwo/otherm-recomp runtime_config.h, settings_overlay.cpp)
+$od = Join-Path $tmp 'otherm'; $null = New-Item -ItemType Directory -Path $od
+$env:SIGAME_OTHERM_DIR = $od
+$r = Invoke-PresetArgs 'otherm-si-lite.ps1' @()
+Check 'otherm without MetroidOtherM.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $od 'MetroidOtherM.exe'), '')
+$r = Invoke-PresetArgs 'otherm-si-lite.ps1' @()
+Check 'otherm without Config.toml exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $od 'UserData')
+$oc = Join-Path $od 'UserData\Config.toml'
+Check 'otherm without Config.toml writes nothing' (Test-Path -LiteralPath $oc) $false
+[IO.File]::WriteAllText($oc, "[general]`r`nlanguage = `"en`"`r`n`r`n[video]`r`nupscaler = `"off`"`r`n  anti_aliasing=`"smaa`"`r`nframe_interpolation_fps = 120`r`n# resolution_multiplier = 3`r`n`r`n[input]`r`nresolution_multiplier = 9`r`n")
+$o0 = Get-Hash $oc
+$r = Invoke-PresetArgs 'otherm-si-lite.ps1' @()
+Check 'otherm apply exit' $r.Code 0
+Check 'otherm [video] keys set, missing key added in [video], other tables and CRLF kept' ([IO.File]::ReadAllText($oc)) "[general]`r`nlanguage = `"en`"`r`n`r`n[video]`r`nupscaler = `"fsr`"`r`nanti_aliasing = `"off`"`r`nframe_interpolation_fps = 0`r`n# resolution_multiplier = 3`r`nresolution_multiplier = 1.5`r`n`r`n[input]`r`nresolution_multiplier = 9`r`n"
+$o1 = Get-Hash $oc
+$null = Invoke-PresetArgs 'otherm-si-lite.ps1' @()
+Check 'otherm apply again changes nothing' (Get-Hash $oc) $o1
+$r = Invoke-PresetArgs 'otherm-si-lite.ps1' @('-Undo')
+Check 'otherm undo exit' $r.Code 0
+Check 'otherm undo gives the same bytes' (Get-Hash $oc) $o0
+$r = Invoke-PresetArgs 'otherm-si-lite.ps1' @('-Undo')
+Check 'otherm second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_OTHERM_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
