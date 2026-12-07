@@ -1466,6 +1466,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: das Low-Qualitats-Preset des Ports - Render Scale 67%, Geometry Detail Low (PS4 Pro), Sonnenschatten bis 25 m, Texture Filtering As Original. Fenster, Auflosung, Upscaler, FPS-Limit und Steuerung bleiben.",
         "fr": "Pour graphismes integres, portables et cartes faibles : le preset de qualite Low du port - Render Scale 67%, Geometry Detail Low (PS4 Pro), ombres du soleil a 25 m, Texture Filtering As Original. Fenetre, resolution, upscaler, limite FPS et commandes restent."
       }
+    },
+    {
+      "Id": "nierrein-si-lite",
+      "Game": "NieR Re[in]carnation (NieR Reincarnation PC)",
+      "Title": "SI LITE",
+      "Match": "(?i)nier ?re\\[?in\\]?carnation",
+      "DetectPath": "",
+      "Script": "nierrein-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/AllenWalkerED/nier-reincarnation-pc/blob/main/launcher/ui/app.js",
+      "Video": "",
+      "Summary": {
+        "en": "For weak graphics cards: the game's own Low quality level - 540p and no effects, the lightest on the GPU (the launcher gives Best at 60 fps to any graphics card). Frame rate, renderer, GPU choice and every other setting stay.",
+        "it": "Per schede grafiche deboli: il livello di qualita Low del gioco - 540p e niente effetti, il piu leggero per la GPU (il launcher da Best a 60 fps a ogni scheda grafica). Frame rate, renderer, scelta della GPU e ogni altra impostazione restano.",
+        "pt-BR": "Para placas de video fracas: o nivel de qualidade Low do proprio jogo - 540p e sem efeitos, o mais leve para a GPU (o launcher da Best a 60 fps a qualquer placa de video). Taxa de quadros, renderizador, escolha da GPU e todo o resto ficam.",
+        "es": "Para tarjetas graficas debiles: el nivel de calidad Low del propio juego - 540p y sin efectos, el mas ligero para la GPU (el launcher da Best a 60 fps a cualquier tarjeta grafica). Tasa de cuadros, renderizador, eleccion de GPU y todo lo demas se quedan.",
+        "de": "Fur schwache Grafikkarten: die Qualitatsstufe Low des Spiels - 540p und keine Effekte, die leichteste fur die GPU (der Launcher gibt jeder Grafikkarte Best mit 60 FPS). Bildrate, Renderer, GPU-Wahl und alle anderen Einstellungen bleiben.",
+        "fr": "Pour cartes graphiques faibles : le niveau de qualite Low du jeu - 540p et aucun effet, le plus leger pour le GPU (le launcher donne Best a 60 fps a toute carte graphique). Frequence d'images, rendu, choix du GPU et tous les autres reglages restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

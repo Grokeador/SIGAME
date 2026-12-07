@@ -1959,6 +1959,34 @@ $r = Invoke-PresetArgs 'regaliant-si-lite.ps1' @('-Undo')
 Check 'regaliant second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_REGALIANT_DIR
 
+# nierrein-si-lite: settings.json next to NieR.exe, graphics.quality (AllenWalkerED/nier-reincarnation-pc launcher main.cpp, ui/app.js)
+$nd = Join-Path $tmp 'nierrein'; $null = New-Item -ItemType Directory -Path $nd
+$env:SIGAME_NIERREIN_DIR = $nd
+$r = Invoke-PresetArgs 'nierrein-si-lite.ps1' @()
+Check 'nierrein without NieR.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $nd 'NieR.exe'), '')
+$r = Invoke-PresetArgs 'nierrein-si-lite.ps1' @()
+Check 'nierrein without settings.json exit' $r.Code 2
+$nc = Join-Path $nd 'settings.json'
+[IO.File]::WriteAllText($nc, "{`n  `"version`": 6`n}`n")
+$r = Invoke-PresetArgs 'nierrein-si-lite.ps1' @()
+Check 'nierrein without graphics quality exit' $r.Code 5
+Check 'nierrein without graphics quality makes no backup' (Test-Path -LiteralPath "$nc.sigame.bak") $false
+[IO.File]::WriteAllText($nc, "{`n  `"version`": 6,`n  `"display`": {`n    `"mode`": `"fullscreen`",`n    `"quality`": `"keep`"`n  },`n  `"graphics`": {`n    `"backend`": `"d3d11`",`n    `"quality`": `"1`",`n    `"aa`": `"fxaa`"`n  },`n  `"performance`": {`n    `"engine`": `"aot`",`n    `"fps`": `"60`"`n  }`n}`n")
+$q0 = Get-Hash $nc
+$r = Invoke-PresetArgs 'nierrein-si-lite.ps1' @()
+Check 'nierrein apply exit' $r.Code 0
+Check 'nierrein graphics quality Low, the rest kept' ([IO.File]::ReadAllText($nc)) "{`n  `"version`": 6,`n  `"display`": {`n    `"mode`": `"fullscreen`",`n    `"quality`": `"keep`"`n  },`n  `"graphics`": {`n    `"backend`": `"d3d11`",`n    `"quality`": `"4`",`n    `"aa`": `"fxaa`"`n  },`n  `"performance`": {`n    `"engine`": `"aot`",`n    `"fps`": `"60`"`n  }`n}`n"
+$q1 = Get-Hash $nc
+$null = Invoke-PresetArgs 'nierrein-si-lite.ps1' @()
+Check 'nierrein apply again changes nothing' (Get-Hash $nc) $q1
+$r = Invoke-PresetArgs 'nierrein-si-lite.ps1' @('-Undo')
+Check 'nierrein undo exit' $r.Code 0
+Check 'nierrein undo gives the same bytes' (Get-Hash $nc) $q0
+$r = Invoke-PresetArgs 'nierrein-si-lite.ps1' @('-Undo')
+Check 'nierrein second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_NIERREIN_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
