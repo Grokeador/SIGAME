@@ -2482,6 +2482,27 @@ $r = Invoke-PresetArgs 'segagt-si-lite.ps1' @('-Undo')
 Check 'segagt second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_SEGAGT_DIR
 
+# dw8xl-si-lite: engine_fps and depth_of_field in UserData\dw8xl.ini (DW8XL PC Port sanctuary_settings.cpp)
+$wd = Join-Path $tmp 'DW8XL'; $null = New-Item -ItemType Directory -Path $wd
+$env:SIGAME_DW8XL_DIR = $wd
+$r = Invoke-PresetArgs 'dw8xl-si-lite.ps1' @()
+Check 'dw8xl without dw8xl.ini exit' $r.Code 2
+$wc = Join-Path $wd 'dw8xl.ini'
+[IO.File]::WriteAllText($wc, "temporal_aa=off`npreset=0`ndisplay_mode=borderless`nrender_resolution=native`nengine_fps=120`nsplit_submit=1`n")
+$w0 = Get-Hash $wc
+$r = Invoke-PresetArgs 'dw8xl-si-lite.ps1' @()
+Check 'dw8xl apply exit' $r.Code 0
+Check 'dw8xl ini after apply' ([IO.File]::ReadAllText($wc)) "temporal_aa=off`npreset=0`ndisplay_mode=borderless`nrender_resolution=native`nengine_fps=60`nsplit_submit=1`ndepth_of_field=0`n"
+$w1 = Get-Hash $wc
+$null = Invoke-PresetArgs 'dw8xl-si-lite.ps1' @()
+Check 'dw8xl apply again changes nothing' (Get-Hash $wc) $w1
+$r = Invoke-PresetArgs 'dw8xl-si-lite.ps1' @('-Undo')
+Check 'dw8xl undo exit' $r.Code 0
+Check 'dw8xl undo same bytes' (Get-Hash $wc) $w0
+$r = Invoke-PresetArgs 'dw8xl-si-lite.ps1' @('-Undo')
+Check 'dw8xl second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_DW8XL_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

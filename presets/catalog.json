@@ -1786,6 +1786,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: Renderaufloesung 2x (1280 x 960) statt 5x (3200 x 2400); HDR, Bewegungsunschaerfe, Tiefenschaerfe, Umgebungsverdeckung, volumetrisches Licht und Screen-Space-Reflexionen aus. Upscaler, Schatten, Lenkrad und Online bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : resolution de rendu 2x (1280 x 960) au lieu de 5x (3200 x 2400) ; HDR, flou de mouvement, profondeur de champ, occlusion ambiante, lumiere volumetrique et reflets screen-space coupes. Upscaler, ombres, volant et online restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "dw8xl-si-lite",
+      "Game": "Dynasty Warriors 8: Xtreme Legends (DW8XL PC Port)",
+      "Title": "SI LITE",
+      "Match": "(?i)dw8xl|dynasty warriors 8",
+      "DetectPath": "",
+      "Script": "dw8xl-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/worrycloud23/dw8xl-pc-port/blob/main/gpu/shim/sanctuary_settings.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the game engine at 60 FPS instead of the default 120 (half the frames to draw) and depth of field off, in UserData dw8xl.ini. Resolution, display mode, upscaler, controls and DLC stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: motore del gioco a 60 FPS invece dei 120 di default (meta dei frame da disegnare) e profondita di campo spenta, in UserData dw8xl.ini. Risoluzione, modalita schermo, upscaler, controlli e DLC restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: motor do jogo a 60 FPS em vez dos 120 padrao (metade dos frames para desenhar) e profundidade de campo desligada, em UserData dw8xl.ini. Resolucao, modo de tela, upscaler, controles e DLC ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: motor del juego a 60 FPS en vez de los 120 por defecto (la mitad de frames que dibujar) y profundidad de campo apagada, en UserData dw8xl.ini. Resolucion, modo de pantalla, upscaler, controles y DLC se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: Spiel-Engine mit 60 FPS statt standardmaessig 120 (halb so viele Bilder zu zeichnen) und Tiefenschaerfe aus, in UserData dw8xl.ini. Aufloesung, Anzeigemodus, Upscaler, Steuerung und DLC bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : moteur du jeu a 60 FPS au lieu de 120 par defaut (moitie moins d'images a dessiner) et profondeur de champ coupee, dans UserData dw8xl.ini. Resolution, mode d'affichage, upscaler, commandes et DLC restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
