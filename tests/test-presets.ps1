@@ -2416,6 +2416,30 @@ $null = Invoke-PresetArgs 'mhxx-si-lite.ps1' @()
 Check 'mhxx missing section added' ([IO.File]::ReadAllText($mc)) "[Audio]`nVolume = 80`n`n[Graphics]`nRenderScale = 50`nShadows = off`n"
 Remove-Item Env:\SIGAME_MHXX_DIR
 
+# doa-si-lite: render = 720, shadow = 2 in hayabusa.ini beside the DOA PC launcher (akirahayabusa DOA port settings.cpp)
+$dd = Join-Path $tmp 'DOA'; $null = New-Item -ItemType Directory -Path $dd
+$env:SIGAME_DOA_DIR = $dd
+$r = Invoke-PresetArgs 'doa-si-lite.ps1' @()
+Check 'doa without hayabusa.ini exit' $r.Code 2
+$dc = Join-Path $dd 'hayabusa.ini'
+[IO.File]::WriteAllText($dc, "render = scale`r`nrender_factor = 1.00`r`nscale = 3.000`r`naa = 1`r`nshadow = 4`r`nvsync = 1`r`n")
+$d0 = Get-Hash $dc
+$r = Invoke-PresetArgs 'doa-si-lite.ps1' @()
+Check 'doa apply exit' $r.Code 0
+Check 'doa ini after apply' ([IO.File]::ReadAllText($dc)) "render = 720`r`nrender_factor = 1.00`r`nscale = 3.000`r`naa = 1`r`nshadow = 2`r`nvsync = 1`r`n"
+$d1 = Get-Hash $dc
+$null = Invoke-PresetArgs 'doa-si-lite.ps1' @()
+Check 'doa apply again changes nothing' (Get-Hash $dc) $d1
+$r = Invoke-PresetArgs 'doa-si-lite.ps1' @('-Undo')
+Check 'doa undo exit' $r.Code 0
+Check 'doa undo same bytes' (Get-Hash $dc) $d0
+$r = Invoke-PresetArgs 'doa-si-lite.ps1' @('-Undo')
+Check 'doa second undo exit' $r.Code 3
+[IO.File]::WriteAllText($dc, "fps = 60`n")
+$null = Invoke-PresetArgs 'doa-si-lite.ps1' @()
+Check 'doa missing keys added' ([IO.File]::ReadAllText($dc)) "fps = 60`nrender = 720`nshadow = 2`n"
+Remove-Item Env:\SIGAME_DOA_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

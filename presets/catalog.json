@@ -1726,6 +1726,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: 3D-Aufloesung 50% statt 100% (2x der 3DS in einem 1080p-Fenster statt 5x, 16% der Pixel) und Schatten aus, wie der Low-end-Modus des Ports. Fenster, V-Sync, Steuerung und Spielstaende bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : resolution 3D a 50% au lieu de 100% (2x la 3DS dans une fenetre 1080p au lieu de 5x, 16% des pixels) et ombres coupees, comme le fait le mode Low-end du port. Fenetre, V-Sync, commandes et sauvegardes restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "doa-si-lite",
+      "Game": "Dead or Alive 1 Ultimate / 2 Ultimate / 3 / Xtreme Beach Volleyball (DOA PC native port)",
+      "Title": "SI LITE",
+      "Match": "(?i)dead or alive|doa-pc",
+      "DetectPath": "",
+      "Script": "doa-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/akirahayabusa/DOA123x-xbox-collection-pc-native-port/blob/main/loader/src/settings.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: PC SETTINGS resolution 720P instead of the default 3 X ORIGINAL (1440 lines, a quarter of the pixels) and shadow maps 2x the Xbox size instead of 4x. Anti-aliasing, frame rate, window and saves stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione PC SETTINGS 720P invece del default 3 X ORIGINAL (1440 righe, un quarto dei pixel) e shadow map a 2x la dimensione Xbox invece di 4x. Anti-aliasing, frame rate, finestra e salvataggi restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao PC SETTINGS 720P em vez do padrao 3 X ORIGINAL (1440 linhas, um quarto dos pixels) e shadow maps em 2x o tamanho do Xbox em vez de 4x. Anti-aliasing, frame rate, janela e saves ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion PC SETTINGS 720P en vez del 3 X ORIGINAL por defecto (1440 lineas, un cuarto de los pixeles) y shadow maps a 2x el tamano de Xbox en vez de 4x. Anti-aliasing, frame rate, ventana y partidas se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: PC-SETTINGS-Aufloesung 720P statt Standard 3 X ORIGINAL (1440 Zeilen, ein Viertel der Pixel) und Shadow Maps 2x Xbox-Groesse statt 4x. Anti-Aliasing, Framerate, Fenster und Spielstaende bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : resolution PC SETTINGS 720P au lieu du 3 X ORIGINAL par defaut (1440 lignes, un quart des pixels) et shadow maps a 2x la taille Xbox au lieu de 4x. Anti-aliasing, frame rate, fenetre et sauvegardes restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
