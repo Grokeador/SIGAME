@@ -94,6 +94,7 @@ $cards = @(
     @('TTYDRecomp', 'ttydrecomp.exe', 'TTYDRecomp-v0.0.1-windows', 'ttyd-si-lite'),
     @('MHXX', 'MHXX.exe', 'MHXX-PC-1.0.2.6', 'mhxx-si-lite'),
     @('Dead or Alive 3', 'Dead or Alive 3.exe', 'doa-pc-1.0.2-win32', 'doa-si-lite'),
+    @('Sonic 4 Episode I', 'Sonic4RecompLauncher.exe', 'Sonic4RecompLauncher_Windows_x64_v0.1.0-alpha.5', 'sonic4-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),

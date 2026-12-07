@@ -2440,6 +2440,27 @@ $null = Invoke-PresetArgs 'doa-si-lite.ps1' @()
 Check 'doa missing keys added' ([IO.File]::ReadAllText($dc)) "fps = 60`nrender = 720`nshadow = 2`n"
 Remove-Item Env:\SIGAME_DOA_DIR
 
+# sonic4-si-lite: [global_graphics] Performance preset lines in launcher_config.toml (Sonic 4 Recompiled launcher/src/config.rs)
+$sd = Join-Path $tmp 'Sonic4'; $null = New-Item -ItemType Directory -Path $sd
+$env:SIGAME_SONIC4_DIR = $sd
+$r = Invoke-PresetArgs 'sonic4-si-lite.ps1' @()
+Check 'sonic4 without launcher_config.toml exit' $r.Code 2
+$sc = Join-Path $sd 'launcher_config.toml'
+[IO.File]::WriteAllText($sc, "selected_title_id = `"NPEB00153`"`r`n`r`n[global_graphics]`r`npreset = `"Balanced`"`r`nwidth = 1920`r`nheight = 1080`r`nanisotropic_filter = 4`r`n`r`n[global_audio]`r`nenabled = true`r`n")
+$s0 = Get-Hash $sc
+$r = Invoke-PresetArgs 'sonic4-si-lite.ps1' @()
+Check 'sonic4 apply exit' $r.Code 0
+Check 'sonic4 toml after apply' ([IO.File]::ReadAllText($sc)) "selected_title_id = `"NPEB00153`"`r`n`r`n[global_graphics]`r`npreset = `"Performance`"`r`nwidth = 1280`r`nheight = 720`r`nanisotropic_filter = 0`r`nps3_video_res = `"P720`"`r`n`r`n[global_audio]`r`nenabled = true`r`n"
+$s1 = Get-Hash $sc
+$null = Invoke-PresetArgs 'sonic4-si-lite.ps1' @()
+Check 'sonic4 apply again changes nothing' (Get-Hash $sc) $s1
+$r = Invoke-PresetArgs 'sonic4-si-lite.ps1' @('-Undo')
+Check 'sonic4 undo exit' $r.Code 0
+Check 'sonic4 undo same bytes' (Get-Hash $sc) $s0
+$r = Invoke-PresetArgs 'sonic4-si-lite.ps1' @('-Undo')
+Check 'sonic4 second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_SONIC4_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
