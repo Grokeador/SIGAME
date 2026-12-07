@@ -1626,6 +1626,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die leichteste Aufloesung des Quick Menu, ORIG - die 640 x 448 der Konsole (1x) statt DESK, das bis zum Fuellen des Bildschirms skaliert (3x bei 1080p). V-Sync, Fenster und Steuerung bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : la resolution la plus legere du Quick Menu, ORIG - les 640 x 448 de la console (1x) au lieu de DESK, qui monte jusqu'a remplir l'ecran (3x en 1080p). V-Sync, fenetre et controles restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "p2-si-lite",
+      "Game": "Persona 2: Innocent Sin / Eternal Punishment (Persona2-PSP-Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)persona ?2|p2(is|ep)",
+      "DetectPath": "",
+      "Script": "p2-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Saumayd/Persona2-PSP-Recomp/blob/main/profiles/p2_common/host/p2_sdl_host.hpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: Internal resolution 2x (960 x 544, the port's default window size) instead of its default 3x (1440 x 816), 44% of the pixels. Renderer, HD textures, frame generation and frame rate stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione interna 2x (960 x 544, la finestra predefinita del port) invece del 3x predefinito (1440 x 816), il 44% dei pixel. Renderer, texture HD, frame generation e frame rate restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao interna 2x (960 x 544, a janela padrao do port) em vez do 3x padrao (1440 x 816), 44% dos pixels. Renderer, texturas HD, frame generation e frame rate ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion interna 2x (960 x 544, la ventana por defecto del port) en vez del 3x por defecto (1440 x 816), el 44% de los pixeles. Renderer, texturas HD, frame generation y frame rate se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: interne Aufloesung 2x (960 x 544, die Standardfenstergroesse des Ports) statt der Standard-3x (1440 x 816), 44% der Pixel. Renderer, HD-Texturen, Frame Generation und Bildrate bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : resolution interne 2x (960 x 544, la fenetre par defaut du port) au lieu du 3x par defaut (1440 x 816), 44% des pixels. Renderer, textures HD, frame generation et frame rate restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

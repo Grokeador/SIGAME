@@ -2276,6 +2276,36 @@ $r = Invoke-PresetArgs 'crisis-si-lite.ps1' @()
 Check 'crisis adds a missing key' ([IO.File]::ReadAllText($cs3)) "size = 2`nresolution = 0`n"
 Remove-Item Env:\SIGAME_CRISIS_DIR
 
+# p2-si-lite: internal_scale=2 in p2_config.ini beside p2is.exe / p2ep.exe and in the SDL pref folder (Saumayd/Persona2-PSP-Recomp p2_sdl_host.cpp)
+$pw = Join-Path $tmp 'p2work'; $null = New-Item -ItemType Directory -Path $pw
+$pp = Join-Path $tmp 'p2pref'; $null = New-Item -ItemType Directory -Path $pp
+$env:SIGAME_P2_DIR = $pw; $env:SIGAME_P2_PREF = $pp
+$r = Invoke-PresetArgs 'p2-si-lite.ps1' @()
+Check 'p2 without a build exit' $r.Code 2
+$pb = Join-Path $pw 'Games\p2is-ULUS-10584\build\bin'; $null = New-Item -ItemType Directory -Path $pb -Force
+[IO.File]::WriteAllText((Join-Path $pb 'p2is.exe'), '')
+$r = Invoke-PresetArgs 'p2-si-lite.ps1' @()
+Check 'p2 without p2_config.ini exit' $r.Code 2
+$pc = Join-Path $pb 'p2_config.ini'
+[IO.File]::WriteAllText($pc, "gpu_backend=1`nhd_textures=1`nprompt_style=4`n")
+$pq = Join-Path $pp 'p2_config.ini'
+[IO.File]::WriteAllText($pq, "resolution_index=1`r`ninternal_scale=3`r`nframe_gen=1`r`ninternal_scale = 4`r`n")
+$p0 = Get-Hash $pc; $q0 = Get-Hash $pq
+$r = Invoke-PresetArgs 'p2-si-lite.ps1' @()
+Check 'p2 apply exit' $r.Code 0
+Check 'p2 build config after apply' ([IO.File]::ReadAllText($pc)) "gpu_backend=1`nhd_textures=1`nprompt_style=4`ninternal_scale=2`n"
+Check 'p2 pref config after apply' ([IO.File]::ReadAllText($pq)) "resolution_index=1`r`ninternal_scale=2`r`nframe_gen=1`r`ninternal_scale=2`r`n"
+$p1 = Get-Hash $pc
+$null = Invoke-PresetArgs 'p2-si-lite.ps1' @()
+Check 'p2 apply again changes nothing' (Get-Hash $pc) $p1
+$r = Invoke-PresetArgs 'p2-si-lite.ps1' @('-Undo')
+Check 'p2 undo exit' $r.Code 0
+Check 'p2 undo build same bytes' (Get-Hash $pc) $p0
+Check 'p2 undo pref same bytes' (Get-Hash $pq) $q0
+$r = Invoke-PresetArgs 'p2-si-lite.ps1' @('-Undo')
+Check 'p2 second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_P2_DIR; Remove-Item Env:\SIGAME_P2_PREF
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
