@@ -1927,6 +1927,38 @@ $r = Invoke-PresetArgs 'otherm-si-lite.ps1' @('-Undo')
 Check 'otherm second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_OTHERM_DIR
 
+# regaliant-si-lite: pcsettings.txt in the settings folder (SulphurS16/Regaliant dsconfig paths.rs; pcsettings presets.rs, store.rs), portable layout
+$gd = Join-Path $tmp 'regaliant'; $null = New-Item -ItemType Directory -Path $gd
+$env:SIGAME_REGALIANT_DIR = $gd
+$r = Invoke-PresetArgs 'regaliant-si-lite.ps1' @()
+Check 'regaliant without regaliant.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $gd 'regaliant.exe'), '')
+[IO.File]::WriteAllText((Join-Path $gd 'portable.txt'), '')
+$r = Invoke-PresetArgs 'regaliant-si-lite.ps1' @()
+Check 'regaliant without the settings folder exit' $r.Code 2
+$gu = Join-Path $gd 'user'; $null = New-Item -ItemType Directory -Path $gu
+$gc = Join-Path $gu 'pcsettings.txt'
+$r = Invoke-PresetArgs 'regaliant-si-lite.ps1' @()
+Check 'regaliant apply without pcsettings.txt exit' $r.Code 0
+Check 'regaliant creates pcsettings.txt with the Low preset' ([IO.File]::ReadAllText($gc)) "# PC settings (the game's SETTINGS screen, PC tab); written by the port`nSetting_PC_RenderScale = 3`nSetting_PC_GeometryDetail = 1`nSetting_PC_ShadowDistance = 3`nSetting_PC_TextureFiltering = 0`n"
+$r = Invoke-PresetArgs 'regaliant-si-lite.ps1' @('-Undo')
+Check 'regaliant undo of a created file exit' $r.Code 0
+Check 'regaliant undo removes the created file' (Test-Path -LiteralPath $gc) $false
+[IO.File]::WriteAllText($gc, "# PC settings (the game's SETTINGS screen, PC tab); written by the port`r`nSetting_PC_FrameRateLimit = 2`r`n  Setting_PC_RenderScale  =  0`r`nSetting_PC_ShadowDistance = 0`r`nsetting_pc_geometrydetail = 5`r`n")
+$g0 = Get-Hash $gc
+$r = Invoke-PresetArgs 'regaliant-si-lite.ps1' @()
+Check 'regaliant apply exit' $r.Code 0
+Check 'regaliant keys set, others and case kept, CRLF kept' ([IO.File]::ReadAllText($gc)) "# PC settings (the game's SETTINGS screen, PC tab); written by the port`r`nSetting_PC_FrameRateLimit = 2`r`nSetting_PC_RenderScale = 3`r`nSetting_PC_ShadowDistance = 3`r`nsetting_pc_geometrydetail = 5`r`nSetting_PC_GeometryDetail = 1`r`nSetting_PC_TextureFiltering = 0`r`n"
+$g1 = Get-Hash $gc
+$null = Invoke-PresetArgs 'regaliant-si-lite.ps1' @()
+Check 'regaliant apply again changes nothing' (Get-Hash $gc) $g1
+$r = Invoke-PresetArgs 'regaliant-si-lite.ps1' @('-Undo')
+Check 'regaliant undo exit' $r.Code 0
+Check 'regaliant undo gives the same bytes' (Get-Hash $gc) $g0
+$r = Invoke-PresetArgs 'regaliant-si-lite.ps1' @('-Undo')
+Check 'regaliant second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_REGALIANT_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

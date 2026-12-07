@@ -79,6 +79,7 @@ $cards = @(
     @('Phantasy Star Nova Recomp', 'Phantasy Star Nova.exe', 'Phantasy Star Nova', 'nova-si-lite'),
     @('Silent Hill PC', 'SilentHillPC.exe', 'SilentHillPC', 'shpc-si-lite'),
     @('Other M Recompiled', 'MetroidOtherM.exe', 'OtherMRecompiled', 'otherm-si-lite'),
+    @('Regaliant', 'regaliant.exe', 'Regaliant', 'regaliant-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),

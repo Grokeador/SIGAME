@@ -1446,6 +1446,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: die Steam-Deck-Werte des Ports - Frame-Interpolation aus (60 FPS), SMAA aus, FSR an und Renderhohe 720 Zeilen (Auflosung 1.5x). Fenster, VSync, Texturen und Steuerung bleiben.",
         "fr": "Pour graphismes integres, portables et cartes faibles : les valeurs Steam Deck du port - interpolation d'images coupee (60 FPS), SMAA coupe, FSR active et hauteur de rendu 720 lignes (resolution 1.5x). Fenetre, V-Sync, textures et commandes restent."
       }
+    },
+    {
+      "Id": "regaliant-si-lite",
+      "Game": "Demon's Souls (Regaliant)",
+      "Title": "SI LITE",
+      "Match": "(?i)regaliant|demon'?s ?souls",
+      "DetectPath": "",
+      "Script": "regaliant-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/SulphurS16/Regaliant/blob/main/crates/runtime/src/pcsettings/presets.rs",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the port's own Low quality preset - Render Scale 67%, Geometry Detail Low (PS4 Pro), the sun's shadows to 25 m, Texture Filtering As Original. Window, resolution, upscaler, frame rate limit and controls stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: il preset di qualita Low del port - Render Scale 67%, Geometry Detail Low (PS4 Pro), ombre del sole fino a 25 m, Texture Filtering As Original. Finestra, risoluzione, upscaler, limite FPS e controlli restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: o preset de qualidade Low do proprio port - Render Scale 67%, Geometry Detail Low (PS4 Pro), sombras do sol ate 25 m, Texture Filtering As Original. Janela, resolucao, upscaler, limite de FPS e controles ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: el preset de calidad Low del propio port - Render Scale 67%, Geometry Detail Low (PS4 Pro), sombras del sol hasta 25 m, Texture Filtering As Original. Ventana, resolucion, upscaler, limite de FPS y controles se quedan.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: das Low-Qualitats-Preset des Ports - Render Scale 67%, Geometry Detail Low (PS4 Pro), Sonnenschatten bis 25 m, Texture Filtering As Original. Fenster, Auflosung, Upscaler, FPS-Limit und Steuerung bleiben.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : le preset de qualite Low du port - Render Scale 67%, Geometry Detail Low (PS4 Pro), ombres du soleil a 25 m, Texture Filtering As Original. Fenetre, resolution, upscaler, limite FPS et commandes restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
