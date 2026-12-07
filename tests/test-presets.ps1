@@ -2546,6 +2546,41 @@ $r = Invoke-PresetArgs 'blacklist-si-lite.ps1' @('-Undo')
 Check 'blacklist second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_BLACKLIST_DIR
 
+# xc1de-si-lite: nxrt.ini beside xc1de_boot.exe, [upscale] render_quality = performance (MorpheusCode117/xc1de-ns2-recomp render_quality.h, keys.tsv)
+$xd = Join-Path $tmp 'xc1de'; $null = New-Item -ItemType Directory -Path $xd
+[IO.File]::WriteAllText((Join-Path $xd 'xc1de_boot.exe'), '')
+$xi = Join-Path $xd 'nxrt.ini'
+$env:SIGAME_XC1DE_DIR = $xd
+$r = Invoke-PresetArgs 'xc1de-si-lite.ps1' @()
+Check 'xc1de apply without nxrt.ini exit' $r.Code 2
+Check 'xc1de apply without nxrt.ini writes nothing' (Test-Path -LiteralPath $xi) $false
+[IO.File]::WriteAllText($xi, "; mine`n[gfx]`npresent_mode = fifo`nastc_quality = uncompressed`n[UpScale]`nrender_quality = native ; F1`nlock_render_size = 1`n[xc1de]`nfps = 60`nnative_res = 1`n[dlss]`nrender_quality = keep`n")
+$x0 = Get-Hash $xi
+$r = Invoke-PresetArgs 'xc1de-si-lite.ps1' @()
+Check 'xc1de apply exit' $r.Code 0
+Check 'xc1de rows changed in their sections, other lines kept' ([IO.File]::ReadAllText($xi)) "; mine`n[gfx]`npresent_mode = fifo`nastc_quality = high`n[UpScale]`nrender_quality = performance`nlock_render_size = 1`n[xc1de]`nfps = 60`nnative_res = 1`n[dlss]`nrender_quality = keep`n"
+Check 'xc1de says native_res wins' ([bool]($r.Out -match 'native_res = 1 wins')) $true
+Check 'xc1de says what it was' ([bool]($r.Out -match 'was native')) $true
+$x1 = Get-Hash $xi
+$null = Invoke-PresetArgs 'xc1de-si-lite.ps1' @()
+Check 'xc1de apply again changes nothing' (Get-Hash $xi) $x1
+$r = Invoke-PresetArgs 'xc1de-si-lite.ps1' @('-Undo')
+Check 'xc1de undo exit' $r.Code 0
+Check 'xc1de undo gives the same bytes' (Get-Hash $xi) $x0
+Check 'xc1de undo removes the backup' (Test-Path -LiteralPath "$xi.sigame.bak") $false
+$r = Invoke-PresetArgs 'xc1de-si-lite.ps1' @('-Undo')
+Check 'xc1de second undo exit' $r.Code 3
+[IO.File]::WriteAllText($xi, "[am]`r`nresolution = 1920x1080`r`n")
+[IO.File]::WriteAllText((Join-Path $xd 'controls.ini'), "[display]`nastc_quality = uncompressed`n")
+$r = Invoke-PresetArgs 'xc1de-si-lite.ps1' @()
+Check 'xc1de adds the section, CRLF kept' ([IO.File]::ReadAllText($xi)) "[am]`r`nresolution = 1920x1080`r`n`r`n[upscale]`r`nrender_quality = performance`r`n"
+Check 'xc1de says the F1 texture setting is uncompressed' ([bool]($r.Out -match 'Texture compression quality is Uncompressed')) $true
+$null = Invoke-PresetArgs 'xc1de-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath (Join-Path $xd 'xc1de_boot.exe')
+$r = Invoke-PresetArgs 'xc1de-si-lite.ps1' @()
+Check 'xc1de without xc1de_boot.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_XC1DE_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

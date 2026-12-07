@@ -99,6 +99,8 @@ $cards = @(
     @('Dynasty Warriors 8 Xtreme Legends', 'DW8XL.exe', 'DW8XL', 'dw8xl-si-lite'),
     @('MotorStorm Arctic Edge', 'msae_recomp.exe', 'msae_recomp', 'msae-si-lite'),
     @('Splinter Cell Blacklist', 'blacklist.exe', 'blacklist', 'blacklist-si-lite'),
+    @('Xenoblade Chronicles DE Recomp', 'xc1de_boot.exe', 'xc1de-ns2-recomp', 'xc1de-si-lite'),
+    @('xc1de-launcher', 'xc1de-launcher.exe', 'Games', 'xc1de-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),

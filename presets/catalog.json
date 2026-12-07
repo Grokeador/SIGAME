@@ -1846,6 +1846,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: das F1-Preset Low des Recomps mit fester interner Aufloesung 1280 x 720: Shadow Map der Konsole, Haze aus, Anti-Aliasing, anisotrope Filterung und Schaerfung aus, in settings.ini. Bildrate, Fenster, Sichtfeld, Bloom, Tiefenschaerfe und Steuerung bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : le preset Low du menu F1 du recomp avec une resolution interne fixe de 1280 x 720 : shadow map de la console, haze coupe, anti-aliasing, filtrage anisotrope et nettete coupes, dans settings.ini. Frequence d'images, fenetre, champ de vision, bloom, profondeur de champ et commandes restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "xc1de-si-lite",
+      "Game": "Xenoblade Chronicles: Definitive Edition (xc1de-ns2-recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)xenoblade chronicles:? (definitive|de)\\b|xc1de",
+      "DetectPath": "",
+      "Script": "xc1de-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/MorpheusCode117/xc1de-ns2-recomp/blob/main/third_party/fefw-recomp/runtime/include/nxrt/render_quality.h",
+      "Video": "",
+      "Summary": {
+        "en": "For mid-range cards and laptops: the F1 menu's own Performance render quality in nxrt.ini (the 3D at half the output height, 540p at 1080p, locked, then upscaled) instead of the setup's native; uncompressed textures back on High. Upscaler, frame rate and controls stay. Backup and Undo.",
+        "it": "Per schede medie e portatili: la qualita di render Performance del menu F1 in nxrt.ini (il 3D a meta dell'altezza di uscita, 540p a 1080p, bloccato, poi upscalato) invece del native del setup; texture non compresse di nuovo su High. Upscaler, frame rate e controlli restano. Backup e Undo.",
+        "pt-BR": "Para placas medias e notebooks: a qualidade de render Performance do menu F1 em nxrt.ini (o 3D na metade da altura de saida, 540p em 1080p, travado, depois upscalado) em vez do native do setup; texturas sem compressao de volta em High. Upscaler, frame rate e controles ficam. Backup e Undo.",
+        "es": "Para tarjetas medias y portatiles: la calidad de render Performance del menu F1 en nxrt.ini (el 3D a la mitad de la altura de salida, 540p a 1080p, bloqueado, luego escalado) en vez del native del setup; texturas sin comprimir de vuelta en High. Upscaler, frame rate y controles se quedan. Backup y Undo.",
+        "de": "Fuer Mittelklasse-Karten und Laptops: die F1-Renderqualitaet Performance in nxrt.ini (das 3D in halber Ausgabehoehe, 540p bei 1080p, fixiert, dann hochskaliert) statt native aus dem Setup; unkomprimierte Texturen wieder auf High. Upscaler, Bildrate und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour cartes moyennes et portables : la qualite de rendu Performance du menu F1 dans nxrt.ini (la 3D a la moitie de la hauteur de sortie, 540p en 1080p, verrouillee, puis mise a l'echelle) au lieu du native du setup ; textures non compressees remises sur High. Upscaler, frequence d'images et commandes restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
