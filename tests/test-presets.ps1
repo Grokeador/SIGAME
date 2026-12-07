@@ -2201,6 +2201,46 @@ Check '3dnewworld already light keeps the bytes' (Get-Hash $wc) $w2
 Check '3dnewworld already light makes no backup' (Test-Path -LiteralPath "$wc.sigame.bak") $false
 Remove-Item Env:\SIGAME_3DNEWWORLD_DIR
 
+# rnc-si-lite: shadow_quality and ambient_occlusion in the save folder's settings.ini (YAPhoa/rnc-pc settings.example.ini, setup/setup.cpp paths.ini)
+$rd = Join-Path $tmp 'rnc'; $null = New-Item -ItemType Directory -Path $rd
+$env:SIGAME_RNC_DIR = $rd
+$r = Invoke-PresetArgs 'rnc-si-lite.ps1' @()
+Check 'rnc without the exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $rd 'rnc-pc.exe'), '')
+$r = Invoke-PresetArgs 'rnc-si-lite.ps1' @()
+Check 'rnc without settings.ini exit' $r.Code 2
+$rr = Join-Path $rd 'settings.ini'
+[IO.File]::WriteAllText($rr, "vsync=1`r`nshadow_quality=ps4`r`nambient_occlusion=1`r`n")
+$rs = Join-Path $tmp 'rncsaves'; $null = New-Item -ItemType Directory -Path $rs
+[IO.File]::WriteAllText((Join-Path $rd 'paths.ini'), "; Written by rnc-pc-setup.exe.`r`n[paths]`r`ngame=C:\dump`r`nsave=..\rncsaves`r`n")
+$rc = Join-Path $rs 'settings.ini'
+[IO.File]::WriteAllText($rc, "# comment`ndisplay_mode=borderless`nshadow_quality=high`nambient_occlusion=1`nbloom=1`nshadow_quality=ps4`n")
+$r0 = Get-Hash $rc; $rr0 = Get-Hash $rr
+$r = Invoke-PresetArgs 'rnc-si-lite.ps1' @()
+Check 'rnc apply exit' $r.Code 0
+Check 'rnc save folder settings after apply' ([IO.File]::ReadAllText($rc)) "# comment`ndisplay_mode=borderless`nshadow_quality=low`nambient_occlusion=0`nbloom=1`nshadow_quality=low`n"
+Check 'rnc settings next to the exe untouched' (Get-Hash $rr) $rr0
+$r1 = Get-Hash $rc
+$null = Invoke-PresetArgs 'rnc-si-lite.ps1' @()
+Check 'rnc apply again changes nothing' (Get-Hash $rc) $r1
+$r = Invoke-PresetArgs 'rnc-si-lite.ps1' @('-Undo')
+Check 'rnc undo exit' $r.Code 0
+Check 'rnc undo gives the same bytes' (Get-Hash $rc) $r0
+$r = Invoke-PresetArgs 'rnc-si-lite.ps1' @('-Undo')
+Check 'rnc second undo exit' $r.Code 3
+Remove-Item -LiteralPath $rc
+$r = Invoke-PresetArgs 'rnc-si-lite.ps1' @()
+Check 'rnc apply before the first start exit' $r.Code 0
+Check 'rnc settings next to the exe before the first start' ([IO.File]::ReadAllText($rr)) "vsync=1`r`nshadow_quality=low`r`nambient_occlusion=0`r`n"
+$r = Invoke-PresetArgs 'rnc-si-lite.ps1' @('-Undo')
+Check 'rnc undo next to the exe' (Get-Hash $rr) $rr0
+Remove-Item -LiteralPath (Join-Path $rd 'paths.ini')
+$rds = Join-Path $rd 'save'; $null = New-Item -ItemType Directory -Path $rds
+[IO.File]::WriteAllText((Join-Path $rds 'settings.ini'), "upscaler=off")
+$r = Invoke-PresetArgs 'rnc-si-lite.ps1' @()
+Check 'rnc default save folder' ([IO.File]::ReadAllText((Join-Path $rds 'settings.ini'))) "upscaler=off`nshadow_quality=low`nambient_occlusion=0`n"
+Remove-Item Env:\SIGAME_RNC_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

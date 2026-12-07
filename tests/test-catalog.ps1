@@ -86,6 +86,7 @@ $cards = @(
     @('Uprising Recompiled', 'uprising-recompiled.exe', 'uprising-recompiled-windows-x64', 'uprising-si-lite'),
     @('OrigamiRecomp', 'origamirecomp.exe', 'OrigamiRecomp', 'origami-si-lite'),
     @('3DNewWorld', '3dnewworld.exe', '3DNewWorld', '3dnewworld-si-lite'),
+    @('rnc-pc', 'rnc-pc.exe', 'rnc-pc-v1.0.2-windows-x64', 'rnc-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),

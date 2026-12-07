@@ -1586,6 +1586,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die Grafik des eigenen Steam-Deck-60-fps-Presets des Ports - Aufloesung 75 % (nur statt Match), SMAA aus, 2x Filterung. Bildrate, Upscaler und Mods bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : les graphismes du preset Steam Deck 60 fps du port - resolution 75 % (seulement a la place de Match), SMAA coupe, filtrage 2x. Frame rate, upscaler et mods restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "rnc-si-lite",
+      "Game": "Ratchet & Clank (rnc-pc)",
+      "Title": "SI LITE",
+      "Match": "(?i)ratchet|rnc-pc",
+      "DetectPath": "",
+      "Script": "rnc-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/YAPhoa/rnc-pc/blob/main/settings.example.ini",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the port's documented lighter values - shadow quality low (1024 shadow map instead of 1792) and ambient occlusion off (its GPU pass skipped). Resolution, upscaler and frame rate stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: i valori piu leggeri documentati dal port - ombre low (shadow map 1024 invece di 1792) e occlusione ambientale spenta (salta il suo passaggio GPU). Risoluzione, upscaler e frame rate restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: os valores mais leves documentados pelo port - sombras low (shadow map 1024 em vez de 1792) e oclusao ambiente desligada (pula o passo da GPU). Resolucao, upscaler e frame rate ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: los valores mas ligeros documentados por el port - sombras low (shadow map 1024 en vez de 1792) y oclusion ambiental apagada (salta su paso de GPU). Resolucion, upscaler y frame rate se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die vom Port dokumentierten leichteren Werte - Schatten low (Shadow Map 1024 statt 1792) und Umgebungsverdeckung aus (ihr GPU-Pass entfaellt). Aufloesung, Upscaler und Bildrate bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : les valeurs plus legeres documentees par le port - ombres low (shadow map 1024 au lieu de 1792) et occlusion ambiante coupee (sa passe GPU sautee). Resolution, upscaler et frame rate restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
