@@ -2306,6 +2306,30 @@ $r = Invoke-PresetArgs 'p2-si-lite.ps1' @('-Undo')
 Check 'p2 second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_P2_DIR; Remove-Item Env:\SIGAME_P2_PREF
 
+# gta4-si-lite: [Video] AnisotropicFiltering = 0, [Graphics] ShadowFiltering / EdgeAntiAliasing = false in config.toml (azhvibes/reliberty config_def.h)
+$gd = Join-Path $tmp 'reliberty'; $null = New-Item -ItemType Directory -Path $gd
+$env:SIGAME_GTA4_DIR = $gd
+$r = Invoke-PresetArgs 'gta4-si-lite.ps1' @()
+Check 'gta4 without config.toml exit' $r.Code 2
+$gc = Join-Path $gd 'config.toml'
+[IO.File]::WriteAllText($gc, "[System]`r`nLanguage = `"English`"`r`n`r`n[Video]`r`nResolutionScale = 1.0`r`nAnisotropicFiltering = 16`r`n`r`n[Graphics]`r`nExposureScale = 1.0`r`nEdgeAntiAliasing = true`r`nTemporalAA = false`r`n`r`n[Debug]`r`nShadowFiltering = true`r`n")
+$g0 = Get-Hash $gc
+$r = Invoke-PresetArgs 'gta4-si-lite.ps1' @()
+Check 'gta4 apply exit' $r.Code 0
+Check 'gta4 config after apply' ([IO.File]::ReadAllText($gc)) "[System]`r`nLanguage = `"English`"`r`n`r`n[Video]`r`nResolutionScale = 1.0`r`nAnisotropicFiltering = 0`r`n`r`n[Graphics]`r`nExposureScale = 1.0`r`nEdgeAntiAliasing = false`r`nTemporalAA = false`r`nShadowFiltering = false`r`n`r`n[Debug]`r`nShadowFiltering = true`r`n"
+$g1 = Get-Hash $gc
+$null = Invoke-PresetArgs 'gta4-si-lite.ps1' @()
+Check 'gta4 apply again changes nothing' (Get-Hash $gc) $g1
+$r = Invoke-PresetArgs 'gta4-si-lite.ps1' @('-Undo')
+Check 'gta4 undo exit' $r.Code 0
+Check 'gta4 undo same bytes' (Get-Hash $gc) $g0
+$r = Invoke-PresetArgs 'gta4-si-lite.ps1' @('-Undo')
+Check 'gta4 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($gc, "[Video]`nFPS = 60`n")
+$null = Invoke-PresetArgs 'gta4-si-lite.ps1' @()
+Check 'gta4 missing table added' ([IO.File]::ReadAllText($gc)) "[Video]`nFPS = 60`nAnisotropicFiltering = 0`n`n[Graphics]`nShadowFiltering = false`nEdgeAntiAliasing = false`n"
+Remove-Item Env:\SIGAME_GTA4_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

@@ -1646,6 +1646,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: interne Aufloesung 2x (960 x 544, die Standardfenstergroesse des Ports) statt der Standard-3x (1440 x 816), 44% der Pixel. Renderer, HD-Texturen, Frame Generation und Bildrate bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : resolution interne 2x (960 x 544, la fenetre par defaut du port) au lieu du 3x par defaut (1440 x 816), 44% des pixels. Renderer, textures HD, frame generation et frame rate restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "gta4-si-lite",
+      "Game": "Grand Theft Auto IV (reliberty)",
+      "Title": "SI LITE",
+      "Match": "(?i)reliberty",
+      "DetectPath": "",
+      "Script": "gta4-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/azhvibes/reliberty/blob/main/src/user/config_def.h",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: Anisotropic filtering Off (the game's own) instead of 16x, Shadow filtering off (1 shadow map texel per tap instead of 4), edge blend anti-aliasing off. Render resolution, frame rate and V-Sync stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: filtro anisotropico Off (quello del gioco) invece di 16x, Shadow filtering off (1 texel della shadow map per campione invece di 4), anti-aliasing edge blend off. Risoluzione, frame rate e V-Sync restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: filtro anisotropico Off (o do jogo) em vez de 16x, Shadow filtering off (1 texel do shadow map por amostra em vez de 4), anti-aliasing edge blend off. Resolucao, frame rate e V-Sync ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: filtro anisotropico Off (el del juego) en vez de 16x, Shadow filtering off (1 texel del shadow map por muestra en vez de 4), anti-aliasing edge blend off. Resolucion, frame rate y V-Sync se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: anisotrope Filterung Off (die des Spiels) statt 16x, Shadow filtering aus (1 Shadow-Map-Texel pro Abtastung statt 4), Edge-Blend-Kantenglaettung aus. Aufloesung, Bildrate und V-Sync bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : filtrage anisotrope Off (celui du jeu) au lieu de 16x, Shadow filtering off (1 texel de shadow map par echantillon au lieu de 4), anti-aliasing edge blend off. Resolution, frame rate et V-Sync restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
