@@ -1526,6 +1526,26 @@
         "de": "Fuer Handhelds, integrierte Grafik und schwache Karten: das eigene Performance-Preset des Ports fuer das aktive Launcher-Profil - 3D in 1280x720 (2 x 640x720 im Koop), HUD in Ausgabeaufloesung, gleiche Effekte wie High (Autoren: +13 % auf dem Steam Deck im Koop). Backup und Undo.",
         "fr": "Pour consoles portables, graphismes integres et cartes faibles : le preset Performance du port pour le profil actif du launcher - 3D en 1280x720 (2 x 640x720 en co-op), HUD a la resolution de sortie, memes effets que High (auteurs : +13 % sur Steam Deck en co-op). Backup et Undo."
       }
+    },
+    {
+      "Id": "uprising-si-lite",
+      "Game": "Kid Icarus: Uprising (Uprising Recompiled)",
+      "Title": "SI LITE",
+      "Match": "(?i)kid ?icarus|uprising[ -]?recomp",
+      "DetectPath": "",
+      "Script": "uprising-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Angle-Brackets/UprisingRecompiled/blob/main/zakuro/crates/zakuro/src/lib.rs",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the port's own first-start values for its lightest GPUs - Internal resolution 2x (480p), Anisotropic filtering 4x, Frame interpolation off. Renderer, FPS limit and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: i valori che il port stesso sceglie al primo avvio per le GPU piu leggere - risoluzione interna 2x (480p), filtro anisotropico 4x, interpolazione dei frame off. Renderer, limite FPS e controlli restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: os valores que o proprio port escolhe no primeiro inicio para as GPUs mais leves - resolucao interna 2x (480p), filtro anisotropico 4x, interpolacao de quadros desligada. Renderer, limite de FPS e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: los valores que el propio port elige al primer inicio para las GPU mas ligeras - resolucion interna 2x (480p), filtro anisotropico 4x, interpolacion de fotogramas desactivada. Renderer, limite de FPS y controles se mantienen. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die Werte, die der Port beim ersten Start fuer seine leichtesten GPUs waehlt - interne Aufloesung 2x (480p), anisotrope Filterung 4x, Frame-Interpolation aus. Renderer, FPS-Limit und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : les valeurs que le port choisit lui-meme au premier lancement pour ses GPU les plus legers - resolution interne 2x (480p), filtrage anisotrope 4x, interpolation d'images desactivee. Renderer, limite FPS et controles restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

@@ -2080,6 +2080,50 @@ Check 'orbitals LOCALAPPDATA profile preset' ([IO.File]::ReadAllText((Join-Path 
 Check 'orbitals portable-data untouched without portable.txt' (Get-Hash $oc) $o0
 Remove-Item Env:\SIGAME_ORBITALS_DIR
 
+# uprising-si-lite: top-level keys of settings.toml (Angle-Brackets/UprisingRecompiled zakuro/src/settings.rs, lib.rs apply_hardware_kiu_defaults)
+$kd = Join-Path $tmp 'uprising'; $null = New-Item -ItemType Directory -Path $kd
+$env:SIGAME_UPRISING_DIR = $kd
+$r = Invoke-PresetArgs 'uprising-si-lite.ps1' @()
+Check 'uprising without the exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $kd 'uprising-recompiled.exe'), '')
+[IO.File]::WriteAllText((Join-Path $kd 'portable.txt'), '')
+$r = Invoke-PresetArgs 'uprising-si-lite.ps1' @()
+Check 'uprising without settings.toml exit' $r.Code 2
+$kp = Join-Path $kd 'portable'; $null = New-Item -ItemType Directory -Path $kp
+$kc = Join-Path $kp 'settings.toml'
+[IO.File]::WriteAllText($kc, "renderer = `"vulkan`"`nhardware_rasterizer = true`nresolution = 5`nfps_limit = `"fps60`"`ntexture_packs = true`nscale = 4`nvolume = 0.8`n`n[keys]`na = `"KeyK`"`n`n[hud]`npreset = `"full`"`nresolution = 9`nanisotropy = 16`n")
+$k0 = Get-Hash $kc
+$r = Invoke-PresetArgs 'uprising-si-lite.ps1' @()
+Check 'uprising apply exit' $r.Code 0
+$kt = [IO.File]::ReadAllText($kc)
+Check 'uprising settings after apply' $kt "renderer = `"vulkan`"`nhardware_rasterizer = true`nresolution = 2`nfps_limit = `"fps60`"`ntexture_packs = true`nscale = 4`nvolume = 0.8`nanisotropy = 4`nframe_interpolation = false`n`n[keys]`na = `"KeyK`"`n`n[hud]`npreset = `"full`"`nresolution = 9`nanisotropy = 16`n"
+$k1 = Get-Hash $kc
+$null = Invoke-PresetArgs 'uprising-si-lite.ps1' @()
+Check 'uprising apply again changes nothing' (Get-Hash $kc) $k1
+$r = Invoke-PresetArgs 'uprising-si-lite.ps1' @('-Undo')
+Check 'uprising undo exit' $r.Code 0
+Check 'uprising undo gives the same bytes' (Get-Hash $kc) $k0
+$r = Invoke-PresetArgs 'uprising-si-lite.ps1' @('-Undo')
+Check 'uprising second undo exit' $r.Code 3
+[IO.File]::WriteAllText($kc, "resolution = 2`r`nanisotropy = 4`r`nframe_interpolation = false`r`n")
+$k2 = Get-Hash $kc
+$r = Invoke-PresetArgs 'uprising-si-lite.ps1' @()
+Check 'uprising already light exit' $r.Code 0
+Check 'uprising already light keeps the bytes' (Get-Hash $kc) $k2
+Check 'uprising already light makes no backup' (Test-Path -LiteralPath "$kc.sigame.bak") $false
+$ke = Join-Path $tmp 'uprising2'; $null = New-Item -ItemType Directory -Path $ke
+[IO.File]::WriteAllText((Join-Path $ke 'uprising-recompiled.exe'), '')
+$env:SIGAME_UPRISING_DIR = $ke
+$ad = $env:APPDATA
+$env:APPDATA = Join-Path $tmp 'kiuroaming'
+$kz = Join-Path $env:APPDATA 'zakuro'; $null = New-Item -ItemType Directory -Path $kz
+[IO.File]::WriteAllText((Join-Path $kz 'settings.toml'), "resolution = 4`r`nframe_interpolation = true`r`n")
+$r = Invoke-PresetArgs 'uprising-si-lite.ps1' @()
+$env:APPDATA = $ad
+Check 'uprising apply in APPDATA exit' $r.Code 0
+Check 'uprising APPDATA settings' ([IO.File]::ReadAllText((Join-Path $kz 'settings.toml'))) "resolution = 2`r`nframe_interpolation = false`r`nanisotropy = 4`r`n"
+Remove-Item Env:\SIGAME_UPRISING_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
