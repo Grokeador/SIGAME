@@ -2124,6 +2124,44 @@ Check 'uprising apply in APPDATA exit' $r.Code 0
 Check 'uprising APPDATA settings' ([IO.File]::ReadAllText((Join-Path $kz 'settings.toml'))) "resolution = 2`r`nframe_interpolation = false`r`nanisotropy = 4`r`n"
 Remove-Item Env:\SIGAME_UPRISING_DIR
 
+# origami-si-lite: Steam Deck Performance graphics keys in user\origamirecomp.ini (gminustwo/origamirecomp runtime/settings.c settings_steam_deck_preset)
+$gd = Join-Path $tmp 'origami'; $null = New-Item -ItemType Directory -Path $gd
+$env:SIGAME_ORIGAMI_DIR = $gd
+$r = Invoke-PresetArgs 'origami-si-lite.ps1' @()
+Check 'origami without the exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $gd 'origamirecomp.exe'), '')
+$r = Invoke-PresetArgs 'origami-si-lite.ps1' @()
+Check 'origami without the ini exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $gd 'user')
+$gc = Join-Path $gd 'user\origamirecomp.ini'
+[IO.File]::WriteAllText($gc, "game_fps = 60`nswitch_mode = tv`nupscaler = fsr1`nfsr_sharpness = 2`nrenderer = auto`nantialias = smaa`naniso = 16`nresolution = 75%`nmods_order = a,b`n")
+$g0 = Get-Hash $gc
+$r = Invoke-PresetArgs 'origami-si-lite.ps1' @()
+Check 'origami apply exit' $r.Code 0
+Check 'origami ini after apply' ([IO.File]::ReadAllText($gc)) "game_fps = 60`nswitch_mode = handheld`nupscaler = fsr1`nfsr_sharpness = 2`nrenderer = auto`nantialias = off`naniso = 2`nresolution = 75%`nmods_order = a,b`n"
+$g1 = Get-Hash $gc
+$null = Invoke-PresetArgs 'origami-si-lite.ps1' @()
+Check 'origami apply again changes nothing' (Get-Hash $gc) $g1
+$r = Invoke-PresetArgs 'origami-si-lite.ps1' @('-Undo')
+Check 'origami undo exit' $r.Code 0
+Check 'origami undo gives the same bytes' (Get-Hash $gc) $g0
+$r = Invoke-PresetArgs 'origami-si-lite.ps1' @('-Undo')
+Check 'origami second undo exit' $r.Code 3
+[IO.File]::WriteAllText($gc, "volume = 1.00`r`nfullscreen = 0`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$r = Invoke-PresetArgs 'origami-si-lite.ps1' @()
+Check 'origami missing keys exit' $r.Code 0
+$gb = [IO.File]::ReadAllBytes($gc)
+Check 'origami keeps the BOM' "$($gb[0]) $($gb[1]) $($gb[2])" '239 187 191'
+Check 'origami missing keys added' ([IO.File]::ReadAllText($gc)) "volume = 1.00`r`nfullscreen = 0`r`nswitch_mode = handheld`r`nantialias = off`r`naniso = 2`r`n"
+Remove-Item -LiteralPath "$gc.sigame.bak"
+[IO.File]::WriteAllText($gc, "switch_mode = handheld`nantialias = off`naniso = 2`n")
+$g2 = Get-Hash $gc
+$r = Invoke-PresetArgs 'origami-si-lite.ps1' @()
+Check 'origami already light exit' $r.Code 0
+Check 'origami already light keeps the bytes' (Get-Hash $gc) $g2
+Check 'origami already light makes no backup' (Test-Path -LiteralPath "$gc.sigame.bak") $false
+Remove-Item Env:\SIGAME_ORIGAMI_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

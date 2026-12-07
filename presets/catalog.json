@@ -1546,6 +1546,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die Werte, die der Port beim ersten Start fuer seine leichtesten GPUs waehlt - interne Aufloesung 2x (480p), anisotrope Filterung 4x, Frame-Interpolation aus. Renderer, FPS-Limit und Steuerung bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : les valeurs que le port choisit lui-meme au premier lancement pour ses GPU les plus legers - resolution interne 2x (480p), filtrage anisotrope 4x, interpolation d'images desactivee. Renderer, limite FPS et controles restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "origami-si-lite",
+      "Game": "Paper Mario: The Origami King (OrigamiRecomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)origami ?(king|recomp)|paper mario",
+      "DetectPath": "",
+      "Script": "origami-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/gminustwo/origamirecomp/blob/main/runtime/settings.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the graphics of the port's own Steam Deck Performance preset - Handheld mode (3D at 1152 x 648 instead of 1600 x 900; authors: tiled lighting 14 -> 7.4 ms), SMAA off, 2x filtering. Frame rate, resolution and mods stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: la grafica del preset Steam Deck Performance del port - modalita Handheld (3D a 1152 x 648 invece di 1600 x 900; autori: illuminazione 14 -> 7.4 ms), SMAA spento, filtro 2x. Frame rate, risoluzione e mod restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: os graficos do preset Steam Deck Performance do proprio port - modo Handheld (3D em 1152 x 648 em vez de 1600 x 900; autores: iluminacao 14 -> 7.4 ms), SMAA desligado, filtro 2x. Frame rate, resolucao e mods ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: los graficos del preset Steam Deck Performance del propio port - modo Handheld (3D a 1152 x 648 en vez de 1600 x 900; autores: iluminacion 14 -> 7.4 ms), SMAA apagado, filtro 2x. Frame rate, resolucion y mods se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die Grafik des eigenen Steam-Deck-Performance-Presets des Ports - Handheld-Modus (3D in 1152 x 648 statt 1600 x 900; Autoren: Beleuchtung 14 -> 7.4 ms), SMAA aus, 2x Filterung. Bildrate, Aufloesung und Mods bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : les graphismes du preset Steam Deck Performance du port - mode Handheld (3D en 1152 x 648 au lieu de 1600 x 900 ; auteurs : eclairage 14 -> 7.4 ms), SMAA coupe, filtrage 2x. Frame rate, resolution et mods restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
