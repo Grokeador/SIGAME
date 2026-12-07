@@ -1987,6 +1987,43 @@ $r = Invoke-PresetArgs 'nierrein-si-lite.ps1' @('-Undo')
 Check 'nierrein second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_NIERREIN_DIR
 
+# lm2recomp-si-lite: lm2recomp.ini in the data folder (williamlavant7-dev/LM2-Recomp runtime/paths.c, settings.c settings_load, ui/menu.mm)
+$gd = Join-Path $tmp 'lm2recomp'; $null = New-Item -ItemType Directory -Path $gd
+$env:SIGAME_LM2RECOMP_DIR = $gd
+$r = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @()
+Check 'lm2recomp without lm2recomp.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $gd 'lm2recomp.exe'), '')
+$gc = Join-Path $gd 'lm2recomp.ini'
+[IO.File]::WriteAllText((Join-Path $gd 'larecomp.ini'), "resolution = match`n")
+$r = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @()
+Check 'lm2recomp with only the older larecomp.ini exit' $r.Code 5
+Check 'lm2recomp leaves larecomp.ini alone' (Test-Path -LiteralPath $gc) $false
+Remove-Item -LiteralPath (Join-Path $gd 'larecomp.ini')
+$r = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @()
+Check 'lm2recomp apply without lm2recomp.ini exit' $r.Code 0
+Check 'lm2recomp creates lm2recomp.ini with the light values' ([IO.File]::ReadAllText($gc)) "resolution = 50%`ndynamic_resolution = 0`nantialias = off`nambient_occlusion = off`nshadows = 0.5x`n"
+$r = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @('-Undo')
+Check 'lm2recomp undo of a created file exit' $r.Code 0
+Check 'lm2recomp undo removes the created file' (Test-Path -LiteralPath $gc) $false
+$gr = Join-Path $tmp 'lm2data'; $null = New-Item -ItemType Directory -Path $gr
+[IO.File]::WriteAllText((Join-Path $gd 'data_root.txt'), "$gr`r`n")
+$gc = Join-Path $gr 'lm2recomp.ini'
+[IO.File]::WriteAllText($gc, "aspect = unlocked`r`nresolution = auto`r`n  antialias = smaa`r`nshadows_x = 1`r`nshadows = 4x`r`nframe_rate = 60`r`n")
+$g0 = Get-Hash $gc
+$r = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @()
+Check 'lm2recomp apply in the data_root.txt folder exit' $r.Code 0
+Check 'lm2recomp keys set, others kept, CRLF kept' ([IO.File]::ReadAllText($gc)) "aspect = unlocked`r`nresolution = 50%`r`nantialias = off`r`nshadows_x = 1`r`nshadows = 0.5x`r`nframe_rate = 60`r`ndynamic_resolution = 0`r`nambient_occlusion = off`r`n"
+Check 'lm2recomp no lm2recomp.ini beside the exe' (Test-Path -LiteralPath (Join-Path $gd 'lm2recomp.ini')) $false
+$g1 = Get-Hash $gc
+$null = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @()
+Check 'lm2recomp apply again changes nothing' (Get-Hash $gc) $g1
+$r = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @('-Undo')
+Check 'lm2recomp undo exit' $r.Code 0
+Check 'lm2recomp undo gives the same bytes' (Get-Hash $gc) $g0
+$r = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @('-Undo')
+Check 'lm2recomp second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_LM2RECOMP_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

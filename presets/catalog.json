@@ -1486,6 +1486,26 @@
         "de": "Fur schwache Grafikkarten: die Qualitatsstufe Low des Spiels - 540p und keine Effekte, die leichteste fur die GPU (der Launcher gibt jeder Grafikkarte Best mit 60 FPS). Bildrate, Renderer, GPU-Wahl und alle anderen Einstellungen bleiben.",
         "fr": "Pour cartes graphiques faibles : le niveau de qualite Low du jeu - 540p et aucun effet, le plus leger pour le GPU (le launcher donne Best a 60 fps a toute carte graphique). Frequence d'images, rendu, choix du GPU et tous les autres reglages restent."
       }
+    },
+    {
+      "Id": "lm2recomp-si-lite",
+      "Game": "Luigi's Mansion 2 HD (LM2 Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)lm2 ?recomp|luigi'?s ?mansion ?2",
+      "DetectPath": "",
+      "Script": "lm2recomp-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/williamlavant7-dev/LM2-Recomp/blob/main/runtime/ui/menu.mm",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics and weak cards: the lightest values of the port's own Graphics menu - Resolution 50% (\"for slower machines\"), Dynamic resolution off, Anti-aliasing off, Ambient occlusion off, Shadows 0.5x (\"faster\"). Window, upscaler, frame rate and controls stay.",
+        "it": "Per grafica integrata e schede deboli: i valori piu leggeri del menu Grafica del port - Risoluzione 50% (\"per macchine piu lente\"), risoluzione dinamica spenta, anti-aliasing spento, occlusione ambientale spenta, ombre 0.5x (\"piu veloci\"). Finestra, upscaler, frame rate e comandi restano.",
+        "pt-BR": "Para graficos integrados e placas fracas: os valores mais leves do menu Graficos do port - Resolucao 50% (\"para maquinas mais lentas\"), resolucao dinamica desligada, anti-aliasing desligado, oclusao ambiente desligada, sombras 0.5x (\"mais rapidas\"). Janela, upscaler, taxa de quadros e controles ficam.",
+        "es": "Para graficos integrados y tarjetas debiles: los valores mas ligeros del menu Graficos del port - Resolucion 50% (\"para maquinas mas lentas\"), resolucion dinamica apagada, anti-aliasing apagado, oclusion ambiental apagada, sombras 0.5x (\"mas rapidas\"). Ventana, upscaler, tasa de cuadros y controles se quedan.",
+        "de": "Fur integrierte Grafik und schwache Karten: die leichtesten Werte des Grafikmenus des Ports - Auflosung 50% (\"fur langsamere Rechner\"), dynamische Auflosung aus, Kantenglattung aus, Umgebungsverdeckung aus, Schatten 0.5x (\"schneller\"). Fenster, Upscaler, Bildrate und Steuerung bleiben.",
+        "fr": "Pour graphismes integres et cartes faibles : les valeurs les plus legeres du menu Graphismes du port - Resolution 50% (\"pour les machines plus lentes\"), resolution dynamique desactivee, anticrenelage desactive, occlusion ambiante desactivee, ombres 0.5x (\"plus rapides\"). Fenetre, upscaler, frequence d'images et commandes restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
