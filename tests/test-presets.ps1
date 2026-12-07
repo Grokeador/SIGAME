@@ -1087,6 +1087,9 @@ Check 'totk lite undo gives the same bytes' (Get-Hash $f) $h0
 Check 'totk lite undo removes the backups' ((Test-Path -LiteralPath "$f.sigame.bak") -or (Test-Path -LiteralPath "$f.sigame-lite")) $false
 Remove-Item -LiteralPath $f
 $env:SIGAME_TEST_GPU = 'Intel(R) UHD Graphics;NVIDIA GeForce RTX 3060'; $env:SIGAME_TEST_RAMGB = '16'
+$tg = 'Software\SIGAME-test-totk-gpu'; $env:SIGAME_TOTK_GPUREG = 'HKCU:\' + $tg
+$tgExe = Join-Path $tk 'totk.exe'
+function Get-TestGpu { $k = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($tg); if (-not $k) { return $null }; try { return $k.GetValue($tgExe, $null) } finally { $k.Close() } }
 $env:SIGAME_TEST_W = '2560'; $env:SIGAME_TEST_H = '1440'; $env:SIGAME_TEST_HZ = '144'
 $null = Invoke-PresetArgs 'totk-si-lite.ps1' @()
 $t = [IO.File]::ReadAllText($f)
@@ -1095,13 +1098,21 @@ Check 'totk lite 1440p monitor: 1080p output' ($t -match "(?m)^output_res = 1920
 Check 'totk lite RTX: 60 fps' ($t -match "(?m)^fps_limit = 60\r$") $true
 Check 'totk lite 16 GB: no heap_lazy' ($t -match 'heap_lazy') $false
 Check 'totk lite RTX: no replay_async' ($t -match 'replay_async') $false
+Check 'totk lite 2 GPUs: high performance GPU' (Get-TestGpu) 'GpuPreference=2;'
 $r = Invoke-PresetArgs 'totk-si-lite.ps1' @('-Undo')
 Check 'totk lite undo removes the created ini' (Test-Path -LiteralPath $f) $false
+Check 'totk lite undo: GPU value gone again' (Get-TestGpu) $null
+Check 'totk lite undo: GPU backup gone' (Test-Path -LiteralPath (Join-Path $tk 'totk.gpu.sigame.bak.json')) $false
+$k = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($tg); $k.SetValue($tgExe, 'GpuPreference=1;', 'String'); $k.Close()
+$null = Invoke-PresetArgs 'totk-si-lite.ps1' @()
+$null = Invoke-PresetArgs 'totk-si-lite.ps1' @('-Undo')
+Check 'totk lite undo: player GPU value back' (Get-TestGpu) 'GpuPreference=1;'
 $env:SIGAME_TEST_W = '1366'; $env:SIGAME_TEST_H = '768'
 $null = Invoke-PresetArgs 'totk-si-lite.ps1' @()
 Check 'totk lite 768p monitor: 720p output' ([IO.File]::ReadAllText($f) -match "(?m)^output_res = 1280x720\r$") $true
 $null = Invoke-PresetArgs 'totk-si-lite.ps1' @('-Undo')
-Remove-Item Env:\SIGAME_TOTK_ROOT, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ, Env:\SIGAME_TEST_GPU, Env:\SIGAME_TEST_RAMGB
+[Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree($tg, $false)
+Remove-Item Env:\SIGAME_TOTK_ROOT, Env:\SIGAME_TEST_W, Env:\SIGAME_TEST_H, Env:\SIGAME_TEST_HZ, Env:\SIGAME_TEST_GPU, Env:\SIGAME_TEST_RAMGB, Env:\SIGAME_TOTK_GPUREG
 
 # --- TotK SI ULTRA + SI ULTRAWIDE (one shared backup: undoing one puts the other back, APPLY again changes nothing) ---
 $tu = Join-Path $tmp 'totku'; $null = New-Item -ItemType Directory -Path $tu

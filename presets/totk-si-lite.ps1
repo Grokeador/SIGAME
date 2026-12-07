@@ -62,6 +62,40 @@ $Bak = "$Ini.sigame.bak"
 $Block = "$Ini.sigame-lite"
 $Keys = 'output_res|fullscreen|render_scale|fps_limit|fps60|frame_queue|scene_upscaler|dlaa|dlss|shadow_res|shadow_scale|contact_shadows|pcss|grass_range|lod_steady|perf_overlay|heap_lazy|replay_async'
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
+# Laptops and PCs with 2 GPUs: Windows may start totk.exe on the Intel/AMD chip. GpuPreference=2 is the value of
+# Windows Settings > System > Display > Graphics > High performance (HKCU\Software\Microsoft\DirectX\UserGpuPreferences).
+# The old value is saved once (totk.gpu.sigame.bak.json, shared by the 3 presets) and -Undo puts it back.
+$GpuReg = if ($env:SIGAME_TOTK_GPUREG) { $env:SIGAME_TOTK_GPUREG } else { 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences' }
+$GpuSub = $GpuReg -replace '^(?i)HKCU:\\?', ''
+$GpuBak = Join-Path $Root 'totk.gpu.sigame.bak.json'
+$TotkExe = Join-Path $Root $ExeName
+function Restore-TotkGpu {
+    if (-not (Test-Path -LiteralPath $GpuBak)) { return }
+    $o = $null
+    try { $o = [IO.File]::ReadAllText($GpuBak) | ConvertFrom-Json } catch { }
+    if ($o) {
+        $k = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($GpuSub)
+        try { if ($o.Absent) { $k.DeleteValue($TotkExe, $false) } else { $k.SetValue($TotkExe, [string]$o.Value, 'String') } } finally { $k.Close() }
+    }
+    Remove-Item -LiteralPath $GpuBak -Force
+    Write-Output '[OK]   Windows graphics setting of totk.exe put back.'
+}
+function Set-TotkGpu([string[]]$List) {
+    $chip = @($List | Where-Object { $_ -match '(?i)Intel.*(HD|UHD|Iris|Arc\(TM\)) Graphics|Radeon\(TM\)( Vega \d+| \d{3}M)? Graphics' }).Count
+    $card = @($List | Where-Object { $_ -match '(?i)NVIDIA|GeForce|Quadro|Radeon\s*(\(TM\)\s*)?(RX\s*\d{3,4}|R[579]\s|Pro\s|HD\s)|Arc.*\b[AB]\d{3}\b' }).Count
+    if (-not $chip -or -not $card) { return }
+    if ($env:SIGAME_TEST_GPU -and -not $env:SIGAME_TOTK_GPUREG) { return }   # tests never touch the real registry
+    $k = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($GpuSub)
+    try {
+        if (-not (Test-Path -LiteralPath $GpuBak)) {
+            $old = $k.GetValue($TotkExe, $null)
+            $json = ConvertTo-Json -Compress -InputObject ([pscustomobject]@{ Absent = ($null -eq $old); Value = [string]$old })
+            [IO.File]::WriteAllText($GpuBak, $json, $Utf8)
+        }
+        $k.SetValue($TotkExe, 'GpuPreference=2;', 'String')
+    } finally { $k.Close() }
+    Write-Output '[SET]  Windows runs totk.exe on the high performance GPU (2 GPUs: Settings, Graphics, High performance)'
+}
 # keys are read wherever they are ([sections] only group lines): ours go first, the rest of the file stays as it was
 function Write-Block([string[]]$Lines) {
     $old = @(if (Test-Path -LiteralPath $Ini) { [IO.File]::ReadAllLines($Ini) } else { @() })
@@ -75,6 +109,7 @@ function Write-Block([string[]]$Lines) {
     [IO.File]::WriteAllText($Ini, (($Lines + @('') + @($kept)) -join "`r`n") + "`r`n", $Utf8)
 }
 if ($Undo) {
+    Restore-TotkGpu
     Remove-Item -LiteralPath $Block -Force -ErrorAction SilentlyContinue
     if (-not (Test-Path -LiteralPath $Bak)) { Write-Output '[OK]   Nothing to undo: this preset is not in totk.ini.'; exit 0 }
     if ((Get-Item -LiteralPath $Bak).Length -eq 0) { Remove-Item -LiteralPath $Ini -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $Bak -Force }
@@ -163,6 +198,7 @@ foreach ($k in $Order) {
 }
 [IO.File]::WriteAllLines($Block, [string[]]$new, $Utf8)
 Write-Block $new
+Set-TotkGpu $Gpus
 if (@($Gpus | Where-Object { $_ -match '(?i)Intel.*\b(HD|UHD)\b' }).Count -gt 0 -and $Tier -eq 'integrated') {
     Write-Output '[TIP]  Game closes right after the Nintendo logo on Intel HD/UHD? The port''s workaround: null_attach = 1 in totk.ini (#1343).'
 }

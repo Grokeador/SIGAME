@@ -63,6 +63,40 @@ $Self = 'ultrawide'; $Other = 'ultra'
 $Block = "$Ini.sigame-$Self"; $OtherBlock = "$Ini.sigame-$Other"
 $Keys = 'output_res|aspect|fullscreen|window_size|render_scale|fps_limit|fps60|realtime|cloth_realtime|highfps_fix|prewarm_xlate|lib_prebuild_threads|timer_1ms|vk_present|perf_overlay'
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
+# Laptops and PCs with 2 GPUs: Windows may start totk.exe on the Intel/AMD chip. GpuPreference=2 is the value of
+# Windows Settings > System > Display > Graphics > High performance (HKCU\Software\Microsoft\DirectX\UserGpuPreferences).
+# The old value is saved once (totk.gpu.sigame.bak.json, shared by the 3 presets) and -Undo puts it back.
+$GpuReg = if ($env:SIGAME_TOTK_GPUREG) { $env:SIGAME_TOTK_GPUREG } else { 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences' }
+$GpuSub = $GpuReg -replace '^(?i)HKCU:\\?', ''
+$GpuBak = Join-Path $Root 'totk.gpu.sigame.bak.json'
+$TotkExe = Join-Path $Root $ExeName
+function Restore-TotkGpu {
+    if (-not (Test-Path -LiteralPath $GpuBak)) { return }
+    $o = $null
+    try { $o = [IO.File]::ReadAllText($GpuBak) | ConvertFrom-Json } catch { }
+    if ($o) {
+        $k = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($GpuSub)
+        try { if ($o.Absent) { $k.DeleteValue($TotkExe, $false) } else { $k.SetValue($TotkExe, [string]$o.Value, 'String') } } finally { $k.Close() }
+    }
+    Remove-Item -LiteralPath $GpuBak -Force
+    Write-Output '[OK]   Windows graphics setting of totk.exe put back.'
+}
+function Set-TotkGpu([string[]]$List) {
+    $chip = @($List | Where-Object { $_ -match '(?i)Intel.*(HD|UHD|Iris|Arc\(TM\)) Graphics|Radeon\(TM\)( Vega \d+| \d{3}M)? Graphics' }).Count
+    $card = @($List | Where-Object { $_ -match '(?i)NVIDIA|GeForce|Quadro|Radeon\s*(\(TM\)\s*)?(RX\s*\d{3,4}|R[579]\s|Pro\s|HD\s)|Arc.*\b[AB]\d{3}\b' }).Count
+    if (-not $chip -or -not $card) { return }
+    if ($env:SIGAME_TEST_GPU -and -not $env:SIGAME_TOTK_GPUREG) { return }   # tests never touch the real registry
+    $k = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($GpuSub)
+    try {
+        if (-not (Test-Path -LiteralPath $GpuBak)) {
+            $old = $k.GetValue($TotkExe, $null)
+            $json = ConvertTo-Json -Compress -InputObject ([pscustomobject]@{ Absent = ($null -eq $old); Value = [string]$old })
+            [IO.File]::WriteAllText($GpuBak, $json, $Utf8)
+        }
+        $k.SetValue($TotkExe, 'GpuPreference=2;', 'String')
+    } finally { $k.Close() }
+    Write-Output '[SET]  Windows runs totk.exe on the high performance GPU (2 GPUs: Settings, Graphics, High performance)'
+}
 # keys are read wherever they are ([sections] only group lines): ours go first, the rest of the file stays as it was
 function Write-Block([string[]]$Lines) {
     $old = @(if (Test-Path -LiteralPath $Ini) { [IO.File]::ReadAllLines($Ini) } else { @() })
@@ -77,6 +111,7 @@ function Write-Block([string[]]$Lines) {
 }
 
 if ($Undo) {
+    Restore-TotkGpu
     # SI ULTRA and SI ULTRAWIDE write the same keys and share one backup of your own file:
     # undoing one puts the other back while it is still applied, the backup returns only when none is left.
     Remove-Item -LiteralPath $Block -Force -ErrorAction SilentlyContinue
@@ -207,6 +242,7 @@ foreach ($k in $Order) {
 }
 [IO.File]::WriteAllLines($Block, [string[]]$new, $Utf8)
 Write-Block $new
+Set-TotkGpu $Gpus
 
 Write-Output '[INFO] Do not change Game resolution, 3D render scale or Frame limit in the F1 menu: its lists cannot hold these values.'
 Write-Output "[OK]   SI ULTRAWIDE applied, free. Start totk.exe: $SW x $SH scene on a $OW x $OH screen, up to $Fps fps. APPLY again and Yes = Undo."
