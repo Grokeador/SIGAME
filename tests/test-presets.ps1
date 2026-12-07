@@ -2392,6 +2392,30 @@ Check 'ttyd exe ini' ([IO.File]::ReadAllText($tc)) "aniso = 4`nresolution = 75%`
 Remove-Item Env:\SIGAME_TTYD_DIR
 Remove-Item Env:\SIGAME_TTYD_LOCAL
 
+# mhxx-si-lite: [Graphics] RenderScale = 50, Shadows = off in mh4u-app.ini beside MHXX.exe (khorne-hub/xx-native app_settings.h)
+$md = Join-Path $tmp 'MHXX'; $null = New-Item -ItemType Directory -Path $md
+$env:SIGAME_MHXX_DIR = $md
+$r = Invoke-PresetArgs 'mhxx-si-lite.ps1' @()
+Check 'mhxx without mh4u-app.ini exit' $r.Code 2
+$mc = Join-Path $md 'mh4u-app.ini'
+[IO.File]::WriteAllText($mc, "# MHXX`r`n[Graphics]`r`nRenderScale = 100`r`nVSync = on`r`n`r`n[Audio]`r`nVolume = 80`r`n")
+$m0 = Get-Hash $mc
+$r = Invoke-PresetArgs 'mhxx-si-lite.ps1' @()
+Check 'mhxx apply exit' $r.Code 0
+Check 'mhxx ini after apply' ([IO.File]::ReadAllText($mc)) "# MHXX`r`n[Graphics]`r`nRenderScale = 50`r`nVSync = on`r`nShadows = off`r`n`r`n[Audio]`r`nVolume = 80`r`n"
+$m1 = Get-Hash $mc
+$null = Invoke-PresetArgs 'mhxx-si-lite.ps1' @()
+Check 'mhxx apply again changes nothing' (Get-Hash $mc) $m1
+$r = Invoke-PresetArgs 'mhxx-si-lite.ps1' @('-Undo')
+Check 'mhxx undo exit' $r.Code 0
+Check 'mhxx undo same bytes' (Get-Hash $mc) $m0
+$r = Invoke-PresetArgs 'mhxx-si-lite.ps1' @('-Undo')
+Check 'mhxx second undo exit' $r.Code 3
+[IO.File]::WriteAllText($mc, "[Audio]`nVolume = 80`n")
+$null = Invoke-PresetArgs 'mhxx-si-lite.ps1' @()
+Check 'mhxx missing section added' ([IO.File]::ReadAllText($mc)) "[Audio]`nVolume = 80`n`n[Graphics]`nRenderScale = 50`nShadows = off`n"
+Remove-Item Env:\SIGAME_MHXX_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

@@ -1706,6 +1706,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: Texturfilter 4x (der Wert des Steam-Deck-Performance-Presets des Autors) statt 16x, und Aufloesung 75% des Bildschirms (FSR 1) statt match. Kantenglaettung, Bildrate und Steuerung bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : filtrage des textures 4x (la valeur du preset Performance Steam Deck de l'auteur) au lieu de 16x, et Resolution a 75% de l'ecran (FSR 1) au lieu de match. Anti-aliasing, frame rate et commandes restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "mhxx-si-lite",
+      "Game": "Monster Hunter XX / Generations (xx-native)",
+      "Title": "SI LITE",
+      "Match": "(?i)mhxx|monster hunter (xx|generations)|xx-native",
+      "DetectPath": "",
+      "Script": "mhxx-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/khorne-hub/xx-native/blob/main/app_native/app_settings.h",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: 3D resolution 50% instead of 100% (2x the 3DS on a 1080p window instead of 5x, 16% of the pixels) and shadows off, as the port's Low-end mode does. Window, V-Sync, controls and saves stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione 3D al 50% invece del 100% (2x il 3DS su una finestra 1080p invece di 5x, il 16% dei pixel) e ombre spente, come fa la modalita Low-end del port. Finestra, V-Sync, controlli e salvataggi restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao 3D em 50% em vez de 100% (2x o 3DS numa janela 1080p em vez de 5x, 16% dos pixels) e sombras desligadas, como faz o modo Low-end do port. Janela, V-Sync, controles e saves ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion 3D al 50% en vez de 100% (2x la 3DS en una ventana 1080p en vez de 5x, el 16% de los pixeles) y sombras apagadas, como hace el modo Low-end del port. Ventana, V-Sync, controles y partidas se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: 3D-Aufloesung 50% statt 100% (2x der 3DS in einem 1080p-Fenster statt 5x, 16% der Pixel) und Schatten aus, wie der Low-end-Modus des Ports. Fenster, V-Sync, Steuerung und Spielstaende bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : resolution 3D a 50% au lieu de 100% (2x la 3DS dans une fenetre 1080p au lieu de 5x, 16% des pixels) et ombres coupees, comme le fait le mode Low-end du port. Fenetre, V-Sync, commandes et sauvegardes restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
