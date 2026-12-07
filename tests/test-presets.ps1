@@ -2330,6 +2330,34 @@ $null = Invoke-PresetArgs 'gta4-si-lite.ps1' @()
 Check 'gta4 missing table added' ([IO.File]::ReadAllText($gc)) "[Video]`nFPS = 60`nAnisotropicFiltering = 0`n`n[Graphics]`nShadowFiltering = false`nEdgeAntiAliasing = false`n"
 Remove-Item Env:\SIGAME_GTA4_DIR
 
+# deadaim-si-lite: resolucao_interna=1 in config\rda.ini beside Resident Evil Dead Aim.exe (haaisexyz/dead-aim-pc-port-public win_main.c)
+$dd = Join-Path $tmp 'DeadAimPort'; $null = New-Item -ItemType Directory -Path $dd
+$env:SIGAME_DEADAIM_DIR = $dd
+$r = Invoke-PresetArgs 'deadaim-si-lite.ps1' @()
+Check 'deadaim without the launcher exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $dd 'Resident Evil Dead Aim.exe'), '')
+$r = Invoke-PresetArgs 'deadaim-si-lite.ps1' @()
+Check 'deadaim without rda.ini exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $dd 'config')
+$dc = Join-Path $dd 'config\rda.ini'
+[IO.File]::WriteAllText($dc, "disc=C:\iso\dead aim.iso`r`nresolucao_interna=auto`r`naa_renderizador=2`r`n")
+$d0 = Get-Hash $dc
+$r = Invoke-PresetArgs 'deadaim-si-lite.ps1' @()
+Check 'deadaim apply exit' $r.Code 0
+Check 'deadaim rda.ini after apply' ([IO.File]::ReadAllText($dc)) "disc=C:\iso\dead aim.iso`r`nresolucao_interna=1`r`naa_renderizador=2`r`n"
+$d1 = Get-Hash $dc
+$null = Invoke-PresetArgs 'deadaim-si-lite.ps1' @()
+Check 'deadaim apply again changes nothing' (Get-Hash $dc) $d1
+$r = Invoke-PresetArgs 'deadaim-si-lite.ps1' @('-Undo')
+Check 'deadaim undo exit' $r.Code 0
+Check 'deadaim undo same bytes' (Get-Hash $dc) $d0
+$r = Invoke-PresetArgs 'deadaim-si-lite.ps1' @('-Undo')
+Check 'deadaim second undo exit' $r.Code 3
+[IO.File]::WriteAllText($dc, "disc=x.iso`n")
+$null = Invoke-PresetArgs 'deadaim-si-lite.ps1' @()
+Check 'deadaim missing key added' ([IO.File]::ReadAllText($dc)) "disc=x.iso`nresolucao_interna=1`n"
+Remove-Item Env:\SIGAME_DEADAIM_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
