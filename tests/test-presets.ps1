@@ -2024,6 +2024,62 @@ $r = Invoke-PresetArgs 'lm2recomp-si-lite.ps1' @('-Undo')
 Check 'lm2recomp second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_LM2RECOMP_DIR
 
+# orbitals-si-lite: the active profile's preset in launcher.json (Dimi-Sama/OrbitalsPCRecomp launcher/core.py Profiles, page_settings.py set_preset)
+$od = Join-Path $tmp 'orbitals'; $null = New-Item -ItemType Directory -Path $od
+$env:SIGAME_ORBITALS_DIR = $od
+$r = Invoke-PresetArgs 'orbitals-si-lite.ps1' @()
+Check 'orbitals without the launcher exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $od 'Orbitals-Launcher.bat'), '')
+$null = New-Item -ItemType Directory -Path (Join-Path $od 'bin')
+[IO.File]::WriteAllText((Join-Path $od 'bin\runtime_win64_win32.exe'), '')
+[IO.File]::WriteAllText((Join-Path $od 'portable.txt'), '')
+$oa = Join-Path $od 'portable-data'; $null = New-Item -ItemType Directory -Path $oa
+$oc = Join-Path $oa 'launcher.json'
+$r = Invoke-PresetArgs 'orbitals-si-lite.ps1' @()
+Check 'orbitals without launcher.json exit' $r.Code 2
+[IO.File]::WriteAllText($oc, "{`n  `"profiles`": {},`n  `"active`": null`n}`n")
+$r = Invoke-PresetArgs 'orbitals-si-lite.ps1' @()
+Check 'orbitals without an active profile exit' $r.Code 5
+$pa = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'; $pb = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+[IO.File]::WriteAllText($oc, "{`n  `"profiles`": {`n    `"$pa`": {`n      `"name`": `"Player`",`n      `"settings`": {`n        `"fps`": `"60 (experimental)`",`n        `"gfx_preset`": `"High`",`n        `"mode`": `"TV`",`n        `"gyro_sensitivity_x`": 1.5,`n        `"wb_gpu`": null,`n        `"vsync`": false`n      }`n    },`n    `"$pb`": {`n      `"name`": `"Jo" + [char]0xEB + "l`",`n      `"settings`": {}`n    }`n  },`n  `"active`": `"$pb`",`n  `"install`": `"C:\\Games\\Orbitals`"`n}`n", (New-Object System.Text.UTF8Encoding($false)))
+$o0 = Get-Hash $oc
+$lf = [IO.File]::Open((Join-Path $oa '.lock'), 'OpenOrCreate', 'ReadWrite', 'ReadWrite'); $lf.Lock(0, 1)
+$r = Invoke-PresetArgs 'orbitals-si-lite.ps1' @()
+$lf.Unlock(0, 1); $lf.Dispose()
+Check 'orbitals while the launcher holds its lock exit' $r.Code 4
+Check 'orbitals while the launcher is open changes nothing' (Get-Hash $oc) $o0
+$r = Invoke-PresetArgs 'orbitals-si-lite.ps1' @()
+Check 'orbitals apply exit' $r.Code 0
+$j = [IO.File]::ReadAllText($oc) | ConvertFrom-Json
+Check 'orbitals active profile preset' $j.profiles.$pb.settings.gfx_preset 'Performance'
+Check 'orbitals active profile 3D resolution' $j.profiles.$pb.settings.mode '1280x720'
+Check 'orbitals active profile name kept' $j.profiles.$pb.name ('Jo' + [char]0xEB + 'l')
+Check 'orbitals other profile preset kept' $j.profiles.$pa.settings.gfx_preset 'High'
+Check 'orbitals other profile fps kept' $j.profiles.$pa.settings.fps '60 (experimental)'
+Check 'orbitals other profile number kept' $j.profiles.$pa.settings.gyro_sensitivity_x 1.5
+Check 'orbitals other profile null kept' ($null -eq $j.profiles.$pa.settings.wb_gpu) $true
+Check 'orbitals other profile false kept' $j.profiles.$pa.settings.vsync $false
+Check 'orbitals active and install kept' "$($j.active)|$($j.install)" "$pb|C:\Games\Orbitals"
+$o1 = Get-Hash $oc
+$null = Invoke-PresetArgs 'orbitals-si-lite.ps1' @()
+Check 'orbitals apply again changes nothing' (Get-Hash $oc) $o1
+$r = Invoke-PresetArgs 'orbitals-si-lite.ps1' @('-Undo')
+Check 'orbitals undo exit' $r.Code 0
+Check 'orbitals undo gives the same bytes' (Get-Hash $oc) $o0
+$r = Invoke-PresetArgs 'orbitals-si-lite.ps1' @('-Undo')
+Check 'orbitals second undo exit' $r.Code 3
+Remove-Item -LiteralPath (Join-Path $od 'portable.txt')
+$lad = $env:LOCALAPPDATA
+$env:LOCALAPPDATA = Join-Path $tmp 'orblocal'
+$ol = Join-Path $env:LOCALAPPDATA 'OrbitalsLauncher'; $null = New-Item -ItemType Directory -Path $ol
+[IO.File]::WriteAllText((Join-Path $ol 'launcher.json'), "{`"profiles`": {`"$pa`": {`"name`": `"Player`", `"settings`": {}}}, `"active`": `"$pa`"}")
+$r = Invoke-PresetArgs 'orbitals-si-lite.ps1' @()
+$env:LOCALAPPDATA = $lad
+Check 'orbitals apply in LOCALAPPDATA exit' $r.Code 0
+Check 'orbitals LOCALAPPDATA profile preset' ([IO.File]::ReadAllText((Join-Path $ol 'launcher.json')) | ConvertFrom-Json).profiles.$pa.settings.gfx_preset 'Performance'
+Check 'orbitals portable-data untouched without portable.txt' (Get-Hash $oc) $o0
+Remove-Item Env:\SIGAME_ORBITALS_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

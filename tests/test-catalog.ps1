@@ -82,6 +82,7 @@ $cards = @(
     @('Regaliant', 'regaliant.exe', 'Regaliant', 'regaliant-si-lite'),
     @('NieR Reincarnation PC', 'NieR.exe', 'NieR-Reincarnation-PC', 'nierrein-si-lite'),
     @('LM2 Recomp', 'lm2recomp.exe', 'LM2 Recomp', 'lm2recomp-si-lite'),
+    @('Orbitals', 'Orbitals.exe', 'OrbitalsPCRecomp-0.1.7.3-windows-x64', 'orbitals-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),

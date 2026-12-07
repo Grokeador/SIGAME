@@ -1506,6 +1506,26 @@
         "de": "Fur integrierte Grafik und schwache Karten: die leichtesten Werte des Grafikmenus des Ports - Auflosung 50% (\"fur langsamere Rechner\"), dynamische Auflosung aus, Kantenglattung aus, Umgebungsverdeckung aus, Schatten 0.5x (\"schneller\"). Fenster, Upscaler, Bildrate und Steuerung bleiben.",
         "fr": "Pour graphismes integres et cartes faibles : les valeurs les plus legeres du menu Graphismes du port - Resolution 50% (\"pour les machines plus lentes\"), resolution dynamique desactivee, anticrenelage desactive, occlusion ambiante desactivee, ombres 0.5x (\"plus rapides\"). Fenetre, upscaler, frequence d'images et commandes restent."
       }
+    },
+    {
+      "Id": "orbitals-si-lite",
+      "Game": "Orbitals (Orbitals PC Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)orbitals",
+      "DetectPath": "",
+      "Script": "orbitals-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Dimi-Sama/OrbitalsPCRecomp/blob/main/GRAPHICS_SETTINGS.md",
+      "Video": "",
+      "Summary": {
+        "en": "For handhelds, integrated graphics and weak cards: the port's own Performance preset for the active launcher profile - 3D at 1280x720 (2 x 640x720 in co-op), HUD at the output size, same effects as High (authors: +13 % on a Steam Deck in co-op). Backup and Undo.",
+        "it": "Per portatili da gioco, grafica integrata e schede deboli: il preset Performance del port per il profilo attivo del launcher - 3D a 1280x720 (2 x 640x720 in co-op), HUD alla risoluzione di uscita, stessi effetti di High (autori: +13 % su Steam Deck in co-op). Backup e Undo.",
+        "pt-BR": "Para portateis, graficos integrados e placas fracas: o preset Performance do proprio port para o perfil ativo do launcher - 3D em 1280x720 (2 x 640x720 no co-op), HUD na resolucao de saida, mesmos efeitos do High (autores: +13 % no Steam Deck em co-op). Backup e Undo.",
+        "es": "Para portatiles de juego, graficos integrados y tarjetas debiles: el preset Performance del propio port para el perfil activo del launcher - 3D a 1280x720 (2 x 640x720 en co-op), HUD a la resolucion de salida, mismos efectos que High (autores: +13 % en Steam Deck en co-op). Backup y Undo.",
+        "de": "Fuer Handhelds, integrierte Grafik und schwache Karten: das eigene Performance-Preset des Ports fuer das aktive Launcher-Profil - 3D in 1280x720 (2 x 640x720 im Koop), HUD in Ausgabeaufloesung, gleiche Effekte wie High (Autoren: +13 % auf dem Steam Deck im Koop). Backup und Undo.",
+        "fr": "Pour consoles portables, graphismes integres et cartes faibles : le preset Performance du port pour le profil actif du launcher - 3D en 1280x720 (2 x 640x720 en co-op), HUD a la resolution de sortie, memes effets que High (auteurs : +13 % sur Steam Deck en co-op). Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
