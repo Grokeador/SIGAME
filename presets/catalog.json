@@ -1826,6 +1826,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: Aufloesung 1x (Native) statt standardmaessig 2x (HD), anisotrope Filterung aus statt 16x, Visual Enhancements (FOV 1.1x, Sichtweite 1.5x) und High-Quality Reflections aus, in launcher_config.json. FPS-Limit, Fenstermodus, Backend, AA, FSR und Texturen bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : resolution 1x (Native) au lieu de 2x (HD) par defaut, filtrage anisotrope coupe au lieu de 16x, Visual Enhancements (FOV 1.1x, distance d'affichage 1.5x) et High-Quality Reflections coupes, dans launcher_config.json. Limite FPS, fenetre, backend, AA, FSR et textures restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "blacklist-si-lite",
+      "Game": "Tom Clancy's Splinter Cell: Blacklist (Project Blacklist 360)",
+      "Title": "SI LITE",
+      "Match": "(?i)splinter ?cell.*blacklist|blacklistrecomp|^blacklist$",
+      "DetectPath": "",
+      "Script": "blacklist-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/760hdz-creator/Project-Blacklist-360/blob/main/runtime/src/overlay.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the recomp's own F1 preset Low with a fixed 1280 x 720 internal resolution: the console's shadow map, haze off, anti-aliasing, anisotropic filtering and sharpening off, in settings.ini. Frame rate, window, field of view, bloom, depth of field and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: il preset Low del menu F1 del recomp con risoluzione interna fissa 1280 x 720: shadow map della console, haze spento, anti-aliasing, filtro anisotropico e nitidezza spenti, in settings.ini. Frame rate, finestra, campo visivo, bloom, profondita di campo e controlli restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: o preset Low do menu F1 do recomp com resolucao interna fixa 1280 x 720: shadow map do console, haze desligado, anti-aliasing, filtro anisotropico e nitidez desligados, em settings.ini. Frame rate, janela, campo de visao, bloom, profundidade de campo e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: el preset Low del menu F1 del recomp con resolucion interna fija 1280 x 720: shadow map de la consola, haze apagado, anti-aliasing, filtro anisotropico y nitidez apagados, en settings.ini. Frame rate, ventana, campo de vision, bloom, profundidad de campo y controles se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: das F1-Preset Low des Recomps mit fester interner Aufloesung 1280 x 720: Shadow Map der Konsole, Haze aus, Anti-Aliasing, anisotrope Filterung und Schaerfung aus, in settings.ini. Bildrate, Fenster, Sichtfeld, Bloom, Tiefenschaerfe und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : le preset Low du menu F1 du recomp avec une resolution interne fixe de 1280 x 720 : shadow map de la console, haze coupe, anti-aliasing, filtrage anisotrope et nettete coupes, dans settings.ini. Frequence d'images, fenetre, champ de vision, bloom, profondeur de champ et commandes restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

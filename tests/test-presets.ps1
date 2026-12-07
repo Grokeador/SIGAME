@@ -2525,6 +2525,27 @@ $r = Invoke-PresetArgs 'msae-si-lite.ps1' @('-Undo')
 Check 'msae second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_MSAE_DIR
 
+# blacklist-si-lite: [Display] lines of the F1 preset Low in settings.ini (Project Blacklist 360 settings.cpp / overlay.cpp)
+$bd = Join-Path $tmp 'BlacklistRecomp'; $null = New-Item -ItemType Directory -Path $bd
+$env:SIGAME_BLACKLIST_DIR = $bd
+$r = Invoke-PresetArgs 'blacklist-si-lite.ps1' @()
+Check 'blacklist without settings.ini exit' $r.Code 2
+$bc = Join-Path $bd 'settings.ini'
+[IO.File]::WriteAllText($bc, "[Input]`r`nMouseDPI=1600`r`n`r`n[Display]`r`nScale=2`r`nFrameRate=60`r`nshadowquality=High`r`n`r`n[Audio]`r`nVolume=80`r`n")
+$b0 = Get-Hash $bc
+$r = Invoke-PresetArgs 'blacklist-si-lite.ps1' @()
+Check 'blacklist apply exit' $r.Code 0
+Check 'blacklist ini after apply' ([IO.File]::ReadAllText($bc)) "[Input]`r`nMouseDPI=1600`r`n`r`n[Display]`r`nScale=1`r`nFrameRate=60`r`nShadowQuality=Low`r`nUpscaling=Off`r`nHaze=0`r`nAntiAliasing=Off`r`nAnisotropy=1`r`nSharpening=0`r`n`r`n[Audio]`r`nVolume=80`r`n"
+$b1 = Get-Hash $bc
+$null = Invoke-PresetArgs 'blacklist-si-lite.ps1' @()
+Check 'blacklist apply again changes nothing' (Get-Hash $bc) $b1
+$r = Invoke-PresetArgs 'blacklist-si-lite.ps1' @('-Undo')
+Check 'blacklist undo exit' $r.Code 0
+Check 'blacklist undo same bytes' (Get-Hash $bc) $b0
+$r = Invoke-PresetArgs 'blacklist-si-lite.ps1' @('-Undo')
+Check 'blacklist second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_BLACKLIST_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
