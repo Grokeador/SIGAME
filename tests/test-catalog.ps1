@@ -91,6 +91,7 @@ $cards = @(
     @('Persona2Recompiler', 'p2is.exe', 'Persona2-PSP-Recompiler-v1.2-win64', 'p2-si-lite'),
     @('reliberty', 'reliberty.exe', 'reliberty-builder-v0.9.0-windows-x64', 'gta4-si-lite'),
     @('DeadAimPort', 'Resident Evil Dead Aim.exe', 'DeadAimPort-alpha-1.2.0', 'deadaim-si-lite'),
+    @('TTYDRecomp', 'ttydrecomp.exe', 'TTYDRecomp-v0.0.1-windows', 'ttyd-si-lite'),
     @('ACE COMBAT 7', 'Ace7Game.exe', 'Steam', ''),
     @('Pokemon Legends Z-A', 'Ryujinx.exe', 'Ryujinx', ''),
     @('Donkey Kong Country Returns HD', 'DKCR.exe', 'Games', ''),

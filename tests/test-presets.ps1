@@ -2358,6 +2358,40 @@ $null = Invoke-PresetArgs 'deadaim-si-lite.ps1' @()
 Check 'deadaim missing key added' ([IO.File]::ReadAllText($dc)) "disc=x.iso`nresolucao_interna=1`n"
 Remove-Item Env:\SIGAME_DEADAIM_DIR
 
+# ttyd-si-lite: aniso = 4, resolution = 75% in user\ttydrecomp.ini beside ttydrecomp.exe (gminustwo/ttydrecomp runtime/settings.c)
+$td = Join-Path $tmp 'TTYDRecomp'; $null = New-Item -ItemType Directory -Path $td
+$tl = Join-Path $tmp 'ttydlocal'
+$env:SIGAME_TTYD_DIR = $td
+$env:SIGAME_TTYD_LOCAL = $tl
+$r = Invoke-PresetArgs 'ttyd-si-lite.ps1' @()
+Check 'ttyd without ttydrecomp.ini exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $td 'ttydrecomp.exe'), '')
+$null = New-Item -ItemType Directory -Path (Join-Path $td 'user')
+$tc = Join-Path $td 'user\ttydrecomp.ini'
+[IO.File]::WriteAllText($tc, "fullscreen = 0`r`naniso = 16`r`nresolution = match`r`nupscaler = fsr1`r`n")
+$t0 = Get-Hash $tc
+$r = Invoke-PresetArgs 'ttyd-si-lite.ps1' @()
+Check 'ttyd apply exit' $r.Code 0
+Check 'ttyd ini after apply' ([IO.File]::ReadAllText($tc)) "fullscreen = 0`r`naniso = 4`r`nresolution = 75%`r`nupscaler = fsr1`r`n"
+$t1 = Get-Hash $tc
+$null = Invoke-PresetArgs 'ttyd-si-lite.ps1' @()
+Check 'ttyd apply again changes nothing' (Get-Hash $tc) $t1
+$r = Invoke-PresetArgs 'ttyd-si-lite.ps1' @('-Undo')
+Check 'ttyd undo exit' $r.Code 0
+Check 'ttyd undo same bytes' (Get-Hash $tc) $t0
+$r = Invoke-PresetArgs 'ttyd-si-lite.ps1' @('-Undo')
+Check 'ttyd second undo exit' $r.Code 3
+$null = New-Item -ItemType Directory -Path (Join-Path $tl 'user') -Force
+$lc = Join-Path $tl 'user\ttydrecomp.ini'
+[IO.File]::WriteAllText($lc, "fullscreen = 1`n")
+[IO.File]::WriteAllText($tc, "aniso = 8`n")
+$r = Invoke-PresetArgs 'ttyd-si-lite.ps1' @()
+Check 'ttyd both files exit' $r.Code 0
+Check 'ttyd launcher ini keys added' ([IO.File]::ReadAllText($lc)) "fullscreen = 1`naniso = 4`nresolution = 75%`n"
+Check 'ttyd exe ini' ([IO.File]::ReadAllText($tc)) "aniso = 4`nresolution = 75%`n"
+Remove-Item Env:\SIGAME_TTYD_DIR
+Remove-Item Env:\SIGAME_TTYD_LOCAL
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

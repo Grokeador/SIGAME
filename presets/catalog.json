@@ -1686,6 +1686,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: interne Aufloesung 1x (480p, die der Konsole) statt Automatisch, die dem Fenster folgt (2x auf einem 1080p-Bildschirm, ein Viertel der Pixel). Kantenglaettung, HD-Texturen und Bildrate bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : resolution interne 1x (480p, celle de la console) au lieu d'Automatique, qui suit la fenetre (2x sur un ecran 1080p, un quart des pixels). Anti-aliasing, textures HD et frame rate restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "ttyd-si-lite",
+      "Game": "Paper Mario: The Thousand-Year Door (TTYDRecomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)ttyd ?recomp|thousand-year door",
+      "DetectPath": "",
+      "Script": "ttyd-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/gminustwo/ttydrecomp/blob/main/runtime/settings.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: texture filtering 4x (the author's own Steam Deck Performance value) instead of 16x, and Resolution 75% of the display (FSR 1) instead of match. Anti-aliasing, frame rate and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: filtro texture 4x (il valore del preset Performance per Steam Deck dell'autore) invece di 16x, e Risoluzione al 75% dello schermo (FSR 1) invece di match. Anti-aliasing, frame rate e controlli restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: filtro de texturas 4x (o valor do preset Performance para Steam Deck do autor) em vez de 16x, e Resolucao em 75% da tela (FSR 1) em vez de match. Anti-aliasing, frame rate e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: filtro de texturas 4x (el valor del preset Performance para Steam Deck del autor) en vez de 16x, y Resolucion al 75% de la pantalla (FSR 1) en vez de match. Anti-aliasing, frame rate y controles se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: Texturfilter 4x (der Wert des Steam-Deck-Performance-Presets des Autors) statt 16x, und Aufloesung 75% des Bildschirms (FSR 1) statt match. Kantenglaettung, Bildrate und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : filtrage des textures 4x (la valeur du preset Performance Steam Deck de l'auteur) au lieu de 16x, et Resolution a 75% de l'ecran (FSR 1) au lieu de match. Anti-aliasing, frame rate et commandes restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
