@@ -1866,6 +1866,26 @@
         "de": "Fuer Mittelklasse-Karten und Laptops: die F1-Renderqualitaet Performance in nxrt.ini (das 3D in halber Ausgabehoehe, 540p bei 1080p, fixiert, dann hochskaliert) statt native aus dem Setup; unkomprimierte Texturen wieder auf High. Upscaler, Bildrate und Steuerung bleiben. Backup und Undo.",
         "fr": "Pour cartes moyennes et portables : la qualite de rendu Performance du menu F1 dans nxrt.ini (la 3D a la moitie de la hauteur de sortie, 540p en 1080p, verrouillee, puis mise a l'echelle) au lieu du native du setup ; textures non compressees remises sur High. Upscaler, frequence d'images et commandes restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "nfs3-si-lite",
+      "Game": "Need for Speed III: Hot Pursuit (NFS3 native port)",
+      "Title": "SI LITE",
+      "Match": "(?i)need for speed:? (iii|3)\\b|\\bnfs ?3\\b",
+      "DetectPath": "",
+      "Script": "nfs3-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Buyukcaglar/NFS3/blob/main/src/runtime/core.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old cards: in the port's USER port.txt the race at 1280x720 instead of the monitor's own resolution, multisample anti-aliasing off instead of 4x, anisotropic filtering off instead of 16x. Mipmaps, wheels and language stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede vecchie: nel port.txt della cartella USER del port la gara a 1280x720 invece della risoluzione del monitor, anti-aliasing multisample off invece di 4x, filtro anisotropico off invece di 16x. Mipmap, volanti e lingua restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas antigas: no port.txt da pasta USER do port a corrida em 1280x720 em vez da resolucao do monitor, anti-aliasing multisample desligado em vez de 4x, filtro anisotropico desligado em vez de 16x. Mipmaps, volantes e idioma ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas viejas: en el port.txt de la carpeta USER del port la carrera a 1280x720 en vez de la resolucion del monitor, anti-aliasing multisample apagado en vez de 4x, filtro anisotropico apagado en vez de 16x. Mipmaps, volantes e idioma se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte Karten: in port.txt im USER-Ordner des Ports das Rennen in 1280x720 statt der Monitoraufloesung, Multisample-Kantenglaettung aus statt 4x, anisotrope Filterung aus statt 16x. Mipmaps, Lenkraeder und Sprache bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieilles cartes : dans le port.txt du dossier USER du port la course en 1280x720 au lieu de la resolution du moniteur, anticrenelage multisample coupe au lieu de 4x, filtrage anisotrope coupe au lieu de 16x. Mipmaps, volants et langue restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

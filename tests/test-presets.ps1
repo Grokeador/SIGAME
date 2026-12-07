@@ -2581,6 +2581,39 @@ $r = Invoke-PresetArgs 'xc1de-si-lite.ps1' @()
 Check 'xc1de without xc1de_boot.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_XC1DE_DIR
 
+# nfs3-si-lite: USER\port.txt beside the port's nfs3.exe, resolution/antialias/anisotropy (Buyukcaglar/NFS3 src/runtime/core.c, src/platform/pc/gfx_gl.c)
+$nd = Join-Path $tmp 'nfs3'; $null = New-Item -ItemType Directory -Path (Join-Path $nd 'USER')
+[IO.File]::WriteAllText((Join-Path $nd 'nfs3.exe'), '')
+$np = Join-Path $nd 'USER\port.txt'
+$env:SIGAME_NFS3_DIR = $nd
+$r = Invoke-PresetArgs 'nfs3-si-lite.ps1' @()
+Check 'nfs3 apply without port.txt exit' $r.Code 2
+Check 'nfs3 apply without port.txt writes nothing' (Test-Path -LiteralPath $np) $false
+[IO.File]::WriteAllText($np, "# Race resolution: auto or WIDTHxHEIGHT`nresolution = auto`n`n# antialias = 8`nantialias = 4`nmipmaps = 1`nanisotropy = 16`nrumble = high`n  antialias=8`n")
+$n0 = Get-Hash $np
+$r = Invoke-PresetArgs 'nfs3-si-lite.ps1' @()
+Check 'nfs3 apply exit' $r.Code 0
+Check 'nfs3 keys changed on their lines, comments and other lines kept' ([IO.File]::ReadAllText($np)) "# Race resolution: auto or WIDTHxHEIGHT`nresolution = 1280x720`n`n# antialias = 8`nantialias = 0`nmipmaps = 1`nanisotropy = 1`nrumble = high`nantialias = 0`n"
+Check 'nfs3 says what the resolution was' ([bool]($r.Out -match 'was auto')) $true
+$n1 = Get-Hash $np
+$null = Invoke-PresetArgs 'nfs3-si-lite.ps1' @()
+Check 'nfs3 apply again changes nothing' (Get-Hash $np) $n1
+$r = Invoke-PresetArgs 'nfs3-si-lite.ps1' @('-Undo')
+Check 'nfs3 undo exit' $r.Code 0
+Check 'nfs3 undo gives the same bytes' (Get-Hash $np) $n0
+Check 'nfs3 undo removes the backup' (Test-Path -LiteralPath "$np.sigame.bak") $false
+$r = Invoke-PresetArgs 'nfs3-si-lite.ps1' @('-Undo')
+Check 'nfs3 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($np, "rumble = low`r`nresolution = 1920x1080`r`n")
+$r = Invoke-PresetArgs 'nfs3-si-lite.ps1' @()
+Check 'nfs3 adds missing keys at the end, CRLF kept' ([IO.File]::ReadAllText($np)) "rumble = low`r`nresolution = 1280x720`r`nantialias = 0`r`nanisotropy = 1`r`n"
+Check 'nfs3 says the old set size' ([bool]($r.Out -match 'was 1920x1080')) $true
+$null = Invoke-PresetArgs 'nfs3-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath (Join-Path $nd 'nfs3.exe')
+$r = Invoke-PresetArgs 'nfs3-si-lite.ps1' @()
+Check 'nfs3 without nfs3.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_NFS3_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
