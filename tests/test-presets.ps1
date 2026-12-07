@@ -2461,6 +2461,27 @@ $r = Invoke-PresetArgs 'sonic4-si-lite.ps1' @('-Undo')
 Check 'sonic4 second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_SONIC4_DIR
 
+# segagt-si-lite: [graphics] lines in settings.ini beside the exe (Sega GT Online settings.defaults.ini)
+$gd = Join-Path $tmp 'SegaGT'; $null = New-Item -ItemType Directory -Path $gd
+$env:SIGAME_SEGAGT_DIR = $gd
+$r = Invoke-PresetArgs 'segagt-si-lite.ps1' @()
+Check 'segagt without settings.ini exit' $r.Code 2
+$gc = Join-Path $gd 'settings.ini'
+[IO.File]::WriteAllText($gc, "[game]`r`nskip_intro = true`r`n`r`n[graphics]`r`n; Internal 3D render resolution`r`nresolution_multiplier = 5`r`nhdr = true`r`nmotion_blur = true`r`nssr = true`r`nupscaler = fsr`r`n`r`n[wheel]`r`nenabled = false`r`n")
+$g0 = Get-Hash $gc
+$r = Invoke-PresetArgs 'segagt-si-lite.ps1' @()
+Check 'segagt apply exit' $r.Code 0
+Check 'segagt ini after apply' ([IO.File]::ReadAllText($gc)) "[game]`r`nskip_intro = true`r`n`r`n[graphics]`r`n; Internal 3D render resolution`r`nresolution_multiplier = 2`r`nhdr = false`r`nmotion_blur = false`r`nssr = false`r`nupscaler = fsr`r`ndepth_of_field = false`r`nscreen_space_lighting = false`r`nvolumetric_lighting = false`r`n`r`n[wheel]`r`nenabled = false`r`n"
+$g1 = Get-Hash $gc
+$null = Invoke-PresetArgs 'segagt-si-lite.ps1' @()
+Check 'segagt apply again changes nothing' (Get-Hash $gc) $g1
+$r = Invoke-PresetArgs 'segagt-si-lite.ps1' @('-Undo')
+Check 'segagt undo exit' $r.Code 0
+Check 'segagt undo same bytes' (Get-Hash $gc) $g0
+$r = Invoke-PresetArgs 'segagt-si-lite.ps1' @('-Undo')
+Check 'segagt second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_SEGAGT_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

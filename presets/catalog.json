@@ -1766,6 +1766,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: das Performance-Preset des Launchers selbst (1280 x 720, PS3-Video 720p, anisotrop aus) statt Standard Balanced (1920 x 1080, anisotrop 4x). Anzeigemodus, Audio, Steuerung und Spiele bleiben. Backup und Undo.",
         "fr": "Pour graphismes integres, portables et cartes faibles : le preset Performance du launcher lui-meme (1280 x 720, video PS3 720p, anisotrope coupe) au lieu du Balanced par defaut (1920 x 1080, anisotrope 4x). Mode d'affichage, audio, commandes et jeux restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "segagt-si-lite",
+      "Game": "Sega GT Online (Sega GT Online PC recompilation)",
+      "Title": "SI LITE",
+      "Match": "(?i)sega ?gt|sega_gt_online",
+      "DetectPath": "",
+      "Script": "segagt-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/PanosK92/sega_gt_online_recompilation/blob/main/settings.defaults.ini",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: render resolution 2x (1280 x 960) instead of 5x (3200 x 2400); HDR, motion blur, depth of field, ambient occlusion, volumetric light and screen-space reflections off. Upscaler, shadows, wheel and online stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione di rendering 2x (1280 x 960) invece di 5x (3200 x 2400); HDR, motion blur, profondita di campo, occlusione ambientale, luce volumetrica e riflessi screen-space spenti. Upscaler, ombre, volante e online restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao de renderizacao 2x (1280 x 960) em vez de 5x (3200 x 2400); HDR, motion blur, profundidade de campo, oclusao ambiente, luz volumetrica e reflexos screen-space desligados. Upscaler, sombras, volante e online ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion de render 2x (1280 x 960) en vez de 5x (3200 x 2400); HDR, motion blur, profundidad de campo, oclusion ambiental, luz volumetrica y reflejos screen-space apagados. Upscaler, sombras, volante y online se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: Renderaufloesung 2x (1280 x 960) statt 5x (3200 x 2400); HDR, Bewegungsunschaerfe, Tiefenschaerfe, Umgebungsverdeckung, volumetrisches Licht und Screen-Space-Reflexionen aus. Upscaler, Schatten, Lenkrad und Online bleiben. Backup und Undo.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : resolution de rendu 2x (1280 x 960) au lieu de 5x (3200 x 2400) ; HDR, flou de mouvement, profondeur de champ, occlusion ambiante, lumiere volumetrique et reflets screen-space coupes. Upscaler, ombres, volant et online restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
