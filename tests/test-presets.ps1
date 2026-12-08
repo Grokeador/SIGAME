@@ -3248,6 +3248,38 @@ Check 'tvc keeps the BOM' ([IO.File]::ReadAllBytes($vi)[0]) 0xEF
 $null = Invoke-PresetArgs 'tvc-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_TVC_DIR
 
+# woe-si-lite: %APPDATA%\nxrecomp\TotK-engine\settings.ini, "key = value" (weeping-of-the-empire pc_settings.cpp, totk_patches.c)
+$wd = Join-Path $tmp 'woe'; $null = New-Item -ItemType Directory -Path $wd
+$env:SIGAME_WOE_DIR = $wd
+$r = Invoke-PresetArgs 'woe-si-lite.ps1' @()
+Check 'woe without settings.ini exit' $r.Code 2
+$wi = Join-Path $wd 'settings.ini'
+[IO.File]::WriteAllText($wi, "# settings`r`ndisplay.window_mode = borderless`r`ngraphics.preset = ultra`r`ngraphics.render_scale = auto`r`ngraphics.antialiasing = smaa # edge`r`ngraphics.lod_distance = 4`r`ncontrols.gameplay = pc`r`n")
+$w0 = Get-Hash $wi
+$r = Invoke-PresetArgs 'woe-si-lite.ps1' @()
+Check 'woe apply exit' $r.Code 0
+$wt = [IO.File]::ReadAllText($wi)
+Check 'woe rows set in place, others and CRLF kept' ($wt.StartsWith("# settings`r`ndisplay.window_mode = borderless`r`ngraphics.preset = low`r`ngraphics.render_scale = 0.8`r`ngraphics.antialiasing = `r`ngraphics.lod_distance = 1`r`ncontrols.gameplay = pc`r`ngraphics.dynres = 1`r`n")) $true
+Check 'woe writes all 14 rows once' ([regex]::Matches($wt, '(?m)^graphics\.').Count) 14
+Check 'woe ends with the shadow distance' ($wt.EndsWith("graphics.shadow_distance = 1`r`n")) $true
+Check 'woe reports the old preset' ([bool]($r.Out -match 'was ultra')) $true
+$w1 = Get-Hash $wi
+$null = Invoke-PresetArgs 'woe-si-lite.ps1' @()
+Check 'woe apply again changes nothing' (Get-Hash $wi) $w1
+$r = Invoke-PresetArgs 'woe-si-lite.ps1' @('-Undo')
+Check 'woe undo exit' $r.Code 0
+Check 'woe undo gives the same bytes' (Get-Hash $wi) $w0
+Check 'woe undo removes the backup' (Test-Path -LiteralPath "$wi.sigame.bak") $false
+$r = Invoke-PresetArgs 'woe-si-lite.ps1' @('-Undo')
+Check 'woe second undo exit' $r.Code 3
+[IO.File]::WriteAllText($wi, "game.language = es`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'woe-si-lite.ps1' @()
+$wt = [IO.File]::ReadAllText($wi)
+Check 'woe adds missing rows, LF kept' ($wt.StartsWith("game.language = es`ngraphics.preset = low`n") -and -not $wt.Contains("`r")) $true
+Check 'woe keeps the BOM' ([IO.File]::ReadAllBytes($wi)[0]) 0xEF
+$null = Invoke-PresetArgs 'woe-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_WOE_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

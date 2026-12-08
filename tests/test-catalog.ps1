@@ -52,7 +52,7 @@ $cards = @(
     @('mw2', 'mw2-launcher.exe', 'mw2-v0.9.2-windows', 'mw2-si-ultra'),
     @('Call of Duty: Modern Warfare 2 Campaign Remastered', 'MW2CR.exe', 'Modern Warfare 2 Campaign Remastered', ''),
     @('The Legend of Zelda: Tears of the Kingdom', 'totk.exe', 'totk-pc-recomp', 'totk-si-ultra'),
-    @('Weeping of the Empire', 'TotK Launcher.exe', 'Weeping of the Empire', ''),
+    @('Weeping of the Empire', 'TotK Launcher.exe', 'Weeping of the Empire', 'woe-si-lite'),
     @('Tears of the Kingdom', 'UltraTears Launcher.exe', 'UltraTears-0.4.0-windows-x86_64', 'ultratears-si-ultra'),
     @('Call of Duty 3', 'CoD3SP_s.exe', 'CoD3Recomp', 'cod3-si-ultra'),
     @('CoD3SP_s', 'CoD3SP_s.exe', 'Games', 'cod3-si-ultra'),
@@ -84,6 +84,7 @@ $cards = @(
     @('TvC Stars', 'tvc.exe', 'TvC_Stars', 'tvc-si-lite'),
     @('Tatsunoko vs. Capcom: Ultimate All-Stars', 'tvc.exe', 'Games', 'tvc-si-lite'),
     @('Some Game', 'tvctool.exe', 'Games', ''),
+    @('Weeping of the Empire', 'totk.exe', 'WeepingOfTheEmpire', 'woe-si-lite'),
     @('Insurgency: Sandstorm', 'InsurgencyClient-Win64-Shipping.exe', 'sandstorm', 'sandstorm-si-ue'),
     @('SILENT HILL: Townfall', 'Townfall.exe', 'SILENT HILL Townfall', 'townfall-si-ue'),
     @('Storybook', 'storybook-launcher.exe', 'Storybook-v0.1.4-windows-x86_64', 'cereza-si-lite'),
@@ -175,7 +176,7 @@ foreach ($c in $cards) {
 # Steam name like "Insurgency: Sandstorm" never misses its card again. Exempt: presets for a fan port that must
 # match the port, not the original game (the original is not a PC game, or another preset owns that name).
 $portOnly = 'mw2-si-ultra', 'ultratears-si-ultra', 'shpc-si-lite', 'otherm-si-lite', 'gta4-si-lite', 'goodjob-si-lite',
-    'gow2-si-lite', 'sm2-si-lite'
+    'gow2-si-lite', 'sm2-si-lite', 'woe-si-lite'
 foreach ($p in $cat) {
     if (-not $p.Match -or $portOnly -contains [string]$p.Id) { continue }
     $g = ([string]$p.Game -replace '\s*\(.*\)\s*$', '')

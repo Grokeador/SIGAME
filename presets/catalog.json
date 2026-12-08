@@ -2246,6 +2246,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: interne Auflosung 1x, die der Wii (scale=1 statt der ab Werk 2x), und Kantenglattung aus (msaa=1 statt 4x), die leichtesten Werte des Ports laut README und config.c. Renderer, Filter, Steuerung und Online-Name bleiben. Starte das Spiel vorher einmal (tvc.ini).",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : resolution interne 1x, celle de la Wii (scale=1 au lieu du 2x d'origine), et anticrenelage coupe (msaa=1 au lieu de 4x), les valeurs les plus legeres du port selon son README et config.c. Rendu, filtre, commandes et nom en ligne restent. Lance le jeu une fois avant (tvc.ini)."
       }
+    },
+    {
+      "Id": "woe-si-lite",
+      "Game": "The Legend of Zelda: Tears of the Kingdom (Weeping of the Empire native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)weeping.?of.?the.?empire",
+      "DetectPath": "%APPDATA%\\nxrecomp\\TotK-engine",
+      "Script": "woe-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/daniel-madrid-07/weeping-of-the-empire/blob/main/engine/runtime/pc_settings.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the port's own Graphics preset Low, written in settings.ini before the first frame: render resolution 0.8 with dynamic resolution, shadows, draw distances, grass and textures at their lowest, anisotropic filtering and anti-aliasing off. Window, frame rate, controls and mods stay. Start the game once first.",
+        "it": "Per grafica integrata, portatili e schede deboli: il preset grafico Low del port stesso, scritto in settings.ini prima del primo frame: risoluzione 0.8 con risoluzione dinamica, ombre, distanze, erba e texture al minimo, filtro anisotropico e antialiasing spenti. Finestra, frame rate, controlli e mod restano. Avvia prima il gioco una volta.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: o preset grafico Low do proprio port, escrito no settings.ini antes do primeiro frame: resolucao 0.8 com resolucao dinamica, sombras, distancias, grama e texturas no minimo, filtro anisotropico e antialiasing desligados. Janela, taxa de quadros, controles e mods ficam. Abra o jogo uma vez antes.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: el preset grafico Low del propio port, escrito en settings.ini antes del primer frame: resolucion 0.8 con resolucion dinamica, sombras, distancias, hierba y texturas al minimo, filtro anisotropico y antialiasing apagados. Ventana, tasa de fotogramas, controles y mods se quedan. Abre el juego una vez antes.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: das eigene Grafik-Preset Low des Ports, vor dem ersten Bild in settings.ini geschrieben: Renderauflosung 0.8 mit dynamischer Auflosung, Schatten, Sichtweiten, Gras und Texturen auf dem Minimum, anisotrope Filterung und Kantenglattung aus. Fenster, Bildrate, Steuerung und Mods bleiben. Starte das Spiel vorher einmal.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : le preset graphique Low du port lui-meme, ecrit dans settings.ini avant la premiere image : resolution de rendu 0.8 avec resolution dynamique, ombres, distances, herbe et textures au minimum, filtrage anisotrope et anticrenelage coupes. Fenetre, frequence d'images, commandes et mods restent. Lance le jeu une fois avant."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
