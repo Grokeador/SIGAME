@@ -2086,6 +2086,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: das Qualitaets-Preset Original aus dem Launcher des Ports (640x480 4:3, kein anisotroper Filter, kein Supersampling, keine HD-Texturpakete fuer Welt, Menue und Autos). GPU-Wahl, Vollbild, Rewind und Cheats bleiben.",
         "fr": "Pour graphismes integres, portables et cartes faibles : le preset de qualite Original du lanceur du port (640x480 4:3, sans filtrage anisotrope, sans supersampling, sans packs de textures HD monde, menu et voitures). Choix du GPU, plein ecran, rewind et triches restent."
       }
+    },
+    {
+      "Id": "albw-si-lite",
+      "Game": "The Legend of Zelda: A Link Between Worlds (ALBW PC Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)link ?between ?worlds|albw",
+      "DetectPath": "",
+      "Script": "albw-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/LinkFarore/ALBW-PC-Recomp/blob/main/runtime/albw/albw_menu.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: 3D resolution 1x (400 x 240, as on 3DS) instead of Match the screen, the lower fixed multiple the author gives for slower graphics cards. Display, vsync, texture packs, audio and controls stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione 3D 1x (400 x 240, come su 3DS) invece di Match the screen, il multiplo fisso piu basso che l'autore indica per le schede grafiche piu lente. Schermo, vsync, pacchetti di texture, audio e comandi restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao 3D 1x (400 x 240, como no 3DS) em vez de Match the screen, o multiplo fixo mais baixo que o autor indica para placas de video mais lentas. Tela, vsync, pacotes de texturas, audio e controles ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion 3D 1x (400 x 240, como en 3DS) en lugar de Match the screen, el multiplo fijo mas bajo que el autor indica para tarjetas graficas lentas. Pantalla, vsync, paquetes de texturas, audio y controles se mantienen.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: 3D-Auflosung 1x (400 x 240, wie auf dem 3DS) statt Match the screen, das niedrigere feste Vielfache, das der Autor fur langsamere Grafikkarten nennt. Anzeige, VSync, Texturpakete, Audio und Steuerung bleiben.",
+        "fr": "Pour les graphiques integres, portables et cartes faibles : resolution 3D 1x (400 x 240, comme sur 3DS) au lieu de Match the screen, le multiple fixe plus bas que l'auteur donne pour les cartes graphiques lentes. Affichage, vsync, packs de textures, audio et commandes restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

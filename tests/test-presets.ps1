@@ -1953,6 +1953,44 @@ $r = Invoke-PresetArgs 'msr-si-lite.ps1' @('-Undo')
 Check 'msr second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_MSR_DIR
 
+# albw-si-lite: albw-settings.json beside albw.exe, graphics block (LinkFarore/ALBW-PC-Recomp albw_settings.cpp, albw_menu.cpp)
+$ad = Join-Path $tmp 'albw'; $null = New-Item -ItemType Directory -Path $ad
+$env:SIGAME_ALBW_DIR = $ad
+$r = Invoke-PresetArgs 'albw-si-lite.ps1' @()
+Check 'albw without albw.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $ad 'albw.exe'), '')
+$aj = Join-Path $ad 'albw-settings.json'
+$r = Invoke-PresetArgs 'albw-si-lite.ps1' @()
+Check 'albw without settings exit' $r.Code 0
+$o = [IO.File]::ReadAllText($aj) | ConvertFrom-Json
+Check 'albw new file 3D resolution 1x' "$($o.graphics.auto_resolution) $($o.graphics.resolution_scale)" 'False 1'
+$r = Invoke-PresetArgs 'albw-si-lite.ps1' @('-Undo')
+Check 'albw undo removes the file it made' (Test-Path -LiteralPath $aj) $false
+[IO.File]::WriteAllText($aj, '{ "graphics": { broken')
+$a0 = Get-Hash $aj
+$r = Invoke-PresetArgs 'albw-si-lite.ps1' @()
+Check 'albw invalid json exit' $r.Code 5
+Check 'albw invalid json left alone' (Get-Hash $aj) $a0
+Check 'albw invalid json makes no backup' (Test-Path -LiteralPath "$aj.sigame.bak") $false
+[IO.File]::WriteAllText($aj, "{`n  `"audio`": {`n    `"volume`": 0.8`n  },`n  `"controls`": {`n    `"a`": {`n      `"keys`": [`n        `"X`"`n      ],`n      `"pad`": [`n        `"A`",`n        `"B`"`n      ]`n    },`n    `"map`": {`n      `"keys`": [],`n      `"pad`": []`n    }`n  },`n  `"display`": {`n    `"fullscreen`": true,`n    `"vsync`": true`n  },`n  `"graphics`": {`n    `"async_shaders`": true,`n    `"auto_resolution`": true,`n    `"resolution_scale`": 4,`n    `"texture_filter`": 2`n  },`n  `"texture_packs`": {`n    `"enabled`": true`n  }`n}`n")
+$a0 = Get-Hash $aj
+$r = Invoke-PresetArgs 'albw-si-lite.ps1' @()
+Check 'albw apply exit' $r.Code 0
+$o = [IO.File]::ReadAllText($aj) | ConvertFrom-Json
+Check 'albw apply 3D resolution 1x' "$($o.graphics.auto_resolution) $($o.graphics.resolution_scale)" 'False 1'
+Check 'albw apply keeps filter, shaders, display, packs, volume' "$($o.graphics.texture_filter) $($o.graphics.async_shaders) $($o.display.fullscreen) $($o.display.vsync) $($o.texture_packs.enabled) $($o.audio.volume)" '2 True True True True 0.8'
+Check 'albw apply keeps control arrays' "$(@($o.controls.a.keys).Count) $($o.controls.a.keys) $(@($o.controls.a.pad).Count) $(@($o.controls.map.keys).Count)" '1 X 2 0'
+Check 'albw apply keeps arrays as arrays' ([IO.File]::ReadAllText($aj) -match '"keys":\s+\[\s+"X"\s+\]') $true
+$a1 = Get-Hash $aj
+$null = Invoke-PresetArgs 'albw-si-lite.ps1' @()
+Check 'albw apply again changes nothing' (Get-Hash $aj) $a1
+$r = Invoke-PresetArgs 'albw-si-lite.ps1' @('-Undo')
+Check 'albw undo exit' $r.Code 0
+Check 'albw undo gives the same bytes' (Get-Hash $aj) $a0
+$r = Invoke-PresetArgs 'albw-si-lite.ps1' @('-Undo')
+Check 'albw second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_ALBW_DIR
+
 # shpc-si-lite: config.cfg next to SilentHillPC.exe, key = value trimmed (keklick1337/silent-hill-pc pc_paths.h, pc_config.cpp, assets/config.cfg)
 $sd = Join-Path $tmp 'shpc'; $null = New-Item -ItemType Directory -Path $sd
 $env:SIGAME_SHPC_DIR = $sd
