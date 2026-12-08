@@ -2097,6 +2097,39 @@ $r = Invoke-PresetArgs 'basara-si-lite.ps1' @('-Undo')
 Check 'basara second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_BASARA_DIR
 
+# sm2-si-lite: sm2.ini beside sm2.exe and SM2Launcher.exe, name to the first space or '=' (w1284603830/WebBug2 port/loader/src/settings.cpp)
+$md = Join-Path $tmp 'sm2'; $null = New-Item -ItemType Directory -Path $md
+$env:SIGAME_SM2_DIR = $md
+$r = Invoke-PresetArgs 'sm2-si-lite.ps1' @()
+Check 'sm2 without exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $md 'sm2.exe'), ''); [IO.File]::WriteAllText((Join-Path $md 'SM2Launcher.exe'), '')
+$mi = Join-Path $md 'sm2.ini'
+$r = Invoke-PresetArgs 'sm2-si-lite.ps1' @()
+Check 'sm2 new file exit' $r.Code 0
+Check 'sm2 new file reports 1440' (($r.Out -join ' ') -match 'instead of 1440 lines') $true
+Check 'sm2 new file' ([IO.File]::ReadAllText($mi)) "render = scale`r`nscale = 1.500`r`nanisotropy = 0`r`n"
+$r = Invoke-PresetArgs 'sm2-si-lite.ps1' @('-Undo')
+Check 'sm2 undo removes the file it made' (Test-Path -LiteralPath $mi) $false
+[IO.File]::WriteAllBytes($mi, [byte[]](0xEF, 0xBB, 0xBF) + [Text.Encoding]::ASCII.GetBytes("# Spider-Man 2 PC port settings`r`ngame_language = en`r`n# render = native | scale | a height`r`nrender = 1080`r`nrender_factor = 1.00`r`nscale = 3.000`r`nfullscreen = 1`r`naa = 1`r`n# anisotropy = 8`r`nanisotropy = 16`r`nfps60 = 1`r`n"))
+$m0 = Get-Hash $mi
+$r = Invoke-PresetArgs 'sm2-si-lite.ps1' @()
+Check 'sm2 apply reports the height' (($r.Out -join ' ') -match 'instead of 1080 lines') $true
+Check 'sm2 apply, comments and CRLF kept, BOM dropped' ([IO.File]::ReadAllText($mi)) "# Spider-Man 2 PC port settings`r`ngame_language = en`r`n# render = native | scale | a height`r`nrender = scale`r`nrender_factor = 1.00`r`nscale = 1.500`r`nfullscreen = 1`r`naa = 1`r`n# anisotropy = 8`r`nanisotropy = 0`r`nfps60 = 1`r`n"
+Check 'sm2 no BOM' ([IO.File]::ReadAllBytes($mi)[0]) ([byte][char]'#')
+$m1 = Get-Hash $mi
+$null = Invoke-PresetArgs 'sm2-si-lite.ps1' @()
+Check 'sm2 apply again changes nothing' (Get-Hash $mi) $m1
+$r = Invoke-PresetArgs 'sm2-si-lite.ps1' @('-Undo')
+Check 'sm2 undo gives the same bytes' (Get-Hash $mi) $m0
+[IO.File]::WriteAllText($mi, "render = native`nscale=2.25`nanisotropy=8")
+$r = Invoke-PresetArgs 'sm2-si-lite.ps1' @()
+Check 'sm2 native reported' (($r.Out -join ' ') -match 'instead of the window size') $true
+Check 'sm2 LF without end newline' ([IO.File]::ReadAllText($mi)) "render = scale`nscale = 1.500`nanisotropy = 0"
+$null = Invoke-PresetArgs 'sm2-si-lite.ps1' @('-Undo')
+$r = Invoke-PresetArgs 'sm2-si-lite.ps1' @('-Undo')
+Check 'sm2 second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_SM2_DIR
+
 # shpc-si-lite: config.cfg next to SilentHillPC.exe, key = value trimmed (keklick1337/silent-hill-pc pc_paths.h, pc_config.cpp, assets/config.cfg)
 $sd = Join-Path $tmp 'shpc'; $null = New-Item -ItemType Directory -Path $sd
 $env:SIGAME_SHPC_DIR = $sd

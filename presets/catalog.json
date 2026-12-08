@@ -2166,6 +2166,26 @@
         "de": "Fur integrierte Grafik, Laptops und PCs mit 8 GB: das Low / Smooth-Preset des Launchers (720p mit FSR 1, 60-fps-Limit, 2x anisotrop, keine Scharfung, Low-Memory Mode) statt Balanced, natives 1080p mit 8x anisotrop. Spielordner, Fenstermodus, Cheats, DLC und Spielstande bleiben.",
         "fr": "Pour les graphiques integres, portables et PC de 8 Go : le preset Low / Smooth du launcher (720p avec FSR 1, limite 60 fps, anisotrope 2x, sans accentuation, Low-Memory Mode) au lieu de Balanced, 1080p natif avec anisotrope 8x. Dossier du jeu, mode fenetre, triches, DLC et sauvegardes restent."
       }
+    },
+    {
+      "Id": "sm2-si-lite",
+      "Game": "Spider-Man 2 (WebBug2 native Xbox port)",
+      "Title": "SI LITE",
+      "Match": "(?i)webbug|\\bsm2(launcher)?\\.exe\\b",
+      "DetectPath": "",
+      "Script": "sm2-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/w1284603830/WebBug2/blob/main/recomplauncher.json",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: RecompLauncher's own Resolution 720 (960 x 720, 1.5x the Xbox) and Texture filtering Off in sm2.ini instead of the default 1440 lines (1920 x 1440) with 8x anisotropic. Anti-aliasing, 60 fps, window, widescreen, camera, controls and language stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: la Resolution 720 di RecompLauncher (960 x 720, 1.5x l'Xbox) e Texture filtering Off in sm2.ini invece delle 1440 righe predefinite (1920 x 1440) con anisotropico 8x. Anti-aliasing, 60 fps, finestra, widescreen, camera, controlli e lingua restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: a Resolution 720 do RecompLauncher (960 x 720, 1.5x o Xbox) e Texture filtering Off em sm2.ini em vez das 1440 linhas padrao (1920 x 1440) com anisotropico 8x. Anti-aliasing, 60 fps, janela, widescreen, camera, controles e idioma ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: la Resolution 720 de RecompLauncher (960 x 720, 1.5x la Xbox) y Texture filtering Off en sm2.ini en lugar de las 1440 lineas por defecto (1920 x 1440) con anisotropico 8x. Anti-aliasing, 60 fps, ventana, widescreen, camara, controles e idioma se mantienen.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: RecompLaunchers Resolution 720 (960 x 720, 1.5x die Xbox) und Texture filtering Off in sm2.ini statt der Standard-1440 Zeilen (1920 x 1440) mit 8x anisotrop. Kantenglattung, 60 fps, Fenster, Breitbild, Kamera, Steuerung und Sprache bleiben.",
+        "fr": "Pour les graphiques integres, portables et cartes faibles : la Resolution 720 de RecompLauncher (960 x 720, 1.5x la Xbox) et Texture filtering Off dans sm2.ini au lieu des 1440 lignes par defaut (1920 x 1440) avec anisotrope 8x. Anticrenelage, 60 fps, fenetre, ecran large, camera, commandes et langue restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
