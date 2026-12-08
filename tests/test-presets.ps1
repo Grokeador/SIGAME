@@ -3368,6 +3368,37 @@ Check 'gt6 adds missing lines, no res_scale, LF kept' ([IO.File]::ReadAllText($g
 Check 'gt6 keeps the BOM' ([IO.File]::ReadAllBytes($gi)[0]) 0xEF
 $null = Invoke-PresetArgs 'gt6-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_GT6_DIR
+# divaextend-si-lite: game\data\settings.ini under DivaExtendRecomp.exe, "key = value" (DivaExtendRecomp src/host/settings.c, src/launcher/launcher.c)
+$dd = Join-Path $tmp 'diva'; $null = New-Item -ItemType Directory -Path $dd
+$env:SIGAME_DIVA_DIR = $dd
+$r = Invoke-PresetArgs 'divaextend-si-lite.ps1' @()
+Check 'diva without DivaExtendRecomp.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $dd 'DivaExtendRecomp.exe'), 'x')
+$r = Invoke-PresetArgs 'divaextend-si-lite.ps1' @()
+Check 'diva without settings.ini exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $dd 'game\data')
+$di = Join-Path $dd 'game\data\settings.ini'
+[IO.File]::WriteAllText($di, "# Ajustes`r`nrenderizador = software`r`nescala = 2`r`n# escala = 8`r`nventana = 1`r`n60fps = 1`r`nEscala = 4`r`n")
+$d0 = Get-Hash $di
+$r = Invoke-PresetArgs 'divaextend-si-lite.ps1' @()
+Check 'diva apply exit' $r.Code 0
+Check 'diva lines set in place, comments, case and CRLF kept' ([IO.File]::ReadAllText($di)) "# Ajustes`r`nrenderizador = gl`r`nescala = 1`r`n# escala = 8`r`nventana = 1`r`n60fps = 0`r`nEscala = 4`r`n"
+Check 'diva reports the old value' ([bool]($r.Out -match 'was 2\)')) $true
+$d1 = Get-Hash $di
+$null = Invoke-PresetArgs 'divaextend-si-lite.ps1' @()
+Check 'diva apply again changes nothing' (Get-Hash $di) $d1
+$r = Invoke-PresetArgs 'divaextend-si-lite.ps1' @('-Undo')
+Check 'diva undo exit' $r.Code 0
+Check 'diva undo gives the same bytes' (Get-Hash $di) $d0
+Check 'diva undo removes the backup' (Test-Path -LiteralPath "$di.sigame.bak") $false
+$r = Invoke-PresetArgs 'divaextend-si-lite.ps1' @('-Undo')
+Check 'diva second undo exit' $r.Code 3
+[IO.File]::WriteAllText($di, "volumen = 80`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'divaextend-si-lite.ps1' @()
+Check 'diva adds missing lines, LF kept' ([IO.File]::ReadAllText($di)) "volumen = 80`nescala = 1`n60fps = 0`nrenderizador = gl`n"
+Check 'diva keeps the BOM' ([IO.File]::ReadAllBytes($di)[0]) 0xEF
+$null = Invoke-PresetArgs 'divaextend-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_DIVA_DIR
 
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"

@@ -2326,6 +2326,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: Zuschauer aus (der Launcher des Ports: leere Tribunen \"fur eine hohere Bildrate\"), interne Auflosung nativ 720p, kein Anti-Aliasing oder Supersampling, Spiegel, Blendung und Schatten wie vom Spiel verlangt, Wiederholungen mit den 30 fps des Spiels, in gt6-launcher.ini neben GT6.exe geschrieben. Fenster, FPS-Limit, Bloom, Rauch, HUD und Steuerung bleiben. Erstelle vorher GT6.exe mit dem GT6 Launcher.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : spectateurs desactives (le launcher du port : tribunes vides \"pour une meilleure frequence d'images\"), resolution interne native 720p, sans anticrenelage ni supersampling, retroviseur, eblouissement et ombres comme le jeu les demande, replays aux 30 fps du jeu, ecrits dans gt6-launcher.ini a cote de GT6.exe. Fenetre, limite de FPS, bloom, fumee, HUD et commandes restent. Cree d'abord GT6.exe avec GT6 Launcher."
       }
+    },
+    {
+      "Id": "divaextend-si-lite",
+      "Game": "Hatsune Miku: Project DIVA extend (DivaExtendRecomp PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)project.?diva.?extend|divaextend|diva_extend",
+      "DetectPath": "",
+      "Script": "divaextend-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/abdiCobos/DivaExtendRecomp/blob/main/src/host/settings.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: internal resolution 1x (480x272, the port's own choice for modest PCs), the original 30 FPS (60 nearly doubles the graphics work), OpenGL renderer (game\\data\\settings.ini). Backup first, Undo restores it.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione interna 1x (480x272, la scelta del port per PC modesti), i 30 FPS originali (60 quasi raddoppia il lavoro della grafica), renderer OpenGL (game\\data\\settings.ini). Backup prima, Undo lo ripristina.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao interna 1x (480x272, a escolha do proprio port para PCs modestos), os 30 FPS originais (60 quase dobra o trabalho da placa), renderizador OpenGL (game\\data\\settings.ini). Backup antes, Undo restaura.",
+        "es": "Para graficas integradas, portatiles y tarjetas debiles: resolucion interna 1x (480x272, la eleccion del propio port para equipos modestos), los 30 FPS originales (60 casi duplica el trabajo de la grafica), renderizador OpenGL (game\\data\\settings.ini). Copia antes, Undo la restaura.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: interne Aufloesung 1x (480x272, die Wahl des Ports fuer schwache PCs), die originalen 30 FPS (60 verdoppelt fast die Grafikarbeit), OpenGL-Renderer (game\\data\\settings.ini). Erst Backup, Undo stellt es wieder her.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : resolution interne 1x (480x272, le choix du port pour les PC modestes), les 30 FPS d'origine (60 double presque le travail graphique), rendu OpenGL (game\\data\\settings.ini). Sauvegarde d'abord, Undo la restaure."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
