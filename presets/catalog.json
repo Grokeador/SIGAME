@@ -2026,6 +2026,26 @@
         "de": "Fuer integrierte Grafik, Laptops und alte Karten: Texture filtering Fast in pc_settings.ini, Texturen von der Grafikkarte gefiltert statt mit dem im Shader nachgebauten PS2-Filter (Accurate, Standard unter Windows). Disc, Render size und andere Einstellungen bleiben. Backup und Undo.",
         "fr": "Pour graphiques integres, portables et vieilles cartes : texture filtering Fast dans pc_settings.ini, textures filtrees par la carte graphique au lieu du filtre de la PS2 refait dans le shader (Accurate, le defaut sous Windows). Disque, render size et autres reglages restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "exmbo-si-lite",
+      "Game": "Mobile Suit Gundam Extreme VS. Maxi Boost ON (Robot vs exMBO port)",
+      "Title": "SI LITE",
+      "Match": "(?i)\\| exmbo(-launcher)?\\.exe \\||robot.vs.exmbo|maxi ?boost on",
+      "DetectPath": "",
+      "Script": "exmbo-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/azlekayn/Robot-vs-exMBO/blob/main/crates/port-core/src/steps/graphics_options.rs",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old cards: render resolution 720p in exmbo.ini, the port's own Resolution Patch renders the 3D scene, menus and HUD at 1280x720 instead of native 1080p. Frame rate, upscaler and other settings stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede vecchie: render resolution 720p in exmbo.ini, la Resolution Patch del port disegna scena 3D, menu e HUD a 1280x720 invece del 1080p nativo. Frame rate, upscaler e altre impostazioni restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas antigas: render resolution 720p em exmbo.ini, a Resolution Patch do port renderiza cena 3D, menus e HUD em 1280x720 em vez do 1080p nativo. Frame rate, upscaler e outras opcoes ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas viejas: render resolution 720p en exmbo.ini, la Resolution Patch del port renderiza escena 3D, menus y HUD a 1280x720 en vez del 1080p nativo. Frame rate, upscaler y otros ajustes se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte Karten: Render resolution 720p in exmbo.ini, der eigene Resolution Patch des Ports rendert 3D-Szene, Menues und HUD in 1280x720 statt nativ 1080p. Frame rate, Upscaler und andere Einstellungen bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieilles cartes : render resolution 720p dans exmbo.ini, la Resolution Patch du port rend la scene 3D, les menus et le HUD en 1280x720 au lieu du 1080p natif. Frame rate, upscaler et autres reglages restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

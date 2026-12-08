@@ -2862,6 +2862,41 @@ Check 'gow2 keeps the BOM' ([IO.File]::ReadAllBytes($wc)[0]) 0xEF
 $null = Invoke-PresetArgs 'gow2-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_GOW2_DIR
 
+# exmbo-si-lite: exmbo.ini beside exMBO-Launcher.exe, game in bin\exmbo.exe, render_resolution=720p (Robot-vs-exMBO graphics_options.rs, patches/MBON.xml)
+$wd = Join-Path $tmp 'exmbo'; $null = New-Item -ItemType Directory -Path (Join-Path $wd 'bin')
+[IO.File]::WriteAllText((Join-Path $wd 'bin\exmbo.exe'), '')
+$wc = Join-Path $wd 'exmbo.ini'
+$env:SIGAME_EXMBO_DIR = $wd
+$r = Invoke-PresetArgs 'exmbo-si-lite.ps1' @()
+Check 'exmbo apply without ini exit' $r.Code 2
+Check 'exmbo apply without ini writes nothing' (Test-Path -LiteralPath $wc) $false
+[IO.File]::WriteAllText($wc, "# Robot vs exMBO settings`nengine_fps=120`nrender_resolution=native`nRender_resolution=1440p`n  # render_resolution=4K`nupscaler=off`n")
+$q0 = Get-Hash $wc
+$r = Invoke-PresetArgs 'exmbo-si-lite.ps1' @()
+Check 'exmbo apply exit' $r.Code 0
+Check 'exmbo render_resolution changed, other lines kept' ([IO.File]::ReadAllText($wc)) "# Robot vs exMBO settings`nengine_fps=120`nrender_resolution=720p`nRender_resolution=1440p`n  # render_resolution=4K`nupscaler=off`n"
+Check 'exmbo says what it was' ([bool]($r.Out -match 'was native\)')) $true
+$q1 = Get-Hash $wc
+$null = Invoke-PresetArgs 'exmbo-si-lite.ps1' @()
+Check 'exmbo apply again changes nothing' (Get-Hash $wc) $q1
+$r = Invoke-PresetArgs 'exmbo-si-lite.ps1' @('-Undo')
+Check 'exmbo undo exit' $r.Code 0
+Check 'exmbo undo gives the same bytes' (Get-Hash $wc) $q0
+Check 'exmbo undo removes the backup' (Test-Path -LiteralPath "$wc.sigame.bak") $false
+$r = Invoke-PresetArgs 'exmbo-si-lite.ps1' @('-Undo')
+Check 'exmbo second undo exit' $r.Code 3
+[IO.File]::WriteAllText($wc, "vsync=1`r`n  render_resolution = 900p `r`nrender_resolution=1440p`r`n")
+$r = Invoke-PresetArgs 'exmbo-si-lite.ps1' @()
+Check 'exmbo every render_resolution line set, CRLF kept' ([IO.File]::ReadAllText($wc)) "vsync=1`r`nrender_resolution=720p`r`nrender_resolution=720p`r`n"
+Check 'exmbo reports the last value' ([bool]($r.Out -match 'was 1440p\)')) $true
+$null = Invoke-PresetArgs 'exmbo-si-lite.ps1' @('-Undo')
+[IO.File]::WriteAllText($wc, "vsync=1`n", (New-Object System.Text.UTF8Encoding($true)))
+$r = Invoke-PresetArgs 'exmbo-si-lite.ps1' @()
+Check 'exmbo adds render_resolution at the end' ([IO.File]::ReadAllText($wc)) "vsync=1`nrender_resolution=720p`n"
+Check 'exmbo keeps the BOM' ([IO.File]::ReadAllBytes($wc)[0]) 0xEF
+$null = Invoke-PresetArgs 'exmbo-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_EXMBO_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
