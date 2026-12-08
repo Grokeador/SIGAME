@@ -2795,6 +2795,39 @@ Check 'ge007 makes [Video] when missing' ([IO.File]::ReadAllText($gc)) "[Audio]`
 $null = Invoke-PresetArgs 'ge007-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_GE007_DIR
 
+# goodjob-si-lite: goodjob.ini beside goodjobrecomp.exe, resolution = 50% (sumeriangod/goodjobrecomp runtime/settings.c, runtime/nvn/output_scale.c)
+$jd = Join-Path $tmp 'goodjob'; $null = New-Item -ItemType Directory -Path $jd
+[IO.File]::WriteAllText((Join-Path $jd 'goodjobrecomp.exe'), '')
+$jc = Join-Path $jd 'goodjob.ini'
+$env:SIGAME_GOODJOB_DIR = $jd
+$r = Invoke-PresetArgs 'goodjob-si-lite.ps1' @()
+Check 'goodjob apply without ini exit' $r.Code 2
+Check 'goodjob apply without ini writes nothing' (Test-Path -LiteralPath $jc) $false
+[IO.File]::WriteAllText($jc, "# Good Job! settings`r`naspect = unlocked`r`nupscaler = fsr1`r`nframe_rate = game`r`nresolution = match`r`nResolution = 2x`r`n#resolution = 4x`r`n")
+$q0 = Get-Hash $jc
+$r = Invoke-PresetArgs 'goodjob-si-lite.ps1' @()
+Check 'goodjob apply exit' $r.Code 0
+Check 'goodjob resolution changed, other lines kept' ([IO.File]::ReadAllText($jc)) "# Good Job! settings`r`naspect = unlocked`r`nupscaler = fsr1`r`nframe_rate = game`r`nresolution = 50%`r`nResolution = 2x`r`n#resolution = 4x`r`n"
+Check 'goodjob says what it was' ([bool]($r.Out -match 'was match\)')) $true
+$q1 = Get-Hash $jc
+$null = Invoke-PresetArgs 'goodjob-si-lite.ps1' @()
+Check 'goodjob apply again changes nothing' (Get-Hash $jc) $q1
+$r = Invoke-PresetArgs 'goodjob-si-lite.ps1' @('-Undo')
+Check 'goodjob undo exit' $r.Code 0
+Check 'goodjob undo gives the same bytes' (Get-Hash $jc) $q0
+Check 'goodjob undo removes the backup' (Test-Path -LiteralPath "$jc.sigame.bak") $false
+$r = Invoke-PresetArgs 'goodjob-si-lite.ps1' @('-Undo')
+Check 'goodjob second undo exit' $r.Code 3
+[IO.File]::WriteAllText($jc, "volume = 1.00`n  resolution=3x`nresolution = dynamic`n")
+$r = Invoke-PresetArgs 'goodjob-si-lite.ps1' @()
+Check 'goodjob every resolution line set' ([IO.File]::ReadAllText($jc)) "volume = 1.00`nresolution = 50%`nresolution = 50%`n"
+$null = Invoke-PresetArgs 'goodjob-si-lite.ps1' @('-Undo')
+[IO.File]::WriteAllText($jc, "volume = 1.00`n")
+$r = Invoke-PresetArgs 'goodjob-si-lite.ps1' @()
+Check 'goodjob adds resolution at the end' ([IO.File]::ReadAllText($jc)) "volume = 1.00`nresolution = 50%`n"
+$null = Invoke-PresetArgs 'goodjob-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_GOODJOB_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
