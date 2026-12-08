@@ -2006,6 +2006,26 @@
         "de": "Fuer integrierte Grafik, Laptops und alte Karten: interne Aufloesung .50x statt Match display in goodjob.ini, das Spiel rendert in halber Fenstergroesse und der Port skaliert hoch (AMD FSR 1). Bildrate, Seitenverhaeltnis und Steuerung bleiben. Backup und Undo.",
         "fr": "Pour graphiques integres, portables et vieilles cartes : resolution interne .50x au lieu de Match display dans goodjob.ini, le jeu rend a la moitie de la taille de la fenetre et le port l'agrandit (AMD FSR 1). Frequence d'images, format et commandes restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "gow2-si-lite",
+      "Game": "God of War II (God of War II Recompiled port)",
+      "Title": "SI LITE",
+      "Match": "(?i)\\| gow2(_launcher)?\\.exe \\||god of war (ii|2) recomp",
+      "DetectPath": "",
+      "Script": "gow2-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/almost-drowned-rat/ps2recomp-option-p/blob/main/host/src/gpu_bridge.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old cards: texture filtering Fast in pc_settings.ini, textures filtered by the graphics card instead of the PS2's own filter rebuilt in the shader (Accurate, the Windows default). Disc, render size and other settings stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede vecchie: texture filtering Fast in pc_settings.ini, texture filtrate dalla scheda grafica invece del filtro della PS2 ricostruito nello shader (Accurate, il default su Windows). Disco, render size e altre impostazioni restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas antigas: texture filtering Fast em pc_settings.ini, texturas filtradas pela placa de video em vez do filtro do PS2 refeito no shader (Accurate, o padrao no Windows). Disco, render size e outras opcoes ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas viejas: texture filtering Fast en pc_settings.ini, texturas filtradas por la tarjeta grafica en vez del filtro de la PS2 rehecho en el shader (Accurate, el predeterminado en Windows). Disco, render size y otros ajustes se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte Karten: Texture filtering Fast in pc_settings.ini, Texturen von der Grafikkarte gefiltert statt mit dem im Shader nachgebauten PS2-Filter (Accurate, Standard unter Windows). Disc, Render size und andere Einstellungen bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieilles cartes : texture filtering Fast dans pc_settings.ini, textures filtrees par la carte graphique au lieu du filtre de la PS2 refait dans le shader (Accurate, le defaut sous Windows). Disque, render size et autres reglages restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

@@ -2828,6 +2828,40 @@ Check 'goodjob adds resolution at the end' ([IO.File]::ReadAllText($jc)) "volume
 $null = Invoke-PresetArgs 'goodjob-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_GOODJOB_DIR
 
+# gow2-si-lite: pc_settings.ini beside gow2_launcher.exe, game in data\gow2.exe, texture_filtering=fast (ps2recomp-option-p host/src/settings.cpp, gpu_bridge.cpp)
+$wd = Join-Path $tmp 'gow2'; $null = New-Item -ItemType Directory -Path (Join-Path $wd 'data')
+[IO.File]::WriteAllText((Join-Path $wd 'data\gow2.exe'), '')
+$wc = Join-Path $wd 'pc_settings.ini'
+$env:SIGAME_GOW2_DIR = $wd
+$r = Invoke-PresetArgs 'gow2-si-lite.ps1' @()
+Check 'gow2 apply without ini exit' $r.Code 2
+Check 'gow2 apply without ini writes nothing' (Test-Path -LiteralPath $wc) $false
+[IO.File]::WriteAllText($wc, "# The PC port's settings (PC SETTINGS in the main menu).`nalpha_test=fast`ndisc=D:\Games\GoW2.iso`ntexture_filtering=auto`nTexture_filtering=accurate`n#texture_filtering=accurate`n")
+$q0 = Get-Hash $wc
+$r = Invoke-PresetArgs 'gow2-si-lite.ps1' @()
+Check 'gow2 apply exit' $r.Code 0
+Check 'gow2 texture_filtering changed, other lines kept' ([IO.File]::ReadAllText($wc)) "# The PC port's settings (PC SETTINGS in the main menu).`nalpha_test=fast`ndisc=D:\Games\GoW2.iso`ntexture_filtering=fast`nTexture_filtering=accurate`n#texture_filtering=accurate`n"
+Check 'gow2 says what it was' ([bool]($r.Out -match 'was auto\)')) $true
+$q1 = Get-Hash $wc
+$null = Invoke-PresetArgs 'gow2-si-lite.ps1' @()
+Check 'gow2 apply again changes nothing' (Get-Hash $wc) $q1
+$r = Invoke-PresetArgs 'gow2-si-lite.ps1' @('-Undo')
+Check 'gow2 undo exit' $r.Code 0
+Check 'gow2 undo gives the same bytes' (Get-Hash $wc) $q0
+Check 'gow2 undo removes the backup' (Test-Path -LiteralPath "$wc.sigame.bak") $false
+$r = Invoke-PresetArgs 'gow2-si-lite.ps1' @('-Undo')
+Check 'gow2 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($wc, "disc=E:\gow2.iso`r`n  texture_filtering = accurate `r`ntexture_filtering=accurate`r`n")
+$r = Invoke-PresetArgs 'gow2-si-lite.ps1' @()
+Check 'gow2 every texture_filtering line set, CRLF kept' ([IO.File]::ReadAllText($wc)) "disc=E:\gow2.iso`r`ntexture_filtering=fast`r`ntexture_filtering=fast`r`n"
+$null = Invoke-PresetArgs 'gow2-si-lite.ps1' @('-Undo')
+[IO.File]::WriteAllText($wc, "disc=E:\gow2.iso`n", (New-Object System.Text.UTF8Encoding($true)))
+$r = Invoke-PresetArgs 'gow2-si-lite.ps1' @()
+Check 'gow2 adds texture_filtering at the end' ([IO.File]::ReadAllText($wc)) "disc=E:\gow2.iso`ntexture_filtering=fast`n"
+Check 'gow2 keeps the BOM' ([IO.File]::ReadAllBytes($wc)[0]) 0xEF
+$null = Invoke-PresetArgs 'gow2-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_GOW2_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
