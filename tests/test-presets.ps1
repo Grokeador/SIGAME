@@ -2614,6 +2614,41 @@ $r = Invoke-PresetArgs 'nfs3-si-lite.ps1' @()
 Check 'nfs3 without nfs3.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_NFS3_DIR
 
+# defjam-si-lite: launcher.cfg beside DefJamLauncher.exe, scale=3 sharp=2 (mechplaysgames/Def-Jam-Vendetta-Remix-Public tools/launcher/launcher.cpp applyHandheld)
+$dd = Join-Path $tmp 'defjam'; $null = New-Item -ItemType Directory -Path $dd
+[IO.File]::WriteAllText((Join-Path $dd 'DefJamLauncher.exe'), '')
+[IO.File]::WriteAllText((Join-Path $dd 'ps2EntryRunner.exe'), '')
+$dc = Join-Path $dd 'launcher.cfg'
+$env:SIGAME_DEFJAM_DIR = $dd
+$r = Invoke-PresetArgs 'defjam-si-lite.ps1' @()
+Check 'defjam apply without launcher.cfg exit' $r.Code 2
+Check 'defjam apply without launcher.cfg writes nothing' (Test-Path -LiteralPath $dc) $false
+[IO.File]::WriteAllText($dc, "scale=10`nfullscreen=1`naspect=1`nrenderer=0`nperf=0`nsharp=3`ntexhd=1`nsfxvol=100`n")
+$d0 = Get-Hash $dc
+$r = Invoke-PresetArgs 'defjam-si-lite.ps1' @()
+Check 'defjam apply exit' $r.Code 0
+Check 'defjam rows changed, other lines kept' ([IO.File]::ReadAllText($dc)) "scale=3`nfullscreen=1`naspect=1`nrenderer=0`nperf=0`nsharp=2`ntexhd=1`nsfxvol=100`n"
+Check 'defjam says what the scale was' ([bool]($r.Out -match 'was 10')) $true
+Check 'defjam no software note with the GPU renderer' ([bool]($r.Out -match 'Software')) $false
+$d1 = Get-Hash $dc
+$null = Invoke-PresetArgs 'defjam-si-lite.ps1' @()
+Check 'defjam apply again changes nothing' (Get-Hash $dc) $d1
+$r = Invoke-PresetArgs 'defjam-si-lite.ps1' @('-Undo')
+Check 'defjam undo exit' $r.Code 0
+Check 'defjam undo gives the same bytes' (Get-Hash $dc) $d0
+Check 'defjam undo removes the backup' (Test-Path -LiteralPath "$dc.sigame.bak") $false
+$r = Invoke-PresetArgs 'defjam-si-lite.ps1' @('-Undo')
+Check 'defjam second undo exit' $r.Code 3
+[IO.File]::WriteAllText($dc, "renderer=1`r`nscale=8`r`n")
+$r = Invoke-PresetArgs 'defjam-si-lite.ps1' @()
+Check 'defjam adds the missing row, CRLF kept' ([IO.File]::ReadAllText($dc)) "renderer=1`r`nscale=3`r`nsharp=2`r`n"
+Check 'defjam says the software renderer ignores the scale' ([bool]($r.Out -match 'renderer is Software')) $true
+$null = Invoke-PresetArgs 'defjam-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath (Join-Path $dd 'ps2EntryRunner.exe')
+$r = Invoke-PresetArgs 'defjam-si-lite.ps1' @()
+Check 'defjam without ps2EntryRunner.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_DEFJAM_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

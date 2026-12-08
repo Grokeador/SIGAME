@@ -1886,6 +1886,26 @@
         "de": "Fuer integrierte Grafik, Laptops und alte Karten: in port.txt im USER-Ordner des Ports das Rennen in 1280x720 statt der Monitoraufloesung, Multisample-Kantenglaettung aus statt 4x, anisotrope Filterung aus statt 16x. Mipmaps, Lenkraeder und Sprache bleiben. Backup und Undo.",
         "fr": "Pour graphiques integres, portables et vieilles cartes : dans le port.txt du dossier USER du port la course en 1280x720 au lieu de la resolution du moniteur, anticrenelage multisample coupe au lieu de 4x, filtrage anisotrope coupe au lieu de 16x. Mipmaps, volants et langue restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "defjam-si-lite",
+      "Game": "Def Jam Vendetta (Def Jam Vendetta Remix native port)",
+      "Title": "SI LITE",
+      "Match": "(?i)def ?jam:? vendetta|defjamlauncher|ps2entryrunner",
+      "DetectPath": "",
+      "Script": "defjam-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/mechplaysgames/Def-Jam-Vendetta-Remix-Public/blob/main/tools/launcher/launcher.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the launcher's own HANDHELD render lines in launcher.cfg, 720p detail (scale 3) instead of 4K + smoother edges (scale 10, 5120 x 4480) and medium texture sharpening instead of strong. Display, packs, controls and sound stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: le righe di render HANDHELD del launcher in launcher.cfg, dettaglio 720p (scale 3) invece di 4K + bordi piu lisci (scale 10, 5120 x 4480) e nitidezza texture media invece di forte. Schermo, pacchetti, controlli e audio restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: as linhas de render HANDHELD do launcher em launcher.cfg, detalhe 720p (scale 3) em vez de 4K + bordas mais suaves (scale 10, 5120 x 4480) e nitidez de texturas media em vez de forte. Tela, pacotes, controles e som ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: las lineas de render HANDHELD del launcher en launcher.cfg, detalle 720p (scale 3) en vez de 4K + bordes mas suaves (scale 10, 5120 x 4480) y nitidez de texturas media en vez de fuerte. Pantalla, paquetes, controles y sonido se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die HANDHELD-Renderzeilen des Launchers in launcher.cfg, 720p-Detail (scale 3) statt 4K + glattere Kanten (scale 10, 5120 x 4480) und mittlere Texturschaerfe statt stark. Anzeige, Pakete, Steuerung und Ton bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et cartes faibles : les lignes de rendu HANDHELD du launcher dans launcher.cfg, detail 720p (scale 3) au lieu de 4K + bords plus lisses (scale 10, 5120 x 4480) et nettete des textures moyenne au lieu de forte. Affichage, packs, commandes et son restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
