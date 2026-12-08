@@ -1742,11 +1742,11 @@ $r = Invoke-PresetArgs 'rr3-si-lite.ps1' @()
 Check 'rr3 without rr3_pc.exe exit' $r.Code 2
 [IO.File]::WriteAllText((Join-Path $rr 'rr3_pc.exe'), '')
 $ri = Join-Path $rr 'rr3_pc.ini'
-[IO.File]::WriteAllText($ri, "[display]`r`nvsync=true`r`n[graphics]`r`n# q`r`nquality_preset=ultra`r`nrender_scale=1.0`r`nanisotropy=16`r`nmsaa_samples=0`r`n")
+[IO.File]::WriteAllText($ri, "[display]`r`nvsync=true`r`n[graphics]`r`n# q`r`nquality_preset=ultra`r`nrender_scale=1.0`r`nanisotropy=16`r`nmsaa_samples=4`r`naa_mode=smaa`r`ntexture_upscale=2x_xbr`r`n")
 $q0 = Get-Hash $ri
 $r = Invoke-PresetArgs 'rr3-si-lite.ps1' @()
 Check 'rr3 apply exit' $r.Code 0
-Check 'rr3 rows set, CRLF and other lines kept' ([IO.File]::ReadAllText($ri)) "[display]`r`nvsync=true`r`n[graphics]`r`n# q`r`nquality_preset=low`r`nrender_scale=0.75`r`nanisotropy=1`r`nmsaa_samples=0`r`n"
+Check 'rr3 rows set, CRLF and other lines kept' ([IO.File]::ReadAllText($ri)) "[display]`r`nvsync=true`r`n[graphics]`r`ntonemap=off`r`nsharpen=0`r`nscaling_filter=bilinear`r`nextended_draw_distance=false`r`n# q`r`nquality_preset=low`r`nrender_scale=0.75`r`nanisotropy=1`r`nmsaa_samples=0`r`naa_mode=off`r`ntexture_upscale=off`r`n"
 $q1 = Get-Hash $ri
 $null = Invoke-PresetArgs 'rr3-si-lite.ps1' @()
 Check 'rr3 apply again changes nothing' (Get-Hash $ri) $q1
@@ -1758,7 +1758,7 @@ Check 'rr3 second undo exit' $r.Code 3
 Remove-Item -LiteralPath $ri
 $r = Invoke-PresetArgs 'rr3-si-lite.ps1' @()
 Check 'rr3 without rr3_pc.ini exit' $r.Code 0
-Check 'rr3 without rr3_pc.ini writes its lines' ([IO.File]::ReadAllText($ri)) "[graphics]`nanisotropy=1`nrender_scale=0.75`nquality_preset=low`n"
+Check 'rr3 without rr3_pc.ini writes its lines' ([IO.File]::ReadAllText($ri)) "[graphics]`ntonemap=off`nsharpen=0`ntexture_upscale=off`nscaling_filter=bilinear`naa_mode=off`nextended_draw_distance=false`nmsaa_samples=0`nanisotropy=1`nrender_scale=0.75`nquality_preset=low`n"
 $r = Invoke-PresetArgs 'rr3-si-lite.ps1' @('-Undo')
 Check 'rr3 undo removes the file it made' (Test-Path -LiteralPath $ri) $false
 Remove-Item Env:\SIGAME_RR3_DIR

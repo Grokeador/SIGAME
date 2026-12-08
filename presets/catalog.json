@@ -1314,17 +1314,17 @@
       "Match": "(?i)real ?racing ?3|rr3_pc",
       "DetectPath": "",
       "Script": "rr3-si-lite.ps1",
-      "Version": 1,
+      "Version": 2,
       "Undo": true,
-      "Source": "https://github.com/PythonnXD/Real-Racing-3-PC-Port/blob/main/port/src/configurator.cpp",
+      "Source": "https://github.com/PythonnXD/Real-Racing-3-PC-Port/blob/main/port/src/config.cpp",
       "Video": "",
       "Summary": {
-        "en": "For integrated graphics, laptops and weak cards: the release's rr3_pc.ini starts at Ultra with 16x anisotropic filtering; this writes the lowest the port's launcher offers: the game's own Low quality preset, 75% render scale and anisotropic filtering Off.",
-        "it": "Per grafica integrata, portatili e schede deboli: il rr3_pc.ini della release parte da Ultra con filtro anisotropico 16x; questo scrive il minimo che offre il launcher del port: il preset di qualita Low del gioco, render scale al 75% e filtro anisotropico spento.",
-        "pt-BR": "Para graficos integrados, notebooks e placas fracas: o rr3_pc.ini da release comeca em Ultra com filtro anisotropico 16x; isto grava o minimo que o launcher do port oferece: o preset de qualidade Low do proprio jogo, render scale de 75% e filtro anisotropico desligado.",
-        "es": "Para graficos integrados, portatiles y tarjetas debiles: el rr3_pc.ini de la release empieza en Ultra con filtro anisotropico 16x; esto escribe el minimo que ofrece el launcher del port: el preset de calidad Low del propio juego, render scale al 75% y filtro anisotropico apagado.",
-        "de": "Fur integrierte Grafik, Laptops und schwache Karten: die rr3_pc.ini der Release startet auf Ultra mit 16x anisotropem Filter; das schreibt das Niedrigste, was der Launcher des Ports bietet: das eigene Low-Qualitatsprofil des Spiels, 75% Render Scale und anisotropen Filter aus.",
-        "fr": "Pour les graphismes integres, les portables et les cartes faibles : le rr3_pc.ini de la release demarre en Ultra avec un filtrage anisotrope 16x ; ceci ecrit le minimum que propose le launcher du port : le preset de qualite Low du jeu, render scale a 75 % et filtrage anisotrope coupe."
+        "en": "For integrated graphics, laptops and weak cards: the release's rr3_pc.ini starts at Ultra with 16x anisotropic filtering; this writes the lowest the port's launcher offers: the game's own Low quality preset, 75% render scale and anisotropic filtering Off. It also turns off what port 1.5 added (MSAA, extended draw distance, FXAA/SMAA, texture upscale, sharpen, tonemap) and sets bilinear scaling, so the launcher's resource usage reads Low.",
+        "it": "Per grafica integrata, portatili e schede deboli: il rr3_pc.ini della release parte da Ultra con filtro anisotropico 16x; questo scrive il minimo che offre il launcher del port: il preset di qualita Low del gioco, render scale al 75% e filtro anisotropico spento. Spegne anche cio che ha aggiunto il port 1.5 (MSAA, distanza visiva estesa, FXAA/SMAA, upscale delle texture, nitidezza, tonemap) e imposta lo scaling bilineare, cosi il launcher indica uso risorse Low.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: o rr3_pc.ini da release comeca em Ultra com filtro anisotropico 16x; isto grava o minimo que o launcher do port oferece: o preset de qualidade Low do proprio jogo, render scale de 75% e filtro anisotropico desligado. Tambem desliga o que o port 1.5 adicionou (MSAA, distancia de visao estendida, FXAA/SMAA, upscale de texturas, nitidez, tonemap) e usa escala bilinear, entao o launcher mostra uso de recursos Low.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: el rr3_pc.ini de la release empieza en Ultra con filtro anisotropico 16x; esto escribe el minimo que ofrece el launcher del port: el preset de calidad Low del propio juego, render scale al 75% y filtro anisotropico apagado. Tambien apaga lo que anadio el port 1.5 (MSAA, distancia de dibujado extendida, FXAA/SMAA, reescalado de texturas, nitidez, tonemap) y usa escalado bilineal, asi el launcher muestra uso de recursos Low.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: die rr3_pc.ini der Release startet auf Ultra mit 16x anisotropem Filter; das schreibt das Niedrigste, was der Launcher des Ports bietet: das eigene Low-Qualitatsprofil des Spiels, 75% Render Scale und anisotropen Filter aus. Schaltet auch ab, was Port 1.5 hinzugefugt hat (MSAA, erweiterte Sichtweite, FXAA/SMAA, Textur-Upscaling, Scharfen, Tonemap) und nutzt bilineare Skalierung, so zeigt der Launcher Ressourcennutzung Low.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : le rr3_pc.ini de la release demarre en Ultra avec un filtrage anisotrope 16x ; ceci ecrit le minimum que propose le launcher du port : le preset de qualite Low du jeu, render scale a 75 % et filtrage anisotrope coupe. Coupe aussi ce que le port 1.5 a ajoute (MSAA, distance d'affichage etendue, FXAA/SMAA, upscale des textures, nettete, tonemap) et passe en mise a l'echelle bilineaire : le launcher affiche une utilisation des ressources Low."
       }
     },
     {

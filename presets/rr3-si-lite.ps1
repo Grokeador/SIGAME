@@ -1,11 +1,21 @@
-# SI LITE - Real Racing 3, Real Racing 3 PC Port 1.3.1 (PythonnXD/Real-Racing-3-PC-Port, GPL-3.0) - by SI NEWS, MIT.
+# SI LITE - Real Racing 3, Real Racing 3 PC Port 1.5.1 (PythonnXD/Real-Racing-3-PC-Port, GPL-3.0) - by SI NEWS, MIT.
 # For integrated graphics, laptops and weak cards. The release's rr3_pc.ini starts at the top: quality_preset=ultra,
-# anisotropy=16 (port/rr3_pc.ini). This writes the lowest the port's launcher offers (port/src/configurator.cpp):
-#   quality_preset=low   the game's own Low preset ("Native RR3 quality presets (Low, Medium, High, Ultra)", README)
-#   render_scale=0.75    75%, the launcher's lowest render scale (kScaleChoices: 75% to 200%)
-#   anisotropy=1         Off (the release has 16x)
-# Keys as port/src/config.cpp reads them (key=value, any section). Every other line stays (window mode, V-Sync, frame
-# rate cap, keys). rr3_pc.ini sits next to rr3_pc.exe (config.cpp ResolveDefaultConfigPath). Backup first
+# anisotropy=16 (port/rr3_pc.ini). This writes the lowest the port's launcher offers (port/src/configurator.cpp), every
+# graphics line the launcher counts in its own "resource usage" (config.cpp EstimateGraphicsResourceScore) at the value
+# it counts as 0, so the launcher's Graphics page shows Low:
+#   quality_preset=low            the game's own Low preset ("Native RR3 quality presets (Low, Medium, High, Ultra)", README)
+#   render_scale=0.75             75%, the launcher's lowest render scale (kScaleChoices: 75% to 200%)
+#   anisotropy=1                  Off (the release has 16x)
+#   msaa_samples=0                MSAA off
+#   extended_draw_distance=false  the game's own draw distance
+#   aa_mode=off                   no FXAA/SMAA pass (also turns off the older fxaa=true line, config.cpp)
+#   scaling_filter=bilinear       plain scaling instead of bicubic, Lanczos or FSR
+#   texture_upscale=off           no Sharpen/2x texture upscaling
+#   sharpen=0                     no CAS sharpening
+#   tonemap=off                   no ACES/filmic tonemap
+# These are also the port's defaults (port/src/config.h) except the first three; window, frame rate, field of view,
+# gamma, contrast, vibrance and keys stay.
+# Keys as port/src/config.cpp reads them (key=value, any section). Every other line stays. rr3_pc.ini sits next to rr3_pc.exe (config.cpp ResolveDefaultConfigPath). Backup first
 # (rr3_pc.ini.sigame.bak, or .sigame.new when there was no file); -Undo puts it back.
 param(
     [switch]$Undo
@@ -79,7 +89,14 @@ if ($endNl) { $lines.RemoveAt($lines.Count - 1) }
 $rows = @(
     @('quality_preset', 'quality', 'low'),
     @('render_scale', '', '0.75'),
-    @('anisotropy', '', '1')
+    @('anisotropy', '', '1'),
+    @('msaa_samples', '', '0'),
+    @('extended_draw_distance', '', 'false'),
+    @('aa_mode', '', 'off'),
+    @('scaling_filter', '', 'bilinear'),
+    @('texture_upscale', '', 'off'),
+    @('sharpen', '', '0'),
+    @('tonemap', '', 'off')
 )
 foreach ($r in $rows) {
     $hit = $false
@@ -98,5 +115,6 @@ $out = ($lines -join $nl) + $(if ($endNl -or -not $had) { $nl } else { '' })
 [IO.File]::WriteAllText($Ini, $out, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Output '[SET]  quality_preset=low, render_scale=0.75 (75%), anisotropy=1 (Off): the lowest the launcher offers'
-Write-Output '[OK]   SI LITE applied. Open rr3_pc.exe: the launcher shows Low, 75% and Off.'
+Write-Output '[SET]  MSAA, extended draw distance, FXAA/SMAA, texture upscale, sharpen and tonemap off, bilinear scaling'
+Write-Output '[OK]   SI LITE applied. Open rr3_pc.exe: the launcher shows Low, 75% and Off, and resource usage Low.'
 exit 0
