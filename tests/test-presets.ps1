@@ -3311,6 +3311,34 @@ Check 'jsrf keeps the BOM' ([IO.File]::ReadAllBytes($ji)[0]) 0xEF
 $null = Invoke-PresetArgs 'jsrf-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_JSRF_DIR
 
+# smrpg-si-lite: larecomp.ini in the game's folder, "key = value" (smrpg-recompiled runtime/settings.c, ui/menu.mm)
+$sd = Join-Path $tmp 'smrpg'; $null = New-Item -ItemType Directory -Path $sd
+$env:SIGAME_SMRPG_DIR = $sd
+$r = Invoke-PresetArgs 'smrpg-si-lite.ps1' @()
+Check 'smrpg without larecomp.ini exit' $r.Code 2
+$si = Join-Path $sd 'larecomp.ini'
+[IO.File]::WriteAllText($si, "# SMRPG Recomp settings`r`nwindow_mode = borderless`r`nantialias = fsr`r`nresolution = 1440p`r`nsupersample = 2`r`naniso = 16`r`nshadows = 8192`r`nfps_limit = 120`r`nAniso = 8`r`n")
+$s0 = Get-Hash $si
+$r = Invoke-PresetArgs 'smrpg-si-lite.ps1' @()
+Check 'smrpg apply exit' $r.Code 0
+Check 'smrpg lines set in place, others, case and CRLF kept' ([IO.File]::ReadAllText($si)) "# SMRPG Recomp settings`r`nwindow_mode = borderless`r`nantialias = smaa`r`nresolution = 50%`r`nsupersample = 1`r`naniso = 0`r`nshadows = 0`r`nfps_limit = 120`r`nAniso = 8`r`n"
+Check 'smrpg reports the old values' ([bool]($r.Out -match 'was 1440p\)') -and [bool]($r.Out -match 'was 8192\)')) $true
+$s1 = Get-Hash $si
+$null = Invoke-PresetArgs 'smrpg-si-lite.ps1' @()
+Check 'smrpg apply again changes nothing' (Get-Hash $si) $s1
+$r = Invoke-PresetArgs 'smrpg-si-lite.ps1' @('-Undo')
+Check 'smrpg undo exit' $r.Code 0
+Check 'smrpg undo gives the same bytes' (Get-Hash $si) $s0
+Check 'smrpg undo removes the backup' (Test-Path -LiteralPath "$si.sigame.bak") $false
+$r = Invoke-PresetArgs 'smrpg-si-lite.ps1' @('-Undo')
+Check 'smrpg second undo exit' $r.Code 3
+[IO.File]::WriteAllText($si, "volume = 0.8`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'smrpg-si-lite.ps1' @()
+Check 'smrpg adds missing lines, LF kept' ([IO.File]::ReadAllText($si)) "volume = 0.8`nresolution = 50%`nshadows = 0`naniso = 0`nsupersample = 1`nantialias = smaa`n"
+Check 'smrpg keeps the BOM' ([IO.File]::ReadAllBytes($si)[0]) 0xEF
+$null = Invoke-PresetArgs 'smrpg-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_SMRPG_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
