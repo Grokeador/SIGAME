@@ -2306,6 +2306,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: interne Auflosung 50% des Bildschirms (die Wahl des Ports fur langsamere Rechner), Schatten mit 2048 wie im Spiel statt der 4096 des Ports, Texturfilter des Spiels statt 16x, kein Supersampling und SMAA, in larecomp.ini geschrieben. Fenster, FPS-Limit, HDR und Steuerung bleiben. Drucke vorher einmal Save im F1-Menu.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : resolution interne a 50% de l'ecran (le choix du port pour les machines plus lentes), ombres a 2048 comme le jeu au lieu des 4096 du port, filtrage des textures du jeu au lieu de 16x, pas de supersampling et SMAA, ecrits dans larecomp.ini. Fenetre, limite d'images, HDR et commandes restent. Appuie d'abord une fois sur Save dans le menu F1."
       }
+    },
+    {
+      "Id": "gt6-si-lite",
+      "Game": "Gran Turismo 6 (GT6 Native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)gran.?turismo.?6|\\bgt6\\b",
+      "DetectPath": "",
+      "Script": "gt6-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/F1NATIK/gt6-native/blob/main/launcher/gt6_launcher.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: spectators off (the port's launcher: grandstands empty \"for a higher frame rate\"), internal resolution native 720p, no anti-aliasing or supersampling, mirror, glare and shadows as the game asks, replays at the game's 30 fps, written in gt6-launcher.ini next to GT6.exe. Window, frame cap, bloom, smoke, HUD and controls stay. Build GT6.exe with GT6 Launcher first.",
+        "it": "Per grafica integrata, portatili e schede deboli: spettatori spenti (il launcher del port: tribune vuote \"per un frame rate piu' alto\"), risoluzione interna nativa 720p, niente anti-aliasing o supersampling, specchietto, bagliore e ombre come li chiede il gioco, replay ai 30 fps del gioco, scritti in gt6-launcher.ini accanto a GT6.exe. Finestra, limite FPS, bloom, fumo, HUD e controlli restano. Prima crea GT6.exe con GT6 Launcher.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: espectadores desligados (o launcher do port: arquibancadas vazias \"para um frame rate maior\"), resolucao interna nativa 720p, sem anti-aliasing ou supersampling, retrovisor, brilho e sombras como o jogo pede, replays nos 30 fps do jogo, gravados no gt6-launcher.ini ao lado do GT6.exe. Janela, limite de FPS, bloom, fumaca, HUD e controles ficam. Crie antes o GT6.exe com o GT6 Launcher.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: espectadores apagados (el launcher del port: gradas vacias \"para un frame rate mas alto\"), resolucion interna nativa 720p, sin anti-aliasing ni supersampling, retrovisor, brillo y sombras como los pide el juego, repeticiones a los 30 fps del juego, escritos en gt6-launcher.ini junto a GT6.exe. Ventana, limite de FPS, bloom, humo, HUD y controles se quedan. Crea antes GT6.exe con GT6 Launcher.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: Zuschauer aus (der Launcher des Ports: leere Tribunen \"fur eine hohere Bildrate\"), interne Auflosung nativ 720p, kein Anti-Aliasing oder Supersampling, Spiegel, Blendung und Schatten wie vom Spiel verlangt, Wiederholungen mit den 30 fps des Spiels, in gt6-launcher.ini neben GT6.exe geschrieben. Fenster, FPS-Limit, Bloom, Rauch, HUD und Steuerung bleiben. Erstelle vorher GT6.exe mit dem GT6 Launcher.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : spectateurs desactives (le launcher du port : tribunes vides \"pour une meilleure frequence d'images\"), resolution interne native 720p, sans anticrenelage ni supersampling, retroviseur, eblouissement et ombres comme le jeu les demande, replays aux 30 fps du jeu, ecrits dans gt6-launcher.ini a cote de GT6.exe. Fenetre, limite de FPS, bloom, fumee, HUD et commandes restent. Cree d'abord GT6.exe avec GT6 Launcher."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

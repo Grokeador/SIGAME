@@ -3338,6 +3338,36 @@ Check 'smrpg adds missing lines, LF kept' ([IO.File]::ReadAllText($si)) "volume 
 Check 'smrpg keeps the BOM' ([IO.File]::ReadAllBytes($si)[0]) 0xEF
 $null = Invoke-PresetArgs 'smrpg-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_SMRPG_DIR
+# gt6-si-lite: gt6-launcher.ini beside GT6.exe, "key=value" (gt6-native runtime/core/settings.cpp, launcher/gt6_launcher.cpp)
+$gd6 = Join-Path $tmp 'gt6'; $null = New-Item -ItemType Directory -Path $gd6
+$env:SIGAME_GT6_DIR = $gd6
+$r = Invoke-PresetArgs 'gt6-si-lite.ps1' @()
+Check 'gt6 without GT6.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $gd6 'GT6.exe'), 'x')
+$r = Invoke-PresetArgs 'gt6-si-lite.ps1' @()
+Check 'gt6 without gt6-launcher.ini exit' $r.Code 2
+$gi = Join-Path $gd6 'gt6-launcher.ini'
+[IO.File]::WriteAllText($gi, "# GT6 launcher settings`r`ngt6_exe=C:\GT6\GT6.exe`r`nspectators=1`r`nres_height=1440`r`nanti_aliasing=ssaa200`r`nbloom=50`r`nreplay_60fps=1`r`naniso_filter=16`r`nmirror_res=2`r`nglare_res=2`r`nshadow_res=4096`r`n# res_scale=3`r`nres_scale=2`r`nSpectators=1`r`n")
+$g0 = Get-Hash $gi
+$r = Invoke-PresetArgs 'gt6-si-lite.ps1' @()
+Check 'gt6 apply exit' $r.Code 0
+Check 'gt6 lines set in place, comments, case and CRLF kept' ([IO.File]::ReadAllText($gi)) "# GT6 launcher settings`r`ngt6_exe=C:\GT6\GT6.exe`r`nspectators=0`r`nres_height=0`r`nanti_aliasing=0`r`nbloom=50`r`nreplay_60fps=0`r`naniso_filter=0`r`nmirror_res=0`r`nglare_res=0`r`nshadow_res=0`r`n# res_scale=3`r`nres_scale=1`r`nSpectators=1`r`n"
+Check 'gt6 reports the old value' ([bool]($r.Out -match 'was 1\)')) $true
+$g1 = Get-Hash $gi
+$null = Invoke-PresetArgs 'gt6-si-lite.ps1' @()
+Check 'gt6 apply again changes nothing' (Get-Hash $gi) $g1
+$r = Invoke-PresetArgs 'gt6-si-lite.ps1' @('-Undo')
+Check 'gt6 undo exit' $r.Code 0
+Check 'gt6 undo gives the same bytes' (Get-Hash $gi) $g0
+Check 'gt6 undo removes the backup' (Test-Path -LiteralPath "$gi.sigame.bak") $false
+$r = Invoke-PresetArgs 'gt6-si-lite.ps1' @('-Undo')
+Check 'gt6 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($gi, "volume=80`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'gt6-si-lite.ps1' @()
+Check 'gt6 adds missing lines, no res_scale, LF kept' ([IO.File]::ReadAllText($gi)) "volume=80`nspectators=0`nreplay_60fps=0`nres_height=0`nanti_aliasing=0`naniso_filter=0`nmirror_res=0`nglare_res=0`nshadow_res=0`n"
+Check 'gt6 keeps the BOM' ([IO.File]::ReadAllBytes($gi)[0]) 0xEF
+$null = Invoke-PresetArgs 'gt6-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_GT6_DIR
 
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
