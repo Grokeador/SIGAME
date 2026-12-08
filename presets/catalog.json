@@ -2326,6 +2326,28 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: interne Aufloesung 1x (480x272, die Wahl des Ports fuer schwache PCs), die originalen 30 FPS (60 verdoppelt fast die Grafikarbeit), OpenGL-Renderer (game\\data\\settings.ini). Erst Backup, Undo stellt es wieder her.",
         "fr": "Pour graphismes integres, portables et cartes faibles : resolution interne 1x (480x272, le choix du port pour les PC modestes), les 30 FPS d'origine (60 double presque le travail graphique), rendu OpenGL (game\\data\\settings.ini). Sauvegarde d'abord, Undo la restaure."
       }
+    },
+    {
+      "Id": "hn-si-ue",
+      "Game": "Hello Neighbor (PC, Unreal Engine 4)",
+      "Title": "SI UE",
+      "Match": "(?i)hello[\\W_]{0,3}neighbor(?![\\W_]{0,3}2)",
+      "DetectPath": "",
+      "Script": "si-ue.ps1",
+      "Version": 1,
+      "Undo": true,
+      "NeedsGame": true,
+      "Args": "-Name \"Hello Neighbor\"",
+      "Source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-console-variables-reference",
+      "Video": "",
+      "Summary": {
+        "en": "Writes five Epic engine lines into Hello Neighbor's own Engine.ini (your user folder, [SystemSettings]): motion blur, depth of field, chromatic aberration and film grain off, only ever cheaper. The config folder is found from the game's own Unreal exe; nothing in the game folder is touched. Online games may ignore these lines. Close the game first. Backup first, UNDO restores your file exactly. Measure with your own FPS counter.",
+        "it": "Scrive cinque righe del motore Epic nel file Engine.ini di Hello Neighbor (cartella utente, [SystemSettings]): motion blur, profondita di campo, aberrazione cromatica e grana disattivati, solo piu leggero. La cartella config viene trovata dall'exe Unreal del gioco; nella cartella del gioco non si tocca niente. I giochi online possono ignorare queste righe. Chiudi prima il gioco. Backup prima, UNDO rimette il tuo file esatto. Misura con il tuo contatore FPS.",
+        "pt-BR": "Escreve cinco linhas da engine da Epic no Engine.ini do proprio Hello Neighbor (sua pasta de usuario, [SystemSettings]): motion blur, profundidade de campo, aberracao cromatica e film grain desligados, so coisas mais leves. A pasta de config e encontrada pelo proprio exe Unreal do jogo; nada na pasta do jogo e mexido. Jogos online podem ignorar essas linhas. Feche o jogo antes. Backup primeiro, DESFAZER restaura seu arquivo exatamente. Meca com seu proprio contador de FPS.",
+        "es": "Escribe cinco lineas del motor de Epic en el Engine.ini propio de Hello Neighbor (tu carpeta de usuario, [SystemSettings]): motion blur, profundidad de campo, aberracion cromatica y film grain desactivados, solo cosas mas ligeras. La carpeta de config se encuentra desde el propio exe Unreal del juego; no se toca nada en la carpeta del juego. Los juegos online pueden ignorar estas lineas. Cierra el juego antes. Copia de seguridad primero, DESHACER restaura tu archivo exactamente. Mide con tu propio contador de FPS.",
+        "de": "Schreibt fuenf Epic-Engine-Zeilen in die eigene Engine.ini von Hello Neighbor (dein Benutzerordner, [SystemSettings]): Motion Blur, Tiefenschaerfe, chromatische Aberration und Film Grain aus, nur sparsamer. Der Config-Ordner wird ueber die Unreal-exe des Spiels gefunden; im Spielordner wird nichts angefasst. Online-Spiele koennen diese Zeilen ignorieren. Schliesse zuerst das Spiel. Erst Backup, RUECKGAENGIG stellt deine Datei exakt wieder her. Miss mit deinem eigenen FPS-Zaehler.",
+        "fr": "Ecrit cinq lignes du moteur Epic dans l'Engine.ini propre a Hello Neighbor (ton dossier utilisateur, [SystemSettings]) : flou de mouvement, profondeur de champ, aberration chromatique et grain de film desactives, seulement plus leger. Le dossier de config est trouve via l'exe Unreal du jeu ; rien n'est touche dans le dossier du jeu. Les jeux en ligne peuvent ignorer ces lignes. Ferme le jeu d'abord. Sauvegarde d'abord, ANNULER restaure ton fichier a l'identique. Mesure avec ton propre compteur de FPS."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
