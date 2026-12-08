@@ -3280,6 +3280,37 @@ Check 'woe keeps the BOM' ([IO.File]::ReadAllBytes($wi)[0]) 0xEF
 $null = Invoke-PresetArgs 'woe-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_WOE_DIR
 
+# jsrf-si-lite: jsrf.ini next to jsrf_recomp.exe, NAME=value (Miggas/JSRF-Recomp portable/jsrf.ini, main.c ini_load)
+$jd = Join-Path $tmp 'jsrf'; $null = New-Item -ItemType Directory -Path $jd
+$env:SIGAME_JSRF_DIR = $jd
+$r = Invoke-PresetArgs 'jsrf-si-lite.ps1' @()
+Check 'jsrf without the exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $jd 'jsrf_recomp.exe'), 'x')
+$r = Invoke-PresetArgs 'jsrf-si-lite.ps1' @()
+Check 'jsrf without jsrf.ini exit' $r.Code 2
+$ji = Join-Path $jd 'jsrf.ini'
+[IO.File]::WriteAllText($ji, "[game]`r`nRECOMP_QUIET=1`r`n`r`n[display]`r`n; 1 = 640x480`r`nRECOMP_GL_SCALE=2`r`n;RECOMP_GL_ANISO=4`r`n  recomp_gl_aniso = 16 ; max`r`n;RECOMP_GL_MSAA=1`r`n[draw distance]`r`nRECOMP_OBJ_DRAW_DIST=2`r`n")
+$j0 = Get-Hash $ji
+$r = Invoke-PresetArgs 'jsrf-si-lite.ps1' @()
+Check 'jsrf apply exit' $r.Code 0
+Check 'jsrf lines set in place, comments, others and CRLF kept' ([IO.File]::ReadAllText($ji)) "[game]`r`nRECOMP_QUIET=1`r`n`r`n[display]`r`n; 1 = 640x480`r`nRECOMP_GL_SCALE=1`r`n;RECOMP_GL_ANISO=4`r`nRECOMP_GL_ANISO=2`r`n;RECOMP_GL_MSAA=1`r`n[draw distance]`r`nRECOMP_OBJ_DRAW_DIST=2`r`n"
+Check 'jsrf reports the old values' ([bool]($r.Out -match 'was 2\)') -and [bool]($r.Out -match 'was 16\)')) $true
+$j1 = Get-Hash $ji
+$null = Invoke-PresetArgs 'jsrf-si-lite.ps1' @()
+Check 'jsrf apply again changes nothing' (Get-Hash $ji) $j1
+$r = Invoke-PresetArgs 'jsrf-si-lite.ps1' @('-Undo')
+Check 'jsrf undo exit' $r.Code 0
+Check 'jsrf undo gives the same bytes' (Get-Hash $ji) $j0
+Check 'jsrf undo removes the backup' (Test-Path -LiteralPath "$ji.sigame.bak") $false
+$r = Invoke-PresetArgs 'jsrf-si-lite.ps1' @('-Undo')
+Check 'jsrf second undo exit' $r.Code 3
+[IO.File]::WriteAllText($ji, "[game]`n;RECOMP_GL_SCALE=3`n[display]`nRECOMP_RENDERER=vulkan`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'jsrf-si-lite.ps1' @()
+Check 'jsrf adds missing lines under [display], LF and BOM kept' ([IO.File]::ReadAllText($ji)) "[game]`n;RECOMP_GL_SCALE=3`n[display]`nRECOMP_GL_SCALE=1`nRECOMP_GL_ANISO=2`nRECOMP_RENDERER=vulkan`n"
+Check 'jsrf keeps the BOM' ([IO.File]::ReadAllBytes($ji)[0]) 0xEF
+$null = Invoke-PresetArgs 'jsrf-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_JSRF_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

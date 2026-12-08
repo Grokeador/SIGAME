@@ -2266,6 +2266,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: das eigene Grafik-Preset Low des Ports, vor dem ersten Bild in settings.ini geschrieben: Renderauflosung 0.8 mit dynamischer Auflosung, Schatten, Sichtweiten, Gras und Texturen auf dem Minimum, anisotrope Filterung und Kantenglattung aus. Fenster, Bildrate, Steuerung und Mods bleiben. Starte das Spiel vorher einmal.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : le preset graphique Low du port lui-meme, ecrit dans settings.ini avant la premiere image : resolution de rendu 0.8 avec resolution dynamique, ombres, distances, herbe et textures au minimum, filtrage anisotrope et anticrenelage coupes. Fenetre, frequence d'images, commandes et mods restent. Lance le jeu une fois avant."
       }
+    },
+    {
+      "Id": "jsrf-si-lite",
+      "Game": "Jet Set Radio Future (JSRF-Recomp native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)jet.?set.?radio.?future|jsrf",
+      "DetectPath": "",
+      "Script": "jsrf-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Miggas/JSRF-Recomp/blob/main/jsrf_recomp/portable/jsrf.ini",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: internal resolution 640x480, the Xbox's own (RECOMP_GL_SCALE=1 instead of the shipped 2), and anisotropic filtering at 2 instead of 16, the lightest values listed in the port's own jsrf.ini. Anti-aliasing, draw distance, controls and audio stay. Steam launch options that set the same names win over the file.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione interna 640x480, quella della Xbox (RECOMP_GL_SCALE=1 invece del 2 di serie), e filtro anisotropico a 2 invece di 16, i valori piu' leggeri elencati nel jsrf.ini del port. Antialiasing, distanza di disegno, controlli e audio restano. Le opzioni di avvio di Steam con gli stessi nomi vincono sul file.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao interna 640x480, a do Xbox (RECOMP_GL_SCALE=1 em vez do 2 de fabrica), e filtro anisotropico em 2 em vez de 16, os valores mais leves listados no proprio jsrf.ini do port. Antialiasing, distancia de desenho, controles e audio ficam. Opcoes de inicializacao da Steam com os mesmos nomes vencem o arquivo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion interna 640x480, la de Xbox (RECOMP_GL_SCALE=1 en lugar del 2 de serie), y filtro anisotropico en 2 en lugar de 16, los valores mas ligeros que lista el propio jsrf.ini del port. Antialiasing, distancia de dibujado, controles y audio se quedan. Las opciones de lanzamiento de Steam con los mismos nombres ganan al archivo.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: interne Auflosung 640x480, die der Xbox (RECOMP_GL_SCALE=1 statt der ab Werk 2), und anisotrope Filterung 2 statt 16, die leichtesten Werte aus der jsrf.ini des Ports. Kantenglattung, Sichtweite, Steuerung und Audio bleiben. Steam-Startoptionen mit denselben Namen gehen vor der Datei.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : resolution interne 640x480, celle de la Xbox (RECOMP_GL_SCALE=1 au lieu du 2 d'origine), et filtrage anisotrope a 2 au lieu de 16, les valeurs les plus legeres listees dans le jsrf.ini du port. Anticrenelage, distance d'affichage, commandes et audio restent. Les options de lancement Steam avec les memes noms passent avant le fichier."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
