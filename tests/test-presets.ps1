@@ -3183,6 +3183,39 @@ Check 'dpour keeps the BOM' ([IO.File]::ReadAllBytes($dt)[0]) 0xEF
 $null = Invoke-PresetArgs 'dpour-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_DPOUR_DIR
 
+# wf-si-lite: EE.cfg in %LocalAppData%\Warframe, Graphics.* keys (WARFRAME Wiki, Settings/Config)
+$wd = Join-Path $tmp 'wf'; $null = New-Item -ItemType Directory -Path $wd
+$env:SIGAME_WF_DIR = $wd
+$r = Invoke-PresetArgs 'wf-si-lite.ps1' @()
+Check 'wf without EE.cfg exit' $r.Code 2
+$we = Join-Path $wd 'EE.cfg'
+[IO.File]::WriteAllText($we, "[LotusWindows_KeyBindings,/Lotus/Types/Input/KeyBindings]`r`nMOVE_X=EN_D`r`n")
+$r = Invoke-PresetArgs 'wf-si-lite.ps1' @()
+Check 'wf without Graphics lines exit' $r.Code 2
+Check 'wf without Graphics lines makes no backup' (Test-Path -LiteralPath "$we.sigame.bak") $false
+[IO.File]::WriteAllText($we, "[Windows_Config,/EE/Types/Base/Config]`r`nGraphics.EnableBloom=1`r`nGraphics.ShadowQuality=SQ_HIGH`r`nGraphics.TextureQuality=TQ_HIGH`r`nGraphics.AutoDetectGraphicsSettings=1`r`nGraphics.EnableGrain=0`r`n")
+$w0 = Get-Hash $we
+$r = Invoke-PresetArgs 'wf-si-lite.ps1' @()
+Check 'wf apply exit' $r.Code 0
+Check 'wf only the listed lines change, others and CRLF kept' ([IO.File]::ReadAllText($we)) "[Windows_Config,/EE/Types/Base/Config]`r`nGraphics.EnableBloom=0`r`nGraphics.ShadowQuality=SQ_LOW`r`nGraphics.TextureQuality=TQ_HIGH`r`nGraphics.AutoDetectGraphicsSettings=0`r`nGraphics.EnableGrain=0`r`n"
+Check 'wf reports the count' ([bool]($r.Out -match '4 of 12 graphics lines')) $true
+Check 'wf reports the missing keys' ([bool]($r.Out -match 'SKIP.*Graphics\.SSGI')) $true
+$w1 = Get-Hash $we
+$null = Invoke-PresetArgs 'wf-si-lite.ps1' @()
+Check 'wf apply again changes nothing' (Get-Hash $we) $w1
+$r = Invoke-PresetArgs 'wf-si-lite.ps1' @('-Undo')
+Check 'wf undo exit' $r.Code 0
+Check 'wf undo gives the same bytes' (Get-Hash $we) $w0
+Check 'wf undo removes the backup' (Test-Path -LiteralPath "$we.sigame.bak") $false
+$r = Invoke-PresetArgs 'wf-si-lite.ps1' @('-Undo')
+Check 'wf second undo exit' $r.Code 3
+[IO.File]::WriteAllText($we, "Graphics.SSGI = 1`nGraphics.GPUParticlesQuality = GPQ_HIGH`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'wf-si-lite.ps1' @()
+Check 'wf keeps spacing and LF' ([IO.File]::ReadAllText($we)) "Graphics.SSGI = 0`nGraphics.GPUParticlesQuality = GPQ_LOW`n"
+Check 'wf keeps the BOM' ([IO.File]::ReadAllBytes($we)[0]) 0xEF
+$null = Invoke-PresetArgs 'wf-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_WF_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

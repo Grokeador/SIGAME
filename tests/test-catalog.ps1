@@ -80,6 +80,7 @@ $cards = @(
     @('Silent Hill PC', 'SilentHillPC.exe', 'SilentHillPC', 'shpc-si-lite'),
     @('Silent Hill: Downpour', 'PlayDownpour.exe', 'DownpourRecomp-v1.1.8', 'dpour-si-lite'),
     @('downpour', 'downpour.exe', 'DownpourRecomp', 'dpour-si-lite'),
+    @('Warframe', 'Warframe.x64.exe', 'Warframe', 'wf-si-lite'),
     @('Storybook', 'storybook-launcher.exe', 'Storybook-v0.1.4-windows-x86_64', 'cereza-si-lite'),
     @('storybook-game', 'storybook-game.exe', 'prebuilt', 'cereza-si-lite'),
     @('Bayonetta Origins: Cereza and the Lost Demon', 'storybook-launcher.exe', 'Games', 'cereza-si-lite'),

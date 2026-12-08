@@ -2206,6 +2206,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: interne Auflosung 1x statt des ab Werk aktiven 2x-Supersamplings, die \"Best perf\"-Einstellung des Autors (FXAA und FSR3 bleiben, sie sind schon Standard). Renderpfad, Bildratensperre, Maus und Steuerung bleiben. Starte das Spiel vorher einmal (downpour.toml).",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : resolution interne 1x au lieu du supersampling 2x d'origine, le reglage \"Best perf\" de l'auteur (FXAA et FSR3 restent, ce sont deja les reglages par defaut). Chemin de rendu, limite d'images, souris et commandes restent. Lancez le jeu une fois avant (downpour.toml)."
       }
+    },
+    {
+      "Id": "wf-si-lite",
+      "Game": "Warframe (PC)",
+      "Title": "SI LITE",
+      "Match": "(?i)warframe",
+      "DetectPath": "%LOCALAPPDATA%\\Warframe",
+      "Script": "wf-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://wiki.warframe.com/w/Settings/Config",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the WARFRAME Wiki's own EE.cfg keys at their cheapest value - bloom, depth of field, motion blur, grain, volumetric light and reflections off, shadows and particles low, auto-detect off so they stay. Resolution, textures, frame limit and keybindings stay. Start Warframe once first and close it.",
+        "it": "Per grafica integrata, portatili e schede deboli: le chiavi di EE.cfg della WARFRAME Wiki al valore piu' leggero - bloom, profondita' di campo, motion blur, grana, luce volumetrica e riflessi spenti, ombre e particelle basse, rilevamento automatico spento perche' restino. Risoluzione, texture, limite fps e tasti restano. Avvia prima Warframe una volta e chiudilo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: as chaves do EE.cfg da WARFRAME Wiki no valor mais leve - bloom, profundidade de campo, motion blur, granulado, luz volumetrica e reflexos desligados, sombras e particulas no baixo, deteccao automatica desligada para ficarem. Resolucao, texturas, limite de fps e teclas ficam. Abra o Warframe uma vez antes e feche.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: las claves de EE.cfg de la WARFRAME Wiki en su valor mas ligero - bloom, profundidad de campo, desenfoque de movimiento, grano, luz volumetrica y reflejos apagados, sombras y particulas en bajo, deteccion automatica apagada para que se queden. Resolucion, texturas, limite de fps y teclas se quedan. Abre Warframe una vez antes y cierralo.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: die EE.cfg-Schlussel aus dem WARFRAME Wiki auf dem sparsamsten Wert - Bloom, Tiefenunscharfe, Bewegungsunscharfe, Kornung, Volumenlicht und Reflexionen aus, Schatten und Partikel niedrig, automatische Erkennung aus, damit sie bleiben. Auflosung, Texturen, FPS-Limit und Tastenbelegung bleiben. Starte Warframe vorher einmal und schliesse es.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : les cles EE.cfg du WARFRAME Wiki a leur valeur la plus legere - bloom, profondeur de champ, flou de mouvement, grain, lumiere volumetrique et reflets coupes, ombres et particules en bas, detection automatique coupee pour qu'elles restent. Resolution, textures, limite de fps et touches restent. Lance Warframe une fois avant et ferme-le."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
