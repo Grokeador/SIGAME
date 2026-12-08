@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "Updated": "2026-12-07",
+  "Updated": "2026-12-08",
   "Presets": [
     {
       "Id": "stalker-si-tactical",
@@ -2185,6 +2185,26 @@
         "es": "Para graficos integrados, portatiles y tarjetas debiles: la Resolution 720 de RecompLauncher (960 x 720, 1.5x la Xbox) y Texture filtering Off en sm2.ini en lugar de las 1440 lineas por defecto (1920 x 1440) con anisotropico 8x. Anti-aliasing, 60 fps, ventana, widescreen, camara, controles e idioma se mantienen.",
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: RecompLaunchers Resolution 720 (960 x 720, 1.5x die Xbox) und Texture filtering Off in sm2.ini statt der Standard-1440 Zeilen (1920 x 1440) mit 8x anisotrop. Kantenglattung, 60 fps, Fenster, Breitbild, Kamera, Steuerung und Sprache bleiben.",
         "fr": "Pour les graphiques integres, portables et cartes faibles : la Resolution 720 de RecompLauncher (960 x 720, 1.5x la Xbox) et Texture filtering Off dans sm2.ini au lieu des 1440 lignes par defaut (1920 x 1440) avec anisotrope 8x. Anticrenelage, 60 fps, fenetre, ecran large, camera, commandes et langue restent."
+      }
+    },
+    {
+      "Id": "dpour-si-lite",
+      "Game": "Silent Hill: Downpour (DownpourRecomp native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)silent ?hill:? ?downpour|downpour(recomp)?|playdownpour",
+      "DetectPath": "",
+      "Script": "dpour-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/LittleBitUA/DownpourRecomp/blob/main/docs/v1.0-resolution-scale-notes.md",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: internal resolution 1x instead of the shipped 2x supersampling, the author's own \"Best perf\" setting (FXAA and FSR3 stay, they are already the defaults). Render path, frame lock, mouse and controls stay. Start the game once first (downpour.toml).",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione interna 1x invece del supersampling 2x di serie, l'impostazione \"Best perf\" dell'autore (FXAA e FSR3 restano, sono gia' quelli di serie). Percorso di rendering, blocco dei frame, mouse e controlli restano. Avvia prima il gioco una volta (downpour.toml).",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao interna 1x em vez do supersampling 2x de fabrica, a configuracao \"Best perf\" do proprio autor (FXAA e FSR3 ficam, ja sao o padrao). Caminho de renderizacao, trava de quadros, mouse e controles ficam. Abra o jogo uma vez antes (downpour.toml).",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion interna 1x en lugar del supersampling 2x de serie, el ajuste \"Best perf\" del propio autor (FXAA y FSR3 se quedan, ya son los de serie). Ruta de renderizado, limite de fotogramas, raton y controles se quedan. Abre el juego una vez antes (downpour.toml).",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: interne Auflosung 1x statt des ab Werk aktiven 2x-Supersamplings, die \"Best perf\"-Einstellung des Autors (FXAA und FSR3 bleiben, sie sind schon Standard). Renderpfad, Bildratensperre, Maus und Steuerung bleiben. Starte das Spiel vorher einmal (downpour.toml).",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : resolution interne 1x au lieu du supersampling 2x d'origine, le reglage \"Best perf\" de l'auteur (FXAA et FSR3 restent, ce sont deja les reglages par defaut). Chemin de rendu, limite d'images, souris et commandes restent. Lancez le jeu une fois avant (downpour.toml)."
       }
     }
   ],

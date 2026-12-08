@@ -3151,6 +3151,38 @@ Check 'exmbo keeps the BOM' ([IO.File]::ReadAllBytes($wc)[0]) 0xEF
 $null = Invoke-PresetArgs 'exmbo-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_EXMBO_DIR
 
+# dpour-si-lite: downpour.toml next to the exe, top-level keys only (LittleBitUA/DownpourRecomp README, rexglue-sdk-dpour cvar.cpp, simple_settings_overlay.cpp)
+$dd = Join-Path $tmp 'dpour'; $null = New-Item -ItemType Directory -Path $dd
+$env:SIGAME_DPOUR_DIR = $dd
+$r = Invoke-PresetArgs 'dpour-si-lite.ps1' @()
+Check 'dpour without the exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $dd 'PlayDownpour.exe'), '')
+$r = Invoke-PresetArgs 'dpour-si-lite.ps1' @()
+Check 'dpour without downpour.toml exit' $r.Code 2
+$dt = Join-Path $dd 'downpour.toml'
+Check 'dpour without downpour.toml writes nothing' (Test-Path -LiteralPath $dt) $false
+[IO.File]::WriteAllText($dt, "# ===== Render =====`r`nrender_target_path_d3d12 = 'rov'`r`n  resolution_scale = 2   # 2x SSAA`r`nswap_post_effect = 'fxaa'`r`n[custom]`r`nresolution_scale = 3`r`n")
+$d0 = Get-Hash $dt
+$r = Invoke-PresetArgs 'dpour-si-lite.ps1' @()
+Check 'dpour apply exit' $r.Code 0
+Check 'dpour top-level keys set and added before the table, CRLF kept' ([IO.File]::ReadAllText($dt)) "# ===== Render =====`r`nrender_target_path_d3d12 = 'rov'`r`nresolution_scale = 1`r`nswap_post_effect = 'fxaa'`r`ndraw_resolution_scale_x = 1`r`ndraw_resolution_scale_y = 1`r`n[custom]`r`nresolution_scale = 3`r`n"
+Check 'dpour reports the old value' ([bool]($r.Out -match 'was 2\)')) $true
+$d1 = Get-Hash $dt
+$null = Invoke-PresetArgs 'dpour-si-lite.ps1' @()
+Check 'dpour apply again changes nothing' (Get-Hash $dt) $d1
+$r = Invoke-PresetArgs 'dpour-si-lite.ps1' @('-Undo')
+Check 'dpour undo exit' $r.Code 0
+Check 'dpour undo gives the same bytes' (Get-Hash $dt) $d0
+Check 'dpour undo removes the backup' (Test-Path -LiteralPath "$dt.sigame.bak") $false
+$r = Invoke-PresetArgs 'dpour-si-lite.ps1' @('-Undo')
+Check 'dpour second undo exit' $r.Code 3
+[IO.File]::WriteAllText($dt, "vsync = true`n", (New-Object System.Text.UTF8Encoding($true)))
+$r = Invoke-PresetArgs 'dpour-si-lite.ps1' @()
+Check 'dpour adds the keys at the end, LF kept' ([IO.File]::ReadAllText($dt)) "vsync = true`nresolution_scale = 1`ndraw_resolution_scale_x = 1`ndraw_resolution_scale_y = 1`n"
+Check 'dpour keeps the BOM' ([IO.File]::ReadAllBytes($dt)[0]) 0xEF
+$null = Invoke-PresetArgs 'dpour-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_DPOUR_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

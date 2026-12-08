@@ -78,6 +78,8 @@ $cards = @(
     @('50 Cent Bulletproof PC Port', 'Bulletproof.exe', 'Bulletproof', '50cent-si-lite'),
     @('Phantasy Star Nova Recomp', 'Phantasy Star Nova.exe', 'Phantasy Star Nova', 'nova-si-lite'),
     @('Silent Hill PC', 'SilentHillPC.exe', 'SilentHillPC', 'shpc-si-lite'),
+    @('Silent Hill: Downpour', 'PlayDownpour.exe', 'DownpourRecomp-v1.1.8', 'dpour-si-lite'),
+    @('downpour', 'downpour.exe', 'DownpourRecomp', 'dpour-si-lite'),
     @('Storybook', 'storybook-launcher.exe', 'Storybook-v0.1.4-windows-x86_64', 'cereza-si-lite'),
     @('storybook-game', 'storybook-game.exe', 'prebuilt', 'cereza-si-lite'),
     @('Bayonetta Origins: Cereza and the Lost Demon', 'storybook-launcher.exe', 'Games', 'cereza-si-lite'),
