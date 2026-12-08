@@ -2686,6 +2686,42 @@ $r = Invoke-PresetArgs 'pso3-si-lite.ps1' @()
 Check 'pso3 without Caelum.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_PSO3_DIR
 
+# sw5-si-lite: sakurawars5.ini next to sakurawars5.exe, render_scale=1 (johnnydcat/sakura-wars-v-pc-port docs/options.md)
+$sd = Join-Path $tmp 'sw5'; $null = New-Item -ItemType Directory -Path $sd
+[IO.File]::WriteAllText((Join-Path $sd 'sakurawars5.exe'), '')
+$sc = Join-Path $sd 'sakurawars5.ini'
+$env:SIGAME_SW5_DIR = $sd
+$r = Invoke-PresetArgs 'sw5-si-lite.ps1' @()
+Check 'sw5 apply without ini exit' $r.Code 2
+Check 'sw5 apply without ini writes nothing' (Test-Path -LiteralPath $sc) $false
+[IO.File]::WriteAllText($sc, "data=D:\SW5\data`r`ndata_version=us`r`n# render_scale=6`r`nfullscreen=1`r`nrender_scale=auto`r`nbackend=d3d11`r`n")
+$s0 = Get-Hash $sc
+$r = Invoke-PresetArgs 'sw5-si-lite.ps1' @()
+Check 'sw5 apply exit' $r.Code 0
+Check 'sw5 row changed, comment and other lines kept' ([IO.File]::ReadAllText($sc)) "data=D:\SW5\data`r`ndata_version=us`r`n# render_scale=6`r`nfullscreen=1`r`nrender_scale=1`r`nbackend=d3d11`r`n"
+Check 'sw5 says what it was' ([bool]($r.Out -match 'was Automatic')) $true
+$s1 = Get-Hash $sc
+$null = Invoke-PresetArgs 'sw5-si-lite.ps1' @()
+Check 'sw5 apply again changes nothing' (Get-Hash $sc) $s1
+$r = Invoke-PresetArgs 'sw5-si-lite.ps1' @('-Undo')
+Check 'sw5 undo exit' $r.Code 0
+Check 'sw5 undo gives the same bytes' (Get-Hash $sc) $s0
+Check 'sw5 undo removes the backup' (Test-Path -LiteralPath "$sc.sigame.bak") $false
+$r = Invoke-PresetArgs 'sw5-si-lite.ps1' @('-Undo')
+Check 'sw5 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($sc, "fullscreen=0`nRender_Scale=4`nwindow=1280x960`n")
+$r = Invoke-PresetArgs 'sw5-si-lite.ps1' @()
+Check 'sw5 adds the row at the end, other case key untouched' ([IO.File]::ReadAllText($sc)) "fullscreen=0`nRender_Scale=4`nwindow=1280x960`nrender_scale=1`n"
+$null = Invoke-PresetArgs 'sw5-si-lite.ps1' @('-Undo')
+[IO.File]::WriteAllText($sc, "render_scale=5`n")
+$r = Invoke-PresetArgs 'sw5-si-lite.ps1' @()
+Check 'sw5 says the old scale' ([bool]($r.Out -match 'was 5x')) $true
+$null = Invoke-PresetArgs 'sw5-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath (Join-Path $sd 'sakurawars5.exe')
+$r = Invoke-PresetArgs 'sw5-si-lite.ps1' @()
+Check 'sw5 without sakurawars5.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_SW5_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

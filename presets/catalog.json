@@ -1926,6 +1926,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: zwei Zeilen der Options des Ports in caelum.ini, interne Aufloesung 1x (die Wahl des Ports fuer schwache GPUs) statt Auto (etwa 2.25x in einem 1080p-Fenster) und 60 fps statt Unbegrenzt. Effekte, Disc und Steuerung bleiben. Backup und Undo.",
         "fr": "Pour graphiques integres, portables et cartes faibles : deux lignes des Options du port dans caelum.ini, resolution interne 1x (le choix du port pour les GPU faibles) au lieu de Auto (environ 2.25x dans une fenetre 1080p) et 60 fps au lieu de Illimite. Effets, disque et commandes restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "sw5-si-lite",
+      "Game": "Sakura Wars: So Long, My Love (Sakura Wars V native port)",
+      "Title": "SI LITE",
+      "Match": "(?i)sakura wars:? (v\\b|5\\b|so long)|sakura taisen (v\\b|5\\b)|sakurawars5",
+      "DetectPath": "",
+      "Script": "sw5-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/johnnydcat/sakura-wars-v-pc-port/blob/main/docs/options.md",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the port's own Internal resolution row in sakurawars5.ini at 1x, the Wii's 640x480, instead of Automatic (3x in a 1080p fullscreen). Still scaled to your window; every other setting stays. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: la riga Internal resolution del port in sakurawars5.ini a 1x, i 640x480 del Wii, invece di Automatico (3x in schermo intero 1080p). Sempre scalata alla finestra; ogni altra impostazione resta. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: a linha Internal resolution do port em sakurawars5.ini em 1x, os 640x480 do Wii, em vez de Automatico (3x em tela cheia 1080p). Ainda escalada para a janela; todo o resto fica. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: la linea Internal resolution del port en sakurawars5.ini en 1x, los 640x480 de Wii, en vez de Automatico (3x en pantalla completa 1080p). Sigue escalada a la ventana; todo lo demas se queda. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die Zeile Internal resolution des Ports in sakurawars5.ini auf 1x, die 640x480 der Wii, statt Automatisch (3x im 1080p-Vollbild). Weiter aufs Fenster skaliert; alles andere bleibt. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et cartes faibles : la ligne Internal resolution du port dans sakurawars5.ini a 1x, le 640x480 de la Wii, au lieu de Automatique (3x en plein ecran 1080p). Toujours mise a l'echelle de la fenetre ; tout le reste reste. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
