@@ -2028,6 +2028,43 @@ $r = Invoke-PresetArgs 'gt4-si-lite.ps1' @('-Undo')
 Check 'gt4 second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_GT4_DIR
 
+# vj-si-lite: data\recompful.ini beside "Recompful Joe.exe", key = value, exact names (IlluminaeX/Recompful-Joe wiikit/runtime/wiiboot.cpp, overlay.inc)
+$vd = Join-Path $tmp 'vj'; $null = New-Item -ItemType Directory -Path $vd
+$env:SIGAME_VJ_DIR = $vd
+$vjData = $env:RECOMPLAUNCHER_DATA; Remove-Item Env:\RECOMPLAUNCHER_DATA -ErrorAction SilentlyContinue
+$r = Invoke-PresetArgs 'vj-si-lite.ps1' @()
+Check 'vj without exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $vd 'Recompful Joe.exe'), '')
+$vi = Join-Path $vd 'data\recompful.ini'
+$r = Invoke-PresetArgs 'vj-si-lite.ps1' @()
+Check 'vj without ini exit' $r.Code 0
+Check 'vj new file' ([IO.File]::ReadAllText($vi)) "scale = 1`r`naniso = 1`r`n"
+Check 'vj new file reports Auto' (($r.Out -join ' ') -match 'instead of Auto') $true
+$r = Invoke-PresetArgs 'vj-si-lite.ps1' @('-Undo')
+Check 'vj undo removes the file it made' (Test-Path -LiteralPath $vi) $false
+[IO.File]::WriteAllText($vi, "scale = 3`r`naspect = 16:9`r`n# scale = 4`r`nfullscreen = 1`r`nScale = 2`r`naniso = 16`r`nvsync = 1`r`nfps_cap = 60`r`nscale=4`r`npad_jump = a`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$v0 = Get-Hash $vi
+$r = Invoke-PresetArgs 'vj-si-lite.ps1' @()
+Check 'vj apply exit' $r.Code 0
+Check 'vj apply reports the last scale line' (($r.Out -join ' ') -match 'instead of 4x') $true
+Check 'vj apply sets every exact line, keeps comments, other case and the rest' ([IO.File]::ReadAllText($vi)) "scale = 1`r`naspect = 16:9`r`n# scale = 4`r`nfullscreen = 1`r`nScale = 2`r`naniso = 1`r`nvsync = 1`r`nfps_cap = 60`r`nscale = 1`r`npad_jump = a`r`n"
+$b = [IO.File]::ReadAllBytes($vi)
+Check 'vj apply drops the BOM' ($b[0] -eq 0xEF) $false
+$v1 = Get-Hash $vi
+$null = Invoke-PresetArgs 'vj-si-lite.ps1' @()
+Check 'vj apply again changes nothing' (Get-Hash $vi) $v1
+$r = Invoke-PresetArgs 'vj-si-lite.ps1' @('-Undo')
+Check 'vj undo exit' $r.Code 0
+Check 'vj undo gives the same bytes' (Get-Hash $vi) $v0
+[IO.File]::WriteAllText($vi, "scale = auto`naspect = 4:3")
+$null = Invoke-PresetArgs 'vj-si-lite.ps1' @()
+Check 'vj LF file, no end newline' ([IO.File]::ReadAllText($vi)) "scale = 1`naspect = 4:3`naniso = 1"
+$null = Invoke-PresetArgs 'vj-si-lite.ps1' @('-Undo')
+$r = Invoke-PresetArgs 'vj-si-lite.ps1' @('-Undo')
+Check 'vj second undo exit' $r.Code 3
+if ($vjData) { $env:RECOMPLAUNCHER_DATA = $vjData }
+Remove-Item Env:\SIGAME_VJ_DIR
+
 # shpc-si-lite: config.cfg next to SilentHillPC.exe, key = value trimmed (keklick1337/silent-hill-pc pc_paths.h, pc_config.cpp, assets/config.cfg)
 $sd = Join-Path $tmp 'shpc'; $null = New-Item -ItemType Directory -Path $sd
 $env:SIGAME_SHPC_DIR = $sd

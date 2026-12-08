@@ -2126,6 +2126,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache CPUs: die 60-Hz-Fahrphysik der PS2 statt 360 Hz (der Autor: hohere Raten kosten CPU-Zeit und lassen Rennen ohne Limit laufen), interne Auflosung 1x (640 x 448), keine Bildinterpolation, scharfe Oberflache aus. Auflosung, Lenkrad, Kamera und Spielstande bleiben.",
         "fr": "Pour les graphiques integres, portables et processeurs faibles : la physique des voitures a 60 Hz de la PS2 au lieu de 360 Hz (l'auteur : les frequences plus hautes coutent du temps processeur et font tourner les courses sans limite), resolution interne 1x (640 x 448), sans interpolation d'images, interface nette desactivee. Resolution, volant, camera et sauvegardes restent."
       }
+    },
+    {
+      "Id": "vj-si-lite",
+      "Game": "Viewtiful Joe (Recompful Joe PC recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)viewtiful ?joe|recompful",
+      "DetectPath": "",
+      "Script": "vj-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/IlluminaeX/Recompful-Joe/blob/main/wiikit/runtime/video.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: resolution 1x (original, the GameCube's 640 x 480) instead of Auto, which renders 3x on a 1080p screen, and anisotropic filtering off. Aspect, fullscreen, VSync, frame limit, controls and saves stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione 1x (originale, i 640 x 480 del GameCube) invece di Auto, che su uno schermo 1080p rende a 3x, e filtro anisotropico spento. Formato, schermo intero, VSync, limite frame, comandi e salvataggi restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao 1x (original, os 640 x 480 do GameCube) em vez de Auto, que renderiza em 3x numa tela 1080p, e filtro anisotropico desligado. Proporcao, tela cheia, VSync, limite de quadros, controles e saves ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion 1x (original, los 640 x 480 de GameCube) en lugar de Auto, que renderiza a 3x en una pantalla 1080p, y filtro anisotropico apagado. Relacion de aspecto, pantalla completa, VSync, limite de fotogramas, controles y partidas guardadas se mantienen.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: Auflosung 1x (original, die 640 x 480 des GameCube) statt Auto, das auf einem 1080p-Bildschirm 3x rendert, und anisotrope Filterung aus. Seitenverhaltnis, Vollbild, VSync, Bildlimit, Steuerung und Spielstande bleiben.",
+        "fr": "Pour les graphiques integres, portables et cartes faibles : resolution 1x (originale, les 640 x 480 de la GameCube) au lieu de Auto, qui rend en 3x sur un ecran 1080p, et filtrage anisotrope desactive. Format, plein ecran, VSync, limite d'images, commandes et sauvegardes restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
