@@ -66,8 +66,6 @@ $cards = @(
     @('Xenoblade Chronicles 2', 'xc2_boot.exe', 'xc2-ns2-recomp', 'xc2-si-lite'),
     @('xc2-launcher', 'xc2-launcher.exe', 'Games', 'xc2-si-lite'),
     @('Xenoblade Chronicles 3', 'yuzu.exe', 'yuzu', ''),
-    @('Ace Combat 6', 'AceCombat6.exe', 'GracemeriaRecomp', 'ac6-si-lite'),
-    @('AceCombat6', 'AceCombat6.exe', 'Games', 'ac6-si-lite'),
     @('GunValkyrie Recomp', 'GunValkyrieRecomp.exe', 'GunValkyrieRecomp', 'gunvalkyrie-si-lite'),
     @('GunValkyrie', 'GunValkyrieRecomp.exe', 'Games', 'gunvalkyrie-si-lite'),
     @('Shining Force Neo', 'ShiningForceNeo.exe', 'ShiningForceNeo', 'sfneo-si-lite'),
