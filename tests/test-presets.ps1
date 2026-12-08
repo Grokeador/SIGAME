@@ -3216,6 +3216,38 @@ Check 'wf keeps the BOM' ([IO.File]::ReadAllBytes($we)[0]) 0xEF
 $null = Invoke-PresetArgs 'wf-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_WF_DIR
 
+# tvc-si-lite: tvc.ini next to tvc.exe, plain key=value (kensaiken/TvC-Stars runtime/config.c, README)
+$vd = Join-Path $tmp 'tvc'; $null = New-Item -ItemType Directory -Path $vd
+$env:SIGAME_TVC_DIR = $vd
+$r = Invoke-PresetArgs 'tvc-si-lite.ps1' @()
+Check 'tvc without the exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $vd 'tvc.exe'), '')
+$r = Invoke-PresetArgs 'tvc-si-lite.ps1' @()
+Check 'tvc without tvc.ini exit' $r.Code 2
+$vi = Join-Path $vd 'tvc.ini'
+Check 'tvc without tvc.ini writes nothing' (Test-Path -LiteralPath $vi) $false
+[IO.File]::WriteAllText($vi, "; TvC native port settings`r`nrenderer=1`r`nscale=2`r`nfullscreen=0`r`naniso=4`r`nmsaa=4`r`np1.key.a=A`r`nonline_name=Jugador0042`r`n")
+$v0 = Get-Hash $vi
+$r = Invoke-PresetArgs 'tvc-si-lite.ps1' @()
+Check 'tvc apply exit' $r.Code 0
+Check 'tvc scale and msaa set, others and CRLF kept' ([IO.File]::ReadAllText($vi)) "; TvC native port settings`r`nrenderer=1`r`nscale=1`r`nfullscreen=0`r`naniso=4`r`nmsaa=1`r`np1.key.a=A`r`nonline_name=Jugador0042`r`n"
+Check 'tvc reports the old scale' ([bool]($r.Out -match 'scale=1 \(was 2\)')) $true
+$v1 = Get-Hash $vi
+$null = Invoke-PresetArgs 'tvc-si-lite.ps1' @()
+Check 'tvc apply again changes nothing' (Get-Hash $vi) $v1
+$r = Invoke-PresetArgs 'tvc-si-lite.ps1' @('-Undo')
+Check 'tvc undo exit' $r.Code 0
+Check 'tvc undo gives the same bytes' (Get-Hash $vi) $v0
+Check 'tvc undo removes the backup' (Test-Path -LiteralPath "$vi.sigame.bak") $false
+$r = Invoke-PresetArgs 'tvc-si-lite.ps1' @('-Undo')
+Check 'tvc second undo exit' $r.Code 3
+[IO.File]::WriteAllText($vi, "vsync=1`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'tvc-si-lite.ps1' @()
+Check 'tvc adds missing keys at the end, LF kept' ([IO.File]::ReadAllText($vi)) "vsync=1`nscale=1`nmsaa=1`n"
+Check 'tvc keeps the BOM' ([IO.File]::ReadAllBytes($vi)[0]) 0xEF
+$null = Invoke-PresetArgs 'tvc-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_TVC_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

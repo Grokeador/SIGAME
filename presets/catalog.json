@@ -2226,6 +2226,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: die EE.cfg-Schlussel aus dem WARFRAME Wiki auf dem sparsamsten Wert - Bloom, Tiefenunscharfe, Bewegungsunscharfe, Kornung, Volumenlicht und Reflexionen aus, Schatten und Partikel niedrig, automatische Erkennung aus, damit sie bleiben. Auflosung, Texturen, FPS-Limit und Tastenbelegung bleiben. Starte Warframe vorher einmal und schliesse es.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : les cles EE.cfg du WARFRAME Wiki a leur valeur la plus legere - bloom, profondeur de champ, flou de mouvement, grain, lumiere volumetrique et reflets coupes, ombres et particules en bas, detection automatique coupee pour qu'elles restent. Resolution, textures, limite de fps et touches restent. Lance Warframe une fois avant et ferme-le."
       }
+    },
+    {
+      "Id": "tvc-si-lite",
+      "Game": "Tatsunoko vs. Capcom: Ultimate All-Stars (TvC Stars native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)tatsunoko|tvc[ _-]?stars|(^|\\| )tvc\\.exe( \\||$)",
+      "DetectPath": "",
+      "Script": "tvc-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/kensaiken/TvC-Stars/blob/main/runtime/config.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: internal resolution 1x, the Wii's own (scale=1 instead of the shipped 2x), and antialiasing off (msaa=1 instead of 4x), the port's own lightest values from its README and config.c. Renderer, filter, controls and online name stay. Start the game once first (tvc.ini).",
+        "it": "Per grafica integrata, portatili e schede deboli: risoluzione interna 1x, quella della Wii (scale=1 invece del 2x di serie), e antialiasing spento (msaa=1 invece di 4x), i valori piu' leggeri del port dal suo README e da config.c. Renderer, filtro, controlli e nome online restano. Avvia prima il gioco una volta (tvc.ini).",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: resolucao interna 1x, a do Wii (scale=1 em vez do 2x de fabrica), e antialiasing desligado (msaa=1 em vez de 4x), os valores mais leves do proprio port no README e no config.c. Renderizador, filtro, controles e nome online ficam. Abra o jogo uma vez antes (tvc.ini).",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: resolucion interna 1x, la de Wii (scale=1 en lugar del 2x de serie), y antialiasing apagado (msaa=1 en lugar de 4x), los valores mas ligeros del propio port segun su README y config.c. Renderizador, filtro, controles y nombre online se quedan. Abre el juego una vez antes (tvc.ini).",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: interne Auflosung 1x, die der Wii (scale=1 statt der ab Werk 2x), und Kantenglattung aus (msaa=1 statt 4x), die leichtesten Werte des Ports laut README und config.c. Renderer, Filter, Steuerung und Online-Name bleiben. Starte das Spiel vorher einmal (tvc.ini).",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : resolution interne 1x, celle de la Wii (scale=1 au lieu du 2x d'origine), et anticrenelage coupe (msaa=1 au lieu de 4x), les valeurs les plus legeres du port selon son README et config.c. Rendu, filtre, commandes et nom en ligne restent. Lance le jeu une fois avant (tvc.ini)."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
