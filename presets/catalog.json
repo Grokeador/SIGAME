@@ -1096,7 +1096,7 @@
       "Script": "mw2-si-ultra.ps1",
       "Version": 1,
       "Undo": true,
-      "Source": "https://github.com/PaulCombal/mw2-recompiled/blob/main/launcher/src/settings.rs",
+      "Source": "https://github.com/PaulCombal/mw2-recompiled/blob/master/launcher/src/settings.rs",
       "Video": "",
       "Summary": {
         "en": "Writes the .env file of MW2 Recompiled (the native PC recomp of Modern Warfare 2, 2009) for your monitor, with the port's own keys: the launcher's RESOLUTION row that fits your screen (up to 4K, 16:9, 16:10 or 4:3), FPS limit = your refresh rate, FOV 90 (console 65), 4x MSAA, 16x anisotropic, sharper 2x shadows, fullscreen. Your mods, network and own lines are kept. Backup first, UNDO puts it back.",
@@ -1176,7 +1176,7 @@
       "Script": "dkb-si-lite.ps1",
       "Version": 1,
       "Undo": true,
-      "Source": "https://github.com/Lucas-blip-png/dkb-pc-recomp/blob/main/docs/4gb-vram-optimization.md",
+      "Source": "https://github.com/Lucas-blip-png/dkb-pc-recomp/blob/bananza/docs/4gb-vram-optimization.md",
       "Video": "",
       "Summary": {
         "en": "For 4 GB cards and gaming laptops: writes the port's own guide settings to dkb.ini (game display 1920x1080 with its FSR, textures released earlier, GPU work in smaller parts, borderless, frame rate on screen).",
@@ -1416,7 +1416,7 @@
       "Script": "shpc-si-lite.ps1",
       "Version": 1,
       "Undo": true,
-      "Source": "https://github.com/keklick1337/silent-hill-pc/blob/main/assets/config.cfg",
+      "Source": "https://github.com/keklick1337/silent-hill-pc/blob/master/assets/config.cfg",
       "Video": "",
       "Summary": {
         "en": "For integrated graphics, laptops and weak cards: Render Scale 50% (the port's own advice for weak PCs), MSAA off and the OpenGL renderer. Graphics preset, resolution, fullscreen, vsync, frame limit and controls stay.",
@@ -1476,7 +1476,7 @@
       "Script": "nierrein-si-lite.ps1",
       "Version": 1,
       "Undo": true,
-      "Source": "https://github.com/AllenWalkerED/nier-reincarnation-pc/blob/main/launcher/ui/app.js",
+      "Source": "https://github.com/AllenWalkerED/nier-reincarnation-pc/blob/master/launcher/ui/app.js",
       "Video": "",
       "Summary": {
         "en": "For weak graphics cards: the game's own Low quality level - 540p and no effects, the lightest on the GPU (the launcher gives Best at 60 fps to any graphics card). Frame rate, renderer, GPU choice and every other setting stay.",
@@ -1596,7 +1596,7 @@
       "Script": "rnc-si-lite.ps1",
       "Version": 1,
       "Undo": true,
-      "Source": "https://github.com/YAPhoa/rnc-pc/blob/main/settings.example.ini",
+      "Source": "https://github.com/YAPhoa/rnc-pc/blob/master/settings.example.ini",
       "Video": "",
       "Summary": {
         "en": "For integrated graphics, laptops and weak cards: the port's documented lighter values - shadow quality low (1024 shadow map instead of 1792) and ambient occlusion off (its GPU pass skipped). Resolution, upscaler and frame rate stay. Backup and Undo.",
