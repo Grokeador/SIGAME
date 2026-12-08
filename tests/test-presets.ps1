@@ -2649,6 +2649,43 @@ $r = Invoke-PresetArgs 'defjam-si-lite.ps1' @()
 Check 'defjam without ps2EntryRunner.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_DEFJAM_DIR
 
+# pso3-si-lite: caelum.ini next to Caelum.exe, [video] internal_scale=1 unlock_fps=2 (theanine3D/Caelum caelum/gfx/pso_launcher.cpp)
+$pd = Join-Path $tmp 'caelum'; $null = New-Item -ItemType Directory -Path $pd
+[IO.File]::WriteAllText((Join-Path $pd 'Caelum.exe'), '')
+$pc = Join-Path $pd 'caelum.ini'
+$env:SIGAME_PSO3_DIR = $pd
+$r = Invoke-PresetArgs 'pso3-si-lite.ps1' @()
+Check 'pso3 apply without caelum.ini exit' $r.Code 2
+Check 'pso3 apply without caelum.ini writes nothing' (Test-Path -LiteralPath $pc) $false
+[IO.File]::WriteAllText($pc, "; PSO Episode III recomp settings.`r`n`r`n[general]`r`ndisc=G:\PSO.gcm`r`n`r`n[video]`r`nunlock_fps=1`r`n; internal_scale=8`r`ninternal_scale=0`r`nmsaa=0`r`n`r`n[input]`r`nkey.A=27`r`n")
+$p0 = Get-Hash $pc
+$r = Invoke-PresetArgs 'pso3-si-lite.ps1' @()
+Check 'pso3 apply exit' $r.Code 0
+Check 'pso3 rows changed in [video], comments and other lines kept' ([IO.File]::ReadAllText($pc)) "; PSO Episode III recomp settings.`r`n`r`n[general]`r`ndisc=G:\PSO.gcm`r`n`r`n[video]`r`nunlock_fps=2`r`n; internal_scale=8`r`ninternal_scale=1`r`nmsaa=0`r`n`r`n[input]`r`nkey.A=27`r`n"
+Check 'pso3 says what it was' ([bool]($r.Out -match 'was Auto')) $true
+$p1 = Get-Hash $pc
+$null = Invoke-PresetArgs 'pso3-si-lite.ps1' @()
+Check 'pso3 apply again changes nothing' (Get-Hash $pc) $p1
+$r = Invoke-PresetArgs 'pso3-si-lite.ps1' @('-Undo')
+Check 'pso3 undo exit' $r.Code 0
+Check 'pso3 undo gives the same bytes' (Get-Hash $pc) $p0
+Check 'pso3 undo removes the backup' (Test-Path -LiteralPath "$pc.sigame.bak") $false
+$r = Invoke-PresetArgs 'pso3-si-lite.ps1' @('-Undo')
+Check 'pso3 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($pc, "[general]`ndisc=x.iso`n[audio]`ninternal_scale=6`n")
+$r = Invoke-PresetArgs 'pso3-si-lite.ps1' @()
+Check 'pso3 adds [video], other sections untouched' ([IO.File]::ReadAllText($pc)) "[general]`ndisc=x.iso`n[audio]`ninternal_scale=6`n`n[video]`ninternal_scale=1`nunlock_fps=2`n"
+$null = Invoke-PresetArgs 'pso3-si-lite.ps1' @('-Undo')
+[IO.File]::WriteAllText($pc, "[video]`ninternal_scale=4`n")
+$r = Invoke-PresetArgs 'pso3-si-lite.ps1' @()
+Check 'pso3 adds the missing row in its section' ([IO.File]::ReadAllText($pc)) "[video]`ninternal_scale=1`nunlock_fps=2`n"
+Check 'pso3 says the old scale' ([bool]($r.Out -match 'was 4x')) $true
+$null = Invoke-PresetArgs 'pso3-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath (Join-Path $pd 'Caelum.exe')
+$r = Invoke-PresetArgs 'pso3-si-lite.ps1' @()
+Check 'pso3 without Caelum.exe exit' $r.Code 2
+Remove-Item Env:\SIGAME_PSO3_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

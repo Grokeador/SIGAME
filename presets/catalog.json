@@ -1906,6 +1906,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die HANDHELD-Renderzeilen des Launchers in launcher.cfg, 720p-Detail (scale 3) statt 4K + glattere Kanten (scale 10, 5120 x 4480) und mittlere Texturschaerfe statt stark. Anzeige, Pakete, Steuerung und Ton bleiben. Backup und Undo.",
         "fr": "Pour graphiques integres, portables et cartes faibles : les lignes de rendu HANDHELD du launcher dans launcher.cfg, detail 720p (scale 3) au lieu de 4K + bords plus lisses (scale 10, 5120 x 4480) et nettete des textures moyenne au lieu de forte. Affichage, packs, commandes et son restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "pso3-si-lite",
+      "Game": "Phantasy Star Online Episode III: C.A.R.D. Revolution (Caelum native port)",
+      "Title": "SI LITE",
+      "Match": "(?i)phantasy star online:? episode (iii|3)|\\bpso ?(ep(isode)? ?)?(iii|3)\\b|\\bcaelum\\b",
+      "DetectPath": "",
+      "Script": "pso3-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/theanine3D/Caelum/blob/main/caelum/gfx/pso_launcher.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: two rows of the port's own Options in caelum.ini, internal resolution 1x (the port's own choice for low-power GPUs) instead of Auto (about 2.25x in a 1080p window) and 60 fps instead of Unlimited. Effects, disc and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede deboli: due righe delle Options del port in caelum.ini, risoluzione interna 1x (la scelta del port per le GPU deboli) invece di Auto (circa 2.25x in una finestra 1080p) e 60 fps invece di Illimitato. Effetti, disco e controlli restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: duas linhas das Options do port em caelum.ini, resolucao interna 1x (a escolha do port para GPUs fracas) em vez de Auto (cerca de 2.25x numa janela 1080p) e 60 fps em vez de Ilimitado. Efeitos, disco e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: dos lineas de las Options del port en caelum.ini, resolucion interna 1x (la eleccion del port para GPUs debiles) en vez de Auto (unas 2.25x en una ventana 1080p) y 60 fps en vez de Ilimitado. Efectos, disco y controles se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: zwei Zeilen der Options des Ports in caelum.ini, interne Aufloesung 1x (die Wahl des Ports fuer schwache GPUs) statt Auto (etwa 2.25x in einem 1080p-Fenster) und 60 fps statt Unbegrenzt. Effekte, Disc und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et cartes faibles : deux lignes des Options du port dans caelum.ini, resolution interne 1x (le choix du port pour les GPU faibles) au lieu de Auto (environ 2.25x dans une fenetre 1080p) et 60 fps au lieu de Illimite. Effets, disque et commandes restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
