@@ -1,14 +1,13 @@
-# SI LITE - GunValkyrie, GunValkyrie Recomp native PC port 0.1.0 (wootbeer/gvrecomp, GPL-3.0) - by SI NEWS, MIT.
+# SI LITE - GunValkyrie, GunValkyrie Recomp native PC port 0.1.2 (wootbeer/gvrecomp, GPL-3.0) - by SI NEWS, MIT.
 # For integrated graphics, laptops and weak cards. Writes to gvrecomp.ini what the port's own sources say is lighter:
 #   frame_rate=30      README "On a weak PC, a steady 30 fps (Display > Frame rate) with the game at full speed";
 #                      src/gfx/renderer.c: "smoother on a weak GPU than a rate that swings between 30 and 60, and half
 #                      its work. The game still runs at 60"
-#   shadows=low        F1 > Display > Shadows help (src/gfx/overlay.c): "Low: lighter on the GPU" (shadow maps at the
-#                      game's size, renderer.c)
 #   lsfg_multiplier=1  Lossless Scaling frame generation off: the 30 fps cap works only without it (renderer.c cap30)
 #   gpu_vertex=1, gpu_fixed=1  vertex programs and fixed function on the GPU, "GPU is faster" (overlay.c)
 #   render_scale=1, msaa=1     the original resolution and no MSAA: the game's defaults, the lowest the menu offers
-# Every other line stays. The settings folder is the one src/config.c gvr_data_dir picks: next to the game when
+# No shadows line: port 0.1.2 hides Shadows for this game, which "draws no shadow maps" (src/gfx/overlay.c), so the
+# line would change nothing; a shadows line already in the file stays. Every other line stays. The settings folder is the one src/config.c gvr_data_dir picks: next to the game when
 # portable.txt is there; else %APPDATA%\GunValkyrieRecomp\GunValkyrieRecomp when it holds settings, saves or game
 # files or a gvrecomp.ini sits next to the game; else (a first start) the game folder, with the portable.txt the game
 # itself writes. Lines as config.c reads them: key=value, no spaces. Backup first (gvrecomp.ini.sigame.bak, or
@@ -112,7 +111,7 @@ if ($endNl) { $lines.RemoveAt($lines.Count - 1) }
 
 $rows = [ordered]@{
     'render_scale' = '1'; 'msaa' = '1'; 'gpu_vertex' = '1'; 'gpu_fixed' = '1'
-    'lsfg_multiplier' = '1'; 'frame_rate' = '30'; 'shadows' = 'low'
+    'lsfg_multiplier' = '1'; 'frame_rate' = '30'
 }
 foreach ($k in $rows.Keys) {
     $hit = $false
@@ -125,7 +124,7 @@ $out = ($lines -join $nl) + $(if ($endNl -or -not $had) { $nl } else { '' })
 [IO.File]::WriteAllText($Ini, $out, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Output '[SET]  frame_rate=30: a steady 30 fps, the game at full speed (README: for a weak PC)'
-Write-Output '[SET]  shadows=low (lighter on the GPU), Lossless Scaling frame gen off, vertex work on the GPU, 1x scale, MSAA off'
+Write-Output '[SET]  Lossless Scaling frame gen off, vertex work on the GPU, 1x scale, MSAA off'
 Write-Output "[INFO] Settings folder: $Data"
-Write-Output '[OK]   SI LITE applied. Start GunValkyrie: F1 > Display shows Frame rate 30 and Shadows Low.'
+Write-Output '[OK]   SI LITE applied. Start GunValkyrie: F1 > Display shows Frame rate 30.'
 exit 0
