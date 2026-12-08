@@ -2065,6 +2065,38 @@ Check 'vj second undo exit' $r.Code 3
 if ($vjData) { $env:RECOMPLAUNCHER_DATA = $vjData }
 Remove-Item Env:\SIGAME_VJ_DIR
 
+# basara-si-lite: user\settings.cfg and user\yukimura.ini beside bin\yukimura-core.exe, key=value exact (DateMasanaga/Basara-Yukimura-den-Win-Mac-Port launcher/win/yukimura_win_ui.cpp)
+$sd = Join-Path $tmp 'basara'; $null = New-Item -ItemType Directory -Path $sd
+$env:SIGAME_BASARA_DIR = $sd
+$r = Invoke-PresetArgs 'basara-si-lite.ps1' @()
+Check 'basara without core exit' $r.Code 2
+$null = New-Item -ItemType Directory -Path (Join-Path $sd 'bin')
+[IO.File]::WriteAllText((Join-Path $sd 'bin\yukimura-core.exe'), '')
+$sc = Join-Path $sd 'user\settings.cfg'; $si = Join-Path $sd 'user\yukimura.ini'
+$r = Invoke-PresetArgs 'basara-si-lite.ps1' @()
+Check 'basara without files exit' $r.Code 0
+Check 'basara new settings.cfg' ([IO.File]::ReadAllText($sc)) "preset=0`nresolution=1`nfps_limit=60`naniso=2`nfsr1=1`nrcas=0`nvsync=1`nlow_mem=1`n"
+Check 'basara no yukimura.ini made' (Test-Path -LiteralPath $si) $false
+$r = Invoke-PresetArgs 'basara-si-lite.ps1' @('-Undo')
+Check 'basara undo removes the file it made' (Test-Path -LiteralPath $sc) $false
+[IO.File]::WriteAllText($sc, "game_dir=D:\Games\Basara`npreset=1`nwindow_mode=2`nresolution=3`nfps_limit=60`naniso=8`ngpu_index=-1`nlang=2`nfsr1=0`nrcas=1`nvsync=1`nlow_mem=0`nhud=0`nvibration=1`ncheats_CUSA04918=3`nPreset=2`n")
+[IO.File]::WriteAllText($si, "display_mode=fullscreen`r`nrender_resolution=native`r`nvsync=1`r`nfps_limit=60`r`nanisotropy=8`r`nfsr1=0`r`nrcas=1`r`nshow_fps=0`r`ngpu_id=-1`r`nfsr1=0`r`n")
+$c0 = Get-Hash $sc; $i0 = Get-Hash $si
+$r = Invoke-PresetArgs 'basara-si-lite.ps1' @()
+Check 'basara apply exit' $r.Code 0
+Check 'basara apply reports Balanced' (($r.Out -join ' ') -match 'was Balanced') $true
+Check 'basara apply settings.cfg' ([IO.File]::ReadAllText($sc)) "game_dir=D:\Games\Basara`npreset=0`nwindow_mode=2`nresolution=1`nfps_limit=60`naniso=2`ngpu_index=-1`nlang=2`nfsr1=1`nrcas=0`nvsync=1`nlow_mem=1`nhud=0`nvibration=1`ncheats_CUSA04918=3`nPreset=2`n"
+Check 'basara apply yukimura.ini, CRLF kept' ([IO.File]::ReadAllText($si)) "display_mode=fullscreen`r`nrender_resolution=720p`r`nvsync=1`r`nfps_limit=60`r`nanisotropy=2`r`nfsr1=1`r`nrcas=0`r`nshow_fps=0`r`ngpu_id=-1`r`nfsr1=1`r`n"
+$c1 = Get-Hash $sc; $i1 = Get-Hash $si
+$null = Invoke-PresetArgs 'basara-si-lite.ps1' @()
+Check 'basara apply again changes nothing' "$(Get-Hash $sc) $(Get-Hash $si)" "$c1 $i1"
+$r = Invoke-PresetArgs 'basara-si-lite.ps1' @('-Undo')
+Check 'basara undo exit' $r.Code 0
+Check 'basara undo gives the same bytes' "$(Get-Hash $sc) $(Get-Hash $si)" "$c0 $i0"
+$r = Invoke-PresetArgs 'basara-si-lite.ps1' @('-Undo')
+Check 'basara second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_BASARA_DIR
+
 # shpc-si-lite: config.cfg next to SilentHillPC.exe, key = value trimmed (keklick1337/silent-hill-pc pc_paths.h, pc_config.cpp, assets/config.cfg)
 $sd = Join-Path $tmp 'shpc'; $null = New-Item -ItemType Directory -Path $sd
 $env:SIGAME_SHPC_DIR = $sd

@@ -2146,6 +2146,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: Auflosung 1x (original, die 640 x 480 des GameCube) statt Auto, das auf einem 1080p-Bildschirm 3x rendert, und anisotrope Filterung aus. Seitenverhaltnis, Vollbild, VSync, Bildlimit, Steuerung und Spielstande bleiben.",
         "fr": "Pour les graphiques integres, portables et cartes faibles : resolution 1x (originale, les 640 x 480 de la GameCube) au lieu de Auto, qui rend en 3x sur un ecran 1080p, et filtrage anisotrope desactive. Format, plein ecran, VSync, limite d'images, commandes et sauvegardes restent."
       }
+    },
+    {
+      "Id": "basara-si-lite",
+      "Game": "Sengoku BASARA: Sanada Yukimura-den (native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)yukimura",
+      "DetectPath": "",
+      "Script": "basara-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/DateMasanaga/Basara-Yukimura-den-Win-Mac-Port/blob/main/launcher/win/yukimura_win_ui.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and 8 GB PCs: the launcher's own Low / Smooth preset (720p with FSR 1, 60 fps limit, 2x anisotropic, no sharpening, Low-Memory Mode) instead of Balanced, native 1080p with 8x anisotropic. Game folder, window mode, cheats, DLC and saves stay.",
+        "it": "Per grafica integrata, portatili e PC con 8 GB: il preset Low / Smooth del launcher (720p con FSR 1, limite 60 fps, anisotropico 2x, niente nitidezza, Low-Memory Mode) invece di Balanced, 1080p nativo con anisotropico 8x. Cartella del gioco, modalita finestra, trucchi, DLC e salvataggi restano.",
+        "pt-BR": "Para graficos integrados, notebooks e PCs com 8 GB: o preset Low / Smooth do proprio launcher (720p com FSR 1, limite de 60 fps, anisotropico 2x, sem nitidez, Low-Memory Mode) em vez de Balanced, 1080p nativo com anisotropico 8x. Pasta do jogo, modo de janela, cheats, DLC e saves ficam.",
+        "es": "Para graficos integrados, portatiles y PCs con 8 GB: el preset Low / Smooth del propio launcher (720p con FSR 1, limite de 60 fps, anisotropico 2x, sin nitidez, Low-Memory Mode) en lugar de Balanced, 1080p nativo con anisotropico 8x. Carpeta del juego, modo de ventana, trucos, DLC y partidas guardadas se mantienen.",
+        "de": "Fur integrierte Grafik, Laptops und PCs mit 8 GB: das Low / Smooth-Preset des Launchers (720p mit FSR 1, 60-fps-Limit, 2x anisotrop, keine Scharfung, Low-Memory Mode) statt Balanced, natives 1080p mit 8x anisotrop. Spielordner, Fenstermodus, Cheats, DLC und Spielstande bleiben.",
+        "fr": "Pour les graphiques integres, portables et PC de 8 Go : le preset Low / Smooth du launcher (720p avec FSR 1, limite 60 fps, anisotrope 2x, sans accentuation, Low-Memory Mode) au lieu de Balanced, 1080p natif avec anisotrope 8x. Dossier du jeu, mode fenetre, triches, DLC et sauvegardes restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
