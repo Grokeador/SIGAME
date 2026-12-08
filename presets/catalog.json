@@ -2046,6 +2046,26 @@
         "de": "Fuer integrierte Grafik, Laptops und alte Karten: Render resolution 720p in exmbo.ini, der eigene Resolution Patch des Ports rendert 3D-Szene, Menues und HUD in 1280x720 statt nativ 1080p. Frame rate, Upscaler und andere Einstellungen bleiben. Backup und Undo.",
         "fr": "Pour graphiques integres, portables et vieilles cartes : render resolution 720p dans exmbo.ini, la Resolution Patch du port rend la scene 3D, les menus et le HUD en 1280x720 au lieu du 1080p natif. Frame rate, upscaler et autres reglages restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "cereza-si-lite",
+      "Game": "Bayonetta Origins: Cereza and the Lost Demon (PC Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)bayonetta ?origins|cereza|storybook-(launcher|game)|storybook-v\\d",
+      "DetectPath": "",
+      "Script": "cereza-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Zexyen/storybook/blob/main/runtime/gfx_options.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: graphics profile low, the set the author measured for a weak or integrated GPU (resolution scale 0.5, the game's own texture filtering, vsync clock). Window, upscaler, frame rate, HDR and controls stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: profilo grafico low, il set che l'autore ha misurato per una GPU debole o integrata (scala di risoluzione 0.5, il filtro texture del gioco, vsync clock). Finestra, upscaler, frame rate, HDR e controlli restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: perfil grafico low, o conjunto que o autor mediu para uma GPU fraca ou integrada (escala de resolucao 0.5, o filtro de texturas do proprio jogo, vsync clock). Janela, upscaler, taxa de quadros, HDR e controles ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: perfil grafico low, el conjunto que el autor midio para una GPU debil o integrada (escala de resolucion 0.5, el filtro de texturas del propio juego, vsync clock). Ventana, upscaler, tasa de fotogramas, HDR y controles se quedan.",
+        "de": "Fur integrierte Grafik, Laptops und schwache Karten: Grafikprofil low, der Satz, den der Autor fur eine schwache oder integrierte GPU gemessen hat (Auflosungsskala 0.5, die Texturfilterung des Spiels, Vsync clock). Fenster, Upscaler, Bildrate, HDR und Steuerung bleiben.",
+        "fr": "Pour les graphismes integres, les portables et les cartes faibles : profil graphique low, le reglage que l'auteur a mesure pour un GPU faible ou integre (echelle de resolution 0.5, le filtrage des textures du jeu, vsync clock). Fenetre, upscaler, frequence d'images, HDR et commandes restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

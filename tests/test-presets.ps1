@@ -1876,6 +1876,42 @@ $r = Invoke-PresetArgs 'nova-si-lite.ps1' @('-Undo')
 Check 'nova second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_NOVA_DIR
 
+# cereza-si-lite: config\graphics.ini beside storybook-launcher.exe, or recompdata\config (Zexyen/storybook gfx_options.c, launcher/src/config.cpp)
+$cz = Join-Path $tmp 'cereza'; $null = New-Item -ItemType Directory -Path $cz
+$env:SIGAME_CEREZA_DIR = $cz
+$r = Invoke-PresetArgs 'cereza-si-lite.ps1' @()
+Check 'cereza without storybook-launcher.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $cz 'storybook-launcher.exe'), '')
+$null = New-Item -ItemType Directory -Path (Join-Path $cz 'build')
+[IO.File]::WriteAllText((Join-Path $cz 'build\storybook-launcher.exe'), '')
+$ci = Join-Path $cz 'config\graphics.ini'
+$r = Invoke-PresetArgs 'cereza-si-lite.ps1' @()
+Check 'cereza without graphics.ini exit' $r.Code 0
+Check 'cereza without graphics.ini writes the profile' ([IO.File]::ReadAllText($ci)) "profile = low`r`n"
+$r = Invoke-PresetArgs 'cereza-si-lite.ps1' @('-Undo')
+Check 'cereza undo removes the file it made' (Test-Path -LiteralPath $ci) $false
+[IO.File]::WriteAllText($ci, "; graphics.ini`r`n; profile = custom | low`r`nresolution_scale = 1.6`r`n  Profile = custom  `r`nwindow = borderless`r`nprofile=custom`r`n")
+$c0 = Get-Hash $ci
+$r = Invoke-PresetArgs 'cereza-si-lite.ps1' @()
+Check 'cereza apply exit' $r.Code 0
+Check 'cereza every profile line low, comments and other keys kept' ([IO.File]::ReadAllText($ci)) "; graphics.ini`r`n; profile = custom | low`r`nresolution_scale = 1.6`r`nprofile = low`r`nwindow = borderless`r`nprofile = low`r`n"
+$c1 = Get-Hash $ci
+$null = Invoke-PresetArgs 'cereza-si-lite.ps1' @()
+Check 'cereza apply again changes nothing' (Get-Hash $ci) $c1
+$r = Invoke-PresetArgs 'cereza-si-lite.ps1' @('-Undo')
+Check 'cereza undo exit' $r.Code 0
+Check 'cereza undo gives the same bytes' (Get-Hash $ci) $c0
+$r = Invoke-PresetArgs 'cereza-si-lite.ps1' @('-Undo')
+Check 'cereza second undo exit' $r.Code 3
+$null = New-Item -ItemType Directory -Path (Join-Path $cz 'recompdata\config')
+$ri = Join-Path $cz 'recompdata\config\graphics.ini'
+[IO.File]::WriteAllText($ri, "window = windowed`nwidth = 1280`n")
+$r = Invoke-PresetArgs 'cereza-si-lite.ps1' @()
+Check 'cereza RecompLauncher install exit' $r.Code 0
+Check 'cereza RecompLauncher file gets the profile, LF kept' ([IO.File]::ReadAllText($ri)) "window = windowed`nwidth = 1280`nprofile = low`n"
+Check 'cereza RecompLauncher install leaves config\ alone' ([IO.File]::ReadAllText($ci)) "; graphics.ini`r`n; profile = custom | low`r`nresolution_scale = 1.6`r`n  Profile = custom  `r`nwindow = borderless`r`nprofile=custom`r`n"
+Remove-Item Env:\SIGAME_CEREZA_DIR
+
 # shpc-si-lite: config.cfg next to SilentHillPC.exe, key = value trimmed (keklick1337/silent-hill-pc pc_paths.h, pc_config.cpp, assets/config.cfg)
 $sd = Join-Path $tmp 'shpc'; $null = New-Item -ItemType Directory -Path $sd
 $env:SIGAME_SHPC_DIR = $sd
