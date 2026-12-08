@@ -2762,6 +2762,39 @@ $r = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
 Check 'rr95 without any ini exit' $r.Code 2
 Remove-Item Env:\SIGAME_RR95_DIR; Remove-Item Env:\SIGAME_RR95_DOCS
 
+# ge007-si-lite: data\ge007.ini beside ge007.x86_64.exe, [Video] FpsCap 60, DrawDistance/LodDistance 100, MSAA 1 (Joshspeakman/goldeneye-uplink port/src/video.c)
+$gd = Join-Path $tmp 'ge007'; $null = New-Item -ItemType Directory -Path (Join-Path $gd 'data')
+[IO.File]::WriteAllText((Join-Path $gd 'ge007.x86_64.exe'), '')
+$gc = Join-Path $gd 'data\ge007.ini'
+$env:SIGAME_GE007_DIR = $gd
+$r = Invoke-PresetArgs 'ge007-si-lite.ps1' @()
+Check 'ge007 apply without ini exit' $r.Code 2
+Check 'ge007 apply without ini writes nothing' (Test-Path -LiteralPath $gc) $false
+[IO.File]::WriteAllText($gc, "# GoldenEye`r`n[video]`r`nFullscreen = 0`r`n  fpscap = -1`r`nMSAA = 2`r`nDrawDistance = 200`r`nLodDistance = 200`r`n`r`n[Audio]`r`nMasterVolume = 100`r`nMSAA = 8`r`n")
+$q0 = Get-Hash $gc
+$r = Invoke-PresetArgs 'ge007-si-lite.ps1' @()
+Check 'ge007 apply exit' $r.Code 0
+Check 'ge007 rows changed, other lines kept' ([IO.File]::ReadAllText($gc)) "# GoldenEye`r`n[video]`r`nFullscreen = 0`r`nfpscap = 60`r`nMSAA = 1`r`nDrawDistance = 100`r`nLodDistance = 100`r`n`r`n[Audio]`r`nMasterVolume = 100`r`nMSAA = 8`r`n"
+Check 'ge007 says what it was' ([bool]($r.Out -match 'was -1\)')) $true
+$q1 = Get-Hash $gc
+$null = Invoke-PresetArgs 'ge007-si-lite.ps1' @()
+Check 'ge007 apply again changes nothing' (Get-Hash $gc) $q1
+$r = Invoke-PresetArgs 'ge007-si-lite.ps1' @('-Undo')
+Check 'ge007 undo exit' $r.Code 0
+Check 'ge007 undo gives the same bytes' (Get-Hash $gc) $q0
+Check 'ge007 undo removes the backup' (Test-Path -LiteralPath "$gc.sigame.bak") $false
+$r = Invoke-PresetArgs 'ge007-si-lite.ps1' @('-Undo')
+Check 'ge007 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($gc, "Video.FpsCap = 144`n[Video]`nVSync = 1`n`n[Audio]`nMasterVolume = 100`n")
+$r = Invoke-PresetArgs 'ge007-si-lite.ps1' @()
+Check 'ge007 dotted key set, missing rows at the end of [Video]' ([IO.File]::ReadAllText($gc)) "Video.FpsCap = 60`n[Video]`nVSync = 1`nDrawDistance = 100`nLodDistance = 100`nMSAA = 1`n`n[Audio]`nMasterVolume = 100`n"
+$null = Invoke-PresetArgs 'ge007-si-lite.ps1' @('-Undo')
+[IO.File]::WriteAllText($gc, "[Audio]`nMasterVolume = 100`n")
+$r = Invoke-PresetArgs 'ge007-si-lite.ps1' @()
+Check 'ge007 makes [Video] when missing' ([IO.File]::ReadAllText($gc)) "[Audio]`nMasterVolume = 100`n`n[Video]`nFpsCap = 60`nDrawDistance = 100`nLodDistance = 100`nMSAA = 1`n"
+$null = Invoke-PresetArgs 'ge007-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_GE007_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

@@ -1966,6 +1966,26 @@
         "de": "Fuer integrierte Grafik, Laptops und alte Prozessoren: FPS Limit 60 statt 120 in rr95.ini, so laufen lokale Rennen mit den originalen 60 Hz des Spiels statt im nativen 120-Hz-Modus des Ports. Aufloesung, Bild und Steuerung bleiben. Backup und Undo.",
         "fr": "Pour graphiques integres, portables et vieux processeurs : FPS Limit 60 au lieu de 120 dans rr95.ini, les courses locales tournent aux 60 Hz d'origine du jeu au lieu du mode natif 120 Hz du port. Resolution, image et commandes restent. Backup et Undo."
       }
+    },
+    {
+      "Id": "ge007-si-lite",
+      "Game": "GoldenEye 007 (GoldenEye Uplink port)",
+      "Title": "SI LITE",
+      "Match": "(?i)goldeneye:? (007|uplink)|\\bge007\\b",
+      "DetectPath": "",
+      "Script": "ge007-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/Joshspeakman/goldeneye-uplink/blob/main/port/src/video.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old cards: a 60 fps cap instead of Auto, draw and detail distance 100 instead of 200 percent and MSAA off in ge007.ini, the port's own lighter values for weak GPUs. Field of view, textures and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede vecchie: limite 60 fps invece di Auto, distanza di disegno e di dettaglio 100 invece di 200 per cento e MSAA spento in ge007.ini, i valori leggeri del port stesso per GPU deboli. Campo visivo, texture e controlli restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas antigas: limite de 60 fps em vez de Auto, distancia de desenho e de detalhe 100 em vez de 200 por cento e MSAA desligado em ge007.ini, os valores leves do proprio port para GPUs fracas. Campo de visao, texturas e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas viejas: limite de 60 fps en vez de Auto, distancia de dibujado y de detalle 100 en vez de 200 por ciento y MSAA apagado en ge007.ini, los valores ligeros del propio port para GPU debiles. Campo de vision, texturas y controles se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte Karten: 60-fps-Limit statt Auto, Sicht- und Detailweite 100 statt 200 Prozent und MSAA aus in ge007.ini, die eigenen leichten Werte des Ports fuer schwache GPUs. Sichtfeld, Texturen und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieilles cartes : limite 60 fps au lieu d'Auto, distance d'affichage et de detail 100 au lieu de 200 pour cent et MSAA coupe dans ge007.ini, les valeurs legeres du port lui-meme pour GPU faibles. Champ de vision, textures et commandes restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
