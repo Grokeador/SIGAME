@@ -98,7 +98,7 @@
       "Script": "oot3d-si-ultra.ps1",
       "Version": 3,
       "Undo": true,
-      "Source": "https://github.com/OTPR26/Ocarina-ReTuned",
+      "Source": "https://github.com/coccofresco/TriAevum/blob/main/runtime/three_ds_recomp/src/fast/extension/graphics_settings.cpp",
       "Video": "https://www.youtube.com/shorts/6TPg0kS6MOs",
       "Summary": {
         "en": "Saves the preset SI ULTRA in the game: 23 graphics values at the highest the port's own code accepts (render scale 2.0, 3x frame interpolation, FOV 1.5, 4096 shadows, screen-space GI, SSSR reflections), plus Link run/roll +20% and camera 150%. Your active settings are not changed: in the game open Graphics, Presets, SI ULTRA. Backup first, UNDO puts it back.",
@@ -118,7 +118,7 @@
       "Script": "r3hd-si-ultra.ps1",
       "Version": 4,
       "Undo": true,
-      "Source": "https://github.com/MysteriousAeon/rayman3-hd-recompiled",
+      "Source": "https://github.com/rexglue/rexglue-sdk/blob/main/docs/site/pages/reference/cvars.md",
       "Video": "https://www.youtube.com/shorts/CkQkcmN--os",
       "Summary": {
         "en": "Writes two engine keys the port's Settings app does not show, at the highest value its runtime accepts: 16x anisotropic filtering (default 4x) and FXAA Extreme, in bin\\r3hd.toml. Also sets Rendering resolution 2160p in settings.json. Close the game first. Backup first, UNDO puts it back.",
@@ -158,7 +158,7 @@
       "Script": "botw-si-ultra.ps1",
       "Version": 3,
       "Undo": true,
-      "Source": "https://github.com/Revivedx/SavageWindRecomp",
+      "Source": "https://github.com/Revivedx/SavageWindRecomp/blob/main/runtime/nvn/output_scale.c",
       "Video": "",
       "Summary": {
         "en": "Reads your monitor and configures Savage Wind Recomp (Alpha 3): sets the engine's hidden SAVAGEWIND_SCALE override to render at least 2x your screen's height (4K on 1080p, scaled down to your window), 8192x8192 Extreme sun shadows (console is 896x896), 50% AMD CAS sharpening on the 10-bit 3D scene before the HUD, 16x anisotropic filtering, SMAA, hidden 115% field of view, ultrawide world view, shader precompilation on and frame rate matched to your monitor Hz. Backup first, UNDO puts everything back.",
