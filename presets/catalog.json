@@ -2066,6 +2066,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: Grafikprofil low, der Satz, den der Autor fur eine schwache oder integrierte GPU gemessen hat (Auflosungsskala 0.5, die Texturfilterung des Spiels, Vsync clock). Fenster, Upscaler, Bildrate, HDR und Steuerung bleiben.",
         "fr": "Pour les graphismes integres, les portables et les cartes faibles : profil graphique low, le reglage que l'auteur a mesure pour un GPU faible ou integre (echelle de resolution 0.5, le filtrage des textures du jeu, vsync clock). Fenetre, upscaler, frequence d'images, HDR et commandes restent."
       }
+    },
+    {
+      "Id": "msr-si-lite",
+      "Game": "Metropolis Street Racer HD (Dreamcast PC Port)",
+      "Title": "SI LITE",
+      "Match": "(?i)metropolis ?street ?racer|msr[- ]hd|msr-recomp",
+      "DetectPath": "",
+      "Script": "msr-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/edremix/Metropolis-Street-Racer-HD-PC-Port-by-edremix/blob/main/tools/Graphics-Start.ps1",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak cards: the port launcher's own Quality preset Original (640x480 4:3, no anisotropic filtering, no supersampling, no HD world, menu or vehicle texture packs). GPU choice, fullscreen, rewind and cheats stay.",
+        "it": "Per grafica integrata, portatili e schede deboli: il preset di qualita Original del launcher del port (640x480 4:3, niente filtro anisotropico, niente supersampling, niente pacchetti di texture HD per mondo, menu e auto). Scelta GPU, schermo intero, rewind e trucchi restano.",
+        "pt-BR": "Para graficos integrados, notebooks e placas fracas: o preset de qualidade Original do proprio launcher do port (640x480 4:3, sem filtro anisotropico, sem supersampling, sem pacotes de texturas HD de mundo, menu e carros). Escolha de GPU, tela cheia, rewind e trapacas ficam.",
+        "es": "Para graficos integrados, portatiles y tarjetas debiles: el preset de calidad Original del propio launcher del port (640x480 4:3, sin filtro anisotropico, sin supersampling, sin paquetes de texturas HD de mundo, menu y coches). Eleccion de GPU, pantalla completa, rewind y trucos se quedan.",
+        "de": "Fuer integrierte Grafik, Laptops und schwache Karten: das Qualitaets-Preset Original aus dem Launcher des Ports (640x480 4:3, kein anisotroper Filter, kein Supersampling, keine HD-Texturpakete fuer Welt, Menue und Autos). GPU-Wahl, Vollbild, Rewind und Cheats bleiben.",
+        "fr": "Pour graphismes integres, portables et cartes faibles : le preset de qualite Original du lanceur du port (640x480 4:3, sans filtrage anisotrope, sans supersampling, sans packs de textures HD monde, menu et voitures). Choix du GPU, plein ecran, rewind et triches restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"

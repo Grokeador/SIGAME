@@ -1912,6 +1912,47 @@ Check 'cereza RecompLauncher file gets the profile, LF kept' ([IO.File]::ReadAll
 Check 'cereza RecompLauncher install leaves config\ alone' ([IO.File]::ReadAllText($ci)) "; graphics.ini`r`n; profile = custom | low`r`nresolution_scale = 1.6`r`n  Profile = custom  `r`nwindow = borderless`r`nprofile=custom`r`n"
 Remove-Item Env:\SIGAME_CEREZA_DIR
 
+# msr-si-lite: data\graphics.json beside msr-recomp.exe and Graphics-Start.ps1 (edremix MSR HD tools/Graphics-Start.ps1, profile Original)
+$md = Join-Path $tmp 'msr'; $null = New-Item -ItemType Directory -Path $md
+$env:SIGAME_MSR_DIR = $md
+$r = Invoke-PresetArgs 'msr-si-lite.ps1' @()
+Check 'msr without msr-recomp.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $md 'msr-recomp.exe'), '')
+[IO.File]::WriteAllText((Join-Path $md 'Graphics-Start.ps1'), '')
+$mj = Join-Path $md 'data\graphics.json'
+$r = Invoke-PresetArgs 'msr-si-lite.ps1' @()
+Check 'msr without graphics.json exit' $r.Code 0
+$o = [IO.File]::ReadAllText($mj) | ConvertFrom-Json
+Check 'msr new file profile' "$($o.Profile) $($o.Aspect) $($o.Resolution)" 'Original 4:3 640x480'
+Check 'msr new file switches off' "$($o.AF16) $($o.SSAA) $($o.HD) $($o.MenuHD) $($o.CarHD)" 'False False False False False'
+$r = Invoke-PresetArgs 'msr-si-lite.ps1' @('-Undo')
+Check 'msr undo removes the file it made' (Test-Path -LiteralPath $mj) $false
+[IO.File]::WriteAllText($mj, '{ "Profile": "Custom", broken')
+$m0 = Get-Hash $mj
+$r = Invoke-PresetArgs 'msr-si-lite.ps1' @()
+Check 'msr invalid json exit' $r.Code 5
+Check 'msr invalid json left alone' (Get-Hash $mj) $m0
+Check 'msr invalid json makes no backup' (Test-Path -LiteralPath "$mj.sigame.bak") $false
+[IO.File]::WriteAllText($mj, "{`r`n    `"Profile`":  `"Quality`",`r`n    `"Aspect`":  `"16:9`",`r`n    `"Resolution`":  `"2560x1440`",`r`n    `"GPU`":  `"1`",`r`n    `"FullScreen`":  true,`r`n    `"AF16`":  true,`r`n    `"SSAA`":  true,`r`n    `"HD`":  true,`r`n    `"MenuHD`":  true,`r`n    `"CarHD`":  true,`r`n    `"TexturePath`":  `"D:/packs/msr`",`r`n    `"CheatCars`":  true,`r`n    `"Rewind`":  true`r`n}`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$m0 = Get-Hash $mj
+$r = Invoke-PresetArgs 'msr-si-lite.ps1' @()
+Check 'msr apply exit' $r.Code 0
+$o = [IO.File]::ReadAllText($mj) | ConvertFrom-Json
+Check 'msr apply profile' "$($o.Profile) $($o.Aspect) $($o.Resolution)" 'Original 4:3 640x480'
+Check 'msr apply switches off' "$($o.AF16) $($o.SSAA) $($o.HD) $($o.MenuHD) $($o.CarHD)" 'False False False False False'
+Check 'msr apply keeps GPU, fullscreen, pack, cheats, rewind' "$($o.GPU) $($o.FullScreen) $($o.TexturePath) $($o.CheatCars) $($o.Rewind)" '1 True D:/packs/msr True True'
+$b = [IO.File]::ReadAllBytes($mj)
+Check 'msr apply keeps the BOM' "$($b[0]) $($b[1]) $($b[2])" '239 187 191'
+$m1 = Get-Hash $mj
+$null = Invoke-PresetArgs 'msr-si-lite.ps1' @()
+Check 'msr apply again changes nothing' (Get-Hash $mj) $m1
+$r = Invoke-PresetArgs 'msr-si-lite.ps1' @('-Undo')
+Check 'msr undo exit' $r.Code 0
+Check 'msr undo gives the same bytes' (Get-Hash $mj) $m0
+$r = Invoke-PresetArgs 'msr-si-lite.ps1' @('-Undo')
+Check 'msr second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_MSR_DIR
+
 # shpc-si-lite: config.cfg next to SilentHillPC.exe, key = value trimmed (keklick1337/silent-hill-pc pc_paths.h, pc_config.cpp, assets/config.cfg)
 $sd = Join-Path $tmp 'shpc'; $null = New-Item -ItemType Directory -Path $sd
 $env:SIGAME_SHPC_DIR = $sd
