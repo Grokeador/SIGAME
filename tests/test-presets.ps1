@@ -2731,11 +2731,11 @@ $env:SIGAME_RR95_DIR = $rd; $env:SIGAME_RR95_DOCS = $rdoc
 $r = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
 Check 'rr95 apply without ini exit' $r.Code 2
 Check 'rr95 apply without ini writes nothing' (Test-Path -LiteralPath $rc) $false
-[IO.File]::WriteAllText($rc, "; rr95 settings`r`n[Game files]`r`ndata_folder = D:\RoadRash`r`n`r`n[display]`r`nrace_height = 480p`r`n  Frame_Limit = 120 ; fast`r`nvsync = true`r`n`r`n[Audio]`r`nmusic = 80`r`n")
+[IO.File]::WriteAllText($rc, "; rr95 settings`r`n[Game files]`r`ndata_folder = D:\RoadRash`r`n`r`n[display]`r`nrace_height = 480p`r`n  Frame_Limit = 120 ; fast`r`nvsync = true`r`n`r`n[Audio]`r`nmusic = 80`r`nframe_limit = 30`r`n")
 $q0 = Get-Hash $rc
 $r = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
 Check 'rr95 apply exit' $r.Code 0
-Check 'rr95 row changed, other lines kept' ([IO.File]::ReadAllText($rc)) "; rr95 settings`r`n[Game files]`r`ndata_folder = D:\RoadRash`r`n`r`n[display]`r`nrace_height = 480p`r`nframe_limit = 60`r`nvsync = true`r`n`r`n[Audio]`r`nmusic = 80`r`n"
+Check 'rr95 row changed, other lines kept' ([IO.File]::ReadAllText($rc)) "; rr95 settings`r`n[Game files]`r`ndata_folder = D:\RoadRash`r`n`r`n[display]`r`nrace_height = 480p`r`nframe_limit = 60`r`nvsync = true`r`n`r`n[Audio]`r`nmusic = 80`r`nframe_limit = 30`r`n"
 Check 'rr95 says what it was' ([bool]($r.Out -match 'was 120\)')) $true
 $q1 = Get-Hash $rc
 $null = Invoke-PresetArgs 'rr95-si-lite.ps1' @()

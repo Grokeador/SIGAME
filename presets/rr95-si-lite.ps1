@@ -81,7 +81,8 @@ foreach ($Cfg in $cfgs) {
             if ($cur -eq $sec) { $head = $i }
             continue
         }
-        if ($cur -eq $sec) { $last = $i }
+        if ($cur -ne $sec) { continue }
+        $last = $i
         $eq = $t.IndexOf('=')
         if ($eq -lt 0 -or $t.Substring(0, $eq).Trim() -ne $k) { continue }
         $was = ($t.Substring($eq + 1) -replace '\s[;#].*$', '').Trim()

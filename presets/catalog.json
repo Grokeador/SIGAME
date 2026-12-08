@@ -1954,7 +1954,7 @@
       "Match": "(?i)\\broad ?rash\\b|\\brr95\\b",
       "DetectPath": "",
       "Script": "rr95-si-lite.ps1",
-      "Version": 1,
+      "Version": 2,
       "Undo": true,
       "Source": "https://github.com/xzyxzy/rr95/blob/main/docs/SETTINGS.md",
       "Video": "",
