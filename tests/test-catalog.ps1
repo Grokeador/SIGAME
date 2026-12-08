@@ -168,6 +168,17 @@ foreach ($c in $cards) {
     if ($got -ne $c[3]) { Fail "'$($c[0])' gets '$got', expected '$($c[3])'" }
 }
 
+# every preset finds its own game name as the stores show it (the "Game" field without the bracket), so a
+# Steam name like "Insurgency: Sandstorm" never misses its card again. Exempt: presets for a fan port that must
+# match the port, not the original game (the original is not a PC game, or another preset owns that name).
+$portOnly = 'mw2-si-ultra', 'ultratears-si-ultra', 'shpc-si-lite', 'otherm-si-lite', 'gta4-si-lite', 'goodjob-si-lite',
+    'gow2-si-lite', 'sm2-si-lite'
+foreach ($p in $cat) {
+    if (-not $p.Match -or $portOnly -contains [string]$p.Id) { continue }
+    $g = ([string]$p.Game -replace '\s*\(.*\)\s*$', '')
+    if ($g -notmatch [string]$p.Match) { Fail "$($p.Id) does not match its own game name '$g'" }
+}
+
 "$(@($cat).Count) presets, $(@($cards).Count) game cards, $fail failed"
 if ($fail) { exit 1 }
 exit 0
