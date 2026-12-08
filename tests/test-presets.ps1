@@ -2722,6 +2722,46 @@ $r = Invoke-PresetArgs 'sw5-si-lite.ps1' @()
 Check 'sw5 without sakurawars5.exe exit' $r.Code 2
 Remove-Item Env:\SIGAME_SW5_DIR
 
+# rr95-si-lite: rr95.ini beside rr95.exe and in Documents\rr95, [Display] frame_limit = 60 (xzyxzy/rr95 docs/SETTINGS.md)
+$rd = Join-Path $tmp 'rr95'; $null = New-Item -ItemType Directory -Path $rd
+$rdoc = Join-Path $tmp 'rr95docs'; $null = New-Item -ItemType Directory -Path $rdoc
+[IO.File]::WriteAllText((Join-Path $rd 'rr95.exe'), '')
+$rc = Join-Path $rd 'rr95.ini'; $rc2 = Join-Path $rdoc 'rr95.ini'
+$env:SIGAME_RR95_DIR = $rd; $env:SIGAME_RR95_DOCS = $rdoc
+$r = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
+Check 'rr95 apply without ini exit' $r.Code 2
+Check 'rr95 apply without ini writes nothing' (Test-Path -LiteralPath $rc) $false
+[IO.File]::WriteAllText($rc, "; rr95 settings`r`n[Game files]`r`ndata_folder = D:\RoadRash`r`n`r`n[display]`r`nrace_height = 480p`r`n  Frame_Limit = 120 ; fast`r`nvsync = true`r`n`r`n[Audio]`r`nmusic = 80`r`n")
+$q0 = Get-Hash $rc
+$r = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
+Check 'rr95 apply exit' $r.Code 0
+Check 'rr95 row changed, other lines kept' ([IO.File]::ReadAllText($rc)) "; rr95 settings`r`n[Game files]`r`ndata_folder = D:\RoadRash`r`n`r`n[display]`r`nrace_height = 480p`r`nframe_limit = 60`r`nvsync = true`r`n`r`n[Audio]`r`nmusic = 80`r`n"
+Check 'rr95 says what it was' ([bool]($r.Out -match 'was 120\)')) $true
+$q1 = Get-Hash $rc
+$null = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
+Check 'rr95 apply again changes nothing' (Get-Hash $rc) $q1
+$r = Invoke-PresetArgs 'rr95-si-lite.ps1' @('-Undo')
+Check 'rr95 undo exit' $r.Code 0
+Check 'rr95 undo gives the same bytes' (Get-Hash $rc) $q0
+Check 'rr95 undo removes the backup' (Test-Path -LiteralPath "$rc.sigame.bak") $false
+$r = Invoke-PresetArgs 'rr95-si-lite.ps1' @('-Undo')
+Check 'rr95 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($rc, "[Display]`nrace_height = 720p`n`n[Audio]`nmusic = 80`n")
+[IO.File]::WriteAllText($rc2, "[Game files]`ndata_folder = C:\RR`n")
+$r = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
+Check 'rr95 adds the row at the end of [Display]' ([IO.File]::ReadAllText($rc)) "[Display]`nrace_height = 720p`nframe_limit = 60`n`n[Audio]`nmusic = 80`n"
+Check 'rr95 Documents ini gets [Display] too' ([IO.File]::ReadAllText($rc2)) "[Game files]`ndata_folder = C:\RR`n`n[Display]`nframe_limit = 60`n"
+$r = Invoke-PresetArgs 'rr95-si-lite.ps1' @('-Undo')
+Check 'rr95 undo restores the Documents ini' ([IO.File]::ReadAllText($rc2)) "[Game files]`ndata_folder = C:\RR`n"
+Remove-Item -LiteralPath $rc
+$r = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
+Check 'rr95 Documents ini alone exit' $r.Code 0
+$null = Invoke-PresetArgs 'rr95-si-lite.ps1' @('-Undo')
+Remove-Item -LiteralPath $rc2
+$r = Invoke-PresetArgs 'rr95-si-lite.ps1' @()
+Check 'rr95 without any ini exit' $r.Code 2
+Remove-Item Env:\SIGAME_RR95_DIR; Remove-Item Env:\SIGAME_RR95_DOCS
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }

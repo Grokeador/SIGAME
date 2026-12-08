@@ -1946,6 +1946,26 @@
         "de": "Fuer integrierte Grafik, Laptops und schwache Karten: die Zeile Internal resolution des Ports in sakurawars5.ini auf 1x, die 640x480 der Wii, statt Automatisch (3x im 1080p-Vollbild). Weiter aufs Fenster skaliert; alles andere bleibt. Backup und Undo.",
         "fr": "Pour graphiques integres, portables et cartes faibles : la ligne Internal resolution du port dans sakurawars5.ini a 1x, le 640x480 de la Wii, au lieu de Automatique (3x en plein ecran 1080p). Toujours mise a l'echelle de la fenetre ; tout le reste reste. Backup et Undo."
       }
+    },
+    {
+      "Id": "rr95-si-lite",
+      "Game": "Road Rash (rr95 source port)",
+      "Title": "SI LITE",
+      "Match": "(?i)\\broad ?rash\\b|\\brr95\\b",
+      "DetectPath": "",
+      "Script": "rr95-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/xzyxzy/rr95/blob/main/docs/SETTINGS.md",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old processors: FPS Limit 60 instead of 120 in rr95.ini, so local races run the game's own 60 Hz instead of the port's native 120 Hz mode. Resolution, picture and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e processori vecchi: FPS Limit 60 invece di 120 in rr95.ini, cosi le gare locali girano ai 60 Hz originali del gioco invece della modalita nativa a 120 Hz del port. Risoluzione, immagine e controlli restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e processadores antigos: FPS Limit 60 em vez de 120 em rr95.ini, assim as corridas locais rodam nos 60 Hz originais do jogo em vez do modo nativo de 120 Hz do port. Resolucao, imagem e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y procesadores viejos: FPS Limit 60 en vez de 120 en rr95.ini, asi las carreras locales corren a los 60 Hz originales del juego en vez del modo nativo de 120 Hz del port. Resolucion, imagen y controles se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte Prozessoren: FPS Limit 60 statt 120 in rr95.ini, so laufen lokale Rennen mit den originalen 60 Hz des Spiels statt im nativen 120-Hz-Modus des Ports. Aufloesung, Bild und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieux processeurs : FPS Limit 60 au lieu de 120 dans rr95.ini, les courses locales tournent aux 60 Hz d'origine du jeu au lieu du mode natif 120 Hz du port. Resolution, image et commandes restent. Backup et Undo."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
