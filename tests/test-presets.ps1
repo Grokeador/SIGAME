@@ -1991,6 +1991,43 @@ $r = Invoke-PresetArgs 'albw-si-lite.ps1' @('-Undo')
 Check 'albw second undo exit' $r.Code 3
 Remove-Item Env:\SIGAME_ALBW_DIR
 
+# gt4-si-lite: gt4.ini beside gt4pc.exe, '#' ends a line (zer0ducksgiven/Gran-Turismo-4-ReGPU src/host/settings.cpp, launcher Install.cs)
+$gd = Join-Path $tmp 'gt4'; $null = New-Item -ItemType Directory -Path $gd
+$env:SIGAME_GT4_DIR = $gd
+$r = Invoke-PresetArgs 'gt4-si-lite.ps1' @()
+Check 'gt4 without gt4pc.exe exit' $r.Code 2
+[IO.File]::WriteAllText((Join-Path $gd 'gt4pc.exe'), '')
+$gi = Join-Path $gd 'gt4.ini'
+$r = Invoke-PresetArgs 'gt4-si-lite.ps1' @()
+Check 'gt4 without gt4.ini exit' $r.Code 0
+Check 'gt4 new file' ([IO.File]::ReadAllText($gi)) "physics_hz = 60`r`nrender_scale = 1`r`nframe_interpolation = false`r`nui_upscale = off`r`nsettings_version = 2`r`n"
+$r = Invoke-PresetArgs 'gt4-si-lite.ps1' @('-Undo')
+Check 'gt4 undo removes the file it made' (Test-Path -LiteralPath $gi) $false
+[IO.File]::WriteAllText($gi, "# old launcher file`r`nwidth = 1280`r`nPhysics_Hz = 60 # PS2`r`nframe_interpolation = true`r`nrender_scale = 2`r`nchase_fov = 60`r`n")
+$r = Invoke-PresetArgs 'gt4-si-lite.ps1' @()
+Check 'gt4 old file exit' $r.Code 0
+Check 'gt4 old file reports 360 Hz (the game moves its 60 to 360)' (($r.Out -join ' ') -match 'instead of 360 Hz') $true
+Check 'gt4 old file gets version 2, CRLF kept' ([IO.File]::ReadAllText($gi)) "# old launcher file`r`nwidth = 1280`r`nphysics_hz = 60`r`nframe_interpolation = false`r`nrender_scale = 1`r`nchase_fov = 60`r`nui_upscale = off`r`nsettings_version = 2`r`n"
+$r = Invoke-PresetArgs 'gt4-si-lite.ps1' @('-Undo')
+Check 'gt4 old file undo exit' $r.Code 0
+[IO.File]::WriteAllText($gi, "settings_version = 2`nwidth = 2560`nvsync = true`nphysics_hz = 240`nrender_scale = 3`nui_upscale = 1080p`nphysics_hz=360`ndisc = D:/GT4/SCUS-97328.iso`nmemory_card = port0", (New-Object System.Text.UTF8Encoding($true)))
+$g0 = Get-Hash $gi
+$r = Invoke-PresetArgs 'gt4-si-lite.ps1' @()
+Check 'gt4 apply exit' $r.Code 0
+Check 'gt4 apply reports the last physics line' (($r.Out -join ' ') -match 'instead of 360 Hz') $true
+Check 'gt4 apply sets every line, keeps the rest, LF and no end newline' ([IO.File]::ReadAllText($gi)) "settings_version = 2`nwidth = 2560`nvsync = true`nphysics_hz = 60`nrender_scale = 1`nui_upscale = off`nphysics_hz = 60`ndisc = D:/GT4/SCUS-97328.iso`nmemory_card = port0`nframe_interpolation = false"
+$b = [IO.File]::ReadAllBytes($gi)
+Check 'gt4 apply keeps the BOM' "$($b[0]) $($b[1]) $($b[2])" '239 187 191'
+$g1 = Get-Hash $gi
+$null = Invoke-PresetArgs 'gt4-si-lite.ps1' @()
+Check 'gt4 apply again changes nothing' (Get-Hash $gi) $g1
+$r = Invoke-PresetArgs 'gt4-si-lite.ps1' @('-Undo')
+Check 'gt4 undo exit' $r.Code 0
+Check 'gt4 undo gives the same bytes' (Get-Hash $gi) $g0
+$r = Invoke-PresetArgs 'gt4-si-lite.ps1' @('-Undo')
+Check 'gt4 second undo exit' $r.Code 3
+Remove-Item Env:\SIGAME_GT4_DIR
+
 # shpc-si-lite: config.cfg next to SilentHillPC.exe, key = value trimmed (keklick1337/silent-hill-pc pc_paths.h, pc_config.cpp, assets/config.cfg)
 $sd = Join-Path $tmp 'shpc'; $null = New-Item -ItemType Directory -Path $sd
 $env:SIGAME_SHPC_DIR = $sd

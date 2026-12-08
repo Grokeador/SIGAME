@@ -2106,6 +2106,26 @@
         "de": "Fur integrierte Grafik, Laptops und schwache Karten: 3D-Auflosung 1x (400 x 240, wie auf dem 3DS) statt Match the screen, das niedrigere feste Vielfache, das der Autor fur langsamere Grafikkarten nennt. Anzeige, VSync, Texturpakete, Audio und Steuerung bleiben.",
         "fr": "Pour les graphiques integres, portables et cartes faibles : resolution 3D 1x (400 x 240, comme sur 3DS) au lieu de Match the screen, le multiple fixe plus bas que l'auteur donne pour les cartes graphiques lentes. Affichage, vsync, packs de textures, audio et commandes restent."
       }
+    },
+    {
+      "Id": "gt4-si-lite",
+      "Game": "Gran Turismo 4 ReGPU (native PC port)",
+      "Title": "SI LITE",
+      "Match": "(?i)gran ?turismo ?4|gt4 ?regpu|gt4pc",
+      "DetectPath": "",
+      "Script": "gt4-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/zer0ducksgiven/Gran-Turismo-4-ReGPU/blob/main/launcher/GT4Launcher/wwwroot/index.html",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and weak CPUs: the PS2's own 60 Hz car physics instead of 360 Hz (the author: higher rates cost CPU time and run races uncapped), internal resolution 1x (640 x 448), no frame interpolation, sharp UI off. Resolution, wheel, camera and saves stay.",
+        "it": "Per grafica integrata, portatili e CPU deboli: la fisica delle auto a 60 Hz della PS2 invece di 360 Hz (l'autore: le frequenze piu alte costano tempo di CPU e fanno girare le gare senza limite), risoluzione interna 1x (640 x 448), niente interpolazione dei frame, interfaccia nitida spenta. Risoluzione, volante, camera e salvataggi restano.",
+        "pt-BR": "Para graficos integrados, notebooks e CPUs fracas: a fisica dos carros a 60 Hz do proprio PS2 em vez de 360 Hz (o autor: taxas maiores custam tempo de CPU e deixam as corridas sem limite), resolucao interna 1x (640 x 448), sem interpolacao de quadros, interface nitida desligada. Resolucao, volante, camera e saves ficam.",
+        "es": "Para graficos integrados, portatiles y CPUs debiles: la fisica de los coches a 60 Hz de la propia PS2 en lugar de 360 Hz (el autor: las frecuencias mas altas cuestan tiempo de CPU y dejan las carreras sin limite), resolucion interna 1x (640 x 448), sin interpolacion de fotogramas, interfaz nitida apagada. Resolucion, volante, camara y partidas guardadas se mantienen.",
+        "de": "Fur integrierte Grafik, Laptops und schwache CPUs: die 60-Hz-Fahrphysik der PS2 statt 360 Hz (der Autor: hohere Raten kosten CPU-Zeit und lassen Rennen ohne Limit laufen), interne Auflosung 1x (640 x 448), keine Bildinterpolation, scharfe Oberflache aus. Auflosung, Lenkrad, Kamera und Spielstande bleiben.",
+        "fr": "Pour les graphiques integres, portables et processeurs faibles : la physique des voitures a 60 Hz de la PS2 au lieu de 360 Hz (l'auteur : les frequences plus hautes coutent du temps processeur et font tourner les courses sans limite), resolution interne 1x (640 x 448), sans interpolation d'images, interface nette desactivee. Resolution, volant, camera et sauvegardes restent."
+      }
     }
   ],
   "SavesSource": "Ludusavi manifest (MIT, github.com/mtkennerly/ludusavi-manifest), data from PCGamingWiki"
