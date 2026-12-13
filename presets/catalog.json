@@ -2068,6 +2068,26 @@
       }
     },
     {
+      "Id": "albs-si-lite",
+      "Game": "The Legend of Zelda: A Link Between Worlds (A Link Between Screens port)",
+      "Title": "SI LITE",
+      "Match": "(?i)link ?between ?screens|\\| alinkbetweenscreens\\.exe \\||\\| albs-direct\\.exe \\|",
+      "DetectPath": "",
+      "Script": "albs-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/gminustwo/albs/blob/main/src/albw/overlay.h",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old cards: the author's Minimum video preset in user\\albw\\settings.ini - 3D resolution 2x (800 x 480), linear filter instead of FSR 1, power saving on. Display, vsync, audio and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede vecchie: il preset video Minimum dell'autore in user\\albw\\settings.ini - risoluzione 3D 2x (800 x 480), filtro lineare invece di FSR 1, power saving attivo. Schermo, vsync, audio e comandi restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas antigas: o preset de video Minimum do autor em user\\albw\\settings.ini - resolucao 3D 2x (800 x 480), filtro linear em vez de FSR 1, power saving ligado. Tela, vsync, audio e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas viejas: el preset de video Minimum del autor en user\\albw\\settings.ini - resolucion 3D 2x (800 x 480), filtro lineal en vez de FSR 1, power saving activado. Pantalla, vsync, audio y controles se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte Karten: das Minimum-Videopreset des Autors in user\\albw\\settings.ini - 3D-Aufloesung 2x (800 x 480), linearer Filter statt FSR 1, Power saving an. Anzeige, VSync, Audio und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieilles cartes : le preset video Minimum de l'auteur dans user\\albw\\settings.ini - resolution 3D 2x (800 x 480), filtre lineaire au lieu de FSR 1, power saving active. Affichage, vsync, audio et commandes restent. Backup et Undo."
+      }
+    },
+    {
       "Id": "albw-si-lite",
       "Game": "The Legend of Zelda: A Link Between Worlds (ALBW PC Recomp)",
       "Title": "SI LITE",
@@ -2347,6 +2367,66 @@
         "es": "Escribe cinco lineas del motor de Epic en el Engine.ini propio de Hello Neighbor (tu carpeta de usuario, [SystemSettings]): motion blur, profundidad de campo, aberracion cromatica y film grain desactivados, solo cosas mas ligeras. La carpeta de config se encuentra desde el propio exe Unreal del juego; no se toca nada en la carpeta del juego. Los juegos online pueden ignorar estas lineas. Cierra el juego antes. Copia de seguridad primero, DESHACER restaura tu archivo exactamente. Mide con tu propio contador de FPS.",
         "de": "Schreibt fuenf Epic-Engine-Zeilen in die eigene Engine.ini von Hello Neighbor (dein Benutzerordner, [SystemSettings]): Motion Blur, Tiefenschaerfe, chromatische Aberration und Film Grain aus, nur sparsamer. Der Config-Ordner wird ueber die Unreal-exe des Spiels gefunden; im Spielordner wird nichts angefasst. Online-Spiele koennen diese Zeilen ignorieren. Schliesse zuerst das Spiel. Erst Backup, RUECKGAENGIG stellt deine Datei exakt wieder her. Miss mit deinem eigenen FPS-Zaehler.",
         "fr": "Ecrit cinq lignes du moteur Epic dans l'Engine.ini propre a Hello Neighbor (ton dossier utilisateur, [SystemSettings]) : flou de mouvement, profondeur de champ, aberration chromatique et grain de film desactives, seulement plus leger. Le dossier de config est trouve via l'exe Unreal du jeu ; rien n'est touche dans le dossier du jeu. Les jeux en ligne peuvent ignorer ces lignes. Ferme le jeu d'abord. Sauvegarde d'abord, ANNULER restaure ton fichier a l'identique. Mesure avec ton propre compteur de FPS."
+      }
+    },
+    {
+      "Id": "kzsf-si-lite",
+      "Game": "Killzone Shadow Fall (Killzone Shadow Fall OWL port)",
+      "Title": "SI LITE",
+      "Match": "(?i)killzone ?shadow ?fall|\\| killzoneshadowfall\\.exe \\|",
+      "DetectPath": "",
+      "Script": "kzsf-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/buser2/killzone-shadowfall-owl/blob/main/scripts/graphics_options.py",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old cards: the launcher's own Low preset in user\\settings.ini - upscale quality Performance (FSR/DLSS from a smaller render), anisotropic filtering x4, LOD distance 75. Resolution, display and controls stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede vecchie: il preset Low del launcher in user\\settings.ini - upscale quality Performance (FSR/DLSS da un render piu piccolo), filtro anisotropico x4, LOD distance 75. Risoluzione, schermo e comandi restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas antigas: o preset Low do proprio launcher em user\\settings.ini - upscale quality Performance (FSR/DLSS a partir de um render menor), filtro anisotropico x4, LOD distance 75. Resolucao, tela e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas viejas: el preset Low del propio launcher en user\\settings.ini - upscale quality Performance (FSR/DLSS desde un render mas chico), filtro anisotropico x4, LOD distance 75. Resolucion, pantalla y controles se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte Karten: das Low-Preset des Launchers in user\\settings.ini - Upscale quality Performance (FSR/DLSS aus kleinerem Render), anisotrope Filterung x4, LOD distance 75. Aufloesung, Anzeige und Steuerung bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieilles cartes : le preset Low du launcher dans user\\settings.ini - upscale quality Performance (FSR/DLSS depuis un rendu plus petit), filtrage anisotrope x4, LOD distance 75. Resolution, affichage et commandes restent. Backup et Undo."
+      }
+    },
+    {
+      "Id": "mm8-si-lite",
+      "Game": "Mega Man 8 (Mega Man 8 Recomp)",
+      "Title": "SI LITE",
+      "Match": "(?i)mega ?man ?8 ?recomp|mega-man-8-recomp|\\| megaman8(-launcher)?\\.exe \\|",
+      "DetectPath": "",
+      "Script": "mm8-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/desmou/MM8Recomp/blob/main/satrecomp/launcher/src/description.cpp",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old cards: the launcher's High resolution switch off in launcher.ini - polygons drawn at the Saturn's own resolution instead of the window's (Widescreen goes off with it, it needs High resolution). Disc image, other switches and controllers stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e schede vecchie: interruttore High resolution del launcher spento in launcher.ini - poligoni disegnati alla risoluzione del Saturn invece che a quella della finestra (Widescreen si spegne con lui, ne ha bisogno). Immagine del disco, altri interruttori e controller restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e placas antigas: a chave High resolution do launcher desligada em launcher.ini - poligonos desenhados na resolucao do proprio Saturn em vez da janela (Widescreen desliga junto, ele precisa de High resolution). Imagem do disco, outras chaves e controles ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y tarjetas viejas: el interruptor High resolution del launcher apagado en launcher.ini - poligonos dibujados a la resolucion propia de la Saturn en vez de la ventana (Widescreen se apaga con el, lo necesita). Imagen del disco, otros interruptores y mandos se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte Karten: der Launcher-Schalter High resolution aus in launcher.ini - Polygone in der Saturn-eigenen Aufloesung statt in Fenstergroesse (Widescreen geht mit aus, es braucht High resolution). Disc-Image, andere Schalter und Controller bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieilles cartes : l'interrupteur High resolution du launcher coupe dans launcher.ini - polygones dessines a la resolution propre de la Saturn au lieu de la fenetre (Widescreen se coupe avec, il en a besoin). Image disque, autres interrupteurs et manettes restent. Backup et Undo."
+      }
+    },
+    {
+      "Id": "sunset-si-lite",
+      "Game": "Sunset Riders (Sunset Riders port)",
+      "Title": "SI LITE",
+      "Match": "(?i)sunset ?riders|\\| ssriders\\.exe \\|",
+      "DetectPath": "",
+      "Script": "sunset-si-lite.ps1",
+      "Version": 1,
+      "Undo": true,
+      "Source": "https://github.com/cheviman/sunset-port/blob/main/console/settings.c",
+      "Video": "",
+      "Summary": {
+        "en": "For integrated graphics, laptops and old PCs: the lightest picture in ssriders.ini - pixels sharp (no CRT overlay or smoothing) and WIDE off (the board's own 288 columns, no extra map columns drawn each frame). Window, vsync, sound and difficulty stay. Backup and Undo.",
+        "it": "Per grafica integrata, portatili e PC vecchi: l'immagine piu leggera in ssriders.ini - pixel sharp (niente overlay CRT ne smussatura) e WIDE spento (le 288 colonne del cabinato, niente colonne extra della mappa a ogni frame). Finestra, vsync, audio e difficolta restano. Backup e Undo.",
+        "pt-BR": "Para graficos integrados, notebooks e PCs antigos: a imagem mais leve em ssriders.ini - pixels sharp (sem overlay CRT nem suavizacao) e WIDE desligado (as 288 colunas do arcade, sem colunas extras do mapa a cada frame). Janela, vsync, som e dificuldade ficam. Backup e Undo.",
+        "es": "Para graficos integrados, portatiles y PCs viejas: la imagen mas liviana en ssriders.ini - pixeles sharp (sin overlay CRT ni suavizado) y WIDE apagado (las 288 columnas del arcade, sin columnas extra del mapa en cada frame). Ventana, vsync, sonido y dificultad se quedan. Backup y Undo.",
+        "de": "Fuer integrierte Grafik, Laptops und alte PCs: das leichteste Bild in ssriders.ini - Pixel sharp (kein CRT-Overlay, keine Glaettung) und WIDE aus (die 288 Spalten des Automaten, keine zusaetzlichen Kartenspalten pro Frame). Fenster, VSync, Ton und Schwierigkeit bleiben. Backup und Undo.",
+        "fr": "Pour graphiques integres, portables et vieux PC : l'image la plus legere dans ssriders.ini - pixels sharp (pas d'overlay CRT ni de lissage) et WIDE coupe (les 288 colonnes de la borne, pas de colonnes de carte en plus a chaque image). Fenetre, vsync, son et difficulte restent. Backup et Undo."
       }
     }
   ],

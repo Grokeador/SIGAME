@@ -102,6 +102,15 @@ $cards = @(
     @('Hello Neighbor 2', 'HelloNeighbor2.exe', 'Hello Neighbor 2', ''),
     @('Storybook', 'storybook-launcher.exe', 'Storybook-v0.1.4-windows-x86_64', 'cereza-si-lite'),
     @('storybook-game', 'storybook-game.exe', 'prebuilt', 'cereza-si-lite'),
+    @('Killzone Shadow Fall OWL', 'Killzone Shadow Fall OWL.exe', 'KillzoneShadowFall-OWL-1.0.3-windows', 'kzsf-si-lite'),
+    @('KillzoneShadowFall', 'KillzoneShadowFall.exe', 'bin', 'kzsf-si-lite'),
+    @('A Link Between Screens', 'alinkbetweenscreens.exe', 'alinkbetweenscreens-0.0.3-windows-x64', 'albs-si-lite'),
+    @('The Legend of Zelda: A Link Between Worlds', 'alinkbetweenscreens.exe', 'Games', 'albs-si-lite'),
+    @('albs-direct', 'albs-direct.exe', 'Games', 'albs-si-lite'),
+    @('Mega Man 8 Recomp', 'megaman8-launcher.exe', 'Mega-Man-8-Recomp-v0.1.4-Windows-x64', 'mm8-si-lite'),
+    @('megaman8', 'megaman8.exe', 'Games', 'mm8-si-lite'),
+    @('Sunset Riders', 'ssriders.exe', 'ssriders-windows-x64', 'sunset-si-lite'),
+    @('ssriders', 'ssriders.exe', 'Games', 'sunset-si-lite'),
     @('Bayonetta Origins: Cereza and the Lost Demon', 'storybook-launcher.exe', 'Games', 'cereza-si-lite'),
     @('Bayonetta 3', 'Bayonetta3.exe', 'Games', ''),
     @('Metropolis Street Racer', 'msr-recomp.exe', 'MSR-HD', 'msr-si-lite'),
@@ -189,7 +198,7 @@ foreach ($c in $cards) {
 # Steam name like "Insurgency: Sandstorm" never misses its card again. Exempt: presets for a fan port that must
 # match the port, not the original game (the original is not a PC game, or another preset owns that name).
 $portOnly = 'mw2-si-ultra', 'ultratears-si-ultra', 'shpc-si-lite', 'otherm-si-lite', 'gta4-si-lite', 'goodjob-si-lite',
-    'gow2-si-lite', 'sm2-si-lite', 'woe-si-lite'
+    'gow2-si-lite', 'sm2-si-lite', 'woe-si-lite', 'albs-si-lite', 'mm8-si-lite'
 foreach ($p in $cat) {
     if (-not $p.Match -or $portOnly -contains [string]$p.Id) { continue }
     $g = ([string]$p.Game -replace '\s*\(.*\)\s*$', '')

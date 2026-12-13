@@ -3368,6 +3368,124 @@ Check 'diva keeps the BOM' ([IO.File]::ReadAllBytes($di)[0]) 0xEF
 $null = Invoke-PresetArgs 'divaextend-si-lite.ps1' @('-Undo')
 Remove-Item Env:\SIGAME_DIVA_DIR
 
+# kzsf-si-lite: user\settings.ini in the port's folder, game in bin\KillzoneShadowFall.exe, the launcher's Low preset (killzone-shadowfall-owl launcher/kzsf_launcher.py, scripts/graphics_options.py)
+$wd = Join-Path $tmp 'kzsf'; $null = New-Item -ItemType Directory -Path (Join-Path $wd 'bin'), (Join-Path $wd 'user')
+[IO.File]::WriteAllText((Join-Path $wd 'bin\KillzoneShadowFall.exe'), '')
+$kc = Join-Path $wd 'user\settings.ini'
+$env:SIGAME_KZSF_DIR = $wd
+$r = Invoke-PresetArgs 'kzsf-si-lite.ps1' @()
+Check 'kzsf apply without ini exit' $r.Code 2
+Check 'kzsf apply without ini writes nothing' (Test-Path -LiteralPath $kc) $false
+[IO.File]::WriteAllText($kc, "# Killzone Shadow Fall OWL`nresolution=1920x1080`nupscale_quality=native`nanisotropy = 16`n#lod_distance=300`nmip_lod_bias=0`nlod_distance=100`n")
+$k0 = Get-Hash $kc
+$r = Invoke-PresetArgs 'kzsf-si-lite.ps1' @()
+Check 'kzsf apply exit' $r.Code 0
+Check 'kzsf three keys set, other lines kept' ([IO.File]::ReadAllText($kc)) "# Killzone Shadow Fall OWL`nresolution=1920x1080`nupscale_quality=performance`nanisotropy=4`n#lod_distance=300`nmip_lod_bias=0`nlod_distance=75`n"
+Check 'kzsf says what it was' ([bool]($r.Out -match 'was native\)') -and [bool]($r.Out -match 'was 16\)')) $true
+$k1 = Get-Hash $kc
+$null = Invoke-PresetArgs 'kzsf-si-lite.ps1' @()
+Check 'kzsf apply again changes nothing' (Get-Hash $kc) $k1
+$r = Invoke-PresetArgs 'kzsf-si-lite.ps1' @('-Undo')
+Check 'kzsf undo exit' $r.Code 0
+Check 'kzsf undo gives the same bytes' (Get-Hash $kc) $k0
+Check 'kzsf undo removes the backup' (Test-Path -LiteralPath "$kc.sigame.bak") $false
+$r = Invoke-PresetArgs 'kzsf-si-lite.ps1' @('-Undo')
+Check 'kzsf second undo exit' $r.Code 3
+[IO.File]::WriteAllText($kc, "fullscreen=1`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'kzsf-si-lite.ps1' @()
+Check 'kzsf adds missing keys, CRLF kept' ([IO.File]::ReadAllText($kc)) "fullscreen=1`r`nupscale_quality=performance`r`nanisotropy=4`r`nlod_distance=75`r`n"
+Check 'kzsf keeps the BOM' ([IO.File]::ReadAllBytes($kc)[0]) 0xEF
+$null = Invoke-PresetArgs 'kzsf-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_KZSF_DIR
+
+# albs-si-lite: user\albw\settings.ini in the port's home, [native] resolution/filter/power_saving = the author's Minimum (albs src/albw/overlay.h, native/runtime/albw/ini.cpp)
+$wd = Join-Path $tmp 'albs'; $null = New-Item -ItemType Directory -Path (Join-Path $wd 'user\albw')
+$ac = Join-Path $wd 'user\albw\settings.ini'
+$env:SIGAME_ALBS_HOME = $wd
+$r = Invoke-PresetArgs 'albs-si-lite.ps1' @()
+Check 'albs apply without ini exit' $r.Code 2
+Check 'albs apply without ini writes nothing' (Test-Path -LiteralPath $ac) $false
+[IO.File]::WriteAllText($ac, "resolution=9`n[General]`nwide_culling=true`n`n[native]`nfullscreen=false`n resolution = 4`n;filter=fsr`nfilter=fsr`n`n[other]`nresolution=7`n")
+$a0 = Get-Hash $ac
+$r = Invoke-PresetArgs 'albs-si-lite.ps1' @()
+Check 'albs apply exit' $r.Code 0
+Check 'albs [native] keys set, missing one at the end of [native], other sections kept' ([IO.File]::ReadAllText($ac)) "resolution=9`n[General]`nwide_culling=true`n`n[native]`nfullscreen=false`nresolution=2`n;filter=fsr`nfilter=linear`npower_saving=true`n`n[other]`nresolution=7`n"
+Check 'albs says what it was' ([bool]($r.Out -match 'was 4\)') -and [bool]($r.Out -match 'was fsr\)')) $true
+$a1 = Get-Hash $ac
+$null = Invoke-PresetArgs 'albs-si-lite.ps1' @()
+Check 'albs apply again changes nothing' (Get-Hash $ac) $a1
+$r = Invoke-PresetArgs 'albs-si-lite.ps1' @('-Undo')
+Check 'albs undo exit' $r.Code 0
+Check 'albs undo gives the same bytes' (Get-Hash $ac) $a0
+Check 'albs undo removes the backup' (Test-Path -LiteralPath "$ac.sigame.bak") $false
+$r = Invoke-PresetArgs 'albs-si-lite.ps1' @('-Undo')
+Check 'albs second undo exit' $r.Code 3
+[IO.File]::WriteAllText($ac, "[General]`r`nlanguage=en`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'albs-si-lite.ps1' @()
+Check 'albs adds [native] at the end, CRLF kept' ([IO.File]::ReadAllText($ac)) "[General]`r`nlanguage=en`r`n`r`n[native]`r`nresolution=2`r`nfilter=linear`r`npower_saving=true`r`n"
+Check 'albs keeps the BOM' ([IO.File]::ReadAllBytes($ac)[0]) 0xEF
+$null = Invoke-PresetArgs 'albs-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_ALBS_HOME
+
+# mm8-si-lite: launcher.ini in the game's folder, [video] high_resolution=0 widescreen=0 (MM8Recomp satrecomp/launcher/src/description.cpp, recomp-common settings.cpp, launcher/src/app.cpp)
+$wd = Join-Path $tmp 'mm8'; $null = New-Item -ItemType Directory -Path $wd
+$mc = Join-Path $wd 'launcher.ini'
+$env:SIGAME_MM8_HOME = $wd
+$r = Invoke-PresetArgs 'mm8-si-lite.ps1' @()
+Check 'mm8 apply without ini exit' $r.Code 2
+Check 'mm8 apply without ini writes nothing' (Test-Path -LiteralPath $mc) $false
+[IO.File]::WriteAllText($mc, "[game]`ndisc=D:\Saturn\Mega Man 8 (USA).cue`nhigh_resolution=1`n`n[video]`nfullscreen=1`n high_resolution = 1 `n`n[features]`nwidescreen=1`n")
+$m0 = Get-Hash $mc
+$r = Invoke-PresetArgs 'mm8-si-lite.ps1' @()
+Check 'mm8 apply exit' $r.Code 0
+Check 'mm8 [video] switches set, other sections kept' ([IO.File]::ReadAllText($mc)) "[game]`ndisc=D:\Saturn\Mega Man 8 (USA).cue`nhigh_resolution=1`n`n[video]`nfullscreen=1`nhigh_resolution=0`nwidescreen=0`n`n[features]`nwidescreen=1`n"
+Check 'mm8 says what it was' ([bool]($r.Out -match 'High resolution off.*was on\)') -and [bool]($r.Out -match 'Widescreen off.*was off\)')) $true
+$m1 = Get-Hash $mc
+$null = Invoke-PresetArgs 'mm8-si-lite.ps1' @()
+Check 'mm8 apply again changes nothing' (Get-Hash $mc) $m1
+$r = Invoke-PresetArgs 'mm8-si-lite.ps1' @('-Undo')
+Check 'mm8 undo exit' $r.Code 0
+Check 'mm8 undo gives the same bytes' (Get-Hash $mc) $m0
+Check 'mm8 undo removes the backup' (Test-Path -LiteralPath "$mc.sigame.bak") $false
+$r = Invoke-PresetArgs 'mm8-si-lite.ps1' @('-Undo')
+Check 'mm8 second undo exit' $r.Code 3
+[IO.File]::WriteAllText($mc, "[game]`r`ndisc=E:\mm8.cue`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'mm8-si-lite.ps1' @()
+Check 'mm8 adds [video] at the end, CRLF kept' ([IO.File]::ReadAllText($mc)) "[game]`r`ndisc=E:\mm8.cue`r`n`r`n[video]`r`nhigh_resolution=0`r`nwidescreen=0`r`n"
+Check 'mm8 keeps the BOM' ([IO.File]::ReadAllBytes($mc)[0]) 0xEF
+$null = Invoke-PresetArgs 'mm8-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_MM8_HOME
+
+# sunset-si-lite: ssriders.ini beside ssriders.exe, pixels=sharp wide=off (sunset-port console/settings.c, console/wide.c, ports/sdl/main.c)
+$wd = Join-Path $tmp 'sunset'; $null = New-Item -ItemType Directory -Path $wd
+[IO.File]::WriteAllText((Join-Path $wd 'ssriders.exe'), '')
+$sc = Join-Path $wd 'ssriders.ini'
+$env:SIGAME_SUNSET_DIR = $wd
+$r = Invoke-PresetArgs 'sunset-si-lite.ps1' @()
+Check 'sunset apply without ini exit' $r.Code 2
+Check 'sunset apply without ini writes nothing' (Test-Path -LiteralPath $sc) $false
+[IO.File]::WriteAllText($sc, "# The picture's pixels: sharp, smooth, bilinear, crt`npixels=crt`n# The picture wider than the board: off, 16:9, 20:9, 16:10`nwide=auto`n;wide=16:9`nvsync=1`n")
+$s0 = Get-Hash $sc
+$r = Invoke-PresetArgs 'sunset-si-lite.ps1' @()
+Check 'sunset apply exit' $r.Code 0
+Check 'sunset pixels and wide set, other lines kept' ([IO.File]::ReadAllText($sc)) "# The picture's pixels: sharp, smooth, bilinear, crt`npixels=sharp`n# The picture wider than the board: off, 16:9, 20:9, 16:10`nwide=off`n;wide=16:9`nvsync=1`n"
+Check 'sunset says what it was' ([bool]($r.Out -match 'was crt\)') -and [bool]($r.Out -match 'was auto\)')) $true
+$s1 = Get-Hash $sc
+$null = Invoke-PresetArgs 'sunset-si-lite.ps1' @()
+Check 'sunset apply again changes nothing' (Get-Hash $sc) $s1
+$r = Invoke-PresetArgs 'sunset-si-lite.ps1' @('-Undo')
+Check 'sunset undo exit' $r.Code 0
+Check 'sunset undo gives the same bytes' (Get-Hash $sc) $s0
+Check 'sunset undo removes the backup' (Test-Path -LiteralPath "$sc.sigame.bak") $false
+$r = Invoke-PresetArgs 'sunset-si-lite.ps1' @('-Undo')
+Check 'sunset second undo exit' $r.Code 3
+[IO.File]::WriteAllText($sc, "window_scale=3`r`n", (New-Object System.Text.UTF8Encoding($true)))
+$null = Invoke-PresetArgs 'sunset-si-lite.ps1' @()
+Check 'sunset adds missing keys, CRLF kept' ([IO.File]::ReadAllText($sc)) "window_scale=3`r`npixels=sharp`r`nwide=off`r`n"
+Check 'sunset keeps the BOM' ([IO.File]::ReadAllBytes($sc)[0]) 0xEF
+$null = Invoke-PresetArgs 'sunset-si-lite.ps1' @('-Undo')
+Remove-Item Env:\SIGAME_SUNSET_DIR
+
 Remove-Item -LiteralPath $tmp -Recurse -Force
 "preset runs checked, $fail failed"
 if ($fail) { exit 1 }
